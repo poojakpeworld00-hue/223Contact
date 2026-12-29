@@ -68,7 +68,7 @@
 
                         <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:layout_marginStart="26dp" android:layout_marginEnd="26dp" android:layout_marginBottom="22dp" android:clipChildren="false">
                             <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="52dp" android:layout_height="52dp" android:padding="15dp" android:src="@drawable/ic_phone_alt_w2" app:bg="@color/onb_decline" app:oval="true" app:tint="@color/white" />
-                            <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="52dp" android:layout_height="52dp" android:padding="15dp" android:src="@drawable/ic_phone_w2" app:bg="@color/onb_accept" app:oval="true" app:tint="@color/white" android:layout_gravity="end" android:tag="bounce" app:shadow="@string/onb_sh_accept" />
+                            <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="52dp" android:layout_height="52dp" android:padding="15dp" android:src="@drawable/ic_phone" app:bg="@color/onb_accept" app:oval="true" app:tint="@color/white" android:layout_gravity="end" android:tag="bounce" app:shadow="@string/onb_sh_accept" />
                         </FrameLayout>
                     </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
 

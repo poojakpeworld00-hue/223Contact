@@ -49,23 +49,27 @@ class SplashFragment : Fragment(R.layout.onb_fragment_splash) {
             Analytics.log(activity, "app_start", "cold" to true, "ms" to (android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()))
             // RC, consent and MobileAds start now; the install source only picks the half (Ads.start).
             Ads.prefetch(activity)
+            adsStarted = false
             attributed = kotlinx.coroutines.CompletableDeferred()
             val done = attributed
             LightHouse.resolveAttribution {
                 syncUserSource(activity, it)
-                if (!activity.isFinishing && !activity.isDestroyed) {
-                    Ads.start(activity)
-                    if (!uninstall) Ads.loadSplash(activity)
-                    Ads.whenReadyOnce { UninstallFlow.syncShortcut(activity) }
-                }
                 done.complete(Unit)
             }
         }
         // The bar creeps to 90% while start-up runs (up to ~5 s for the splash ad), then fills before moving on.
         val bar = fill(b.fill, 0.9f, 4000, DecelerateInterpolator())
         viewLifecycleOwner.lifecycleScope.launch {
-            delay(1700)
+            val shown = launch { delay(1700) }
             attributed.await()
+            // From the live view, not the callback above: the first launch recreates the activity, and a load tied to the old one never ran.
+            if (!adsStarted) {
+                adsStarted = true
+                Ads.start(activity)
+                if (!uninstall) Ads.loadSplash(activity)
+                Ads.whenReadyOnce { UninstallFlow.syncShortcut(activity) }
+            }
+            shown.join()
             if (uninstall) return@launch Ads.whenReadyOnce {
                 if (this@SplashFragment.view == null || activity.isFinishing || activity.isDestroyed) return@whenReadyOnce
                 AdSlots.uninstallPreload(activity, null)
@@ -158,6 +162,7 @@ class SplashFragment : Fragment(R.layout.onb_fragment_splash) {
 
     private companion object {
         var started = false
+        var adsStarted = false
         var attributed = kotlinx.coroutines.CompletableDeferred<Unit>()
     }
 }

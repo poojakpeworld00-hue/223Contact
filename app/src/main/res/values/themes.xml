@@ -23,12 +23,18 @@
         <item name="android:windowLightNavigationBar">@bool/light_bars</item>
         <item name="bottomSheetDialogTheme">@style/Sheet</item>
         <item name="android:textCursorDrawable">@null</item>
+        <item name="android:popupMenuStyle">@style/FlatMenu</item>
     </style>
     <!-- Over other apps (after-call screen, locked caller card). -->
     <style name="Theme.Contacts.Guide" parent="Theme.Contacts">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">false</item>
+    </style>
+    <!-- System popup menus: flat, with a hairline instead of a shadow. -->
+    <style name="FlatMenu" parent="android:Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/flat_menu_bg</item>
+        <item name="android:popupElevation">0dp</item>
     </style>
     <!-- Bottom sheets: the layout draws the 28dp-radius card itself. -->
     <style name="Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">

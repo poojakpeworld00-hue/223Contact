@@ -76,7 +76,8 @@ fun View.kf(ms: Long, block: KFSpec.() -> Unit): ValueAnimator {
         interpolator = LinearInterpolator()
         startDelay = spec.delay
         if (spec.repeat) { repeatCount = ValueAnimator.INFINITE; repeatMode = if (spec.reverse) ValueAnimator.REVERSE else ValueAnimator.RESTART }
-        addUpdateListener { spec.frame(it.animatedValue as Float) }
+        // Home hides its tabs without detaching them: a loop there must not keep redrawing. One-shots still reach their end.
+        addUpdateListener { if (!spec.repeat || isShown) spec.frame(it.animatedValue as Float) }
     }
     if (!ValueAnimator.areAnimatorsEnabled()) { spec.frame(if (spec.repeat) spec.tracks.firstOrNull()?.let { restFraction(it) } ?: 0f else 1f); return anim }
     doOnAttach { anim.start(); doOnDetach { anim.cancel() } }

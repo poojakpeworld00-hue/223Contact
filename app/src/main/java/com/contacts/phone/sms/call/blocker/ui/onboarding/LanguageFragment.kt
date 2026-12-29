@@ -10,7 +10,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.animation.doOnEnd
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.createBitmap
@@ -38,6 +37,7 @@ import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
+import com.contacts.phone.sms.call.blocker.ui.widget.hop
 import com.contacts.phone.sms.call.blocker.ui.widget.kf
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.contacts.phone.sms.call.blocker.ui.widget.up
@@ -46,8 +46,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlin.coroutines.resume
 
 /** Language picker (design "Language"): first-run step when `onboarding`, else opened from Settings. */
 class LanguageFragment : Fragment(R.layout.onb_fragment_language) {
@@ -121,29 +119,7 @@ class LanguageFragment : Fragment(R.layout.onb_fragment_language) {
         val copy = BoxImage(requireContext()).apply { box.fill = Color.WHITE; box.oval = true; setPadding(pad, pad, pad, pad); setImageDrawable(flag) }
         copy.layout(0, 0, from.width, from.height)
         val start = Rect(0, 0, from.width, from.height).also { b.root.offsetDescendantRectToMyCoords(from, it) }
-        val end = Rect()
-        b.root.overlay.add(copy)
-        try {
-            suspendCancellableCoroutine { done ->
-                val a = ValueAnimator.ofFloat(0f, 1f).setDuration(750)
-                a.interpolator = Ease.easeInOut
-                a.addUpdateListener {
-                    val u = it.animatedValue as Float; val w = 1 - u
-                    end.set(0, 0, b.contFlag.width, b.contFlag.height)
-                    b.root.offsetDescendantRectToMyCoords(b.contFlag, end)
-                    // A curve that rises first, then drops into the button; the flag swells mid-air and shrinks to fit.
-                    val midX = start.exactCenterX() + (end.exactCenterX() - start.exactCenterX()) * .4f
-                    val midY = end.exactCenterY() - 24 * resources.displayMetrics.density
-                    copy.translationX = w * w * start.exactCenterX() + 2 * w * u * midX + u * u * end.exactCenterX() - copy.width / 2f
-                    copy.translationY = w * w * start.exactCenterY() + 2 * w * u * midY + u * u * end.exactCenterY() - copy.height / 2f
-                    val s = w + u * end.width() / copy.width + 1.6f * w * u
-                    copy.scaleX = s; copy.scaleY = s
-                }
-                a.doOnEnd { if (done.isActive) done.resume(Unit) }
-                done.invokeOnCancellation { a.cancel() }
-                a.start()
-            }
-        } finally { b.root.overlay.remove(copy) }
+        hop(b.root, copy, start) { it.set(0, 0, b.contFlag.width, b.contFlag.height); b.root.offsetDescendantRectToMyCoords(b.contFlag, it) }
     }
 
     private fun titleOf(l: Lang) = if (l.code == "en") getString(R.string.onb_lang_title) else l.title

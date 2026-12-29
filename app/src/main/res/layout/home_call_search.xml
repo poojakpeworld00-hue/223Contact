@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recents · search: the call log by name or number. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ground"
+    android:orientation="vertical">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp"
+        app:gap="10dp">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+            android:id="@+id/back"
+            style="@style/Det.CircleBtn"
+            android:contentDescription="@string/lk_back"
+            android:src="@drawable/ic_arrow_left" />
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            app:bg="@color/surface"
+            app:gap="10dp"
+            app:radius="18dp"
+            app:stroke="@color/card_stroke"
+            app:strokeW="1dp">
+
+            <ImageView
+                android:layout_width="19dp"
+                android:layout_height="19dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_search"
+                app:tint="@color/text2" />
+
+            <EditText
+                android:id="@+id/search"
+                style="@style/T.I500"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/home_search_recent"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:padding="0dp"
+                android:textColor="@color/text"
+                android:textColorHint="@color/text2"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:id="@+id/clear"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="-14dp"
+                android:contentDescription="@string/blk_clear_search"
+                android:padding="14dp"
+                android:src="@drawable/ic_close"
+                android:visibility="gone"
+                app:tint="@color/text2" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.FadeList
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="16dp" />
+
+        <include
+            android:id="@+id/none"
+            layout="@layout/home_state_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/adBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+</LinearLayout>

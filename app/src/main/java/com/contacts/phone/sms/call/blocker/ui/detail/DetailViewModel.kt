@@ -64,6 +64,13 @@ class DetailViewModel(
         }
     }
 
+    /** Saves [jpeg] as the contact's picture (null: back to initials), then shows what the phone now has. */
+    fun setPhoto(jpeg: ByteArray?, done: (Boolean) -> Unit) = viewModelScope.launch {
+        val ok = contacts.setPhoto(id, jpeg)
+        if (ok) refresh()
+        done(ok)
+    }
+
     fun toggleStar() {
         val c = _state.value.contact ?: return
         _state.update { it.copy(contact = c.copy(starred = !c.starred)) }

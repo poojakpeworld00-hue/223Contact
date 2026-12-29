@@ -18,3 +18,10 @@ fun Window.hideNavigationBar() = WindowCompat.getInsetsController(this, decorVie
 fun android.app.Activity.lockPortrait() {
     if (android.os.Build.VERSION.SDK_INT != android.os.Build.VERSION_CODES.O) requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 }
+
+/** Shows this screen over the lock screen and wakes the phone. The setters are Android 8.1+; 8.0 has only the window flags. */
+@Suppress("DEPRECATION")
+fun android.app.Activity.showOverLock() {
+    if (android.os.Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true) }
+    else window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or android.view.WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+}

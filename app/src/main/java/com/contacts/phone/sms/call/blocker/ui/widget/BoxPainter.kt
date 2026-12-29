@@ -3,7 +3,6 @@ package com.contacts.phone.sms.call.blocker.ui.widget
 import android.animation.ValueAnimator
 import android.content.Context
 import android.content.res.ColorStateList
-import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.DashPathEffect
@@ -28,7 +27,7 @@ import kotlin.math.sin
 
 /**
  * Paints a view the way the design's CSS does: background colour or gradient, border (solid or dashed), corner radii
- * and box-shadows with real blur. Shared by [Box], [BoxFrame] and [BoxText]; colours can change at runtime (state).
+ * and solid rings (the shadow attribute with blur 0). Shared by [Box], [BoxFrame] and [BoxText]; colours can change at runtime (state).
  */
 class BoxPainter(private val view: View) {
     var fill: Int = Color.TRANSPARENT; set(v) { field = v; view.invalidate() }
@@ -42,6 +41,7 @@ class BoxPainter(private val view: View) {
     var oval = false
     var shadows: List<Shadow> = emptyList(); set(v) { field = v; view.invalidate() }
     var clip = false
+    private var reachesOut = false // keeps bounce/press animations uncut by the parents
 
     data class Shadow(val x: Float, val y: Float, val blur: Float, val spread: Float, val color: Int)
 
@@ -67,7 +67,9 @@ class BoxPainter(private val view: View) {
         stroke = a.getColor(R.styleable.Box_stroke, Color.TRANSPARENT)
         strokeW = a.getDimension(R.styleable.Box_strokeW, if (stroke != Color.TRANSPARENT) d else 0f)
         dash = a.getDimension(R.styleable.Box_dash, 0f)
-        shadows = parseShadows(a.getString(R.styleable.Box_shadow))
+        val shadow = a.getString(R.styleable.Box_shadow)
+        reachesOut = !shadow.isNullOrBlank()
+        shadows = parseShadows(shadow)
         clip = a.getBoolean(R.styleable.Box_clip, false)
         if (a.getBoolean(R.styleable.Box_press, false)) Press.attach(view)
         a.recycle()
@@ -86,10 +88,10 @@ class BoxPainter(private val view: View) {
 
     fun setRadius(px: Float) { radii = floatArrayOf(px, px, px, px); view.invalidate(); view.invalidateOutline() }
 
-    /** Shadows reach past the view: let the parents draw outside their bounds. */
+    /** Rings and bounces reach past the view: let the parents draw outside their bounds. */
     fun onAttached() {
         clipScrollers(view)
-        if (shadows.isEmpty()) return
+        if (!reachesOut) return
         var p = view.parent
         repeat(2) {
             val g = p as? ViewGroup ?: return
@@ -116,7 +118,7 @@ class BoxPainter(private val view: View) {
 
     fun draw(c: Canvas) {
         if (view.width == 0 || view.height == 0) return
-        // box-shadow: blurred copy of the outline, never under the box itself (so see-through fills stay clean).
+        // Ring: a larger copy of the outline, never under the box itself (so see-through fills stay clean).
         val box = Path()
         if (shadows.isNotEmpty()) shape(box, 0f)
         for (s in shadows) {
@@ -125,7 +127,6 @@ class BoxPainter(private val view: View) {
             c.clipOutPath(box)
             c.translate(s.x, s.y)
             shadowPaint.color = s.color
-            shadowPaint.maskFilter = if (s.blur > 0) BlurMaskFilter(s.blur / 2f, BlurMaskFilter.Blur.NORMAL) else null
             c.drawPath(path, shadowPaint)
             c.restore()
         }
@@ -160,13 +161,14 @@ class BoxPainter(private val view: View) {
     }
 
     companion object {
+        /** The app is flat: blurred shadows are dropped, only solid rings (blur 0, e.g. around avatars and flags) are drawn. */
         fun parseShadows(s: String?): List<Shadow> {
             if (s.isNullOrBlank()) return emptyList()
             return s.split(';').filter { it.isNotBlank() }.map { one ->
                 val p = one.trim().split(Regex("\\s+"))
                 val d = android.content.res.Resources.getSystem().displayMetrics.density
                 Shadow(p[0].toFloat() * d, p[1].toFloat() * d, p[2].toFloat() * d, p[3].toFloat() * d, Color.parseColor(p[4]))
-            }
+            }.filter { it.blur == 0f }
         }
     }
 }

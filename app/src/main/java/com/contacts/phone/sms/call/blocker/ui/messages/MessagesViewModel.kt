@@ -1,7 +1,6 @@
 package com.contacts.phone.sms.call.blocker.ui.messages
 
 import android.content.Context
-import android.text.format.DateUtils
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.contacts.phone.sms.call.blocker.data.source.SmsCat
@@ -33,8 +32,6 @@ data class MessagesUi(
     val query: String = "",
     val counts: Map<SmsCat, Int> = emptyMap(),
     val unread: Int = 0,
-    /** Named or business senders heard from in the last 7 days. */
-    val identifiedWeek: Int = 0,
 )
 
 /** Messages tab: reads SMS threads off the main thread, filters by chip ([cat], null = All) and search text. */
@@ -91,7 +88,6 @@ class MessagesViewModel(private val app: Context, private val blocks: BlockListR
 
     private fun build(g: Boolean, all: List<SmsThread>?, c: SmsCat?, q: String): MessagesUi {
         if (!g || all == null) return MessagesUi(granted = g, cat = c, query = q)
-        val weekAgo = System.currentTimeMillis() - 7 * DateUtils.DAY_IN_MILLIS
         return MessagesUi(
             granted = true,
             all = all,
@@ -102,7 +98,6 @@ class MessagesViewModel(private val app: Context, private val blocks: BlockListR
             query = q,
             counts = all.groupingBy { it.cat }.eachCount(),
             unread = all.sumOf { it.unread },
-            identifiedWeek = all.count { it.date >= weekAgo && it.cat != SmsCat.Spam && (it.name != null || it.business) },
         )
     }
 }

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contact page: a picture for this person, from the gallery, the camera or the drawn avatars. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/blk_scrim" />
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:id="@+id/sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:clickable="true"
+        android:orientation="vertical"
+        android:paddingHorizontal="15dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="20dp"
+        app:bg="@color/surface"
+        app:radii="30 30 0 0">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+            android:layout_width="40dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"
+            app:bg="@color/line"
+            app:radius="3dp" />
+
+        <TextView
+            style="@style/T.M800"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp"
+            android:text="@string/det_photo_title"
+            android:id="@+id/title"
+            android:textColor="@color/text"
+            android:textSize="21sp" />
+
+        <TextView
+            android:id="@+id/sub"
+            style="@style/T.Meta"
+            android:text="@string/det_photo_sub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp"
+            android:layout_marginBottom="14dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                android:id="@+id/gallery"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="5dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="horizontal"
+                app:bg="@color/soft"
+                app:gap="9dp"
+                app:press="true"
+                app:radius="16dp">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_image"
+                    app:tint="@color/on_soft" />
+
+                <TextView
+                    style="@style/T.I600"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="@string/det_photo_gallery"
+                    android:textColor="@color/on_soft"
+                    android:textSize="15sp" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                android:id="@+id/camera"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="5dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="horizontal"
+                app:bg="@color/soft"
+                app:gap="9dp"
+                app:press="true"
+                app:radius="16dp">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_camera"
+                    app:tint="@color/on_soft" />
+
+                <TextView
+                    style="@style/T.I600"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="@string/det_photo_camera"
+                    android:textColor="@color/on_soft"
+                    android:textSize="15sp" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+        </LinearLayout>
+
+        <TextView
+            style="@style/T.I600"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/det_photo_or"
+            android:textColor="@color/text2"
+            android:textSize="13sp" />
+
+        <!-- wrap_content with a weight: only a list taller than the screen shrinks, and scrolls. -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/faces"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </androidx.core.widget.NestedScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+                android:id="@+id/initials"
+                style="@style/T.I700"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginHorizontal="5dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingHorizontal="8dp"
+                android:text="@string/det_photo_initials"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                app:autoSizeMaxTextSize="15sp"
+                app:autoSizeMinTextSize="10sp"
+                app:autoSizeTextType="uniform"
+                app:bg="@color/raised"
+                app:pill="true"
+                app:press="true" />
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+                android:id="@+id/save"
+                style="@style/T.I700"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginHorizontal="5dp"
+                android:layout_weight="1.4"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingHorizontal="8dp"
+                android:text="@string/det_photo_save"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:autoSizeMaxTextSize="15sp"
+                app:autoSizeMinTextSize="10sp"
+                app:autoSizeTextType="uniform"
+                app:bg="@color/primary"
+                app:pill="true"
+                app:press="true" />
+        </LinearLayout>
+
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+</FrameLayout>

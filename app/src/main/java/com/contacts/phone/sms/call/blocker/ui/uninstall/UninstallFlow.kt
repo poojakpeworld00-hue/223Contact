@@ -43,10 +43,10 @@ object UninstallFlow {
     /** "Keep Contacts": Home, or onboarding when the shortcut skipped it. */
     fun keep(f: Fragment) = if (f.requireContext().container.settings.onboarded) Nav.reset(f, R.id.home, Nav.home()) else Nav.firstRunNext(f, null)
 
-    fun toReason(f: Fragment) = AdSlots.uninstallNext(f.requireActivity(), "sorry") { Nav.open(f, R.id.uninstallReason) }
+    fun toReason(f: Fragment) = AdSlots.uninstallNext(f.requireActivity(), "sorry") { if (f.view != null) Nav.open(f, R.id.uninstallReason) }
 
     fun afterReason(f: Fragment) = AdSlots.uninstallNext(f.requireActivity(), "reason") {
-        Nav.open(f, if (advanced(f.requireContext())) R.id.uninstallProgress else R.id.uninstallConfirm)
+        if (f.view != null) Nav.open(f, if (advanced(f.requireContext())) R.id.uninstallProgress else R.id.uninstallConfirm)
     }
 
     /** Thanks page's Uninstall (or back): App info with the app's screens closed behind it; on `advance` the app closes. */

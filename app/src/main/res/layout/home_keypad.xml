@@ -109,12 +109,14 @@
                 <!-- The number, and delete at its right (both margins 64dp, so the number stays centred). -->
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="48dp">
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp">
 
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
+                        android:layoutDirection="ltr"
                         android:layout_marginHorizontal="64dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
@@ -156,7 +158,8 @@
                     android:id="@+id/kpStatus"
                     style="@style/T.I600"
                     android:layout_width="match_parent"
-                    android:layout_height="18dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="18dp"
                     android:layout_marginHorizontal="64dp"
                     android:ellipsize="end"
                     android:gravity="center"
@@ -164,71 +167,34 @@
                     android:textColor="@color/text3"
                     android:textSize="13sp" />
 
-                <!-- Drag (or tap) the line to resize the keypad; the icon moves the buttons between side and bottom.
-                     Negative margins: 44dp touch areas in a 24dp gap. -->
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:layout_marginTop="-20dp"
-                    android:layout_marginBottom="-10dp">
-
-                    <FrameLayout
-                        android:id="@+id/kpHandle"
-                        android:layout_width="160dp"
-                        android:layout_height="44dp"
-                        android:layout_gravity="bottom|center_horizontal">
-
-                        <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
-                            android:id="@+id/kpHandleBar"
-                            android:layout_width="44dp"
-                            android:layout_height="5dp"
-                            android:layout_gravity="center"
-                            app:bg="@color/text3"
-                            app:pill="true" />
-                    </FrameLayout>
-
-                    <ImageView
-                        android:id="@+id/kpSwap"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_gravity="top|end"
-                        android:layout_marginEnd="20dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/home_pad_to_bottom"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_pad_bottom"
-                        app:tint="@color/link" />
-                </FrameLayout>
-
-                <!-- One box per key; video and the round Call below or beside them (HomeKeypadFragment.placeButtons). -->
+                <!-- One box per key; video and the round Call below them. -->
                 <com.contacts.phone.sms.call.blocker.ui.widget.Box
-                    android:id="@+id/kpBody"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:clipChildren="false"
                     android:clipToPadding="false"
-                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
                     android:paddingHorizontal="20dp"
                     app:gap="10dp">
 
                     <com.contacts.phone.sms.call.blocker.ui.widget.Box
                         android:id="@+id/kpGrid"
-                        android:layout_width="0dp"
+                        android:layoutDirection="ltr"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:orientation="vertical"
                         app:gap="8dp" />
 
                     <!-- Three equal cells, the last one empty, so Call sits under the middle keys. -->
                     <LinearLayout
-                        android:id="@+id/kpBar"
-                        android:layout_width="68dp"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical">
+                        android:layout_width="match_parent"
+                        android:layout_height="70dp"
+                        android:orientation="horizontal">
 
                         <FrameLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
                             android:layout_weight="1">
 
                             <ImageView
@@ -244,8 +210,8 @@
                         </FrameLayout>
 
                         <FrameLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
                             android:layout_weight="1">
 
                             <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
@@ -255,7 +221,7 @@
                                 android:layout_gravity="center"
                                 android:contentDescription="@string/home_call"
                                 android:padding="19dp"
-                                android:src="@drawable/ic_phone_fill"
+                                android:src="@drawable/ic_phone"
                                 app:bg="@color/call_green"
                                 app:oval="true"
                                 app:press="true"
@@ -263,9 +229,8 @@
                         </FrameLayout>
 
                         <Space
-                            android:id="@+id/kpBarEnd"
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
                             android:layout_weight="1" />
                     </LinearLayout>
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>

@@ -45,7 +45,7 @@ class QuickDialFragment : Fragment() {
         r.qrRule.isVisible = i > 0
         r.qrKey.text = key.toString()
         r.qrAvatar.root.isVisible = key != 1
-        r.qrAvatar.bind(slot?.name.orEmpty(), unknown = slot?.name == null)
+        r.qrAvatar.bind(slot?.name.orEmpty(), unknown = slot?.name == null, slot?.photo)
         r.qrAvatar.avIcon.setImageResource(if (slot == null) R.drawable.ic_plus else R.drawable.ic_user)
         r.qrName.text = name ?: getString(if (key == 1) R.string.home_quick_voicemail else R.string.home_quick_add)
         r.qrName.setTextColor(requireContext().col(if (slot == null && key != 1) R.color.link else R.color.text))

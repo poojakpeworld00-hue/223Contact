@@ -79,36 +79,69 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
                 android:paddingStart="20dp"
                 android:paddingTop="14dp"
                 android:paddingEnd="20dp">
 
-                <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+                <FrameLayout
+                    android:id="@+id/photoEdit"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:padding="2.5dp"
-                    app:gradient="@string/det_grad_ring"
-                    app:oval="true">
+                    android:clipChildren="false"
+                    android:contentDescription="@string/det_photo_cd">
+
+                    <!-- One ring spreading out as a new avatar lands. -->
+                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+                        android:id="@+id/photoPulse"
+                        android:layout_width="106dp"
+                        android:layout_height="106dp"
+                        android:alpha="0"
+                        app:oval="true"
+                        app:stroke="@color/primary"
+                        app:strokeW="3dp" />
 
                     <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:padding="2.5dp"
-                        app:bg="@color/ground"
+                        app:gradient="@string/det_grad_ring"
                         app:oval="true">
-
-                        <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
-                            android:id="@+id/avatar"
-                            style="@style/T.M800"
-                            android:layout_width="96dp"
-                            android:layout_height="96dp"
-                            android:gravity="center"
-                            android:textSize="35sp"
-                            app:oval="true" />
+    
+                        <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:padding="2.5dp"
+                            app:bg="@color/ground"
+                            app:oval="true">
+    
+                            <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+                                android:id="@+id/avatar"
+                                style="@style/T.M800"
+                                android:layout_width="96dp"
+                                android:layout_height="96dp"
+                                android:gravity="center"
+                                android:textSize="35sp"
+                                app:oval="true" />
+                        </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
                     </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
-                </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+
+                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="bottom|end"
+                        android:importantForAccessibility="no"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_camera"
+                        app:bg="@color/primary"
+                        app:oval="true"
+                        app:stroke="@color/ground"
+                        app:strokeW="3dp"
+                        app:tint="@color/white" />
+                </FrameLayout>
 
                 <TextView
                     android:id="@+id/name"

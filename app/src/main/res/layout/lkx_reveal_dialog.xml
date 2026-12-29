@@ -11,9 +11,11 @@
         android:layout_height="match_parent"
         android:background="@color/lkx_scrim" />
 
+    <!-- Scrolls when a large font leaves too little room for the buttons. -->
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:fillViewport="true" android:scrollbars="none">
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:clipChildren="false"
         android:clipToPadding="false">
 
@@ -188,4 +190,5 @@
                 app:press="true" />
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
     </FrameLayout>
+    </ScrollView>
 </FrameLayout>

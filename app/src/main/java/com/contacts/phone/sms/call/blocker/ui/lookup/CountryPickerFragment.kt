@@ -19,6 +19,7 @@ import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResult
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
@@ -32,6 +33,9 @@ import com.contacts.phone.sms.call.blocker.ui.common.flag
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.google.i18n.phonenumbers.PhoneNumberUtil
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.text.Collator
 import java.util.Locale
 
@@ -67,7 +71,7 @@ internal fun regionFor(code: String, sim: String): String {
 class CountryPickerFragment : Fragment() {
     private var _b: LkxCountryFragmentBinding? = null
     private val b get() = _b!!
-    private val all by lazy { countries() }
+    private var all: List<Country> = emptyList()
     private lateinit var selected: String
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) = LkxCountryFragmentBinding.inflate(i, c, false).also { _b = it }.root
@@ -82,8 +86,11 @@ class CountryPickerFragment : Fragment() {
         b.list.layoutManager = LinearLayoutManager(ctx)
         b.list.adapter = adapter
         b.list.addItemDecoration(CardDecoration(ctx, adapter))
-        b.search.doAfterTextChanged { adapter.submitList(items(it?.toString().orEmpty())) }
-        adapter.submitList(items(b.search.text?.toString().orEmpty()))
+        viewLifecycleOwner.lifecycleScope.launch {
+            if (all.isEmpty()) all = withContext(Dispatchers.Default) { countries() }
+            b.search.doAfterTextChanged { adapter.submitList(items(it?.toString().orEmpty())) }
+            adapter.submitList(items(b.search.text?.toString().orEmpty()))
+        }
     }
 
     override fun onDestroyView() { super.onDestroyView(); _b = null }

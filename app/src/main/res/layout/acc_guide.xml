@@ -9,11 +9,18 @@
     android:background="@color/scrim"
     android:clipChildren="false">
 
+    <!-- Scrolls when a large font makes the sheet taller than the screen. -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:clipChildren="false"
+        android:scrollbars="none">
+
     <LinearLayout
         android:id="@+id/accGuideBottom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
         android:clipChildren="false"
         android:orientation="vertical">
 
@@ -46,7 +53,7 @@
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     android:padding="9dp"
-                    android:src="@drawable/ic_phone_w2"
+                    android:src="@drawable/ic_phone"
                     app:gradient="@string/acc_grad_app"
                     app:radius="10dp"
                     app:stroke="@color/acc_white35"
@@ -208,4 +215,5 @@
                 android:textSize="12sp" />
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
     </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </FrameLayout>

@@ -1,5 +1,6 @@
 package com.contacts.phone.sms.call.blocker.sms
 
+import com.contacts.phone.sms.call.blocker.ui.common.showOverLock
 import com.contacts.phone.sms.call.blocker.ui.common.lockPortrait
 import android.app.KeyguardManager
 import android.content.Context
@@ -38,8 +39,7 @@ class SmsAlertActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         lockPortrait()
-        setShowWhenLocked(true)
-        setTurnScreenOn(true)
+        showOverLock()
         onBackPressedDispatcher.addCallback(this) { finish() }
         b = SmsAlertActivityBinding.inflate(layoutInflater)
         setContentView(b.root)

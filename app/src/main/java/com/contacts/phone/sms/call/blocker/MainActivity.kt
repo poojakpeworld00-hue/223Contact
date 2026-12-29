@@ -6,7 +6,12 @@ import com.contacts.phone.sms.call.blocker.data.local.syncUserSource
 import io.lighthouse.push.LightHouse
 import io.lighthouse.push.extended.LightHouseRichPush
 import com.contacts.phone.sms.call.blocker.ads.Ads
+import android.graphics.Rect
 import android.os.Bundle
+import android.view.MotionEvent
+import android.view.ViewConfiguration
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -17,6 +22,7 @@ import androidx.navigation.fragment.NavHostFragment
 import com.contacts.phone.sms.call.blocker.databinding.ActivityMainBinding
 import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
+import kotlin.math.abs
 
 /** One activity; every screen is a fragment in res/navigation/nav_graph.xml. */
 class MainActivity : AppCompatActivity() {
@@ -69,6 +75,24 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private var downY = 0f
+    private var dragHides = false
+
+    /** On every page: scrolling puts the keyboard away. A drag inside the text field itself moves its cursor, so it doesn't. */
+    override fun dispatchTouchEvent(e: MotionEvent): Boolean {
+        val field = currentFocus as? EditText
+        if (e.actionMasked == MotionEvent.ACTION_DOWN) {
+            downY = e.rawY
+            val r = Rect()
+            dragHides = field != null && ViewCompat.getRootWindowInsets(field)?.isVisible(WindowInsetsCompat.Type.ime()) == true &&
+                !(field.getGlobalVisibleRect(r) && r.contains(e.x.toInt(), e.y.toInt()))
+        } else if (dragHides && e.actionMasked == MotionEvent.ACTION_MOVE && abs(e.rawY - downY) > ViewConfiguration.get(this).scaledTouchSlop) {
+            dragHides = false
+            getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(window.decorView.windowToken, 0)
+        }
+        return super.dispatchTouchEvent(e)
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {

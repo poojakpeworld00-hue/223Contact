@@ -8,14 +8,16 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
 import androidx.core.animation.doOnEnd
+import androidx.core.view.children
 import androidx.recyclerview.widget.RecyclerView
+import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.databinding.HomeSwipeHintBinding
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 import kotlin.math.abs
 
 /**
- * Swipe left on a row of a list whose items hold several rows (a day's card), which ItemTouchHelper can't do.
- * The row follows the finger and uncovers its [SwipeBox], then springs back; past the threshold [onSwipe] runs on release.
+ * Swipe left on a list row.
+ * The [SwipeBox] follows the finger in from the right, then springs back; past the threshold [onSwipe] runs on release.
  * [rowAt] finds the row under a point of the list, with what to pass on; null = nothing to swipe there.
  */
 internal class SwipeLeft<T>(private val rowAt: (x: Float, y: Float) -> Pair<View, T>?, private val onSwipe: (T) -> Unit) : RecyclerView.OnItemTouchListener {
@@ -58,7 +60,7 @@ internal class SwipeLeft<T>(private val rowAt: (x: Float, y: Float) -> Pair<View
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 row = null
                 box?.let { b ->
-                    settle = ValueAnimator.ofFloat(-view.translationX, 0f).apply {
+                    settle = ValueAnimator.ofFloat(b.pulled, 0f).apply {
                         duration = 220
                         interpolator = Ease.out
                         addUpdateListener { b.pull(it.animatedValue as Float) }
@@ -75,23 +77,31 @@ internal class SwipeLeft<T>(private val rowAt: (x: Float, y: Float) -> Pair<View
     override fun onRequestDisallowInterceptTouchEvent(disallow: Boolean) = Unit
 }
 
-/** The "More options" tile at the right end of a [row], uncovered as the row is pulled left. Drawn over the row's card, which clips it. */
-internal class SwipeBox(private val row: View) {
-    private val card = row.parent as ViewGroup
+/**
+ * The "More" tile that slides in over the right end of a [row], where its call button fades out; name and time stay readable.
+ * An unknown missed call has more buttons there, so that row moves aside instead. Drawn over the row, which clips it to its card.
+ */
+internal class SwipeBox(view: View) {
+    private val row = view as ViewGroup
     private val tile = HomeSwipeHintBinding.inflate(LayoutInflater.from(row.context)).root
-    val width = (112 * row.resources.displayMetrics.density).toInt()
+    private val call: View? = row.findViewById(R.id.rowCall)
+    val width = (85 * row.resources.displayMetrics.density).toInt()
+
+    var pulled = 0f
+        private set
 
     init {
         tile.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(row.height, View.MeasureSpec.EXACTLY))
-        tile.layout(row.width, row.top, row.width + width, row.bottom)
+        tile.layout(row.width, 0, row.width + width, row.height)
         pull(0f)
-        card.overlay.add(tile)
+        row.overlay.add(tile)
     }
 
     fun pull(px: Float) {
         val x = px.coerceIn(0f, width.toFloat())
         val open = x / width
-        row.translationX = -x
+        pulled = x
+        if (call != null) call.alpha = 1f - open else row.children.forEach { it.translationX = -x }
         tile.translationX = -x
         tile.alpha = (open * 2).coerceAtMost(1f)
         tile.scaleX = .8f + .2f * open
@@ -99,7 +109,7 @@ internal class SwipeBox(private val row: View) {
     }
 
     fun remove() {
-        row.translationX = 0f
-        card.overlay.remove(tile)
+        pull(0f)
+        row.overlay.remove(tile)
     }
 }

@@ -33,6 +33,19 @@
                     android:layout_height="wrap_content"
                     android:lineHeight="33sp"
                     android:text="@string/home_tab_recents" />
+
+                <!-- Calls and missed calls since midnight. -->
+                <TextView
+                    android:id="@+id/recSub"
+                    style="@style/T.I600"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:includeFontPadding="true"
+                    android:maxLines="1"
+                    android:textColor="@color/text2"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <include

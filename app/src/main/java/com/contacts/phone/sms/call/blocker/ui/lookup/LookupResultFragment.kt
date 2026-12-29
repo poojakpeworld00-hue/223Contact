@@ -34,6 +34,7 @@ import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.appViewModel
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.initials
+import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.contacts.phone.sms.call.blocker.ui.widget.up
@@ -189,6 +190,7 @@ class LookupResultFragment : Fragment() {
         val title = name ?: getString(if (r.spam) R.string.lk_likely_spam else R.string.lk_unknown)
         val (bg, fg) = Avatar.tint(ctx, title)
         b.avatar.painter()?.fill = bg
+        b.avatar.photo(r.contact?.photo)
         b.avatar.setTextColor(fg)
         b.avatar.text = initials(name.orEmpty())
         b.name.text = title

@@ -23,13 +23,16 @@
     <string name="home_today">Today</string>
     <string name="home_yesterday">Yesterday</string>
     <string name="home_protected">Protected</string>
-    <string name="home_calls_today">Calls today</string>
+    <plurals name="home_calls_count">
+        <item quantity="one">%d call</item>
+        <item quantity="other">%d calls</item>
+    </plurals>
+    <string name="home_missed_count">%d missed</string>
     <string name="home_missed">Missed</string>
     <string name="home_declined">Declined</string>
     <string name="home_all">All</string>
     <string name="home_incoming">Incoming</string>
     <string name="home_outgoing">Outgoing</string>
-    <string name="home_clear">Clear</string>
     <string name="home_call_back">Call back</string>
     <string name="home_look_up">Look up</string>
     <string name="home_block">Block</string>
@@ -40,6 +43,9 @@
     <string name="home_no_contacts_yet">No contacts yet</string>
     <string name="home_no_contacts_yet_text">People you save will show up here, ready to call.</string>
     <string name="home_search_calls_numbers">Search calls and numbers</string>
+    <string name="home_search_recent">Search recent calls</string>
+    <string name="home_no_calls_found">No calls found</string>
+    <string name="home_no_calls_found_text">Try another name or number.</string>
     <string name="home_no_calls">No calls yet</string>
     <string name="home_no_calls_text">Calls you make and receive will show up here.</string>
     <string name="home_no_calls_filtered">No calls here</string>
@@ -69,7 +75,19 @@
     <string name="home_perm_contacts_cta">Show my contacts</string>
 
     <!-- Contacts -->
-    <string name="home_your_people">Your people</string>
+    <plurals name="home_contact_count">
+        <item quantity="one">%d contact</item>
+        <item quantity="other">%d contacts</item>
+    </plurals>
+    <string name="home_account_title">Show contacts from</string>
+    <string name="home_account_cd">Showing %1$s, %2$s. Choose an account</string>
+    <string name="home_account_all">All contacts</string>
+    <string name="home_account_all_sub">Every account on this phone</string>
+    <string name="home_account_google">Google</string>
+    <string name="home_account_phone">Phone</string>
+    <string name="home_account_phone_sub">Saved on this phone</string>
+    <string name="home_account_sim">SIM %1$d</string>
+    <string name="home_account_sim_card">SIM card</string>
     <string name="home_favourites">Favourites</string>
     <string name="home_add_contact">Add contact</string>
     <string name="home_search_contacts">Search name or number</string>
@@ -98,7 +116,7 @@
     </plurals>
     <string name="home_add_fav">Add %1$s to favourites</string>
     <!-- Recents row options menu -->
-    <string name="home_tip_options">More options</string>
+    <string name="home_tip_options">More</string>
     <string name="home_more_for">More options for %1$s</string>
     <string name="home_menu_call">Call</string>
     <string name="home_menu_fav">Add to favourites</string>
@@ -109,14 +127,6 @@
     <!-- Keypad: frequent contacts, matches and the typed number's card (behaviour from the reference dialer). -->
     <string name="home_frequent_contacts">Frequent contacts</string>
     <string name="home_suggestions">Suggestions</string>
-    <string name="home_pad_small">Keypad size: Small</string>
-    <string name="home_pad_normal">Keypad size: Normal</string>
-    <string name="home_pad_large">Keypad size: Large</string>
-    <string name="home_pad_resize">%1$s. Tap to change, or drag up and down</string>
-    <string name="home_pad_at_side">Buttons on the side</string>
-    <string name="home_pad_at_bottom">Buttons at the bottom</string>
-    <string name="home_pad_to_side">Move buttons to the side</string>
-    <string name="home_pad_to_bottom">Move buttons to the bottom</string>
     <string name="home_keypad_hint">Hold a key for quick dial</string>
     <string name="home_no_matching_contacts">No matching contacts</string>
     <string name="home_not_in_contacts">Not in your contacts</string>

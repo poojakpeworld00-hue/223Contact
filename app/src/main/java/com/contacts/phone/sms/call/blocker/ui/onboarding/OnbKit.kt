@@ -2,13 +2,11 @@ package com.contacts.phone.sms.call.blocker.ui.onboarding
 
 import android.animation.ValueAnimator
 import android.content.Context
-import android.graphics.Bitmap
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
-import android.graphics.drawable.BitmapDrawable
 import android.os.Build
 import android.util.AttributeSet
 import android.view.View
@@ -217,32 +215,12 @@ class OnbShine @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? = nu
     }
 }
 
-/** The tap hand: an image with `drop-shadow(0 6px 10px rgba(0,0,0,.25))`. */
+/** The tap hand: moves past its own bounds, so the parents must draw it uncut. */
 class OnbHand @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? = null) : AppCompatImageView(ctx, attrs) {
-    private val d = resources.displayMetrics.density
-    private val sp = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x40000000; maskFilter = BlurMaskFilter(5 * d / .577f, BlurMaskFilter.Blur.NORMAL) }
-    private var alphaMask: Bitmap? = null
-
-    init { if (Build.VERSION.SDK_INT < 28) setLayerType(LAYER_TYPE_SOFTWARE, null) }
-
-    /** drop-shadow(0 6px 10px rgba(0,0,0,.25)) reaches past the image: let the parents draw it uncut. */
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         var p = parent
         repeat(2) { (p as? android.view.ViewGroup)?.let { it.clipChildren = false; it.clipToPadding = false }; p = p?.parent }
-    }
-
-    override fun onDraw(c: Canvas) {
-        val bmp = (drawable as? BitmapDrawable)?.bitmap
-        if (bmp != null) {
-            val m = alphaMask ?: bmp.extractAlpha().also { alphaMask = it }
-            c.save()
-            c.translate(0f, 6 * d)
-            c.scale(width / bmp.width.toFloat(), height / bmp.height.toFloat())
-            c.drawBitmap(m, 0f, 0f, sp)
-            c.restore()
-        }
-        super.onDraw(c)
     }
 }
 

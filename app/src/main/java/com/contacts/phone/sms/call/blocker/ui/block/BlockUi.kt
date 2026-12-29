@@ -167,6 +167,6 @@ object BlockUi {
     private fun <I, O> launch(f: Fragment, contract: ActivityResultContract<I, O>, input: I, onResult: (O) -> Unit) {
         lateinit var l: ActivityResultLauncher<I>
         l = f.requireActivity().activityResultRegistry.register("blk_result_${seq++}", contract) { l.unregister(); onResult(it) }
-        l.launch(input)
+        try { l.launch(input) } catch (_: android.content.ActivityNotFoundException) { l.unregister(); toast(f, f.getString(R.string.common_no_app)) }
     }
 }

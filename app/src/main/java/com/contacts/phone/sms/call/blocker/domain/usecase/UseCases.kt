@@ -4,6 +4,7 @@ import com.contacts.phone.sms.call.blocker.domain.model.QuickSlot
 import com.contacts.phone.sms.call.blocker.domain.model.CallEntry
 import com.contacts.phone.sms.call.blocker.domain.model.CallFilter
 import com.contacts.phone.sms.call.blocker.domain.model.Contact
+import com.contacts.phone.sms.call.blocker.domain.model.ContactAccount
 import com.contacts.phone.sms.call.blocker.domain.model.Frequent
 import com.contacts.phone.sms.call.blocker.domain.model.LookupResult
 import com.contacts.phone.sms.call.blocker.domain.repository.CallLogRepository
@@ -18,6 +19,10 @@ class GetContactsUseCase(private val repo: ContactsRepository) {
     suspend operator fun invoke(): List<Contact> = repo.contacts()
 }
 
+/** The accounts the contacts are stored in, with how many each holds; someone kept in two counts in both. */
+fun accountsOf(contacts: List<Contact>): List<Pair<ContactAccount, Int>> =
+    contacts.flatMap { it.accounts }.groupingBy { it }.eachCount().toList().sortedWith(compareBy({ it.first.kind }, { it.first.name }))
+
 class GetCallLogUseCase(private val repo: CallLogRepository) {
     suspend operator fun invoke(liveNames: Boolean = true): List<CallEntry> = repo.calls(liveNames)
 }
@@ -25,7 +30,7 @@ class GetCallLogUseCase(private val repo: CallLogRepository) {
 /** The quick-dial keys in use, with their contacts' current names. */
 class GetQuickDialUseCase(private val settings: SettingsRepository, private val contacts: ContactsRepository) {
     suspend operator fun invoke(): List<QuickSlot> =
-        settings.quickDial.toSortedMap().map { (key, number) -> QuickSlot(key, number, contacts.findByNumber(number)?.name) }
+        settings.quickDial.toSortedMap().map { (key, number) -> contacts.findByNumber(number).let { QuickSlot(key, number, it?.name, it?.photo) } }
 }
 
 class ToggleFavoriteUseCase(private val repo: ContactsRepository) {
@@ -103,6 +108,14 @@ class SetContactSharingUseCase(
 
 // ---- Pure rules (no repository): kept here so they are tested without Android ----
 
+/** Calls whose name contains [query], or, for a query without letters, whose number contains its digits; newest first as given. */
+fun searchCalls(calls: List<CallEntry>, query: String): List<CallEntry> {
+    val q = query.trim()
+    if (q.isEmpty()) return calls
+    val digits = if (q.any(Char::isLetter)) "" else q.filter(Char::isDigit)
+    return calls.filter { c -> c.name?.contains(q, true) == true || (digits.isNotEmpty() && c.number.filter(Char::isDigit).contains(digits)) }
+}
+
 class FilterCallsUseCase {
     operator fun invoke(calls: List<CallEntry>, filter: CallFilter): List<CallEntry> = calls.filter {
         when (filter) {
@@ -150,20 +163,32 @@ class SearchContactsUseCase {
 class KeypadMatchUseCase {
     private val keys = mapOf('2' to "abc", '3' to "def", '4' to "ghi", '5' to "jkl", '6' to "mno", '7' to "pqrs", '8' to "tuv", '9' to "wxyz")
 
-    fun t9(name: String) = name.lowercase().map { ch -> keys.entries.firstOrNull { ch in it.value }?.key ?: ch }.joinToString("")
+    private val digitOf = keys.flatMap { (d, letters) -> letters.map { it to d } }.toMap()
+
+    private class Entry(val contact: Contact, val digits: String, val words: List<String>)
+    // Spelled once per contact list, so each key press only compares.
+    private var source: List<Contact>? = null
+    private var entries: List<Entry> = emptyList()
+
+    fun t9(name: String) = name.lowercase().map { digitOf[it] ?: it }.joinToString("")
+
+    private fun entries(contacts: List<Contact>): List<Entry> {
+        if (contacts !== source) { entries = contacts.map { Entry(it, it.number.filter(Char::isDigit), t9(it.name).split(' ')) }; source = contacts }
+        return entries
+    }
 
     operator fun invoke(contacts: List<Contact>, typed: String, limit: Int = 4): List<Contact> {
         if (typed.isEmpty()) return emptyList()
-        return contacts.asSequence()
-            .filter { c -> c.number.filter(Char::isDigit).contains(typed) || t9(c.name).split(' ').any { it.startsWith(typed) } }
-            .take(limit).toList()
+        return entries(contacts).asSequence()
+            .filter { e -> e.digits.contains(typed) || e.words.any { it.startsWith(typed) } }
+            .take(limit).map { it.contact }.toList()
     }
 
     /** The saved contact for a full number (10+ digits), compared on the last 10 digits so "+91" or a leading 0 still match. */
     fun exact(contacts: List<Contact>, typed: String): Contact? {
         val d = typed.filter(Char::isDigit)
         if (d.length < 10) return null
-        return contacts.firstOrNull { it.number.filter(Char::isDigit).takeLast(10) == d.takeLast(10) }
+        return entries(contacts).firstOrNull { it.digits.takeLast(10) == d.takeLast(10) }?.contact
     }
 }
 
@@ -177,7 +202,7 @@ class FrequentContactsUseCase {
     operator fun invoke(calls: List<CallEntry>, now: Long, limit: Int = 8): List<Frequent> {
         val weekAgo = now - 7 * 24 * 60 * 60 * 1000L
         return calls.filter { it.date > weekAgo && it.name != null }.groupBy { it.name!! }
-            .map { (name, list) -> Frequent(name, list.first().number, list.size) }
+            .map { (name, list) -> Frequent(name, list.first().number, list.size, list.first().photo) }
             .sortedByDescending { it.calls }.take(limit)
     }
 }

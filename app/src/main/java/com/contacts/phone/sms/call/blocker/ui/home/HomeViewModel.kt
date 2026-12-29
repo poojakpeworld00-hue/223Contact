@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import com.contacts.phone.sms.call.blocker.domain.model.CallEntry
 import com.contacts.phone.sms.call.blocker.domain.model.CallFilter
 import com.contacts.phone.sms.call.blocker.domain.model.Contact
+import com.contacts.phone.sms.call.blocker.domain.model.ContactAccount
 import com.contacts.phone.sms.call.blocker.domain.model.Frequent
 import com.contacts.phone.sms.call.blocker.domain.model.NumberInfo
+import com.contacts.phone.sms.call.blocker.domain.model.startOfDay
 import com.contacts.phone.sms.call.blocker.domain.repository.CallLogRepository
 import com.contacts.phone.sms.call.blocker.domain.repository.ContactsRepository
 import com.contacts.phone.sms.call.blocker.domain.repository.SettingsRepository
@@ -19,6 +21,8 @@ import com.contacts.phone.sms.call.blocker.domain.usecase.GetContactsUseCase
 import com.contacts.phone.sms.call.blocker.domain.usecase.GetNumberInfoUseCase
 import com.contacts.phone.sms.call.blocker.domain.usecase.KeypadMatchUseCase
 import com.contacts.phone.sms.call.blocker.domain.usecase.SearchContactsUseCase
+import com.contacts.phone.sms.call.blocker.domain.usecase.accountsOf
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
@@ -45,10 +49,9 @@ private data class HomeInput(
     val recentsSeen: Long = 0L,
     val filter: CallFilter = CallFilter.All,
     val contactQuery: String = "",
+    val account: ContactAccount? = null,
     val dialed: String = "",
     val dialInfo: NumberInfo? = null,
-    /** Recents' "Clear": calls up to this time are hidden (this session only). */
-    val clearedAt: Long = 0L,
 )
 
 data class HomeUiState(
@@ -63,14 +66,17 @@ data class HomeUiState(
     val missedNew: Int = 0,
     /** Missed calls since midnight, for the Missed filter's badge. */
     val missedToday: Int = 0,
-    /** Calls blocked since midnight, by this app or the phone, from the call log (as the Blocked tab counts them). */
-    val blockedToday: Int = 0,
     val allCallsCount: Int = 0,
     val calls: List<CallEntry> = emptyList(),
     val filter: CallFilter = CallFilter.All,
     val contactCount: Int = 0,
     val contacts: List<Contact> = emptyList(),
     val contactQuery: String = "",
+    /** Every contact, whatever the Contacts tab is narrowed to. */
+    val allContacts: List<Contact> = emptyList(),
+    /** Where contacts are stored, with how many each holds; [account]: the one shown, null for all. */
+    val accounts: List<Pair<ContactAccount, Int>> = emptyList(),
+    val account: ContactAccount? = null,
     val favorites: List<Contact> = emptyList(),
     val frequent: List<Frequent> = emptyList(),
     val dialed: String = "",
@@ -80,9 +86,8 @@ data class HomeUiState(
     val dialExact: Contact? = null,
     /** Offline facts for a full typed number: location and carrier for the status line, E.164 for WhatsApp. */
     val dialInfo: NumberInfo? = null,
-    /** Today card: calls since midnight and their count per 2-hour slot (12 bars). */
-    val callsToday: Int = 0,
-    val todaySlots: List<Int> = List(12) { 0 },
+    /** Missed calls in the whole log, under the Recents title. */
+    val missedCount: Int = 0,
 )
 
 class HomeViewModel(
@@ -105,9 +110,33 @@ class HomeViewModel(
         HomeInput(tab = 1, filter = if (handle.get<Boolean>("missed") == true) CallFilter.Missed else CallFilter.All, recentsSeen = settings.recentsSeen),
     )
 
+    /** Keeps the last result while its inputs are the same objects: a key press or tab change must not redo the work over every call and contact. */
+    private class Kept<T> {
+        private var keys: List<Any?>? = null
+        private var value: T? = null
+        @Suppress("UNCHECKED_CAST")
+        operator fun invoke(vararg k: Any?, make: () -> T): T {
+            val old = keys
+            if (old == null || k.indices.any { if (k[it] is List<*>) k[it] !== old[it] else k[it] != old[it] }) { value = make(); keys = k.toList() }
+            return value as T
+        }
+    }
+
+    private val missedToday = Kept<Int>()
+    private val missedCount = Kept<Int>()
+    private val missedNew = Kept<Int>()
+    private val shownCalls = Kept<List<CallEntry>>()
+    private val foundContacts = Kept<List<Contact>>()
+    private val accounts = Kept<List<Pair<ContactAccount, Int>>>()
+    private val favorites = Kept<List<Contact>>()
+    private val frequent = Kept<List<Frequent>>()
+
+    // After the kept results above: it reads them at once.
     val state: StateFlow<HomeUiState> = input.map(::toUi).stateIn(viewModelScope, SharingStarted.Eagerly, toUi(input.value))
 
-    private fun toUi(i: HomeInput) = HomeUiState(
+    private fun toUi(i: HomeInput) = toUi(i, startOfDay(now()))
+
+    private fun toUi(i: HomeInput, day: Long) = HomeUiState(
         tab = i.tab,
         hasContacts = i.hasContacts,
         hasCalls = i.hasCalls,
@@ -115,25 +144,24 @@ class HomeViewModel(
         contactsLoaded = i.contactsLoaded,
         callsError = i.callsError,
         contactsError = i.contactsError,
-        missedToday = startOfDay(now()).let { day -> i.calls.count { it.missed && it.date >= day } },
-        blockedToday = startOfDay(now()).let { day -> i.calls.count { it.blocked && it.date >= day } },
-        missedNew = i.calls.count { it.missed && it.date > i.recentsSeen },
+        missedToday = missedToday(i.calls, day) { i.calls.count { it.missed && it.date >= day } },
+        missedNew = missedNew(i.calls, i.recentsSeen) { i.calls.count { it.missed && it.date > i.recentsSeen } },
         allCallsCount = i.calls.size,
-        calls = filterCalls(i.calls.filter { it.date > i.clearedAt }, i.filter),
+        calls = shownCalls(i.calls, i.filter) { filterCalls(i.calls, i.filter) },
         filter = i.filter,
         contactCount = i.contacts.size,
-        contacts = searchContacts(i.contacts, i.contactQuery),
+        contacts = foundContacts(i.contacts, i.contactQuery, i.account) { searchContacts(if (i.account == null) i.contacts else i.contacts.filter { i.account in it.accounts }, i.contactQuery) },
+        allContacts = i.contacts,
+        accounts = accounts(i.contacts) { accountsOf(i.contacts) },
+        account = i.account,
         contactQuery = i.contactQuery,
-        favorites = i.contacts.filter { it.starred },
-        frequent = frequentContacts(i.calls, now()),
+        favorites = favorites(i.contacts) { i.contacts.filter { it.starred } },
+        frequent = frequent(i.calls, day) { frequentContacts(i.calls, now()) },
         dialed = i.dialed,
         dialMatches = keypadMatch(i.contacts, i.dialed),
         dialExact = keypadMatch.exact(i.contacts, i.dialed),
         dialInfo = i.dialInfo?.takeIf { i.dialed.count(Char::isDigit) >= 10 },
-        callsToday = startOfDay(now()).let { day -> i.calls.count { it.date >= day } },
-        todaySlots = startOfDay(now()).let { day ->
-            List(12) { k -> i.calls.count { it.date >= day + k * 7_200_000L && it.date < day + (k + 1) * 7_200_000L } }
-        },
+        missedCount = missedCount(i.calls) { i.calls.count { it.missed } },
     )
 
     init {
@@ -147,17 +175,29 @@ class HomeViewModel(
     }
 
     /** Call on resume: contacts or calls may have changed in another app, or a permission was just granted. */
-    fun refresh() = viewModelScope.launch {
+    fun refresh() {
+        reading?.cancel()
+        reading = viewModelScope.launch {
+            launch { readCalls() }
+            launch { readContacts() }
+        }
+    }
+
+    private var reading: Job? = null
+
+    private suspend fun readCalls() {
         // Just allowed ("Show my calls"): show the log at once with its cached names, so the permission card goes away now;
         // the live contact names (one lookup per number, about a second) follow below.
-        if ((!input.value.hasCalls || !input.value.callsLoaded) && callLogRepo.hasAccess) input.update { it.copy(calls = getCallLog(liveNames = false), hasCalls = true, callsLoaded = true) }
-        // Same for Contacts: don't leave its card (the "Open Settings" one, after an earlier refusal) up behind the call-log load.
-        if (!input.value.hasContacts && contactsRepo.hasAccess) input.update { it.copy(contacts = getContacts(), hasContacts = true, contactsLoaded = true) }
+        if ((!input.value.hasCalls || !input.value.callsLoaded) && callLogRepo.hasAccess) load { getCallLog(liveNames = false) }?.let { c -> input.update { it.copy(calls = c, hasCalls = true, callsLoaded = true) } }
         val calls = load { getCallLog() }
         input.update { if (calls == null) it.copy(callsError = true, callsLoaded = true) else it.copy(calls = calls, hasCalls = callLogRepo.hasAccess, callsLoaded = true, callsError = false) }
         markSeenIfOnRecents()
+    }
+
+    /** Beside the calls, not after them: a long call log must not keep Contacts waiting. */
+    private suspend fun readContacts() {
         val contacts = load { getContacts() }
-        input.update { if (contacts == null) it.copy(contactsError = true, contactsLoaded = true) else it.copy(contacts = contacts, hasContacts = contactsRepo.hasAccess, contactsLoaded = true, contactsError = false) }
+        input.update { if (contacts == null) it.copy(contactsError = true, contactsLoaded = true) else it.copy(contacts = contacts, account = it.account?.takeIf { a -> contacts.any { c -> a in c.accounts } }, hasContacts = contactsRepo.hasAccess, contactsLoaded = true, contactsError = false) }
     }
 
     /** The error state's Try again: back to loading, then load again. */
@@ -168,10 +208,6 @@ class HomeViewModel(
 
     /** A failed read becomes null (the error state); cancellation still cancels. */
     private suspend fun <T> load(block: suspend () -> T): T? = try { block() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { null }
-
-    private fun startOfDay(t: Long) = java.util.Calendar.getInstance().apply {
-        timeInMillis = t; set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
-    }.timeInMillis
 
     fun selectTab(tab: Int) {
         input.update { it.copy(tab = tab) }
@@ -185,10 +221,8 @@ class HomeViewModel(
         input.update { it.copy(recentsSeen = t) }
     }
 
-    /** Hides the calls shown now (Recents' "Clear"); new calls show again. */
-    fun clearCalls() = input.update { it.copy(clearedAt = now()) }
-
     fun setFilter(f: CallFilter) = input.update { it.copy(filter = f) }
+    fun setAccount(a: ContactAccount?) = input.update { it.copy(account = a) }
     fun onContactQuery(q: String) = input.update { it.copy(contactQuery = q) }
 
     fun clearDial() = input.update { it.copy(dialed = "") }

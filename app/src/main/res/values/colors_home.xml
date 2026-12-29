@@ -5,7 +5,6 @@
     <color name="home_missed_bg">#FDECEC</color>
     <!-- Translucent white chips/buttons on the blue hero and state bands (.16; dark .12). -->
     <color name="home_on_hero">#29FFFFFF</color>
-    <color name="home_hero_blob">#1AFFFFFF</color>
     <color name="home_bar">#59FFFFFF</color>
     <color name="home_bar_now">#E6FFFFFF</color>
     <!-- Favourite card corner blob (.35; dark .05). -->

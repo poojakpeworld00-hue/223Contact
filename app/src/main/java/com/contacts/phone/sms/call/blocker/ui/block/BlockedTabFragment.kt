@@ -46,11 +46,13 @@ class BlockedTabFragment : Fragment(R.layout.blk_tab) {
     private val vm by appViewModel { BlockedViewModel(this, requireContext().applicationContext) }
     private val askRole = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { render(vm.state.value) }
     private var heroOn: Boolean? = null
+    private var drawn: Pair<List<BlockedRow>, Boolean>? = null
     private val dp get() = resources.displayMetrics.density
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = BlkTabBinding.bind(view).also { b = it }
         heroOn = null
+        drawn = null
         b.content.applySystemBars(top = true, bottom = true)
         AdSlots.screenNative(viewLifecycleOwner, b.blkAd, "Blocked")
         AdSlots.hideWithKeyboard(b.blkAd)
@@ -160,7 +162,7 @@ class BlockedTabFragment : Fragment(R.layout.blk_tab) {
         if (heroOn == s.autoSpam) return
         val animate = heroOn != null && ValueAnimator.areAnimatorsEnabled()
         heroOn = s.autoSpam
-        val x = if (s.autoSpam) 18 * dp else 0f
+        val x = (if (s.autoSpam) 18 * dp else 0f) * if (resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1 else 1
         val ctx = requireContext()
         b.heroTrack.painter()?.fill = ContextCompat.getColor(ctx, if (s.autoSpam) R.color.white else R.color.blk_bar)
         b.heroKnob.painter()?.fill = ContextCompat.getColor(ctx, if (s.autoSpam) R.color.azure else R.color.white)
@@ -168,6 +170,8 @@ class BlockedTabFragment : Fragment(R.layout.blk_tab) {
     }
 
     private fun rows(b: BlkTabBinding, rows: List<BlockedRow>, on: Boolean) {
+        if (drawn == rows to on) return
+        drawn = rows to on
         val card = b.listCard
         card.removeAllViews()
         val inf = LayoutInflater.from(card.context)

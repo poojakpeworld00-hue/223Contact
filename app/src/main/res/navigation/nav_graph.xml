@@ -39,6 +39,8 @@
     </fragment>
     <fragment android:id="@+id/adFree" android:name="com.contacts.phone.sms.call.blocker.ui.settings.AdFreeFragment">
     </fragment>
+    <fragment android:id="@+id/callSearch" android:name="com.contacts.phone.sms.call.blocker.ui.home.CallSearchFragment">
+    </fragment>
     <fragment android:id="@+id/quickDial" android:name="com.contacts.phone.sms.call.blocker.ui.home.QuickDialFragment">
     </fragment>
     <fragment android:id="@+id/blockPick" android:name="com.contacts.phone.sms.call.blocker.ui.block.BlockPickFragment">

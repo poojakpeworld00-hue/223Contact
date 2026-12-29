@@ -93,7 +93,7 @@ class CallerIdFragment : Fragment() {
         val c = requireContext()
         b.heroSwitch.painter()?.fill = c.col(if (on) R.color.white else R.color.set_white30)
         b.heroThumb.painter()?.fill = c.col(if (on) R.color.azure else R.color.white)
-        val x = if (on) 20 * resources.displayMetrics.density else 0f
+        val x = (if (on) 20 * resources.displayMetrics.density else 0f) * if (resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1 else 1
         if (heroOn == null) b.heroThumb.translationX = x
         else if (heroOn != on) b.heroThumb.animate().translationX(x).setDuration(180).setInterpolator(Ease.out).start()
         heroOn = on

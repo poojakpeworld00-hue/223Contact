@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:paddingBottom="10dp"
+    android:layout_weight="1">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+        android:id="@+id/ring"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="center_horizontal"
+        android:padding="4dp"
+        app:oval="true"
+        app:strokeW="2.5dp">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            app:clip="true"
+            app:oval="true">
+
+            <ImageView
+                android:id="@+id/face"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+    </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+        android:id="@+id/check"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="40dp"
+        android:importantForAccessibility="no"
+        android:padding="5dp"
+        android:src="@drawable/ic_check_w3"
+        android:translationX="22dp"
+        android:visibility="gone"
+        app:bg="@color/primary"
+        app:oval="true"
+        app:stroke="@color/surface"
+        app:strokeW="2dp"
+        app:tint="@color/white" />
+
+    <TextView
+        android:id="@+id/name"
+        style="@style/T.I500"
+        android:layout_width="match_parent"
+        android:layout_height="18dp"
+        android:layout_marginTop="63dp"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:paddingHorizontal="2dp"
+        android:textColor="@color/text"
+        app:autoSizeMaxTextSize="12sp"
+        app:autoSizeMinTextSize="8sp"
+        app:autoSizeStepGranularity="0.5sp"
+        app:autoSizeTextType="uniform" />
+</FrameLayout>

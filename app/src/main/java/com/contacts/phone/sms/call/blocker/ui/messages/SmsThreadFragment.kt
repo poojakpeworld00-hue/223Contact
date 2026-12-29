@@ -20,7 +20,10 @@ import android.view.ViewGroup
 import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.SavedStateHandle
@@ -49,6 +52,7 @@ import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.appViewModel
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.initials
+import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.home.rows
 import com.contacts.phone.sms.call.blocker.ui.home.style
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
@@ -64,7 +68,7 @@ import java.util.Date
 
 /** [name]: saved contact or caller-ID name (null: show the number); [spam] already honours "Not spam" and the warn-spam setting. */
 data class SmsThreadUi(
-    val thread: Long = 0, val address: String = "", val name: String? = null, val formatted: String? = null,
+    val thread: Long = 0, val address: String = "", val name: String? = null, val photo: String? = null, val formatted: String? = null,
     val spam: Boolean = false, val remoteSpam: Boolean = false, val messages: List<SmsMessage> = emptyList(), val loaded: Boolean = false,
     /** A contact's whole history ([Nav.smsWith]) rather than one conversation; [sent] filters it. */
     val numbers: List<String> = emptyList(), val sent: Boolean? = null,
@@ -80,13 +84,13 @@ class SmsThreadViewModel(handle: SavedStateHandle, private val c: AppContainer, 
     fun load() = viewModelScope.launch {
         val s0 = _state.value
         if (s0.numbers.isNotEmpty()) {
-            val (name, texts) = withContext(Dispatchers.IO) {
+            val (who, texts) = withContext(Dispatchers.IO) {
                 runCatching {
                     SmsSource.threadsWith(app, s0.numbers).forEach { (thread, newest) -> SmsSource.markRead(app, thread, newest) }
-                    SmsSource.contactFor(app, s0.address)?.second to SmsSource.messagesWith(app, s0.numbers)
+                    SmsSource.contactFor(app, s0.address) to SmsSource.messagesWith(app, s0.numbers)
                 }.getOrDefault(null to emptyList())
             }
-            _state.value = _state.value.copy(name = name, messages = texts, loaded = true)
+            _state.value = _state.value.copy(name = who?.name, photo = who?.photo, messages = texts, loaded = true)
             return@launch
         }
         val blocked = { a: String -> c.blocks.isBlocked(a) }
@@ -101,7 +105,7 @@ class SmsThreadViewModel(handle: SavedStateHandle, private val c: AppContainer, 
         val address = t?.address ?: s0.address
         val notSpam = SmsNotSpam.has(app, address)
         val base = s0.copy(
-            thread = t?.id ?: s0.thread, address = address, name = t?.name ?: s0.name, messages = msgs, loaded = true,
+            thread = t?.id ?: s0.thread, address = address, name = t?.name ?: s0.name, photo = t?.photo, messages = msgs, loaded = true,
             spam = !notSpam && (t?.cat == SmsCat.Spam || c.blocks.isBlocked(address) || s0.remoteSpam),
         )
         _state.value = base
@@ -121,12 +125,14 @@ class SmsThreadViewModel(handle: SavedStateHandle, private val c: AppContainer, 
     }
 }
 
-/** SmsThread / SmsThreadSpam artboards: one conversation, read only (replies go to the SMS app). */
+/** SmsThread / SmsThreadSpam artboards: one conversation; a reply is written here and sent from the SMS app. */
 class SmsThreadFragment : Fragment() {
     private var _b: SmsThreadFragmentBinding? = null
     private val b get() = _b!!
     private val vm by appViewModel { SmsThreadViewModel(it, this, requireContext().applicationContext) }
     private val adapter = Rows()
+    private var handedAt = 0L // when the draft went to the SMS app
+    private var atEnd: List<SmsMessage>? = null // the messages last scrolled to
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) = SmsThreadFragmentBinding.inflate(i, c, false).also { _b = it }.root
 
@@ -148,6 +154,12 @@ class SmsThreadFragment : Fragment() {
         val reply = View.OnClickListener { Intents.sms(requireContext(), vm.state.value.address) }
         b.reply.setOnClickListener(reply)
         b.replySpam.setOnClickListener(reply)
+        com.contacts.phone.sms.call.blocker.ads.AdSlots.hideWithKeyboard(b.adBottom)
+        b.draft.doAfterTextChanged { sendable() }
+        b.send.setOnClickListener {
+            handedAt = System.currentTimeMillis()
+            Intents.sms(requireContext(), vm.state.value.address, b.draft.text.toString().trim())
+        }
         b.block.setOnClickListener { block() }
         b.notSpam.setOnClickListener {
             vm.notSpam()
@@ -161,7 +173,18 @@ class SmsThreadFragment : Fragment() {
 
     override fun onResume() { super.onResume(); vm.load() }
 
-    override fun onDestroyView() { super.onDestroyView(); _b = null }
+    override fun onDestroyView() {
+        ViewCompat.getWindowInsetsController(b.draft)?.hide(WindowInsetsCompat.Type.ime())
+        super.onDestroyView(); _b = null; atEnd = null
+    }
+
+    override fun onViewStateRestored(s: Bundle?) { super.onViewStateRestored(s); sendable() }
+
+    private fun sendable() {
+        val on = !b.draft.text.isNullOrBlank()
+        b.send.isEnabled = on
+        b.send.alpha = if (on) 1f else .45f
+    }
 
     private fun block() {
         val s = vm.state.value
@@ -202,13 +225,17 @@ class SmsThreadFragment : Fragment() {
             else -> Avatar.tint(c, title)
         }
         b.avatar.painter()?.fill = bg
+        b.avatar.photo(s.photo.takeIf { !s.spam })
         b.avatarIcon.setImageResource(if (s.spam) R.drawable.ic_alert else R.drawable.ic_building)
         b.avatarIcon.imageTintList = android.content.res.ColorStateList.valueOf(fg)
         b.avatarText.setTextColor(fg)
         b.avatarText.text = initials(s.name ?: "").ifEmpty { "#" }
         b.more.isVisible = !s.spam
         b.spamCard.isVisible = s.spam
-        b.footNormal.isVisible = !s.spam
+        b.footWrite.isVisible = !s.spam && !s.business && s.address.isNotBlank()
+        b.footNormal.isVisible = !s.spam && !b.footWrite.isVisible
+        // Sent from the SMS app: the draft is done. Not sent: it stays.
+        if (handedAt > 0 && s.messages.any { it.mine && it.date >= handedAt && it.body.trim() == b.draft.text.toString().trim() }) { handedAt = 0; b.draft.text = null }
         b.footSpam.isVisible = s.spam
         b.filterScroll.isVisible = s.numbers.isNotEmpty() && s.messages.isNotEmpty()
         val options = listOf(null to R.string.home_all, false to R.string.det_sms_received, true to R.string.det_sms_sent)
@@ -222,7 +249,9 @@ class SmsThreadFragment : Fragment() {
         val shown = s.messages.filter { s.sent == null || it.mine == s.sent }
         b.empty.isVisible = s.loaded && shown.isEmpty()
         adapter.submit(shown, s.spam)
-        if (shown.isNotEmpty()) b.list.scrollToPosition(adapter.itemCount - 1)
+        // Only for new messages: a late caller name must not pull a reader down.
+        if (shown.isNotEmpty() && shown != atEnd) b.list.scrollToPosition(adapter.itemCount - 1)
+        atEnd = shown
     }
 
     private fun copied(code: String) {

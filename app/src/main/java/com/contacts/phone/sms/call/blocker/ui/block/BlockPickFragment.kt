@@ -25,9 +25,11 @@ import com.contacts.phone.sms.call.blocker.ui.common.Avatar
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.callTime
 import com.contacts.phone.sms.call.blocker.ui.common.initials
+import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -74,15 +76,16 @@ class BlockPickFragment : Fragment() {
                 runCatching {
                     if (recents) ctx.container.callLogRepo.calls(liveNames = false)
                         .distinctBy { it.number.filter(Char::isDigit).takeLast(9) }.filter { it.number.isNotBlank() }.take(50)
-                        .map { Pick(it.name, it.number, it.date, it.type) }
-                    else ctx.container.contactsRepo.contacts().filter { it.number.isNotBlank() }.map { Pick(it.name, it.number, 0L) }
+                        .map { Pick(it.name, it.number, it.date, it.type, it.photo) }
+                    else ctx.container.contactsRepo.contacts().filter { it.number.isNotBlank() }.map { Pick(it.name, it.number, 0L, photo = it.photo) }
                 }.getOrDefault(emptyList())
             }
             val asContacts = picks.mapIndexed { i, p -> Contact(i.toLong(), p.name.orEmpty(), p.number, "", false) }
             val search = SearchContactsUseCase()
             b.label.text = if (recents) getString(R.string.blk_label_recents) else getString(R.string.blk_label_contacts, picks.size)
-            fun show(q: String) {
-                val shown = search(asContacts, q).map { picks[it.id.toInt()] }
+            var searching: Job? = null
+            fun show(q: String) { searching?.cancel(); searching = launch {
+                val shown = withContext(Dispatchers.Default) { search(asContacts, q).map { picks[it.id.toInt()] } }
                 b.clear.isVisible = q.isNotEmpty()
                 b.label.isVisible = shown.isNotEmpty()
                 b.listCard.isVisible = shown.isNotEmpty()
@@ -92,7 +95,7 @@ class BlockPickFragment : Fragment() {
                 b.noneSub.text = getString(R.string.blk_no_match_sub, q.trim())
                 adapter.items = shown
                 adapter.notifyDataSetChanged()
-            }
+            } }
             b.search.doAfterTextChanged { if (_b != null) show(it?.toString().orEmpty()) }
             show(b.search.text?.toString().orEmpty())
         }
@@ -100,7 +103,7 @@ class BlockPickFragment : Fragment() {
 
     override fun onDestroyView() { super.onDestroyView(); _b = null }
 
-    private class Pick(val name: String?, val number: String, val date: Long, val type: CallType? = null)
+    private class Pick(val name: String?, val number: String, val date: Long, val type: CallType? = null, val photo: String? = null)
 
     private class PickHolder(val b: BlkPickRowBinding) : RecyclerView.ViewHolder(b.root)
 
@@ -121,6 +124,7 @@ class BlockPickFragment : Fragment() {
                 h.b.initials.text = initials(title)
                 h.b.initials.setTextColor(fg)
                 h.b.initials.painter()?.fill = bg
+                h.b.initials.photo(p.photo)
             }
             h.b.name.text = title
             val blocked = ctx.container.blocks.isBlocked(p.number)

@@ -3,14 +3,16 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent">
     <View android:id="@+id/scrim" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#7A0B1B2E" />
-    <FrameLayout android:id="@+id/frame" android:layout_width="match_parent" android:layout_height="match_parent" android:clipChildren="false" android:clipToPadding="false">
+    <!-- Scrolls when the keyboard or a large font leaves too little room for the buttons. -->
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:fillViewport="true" android:scrollbars="none">
+    <FrameLayout android:id="@+id/frame" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipChildren="false" android:clipToPadding="false">
         <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/card" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_gravity="center_vertical" android:layout_marginHorizontal="24dp" android:clickable="true" android:gravity="center_horizontal"
             android:orientation="vertical" android:padding="24dp" app:bg="@color/surface" app:radius="28dp" app:shadow="@string/lkx_sh_dialog">
 
             <FrameLayout android:layout_width="104dp" android:layout_height="102dp" android:clipChildren="false" android:clipToPadding="false">
                 <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="96dp" android:layout_height="96dp"
-                    android:contentDescription="@string/migration_icon" android:padding="24dp" android:src="@drawable/ic_phone_w2"
+                    android:contentDescription="@string/migration_icon" android:padding="24dp" android:src="@drawable/ic_phone"
                     app:gradient="@string/migration_grad" app:radius="28dp" app:stroke="#59FFFFFF" app:strokeW="1dp" app:tint="@color/white" />
                 <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame android:layout_width="38dp" android:layout_height="38dp" android:layout_gravity="bottom|end"
                     app:bg="@color/surface" app:oval="true" app:shadow="@string/sh_card">
@@ -45,4 +47,5 @@
                 app:pill="true" app:press="true" />
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
     </FrameLayout>
+    </ScrollView>
 </FrameLayout>

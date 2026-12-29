@@ -2,7 +2,32 @@ package com.contacts.phone.sms.call.blocker.domain.model
 
 /** Domain entities: plain Kotlin, no Android types, so use cases and their tests run on the JVM. */
 
-data class Contact(val id: Long, val name: String, val number: String, val types: String, val starred: Boolean)
+/** [photo]: content URI of the picture saved in the phone, everywhere below. [accounts]: where the contact is stored. */
+data class Contact(
+    val id: Long, val name: String, val number: String, val types: String, val starred: Boolean,
+    val photo: String? = null, val accounts: List<ContactAccount> = emptyList(),
+)
+
+/** In the order they are listed. */
+enum class AccountKind { Google, Phone, Sim, WhatsApp, Other }
+
+/** [name] tells accounts of one kind apart (the Google address, the SIM slot); [label]: the app behind an [AccountKind.Other] one. */
+data class ContactAccount(val kind: AccountKind, val name: String = "", val label: String = "")
+
+private val SIM = Regex("(^|[^a-z])[ur]?u?sim([^a-z]|$)")
+private val ON_PHONE = Regex("local.?phone|contacts?\\.(phone|device|default|local)|huawei\\.phone|local.?account")
+
+/** What a contacts account is, from the type its app or the phone maker gave it (none: saved on the phone). */
+fun accountKind(type: String?): AccountKind {
+    val t = type?.lowercase().orEmpty()
+    return when {
+        t == "com.google" -> AccountKind.Google
+        t.startsWith("com.whatsapp") -> AccountKind.WhatsApp
+        SIM.containsMatchIn(t) -> AccountKind.Sim
+        t.isEmpty() || ON_PHONE.containsMatchIn(t) -> AccountKind.Phone
+        else -> AccountKind.Other
+    }
+}
 
 /** [Rejected]: the user declined it. [Blocked]: turned away before it rang. Neither is a missed call. */
 enum class CallType { Incoming, Outgoing, Missed, Rejected, Blocked }
@@ -12,6 +37,7 @@ data class CallEntry(
     val duration: Long, val label: String?, val location: String?,
     /** Calls folded into this Recents row: same number, same type, back to back, same day. */
     val count: Int = 1,
+    val photo: String? = null,
 ) {
     val missed get() = type == CallType.Missed
     val blocked get() = type == CallType.Blocked
@@ -25,10 +51,11 @@ data class PhoneRow(val label: String, val number: String, val primary: Boolean)
 data class ContactDetail(
     val id: Long, val name: String, val starred: Boolean, val org: String?,
     val phones: List<PhoneRow>, val emails: List<String>, val lookupKey: String,
+    val photo: String? = null,
 )
 
 /** Saved contact that owns a number. */
-data class ContactRef(val id: Long, val name: String)
+data class ContactRef(val id: Long, val name: String, val photo: String? = null)
 
 data class NumberInfo(val e164: String, val formatted: String, val location: String, val carrier: String, val lineType: String)
 
@@ -44,7 +71,7 @@ data class LookupResult(val info: NumberInfo, val contact: ContactRef?, val remo
     val carrier get() = remote?.carrier ?: info.carrier
 }
 
-data class Frequent(val name: String, val number: String, val calls: Int)
+data class Frequent(val name: String, val number: String, val calls: Int, val photo: String? = null)
 
 enum class CallFilter { All, Missed, Incoming, Outgoing }
 

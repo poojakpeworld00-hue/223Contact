@@ -18,6 +18,8 @@ interface ContactsRepository {
     suspend fun detail(id: Long): ContactDetail?
     suspend fun findByNumber(number: String): ContactRef?
     suspend fun setStarred(id: Long, starred: Boolean)
+    /** Saves [jpeg] as the contact's picture in the phone; null removes it. False when the phone refused. */
+    suspend fun setPhoto(id: Long, jpeg: ByteArray?): Boolean
 }
 
 interface CallLogRepository {
@@ -56,10 +58,6 @@ interface SettingsRepository {
     var marketingUser: Boolean
     /** App opens that showed the Recents swipe hint; jumps to the limit once the user swipes a call. */
     var swipeHints: Int
-    /** Dialer keypad size: an index into KeypadSize; Normal by default. */
-    var keypadSize: Int
-    /** Call, video and delete below the keys instead of beside them. */
-    var keypadButtonsBottom: Boolean
     /** Keypad key → number called by a long press (QuickDial). */
     var quickDial: Map<Int, String>
 }

@@ -124,12 +124,12 @@
                 android:layout_marginTop="10dp"
                 android:text="@string/onb_p_body" />
 
-            <com.contacts.phone.sms.call.blocker.ui.widget.Box
-                android:layout_width="wrap_content"
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:orientation="horizontal"
-                app:gap="8dp">
+                app:chipSpacingHorizontal="8dp"
+                app:chipSpacingVertical="8dp">
                 <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="32dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="12dp" app:bg="@color/surface" app:gap="6dp" app:pill="true" app:stroke="@color/line" app:strokeW="1dp">
                     <ImageView android:layout_width="15dp" android:layout_height="15dp" android:importantForAccessibility="no" android:src="@drawable/ic_id_card" app:tint="@color/link" />
                     <TextView style="@style/OnbChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_p_chip_name" />
@@ -142,7 +142,7 @@
                     <ImageView android:layout_width="15dp" android:layout_height="15dp" android:importantForAccessibility="no" android:src="@drawable/ic_phone" app:tint="@color/link" />
                     <TextView style="@style/OnbChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_p_chip_callback" />
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+            </com.google.android.material.chip.ChipGroup>
 
             <Space
                 android:layout_width="match_parent"

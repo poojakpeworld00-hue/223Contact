@@ -117,7 +117,7 @@ class FavoritesFragment : Fragment() {
         val ctx = requireContext()
         val (bg, fg) = Avatar.tint(ctx, c.name)
         cb.fcCard.painter()?.fill = bg
-        cb.fcAvatar.avatar(c.name)
+        cb.fcAvatar.avatar(c.name, c.photo)
         cb.fcName.text = c.name
         cb.fcName.setTextColor(fg)
         cb.fcLabel.text = c.types
@@ -136,7 +136,7 @@ class FavoritesFragment : Fragment() {
         fb.freqCard.rows(frequent.size, { i, p -> HomeFrequentRowBinding.inflate(i, p, false) }) { r, i ->
             val f = frequent[i]
             r.frRule.isVisible = i > 0
-            r.frAvatar.bind(f.name)
+            r.frAvatar.bind(f.name, photo = f.photo)
             r.frName.text = f.name
             r.frMeta.text = resources.getQuantityString(R.plurals.home_calls_month, f.calls, f.calls)
             r.frStar.contentDescription = getString(R.string.home_add_fav, f.name)

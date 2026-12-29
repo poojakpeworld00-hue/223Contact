@@ -1,5 +1,6 @@
 package com.contacts.phone.sms.call.blocker.call
 
+import com.contacts.phone.sms.call.blocker.ui.common.showOverLock
 import com.contacts.phone.sms.call.blocker.ui.common.hideNavigationBar
 import android.content.Context
 import android.content.Intent
@@ -33,6 +34,7 @@ import com.contacts.phone.sms.call.blocker.domain.model.spamWarning
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.initials
+import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.lookup.numberFacts
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.contacts.phone.sms.call.blocker.ui.widget.up
@@ -64,7 +66,7 @@ class AfterCallActivity : AppCompatActivity() {
         window.hideNavigationBar()
         super.onCreate(savedInstanceState)
         // Locked phone: shown over the lock screen (and wakes it), so the call-back screen is seen without a notification.
-        setShowWhenLocked(true); setTurnScreenOn(true)
+        showOverLock()
         if (handleRichPush()) return
         if (savedInstanceState == null && com.contacts.phone.sms.call.blocker.notify.Migration.openAtCallEnd(this)) return finish()
         number = intent.getStringExtra(EXTRA_NUMBER) ?: return finish()
@@ -104,7 +106,6 @@ class AfterCallActivity : AppCompatActivity() {
             b.ad.background = LayerDrawable(arrayOf(ColorDrawable(ContextCompat.getColor(this, R.color.line)), ColorDrawable(ContextCompat.getColor(this, R.color.surface))))
                 .apply { setLayerInset(1, 0, d.toInt().coerceAtLeast(1), 0, 0) }
             b.ad.setPadding((12 * d).toInt(), (10 * d).toInt(), (12 * d).toInt(), (14 * d).toInt())
-            b.ad.elevation = 8 * d
         }
         LightHouse.resolveAttribution { syncUserSource(this, it); if (!isFinishing && !isDestroyed) Ads.start(this) }
         AdSlots.afterCallAd(this, b.ad, adKind, "", "", AfterCallConfig.bannerMaxH(this))
@@ -128,6 +129,7 @@ class AfterCallActivity : AppCompatActivity() {
             ?: info?.e164?.let { numberFacts(it).country }?.takeIf { it != "—" }
         b.name.text = name ?: formatted
         b.avatar.text = initials(name ?: "")
+        b.avatar.photo(r?.contact?.photo)
         b.sub.text = when {
             name != null && place != null -> getString(R.string.call_number_place, formatted, place)
             name != null -> formatted

@@ -286,7 +286,8 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
 
     internal fun online(c: Context): Boolean {
         val cm = c.getSystemService(ConnectivityManager::class.java) ?: return false
-        return cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+        // Some Android 11 phones throw SecurityException here.
+        return runCatching { cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true }.getOrDefault(false)
     }
 
     // ---------------- Loading ----------------

@@ -82,14 +82,6 @@ class SettingsStore(ctx: Context) : SettingsRepository, CallSessionRepository {
         get() = sp.getInt("swipeHints", 0)
         set(v) = sp.edit { putInt("swipeHints", v) }
 
-    override var keypadSize: Int
-        get() = sp.getInt("keypadSize", 1)
-        set(v) = sp.edit { putInt("keypadSize", v) }
-
-    override var keypadButtonsBottom: Boolean
-        get() = sp.getBoolean("keypadButtonsBottom", false)
-        set(v) = sp.edit { putBoolean("keypadButtonsBottom", v) }
-
     override var quickDial: Map<Int, String>
         get() = QuickDial.decode(sp.getString("quickDial", "")!!)
         set(v) = sp.edit { putString("quickDial", QuickDial.encode(v)) }

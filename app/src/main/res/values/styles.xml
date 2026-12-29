@@ -3,6 +3,8 @@
      Sizes are set per view: 1 CSS px = 1 sp (text) / 1 dp (layout). CSS letter-spacing in em = android:letterSpacing. -->
 <resources>
     <style name="T" parent="">
+        <!-- A spaced phone number has no strong direction: in Urdu or Arabic its groups must not turn round. -->
+        <item name="android:textDirection">firstStrongLtr</item>
         <item name="android:textColor">@color/text</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:textSize">15sp</item>

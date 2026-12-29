@@ -22,6 +22,7 @@ import com.contacts.phone.sms.call.blocker.domain.model.ThemeMode
 import com.contacts.phone.sms.call.blocker.domain.model.spamWarning
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.initials
+import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 import com.contacts.phone.sms.call.blocker.ui.widget.kf
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
@@ -114,6 +115,7 @@ object CallerOverlay {
         b.number.text = formatted
         b.number.isVisible = name != null
         b.avatar.text = initials(name ?: "")
+        b.avatar.photo(r?.contact?.photo)
         b.verified.isVisible = name != null && r?.spam != true
         val unknown = c.getString(R.string.info_unknown)
         chip(b.chipPlace, R.drawable.ic_map_pin, (r?.location ?: info?.location)?.substringBefore(','), unknown)

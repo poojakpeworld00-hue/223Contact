@@ -11,6 +11,7 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
@@ -25,6 +26,8 @@ import com.contacts.phone.sms.call.blocker.ads.AdSlots
 import com.contacts.phone.sms.call.blocker.ads.Ads
 import com.contacts.phone.sms.call.blocker.databinding.SetFragmentSettingsBinding
 import com.contacts.phone.sms.call.blocker.domain.model.ThemeMode
+import com.contacts.phone.sms.call.blocker.domain.model.TodayCalls
+import com.contacts.phone.sms.call.blocker.ui.block.CallBlocking
 import com.contacts.phone.sms.call.blocker.ui.callerid.CallerIdGate
 import com.contacts.phone.sms.call.blocker.ui.callerid.CallerIdViewModel
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
@@ -32,14 +35,15 @@ import com.contacts.phone.sms.call.blocker.ui.common.appViewModel
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.flag
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
+import com.contacts.phone.sms.call.blocker.ui.widget.BoxView
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import kotlinx.coroutines.launch
 
-/** Settings artboard: app hero with stats, shortcut tiles, caller-ID switches, theme picker, general and support rows. */
+/** Settings artboard: app hero with today's calls, shortcut tiles, caller-ID switches, theme picker, general and support rows. */
 class SettingsFragment : Fragment() {
     private var _b: SetFragmentSettingsBinding? = null
     private val b get() = _b!!
-    private val vm by appViewModel { SettingsViewModel(settings, setContactSharing, blocks, lookupNumber) }
+    private val vm by appViewModel { SettingsViewModel(settings, setContactSharing, blocks, callLogRepo) }
     private val cid by appViewModel { CallerIdViewModel(settings, lookupNumber) }
     private val gate = CallerIdGate(this) { cid }
 
@@ -81,6 +85,9 @@ class SettingsFragment : Fragment() {
         AdSlots.screenBanner(viewLifecycleOwner, b.adBottom, "Settings")
         b.tileAdFree.isVisible = AdFree.offered(requireContext())
         b.top.titles(R.string.set_eyebrow, R.string.set_title)
+        val time = android.text.format.DateFormat.getTimeFormat(requireContext())
+        fun hour(h: Int) = time.format(java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, h); set(java.util.Calendar.MINUTE, 0) }.time)
+        b.barsStart.text = hour(0); b.barsNoon.text = hour(12); b.barsEnd.text = hour(0)
         b.version.text = getString(R.string.set_version, BuildConfig.VERSION_NAME)
 
         b.tileLookup.setOnClickListener { Nav.open(this, "Settings", R.id.lookup, Nav.lookup()) }
@@ -146,19 +153,17 @@ class SettingsFragment : Fragment() {
                         b.flagImage.isVisible = english
                         b.flagEmoji.isVisible = !english
                         b.flagEmoji.text = flag(s.languageCountry)
-                        b.statLookups.text = s.lookups.toString()
+                        renderToday(s.today)
                     }
                 }
                 launch {
                     vm.blocked.collect { list ->
-                        b.statBlocked.text = list.size.toString()
                         b.tileBlockedSub.text = resources.getQuantityString(R.plurals.set_tile_blocked_sub, list.size, list.size)
                     }
                 }
                 launch {
                     cid.state.collect { s ->
                         val c = s.settings
-                        b.statCallerId.setText(if (c.enabled) R.string.set_stat_on else R.string.set_stat_off)
                         b.rowCallerId.sw.setChecked(c.enabled)
                         b.rowCard.sw.setChecked(c.popup)
                         b.rowAfterCall.sw.setChecked(c.afterCall)
@@ -172,8 +177,27 @@ class SettingsFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         syncReminder()
+        b.protectedTag.isVisible = CallBlocking.active(requireContext())
         vm.refresh()
         cid.refresh()
+    }
+
+    /** Null while loading or without call-log access: "–", and flat bars. */
+    private fun renderToday(t: TodayCalls?) {
+        fun num(n: Int?) = n?.toString() ?: "–"
+        b.statCalls.statNum.text = num(t?.calls); b.statCalls.statLabel.setText(R.string.set_stat_calls)
+        b.statMissed.statNum.text = num(t?.missed); b.statMissed.statLabel.setText(R.string.home_missed)
+        b.statBlocked.statNum.text = num(t?.blocked); b.statBlocked.statLabel.setText(R.string.home_tab_blocked)
+        val d = resources.displayMetrics.density
+        val slots = t?.slots ?: List(12) { 0 }
+        val max = slots.max().coerceAtLeast(1)
+        b.todayBars.removeAllViews()
+        slots.forEachIndexed { k, n ->
+            b.todayBars.addView(
+                BoxView(requireContext()).apply { box.setRadius(3 * d); box.fill = context.col(if (n > 0) R.color.home_bar_now else R.color.home_bar) },
+                LinearLayout.LayoutParams(0, ((6 + 21f * n / max) * d).toInt(), 1f).apply { if (k > 0) marginStart = (5 * d).toInt() },
+            )
+        }
     }
 
     private fun renderTheme(t: ThemeMode) {

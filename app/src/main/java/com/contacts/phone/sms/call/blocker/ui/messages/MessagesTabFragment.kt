@@ -6,11 +6,17 @@ import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.os.Bundle
+import android.text.format.DateFormat
+import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import androidx.activity.OnBackPressedCallback
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -21,31 +27,35 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import androidx.viewbinding.ViewBinding
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.data.source.SmsCat
 import com.contacts.phone.sms.call.blocker.data.source.SmsThread
 import com.contacts.phone.sms.call.blocker.databinding.HomeChipBinding
-import com.contacts.phone.sms.call.blocker.databinding.MsgBannerBinding
 import com.contacts.phone.sms.call.blocker.databinding.MsgFeatureBinding
 import com.contacts.phone.sms.call.blocker.databinding.MsgRowBinding
-import com.contacts.phone.sms.call.blocker.databinding.MsgSectionBinding
 import com.contacts.phone.sms.call.blocker.databinding.MsgSkelRowBinding
 import com.contacts.phone.sms.call.blocker.databinding.MsgTabBinding
 import com.contacts.phone.sms.call.blocker.ui.common.Avatar
 import com.contacts.phone.sms.call.blocker.ui.common.appViewModel
 import com.contacts.phone.sms.call.blocker.ui.common.initials
+import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.home.col
-import com.contacts.phone.sms.call.blocker.ui.home.dayLabel
 import com.contacts.phone.sms.call.blocker.ui.home.home
 import com.contacts.phone.sms.call.blocker.ui.home.rows
 import com.contacts.phone.sms.call.blocker.ui.home.style
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.onboarding.OnbAnim
+import com.contacts.phone.sms.call.blocker.ui.widget.CardPlace
+import com.contacts.phone.sms.call.blocker.ui.widget.CardRows
+import com.contacts.phone.sms.call.blocker.ui.widget.clipToCard
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
-/** Home · Messages: read-only SMS inbox (chips, spam summary, days) and its loading, empty, no-match and SMS-off states. */
+/** Home · Messages: read-only SMS inbox (search, chips, one list) and its loading, empty, no-match and SMS-off states. */
 class MessagesTabFragment : Fragment() {
     private val vm by appViewModel { MessagesViewModel(requireContext().applicationContext, blocks) }
     private var _b: MsgTabBinding? = null
@@ -60,11 +70,17 @@ class MessagesTabFragment : Fragment() {
     override fun onViewCreated(view: View, s: Bundle?) {
         val ctx = requireContext()
         b.msgSettings.setOnClickListener { Nav.open(home, "HomeSettings", R.id.settings) }
-        b.msgSearch.doAfterTextChanged { vm.setQuery(it?.toString().orEmpty()) }
+        b.msgFind.setOnClickListener { openSearch(typing = true) }
+        b.msgSearchBack.setOnClickListener { closeSearch() }
+        b.msgClear.setOnClickListener { b.msgSearch.text = null; openSearch(typing = true) }
+        b.msgSearch.doAfterTextChanged { vm.setQuery(it?.toString().orEmpty()); b.msgClear.isVisible = !it.isNullOrEmpty() }
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, searchBack)
         b.msgList.layoutManager = LinearLayoutManager(ctx)
         b.msgList.adapter = adapter
+        b.msgList.addItemDecoration(CardRows(requireContext()) { adapter.currentList.getOrNull(it)?.place })
         b.msgList.itemAnimator = null
-        b.msgShowAll.setOnClickListener { b.msgSearch.setText(""); vm.setCat(null) }
+        b.msgList.setHasFixedSize(true)
+        b.msgShowAll.setOnClickListener { closeSearch(); vm.setCat(null) }
         // Loading skeleton: six rows, name bars as drawn.
         val widths = listOf(50f, 57f, 64f, 71f, 78f, 55f)
         b.msgSkeleton.rows(widths.size, { i, p -> MsgSkelRowBinding.inflate(i, p, false) }) { r, i ->
@@ -91,7 +107,41 @@ class MessagesTabFragment : Fragment() {
 
     override fun onResume() { super.onResume(); vm.refresh() }
 
-    override fun onHiddenChanged(hidden: Boolean) { super.onHiddenChanged(hidden); if (!hidden) vm.refresh() }
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        searchBack.isEnabled = !hidden && _b?.msgSearchRow?.isVisible == true
+        if (hidden) keyboard(false) else vm.refresh()
+    }
+
+    /** Back from a conversation, or a rebuilt screen: a search that was on stays on. */
+    override fun onViewStateRestored(s: Bundle?) {
+        super.onViewStateRestored(s)
+        if (!b.msgSearch.text.isNullOrEmpty()) openSearch(typing = false)
+    }
+
+    private val searchBack = object : OnBackPressedCallback(false) { override fun handleOnBackPressed() = closeSearch() }
+
+    /** The search bar takes the header's place. [typing]: with the cursor in it and the keyboard up. */
+    private fun openSearch(typing: Boolean) {
+        b.msgHead.isInvisible = true
+        b.msgSearchRow.isInvisible = false
+        searchBack.isEnabled = !isHidden
+        if (typing) b.msgSearch.post { _b?.msgSearch?.requestFocus(); keyboard(true) }
+    }
+
+    private fun closeSearch() {
+        keyboard(false)
+        b.msgSearch.text = null
+        b.msgSearch.clearFocus()
+        b.msgSearchRow.isInvisible = true
+        b.msgHead.isInvisible = false
+        searchBack.isEnabled = false
+    }
+
+    private fun keyboard(show: Boolean) {
+        val bars = ViewCompat.getWindowInsetsController(_b?.msgSearch ?: return) ?: return
+        if (show) bars.show(WindowInsetsCompat.Type.ime()) else bars.hide(WindowInsetsCompat.Type.ime())
+    }
 
     /** "Turn on sender names": Home's Allow for the "sms" tab (RC perm_allow; App info only when Android refuses by itself). */
     private fun turnOn() = home.allowTab("sms") { vm.refresh(force = true) }
@@ -102,9 +152,14 @@ class MessagesTabFragment : Fragment() {
 
     private fun render(s: MessagesUi) {
         val off = !s.granted
-        // The pill beside the title already says "Read only".
-        b.msgSub.isVisible = off || s.unread > 0
-        b.msgSub.text = if (off) getString(R.string.msg_read_only_off) else getString(R.string.msg_unread, s.unread)
+        val readOnly = getString(R.string.msg_read_only)
+        b.msgSub.text = when {
+            off -> getString(R.string.msg_read_only_off)
+            s.unread > 0 -> getString(R.string.msg_unread, s.unread) + getString(R.string.home_meta_sep) + readOnly
+            else -> readOnly
+        }
+        b.msgFind.isVisible = !off
+        if (off && b.msgSearchRow.isVisible) closeSearch()
         b.msgOff.isVisible = off
         b.msgInbox.isVisible = !off
         if (off) return
@@ -114,15 +169,12 @@ class MessagesTabFragment : Fragment() {
         b.msgEmpty.isVisible = all != null && all.isEmpty()
         b.msgNone.isVisible = !all.isNullOrEmpty() && s.shown.isEmpty()
         b.msgList.isVisible = s.shown.isNotEmpty()
-        val items = mutableListOf<Item>()
-        val spam = s.counts[SmsCat.Spam] ?: 0
-        if (spam > 0 && s.cat == null && s.query.isEmpty()) items += Item.Banner(spam, s.identifiedWeek)
-        s.shown.groupBy { dayLabel(requireContext(), it.date) }.entries.forEachIndexed { k, (day, list) -> items += Item.Section(day, list, k == 0) }
+        val rows = s.shown.mapIndexed { i, t -> Row(t, CardPlace(i == 0, i == s.shown.lastIndex, top = 10)) }
         // A new chip or search starts at the top, once the new list is laid out (scrolling earlier is undone by the diff).
         val filter = s.cat to s.query
         val top = filter != shownFilter
         shownFilter = filter
-        adapter.submitList(items) { if (top && _b != null) b.msgList.scrollToPosition(0) }
+        adapter.submitList(rows) { if (top && _b != null) b.msgList.scrollToPosition(0) }
     }
 
     private var shownFilter: Pair<SmsCat?, String>? = null
@@ -150,19 +202,6 @@ class MessagesTabFragment : Fragment() {
         b.msgChipsScroll.post { b.msgChipsScroll.smoothScrollTo((chip.left - b.msgChipsScroll.width / 2 + chip.width / 2).coerceAtLeast(0), 0) }
     }
 
-    private fun bindBanner(v: MsgBannerBinding, it: Item.Banner) {
-        val r = resources
-        v.banTitle.text = r.getQuantityString(R.plurals.msg_spam_flagged, it.spam, it.spam)
-        v.banSub.text = r.getQuantityString(R.plurals.msg_identified_week, it.identified, it.identified)
-        v.banReview.setOnClickListener { pick(SmsCat.Spam) }
-    }
-
-    private fun bindSection(v: MsgSectionBinding, sec: Item.Section) {
-        v.secLabel.text = sec.label
-        v.root.setPadding(v.root.paddingLeft, ((if (sec.first) 14 else 12) * resources.displayMetrics.density).toInt(), v.root.paddingRight, 0)
-        v.secCard.rows(sec.threads.size, { i, p -> MsgRowBinding.inflate(i, p, false) }) { r, i -> bindRow(r, sec.threads[i], i > 0) }
-    }
-
     private fun bindRow(r: MsgRowBinding, t: SmsThread, rule: Boolean) {
         val ctx = requireContext()
         val spam = t.cat == SmsCat.Spam
@@ -178,6 +217,7 @@ class MessagesTabFragment : Fragment() {
             else -> ctx.col(R.color.raised) to ctx.col(R.color.text)
         }
         av?.fill = bg
+        r.msgAvatar.photo(t.photo.takeIf { !spam })
         val initials = !spam && !t.business && t.name != null
         r.msgAvText.isVisible = initials
         r.msgAvIcon.isVisible = !initials
@@ -189,8 +229,7 @@ class MessagesTabFragment : Fragment() {
         r.msgName.text = title
         r.msgName.typeface = font(if (fresh) R.font.inter_bold else R.font.inter_semibold)
         r.msgName.setTextColor(ctx.col(if (spam) R.color.danger else R.color.text))
-        // The section title above gives the day.
-        r.msgTime.text = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date(t.date))
+        r.msgTime.text = whenText(t.date)
         r.msgTime.typeface = font(if (fresh) R.font.inter_bold else R.font.inter_medium)
         r.msgTime.setTextColor(ctx.col(if (fresh) R.color.link else R.color.text2))
         r.msgPreview.text = t.body.replace('\n', ' ')
@@ -198,20 +237,28 @@ class MessagesTabFragment : Fragment() {
         r.msgPreview.setTextColor(ctx.col(if (fresh) R.color.text else R.color.text2))
         r.msgBadge.isVisible = fresh
         r.msgBadge.text = if (t.unread > 99) getString(R.string.msg_badge_more) else t.unread.toString()
-        val tag = when {
-            spam -> Triple(R.drawable.ic_alert_w22, R.string.msg_likely_spam, R.color.danger_soft to R.color.on_danger_soft)
-            t.cat == SmsCat.Otp -> Triple(R.drawable.ic_lock_w22, R.string.msg_otp, R.color.amber_soft to R.color.on_amber)
-            else -> null
+        val otp = t.cat == SmsCat.Otp
+        r.msgTag.isVisible = spam || otp
+        if (spam || otp) {
+            r.msgTag.setText(if (spam) R.string.msg_spam else R.string.msg_otp)
+            r.msgTag.painter()?.fill = ctx.col(if (spam) R.color.danger_soft else R.color.amber_soft)
+            r.msgTag.setTextColor(ctx.col(if (spam) R.color.on_danger_soft else R.color.on_amber))
         }
-        r.msgTag.isVisible = tag != null
-        if (tag != null) {
-            r.msgTag.painter()?.fill = ctx.col(tag.third.first)
-            r.msgTagIcon.setImageResource(tag.first)
-            r.msgTagIcon.imageTintList = ColorStateList.valueOf(ctx.col(tag.third.second))
-            r.msgTagText.setText(tag.second)
-            r.msgTagText.setTextColor(ctx.col(tag.third.second))
-        }
-        r.msgRow.setOnClickListener { Nav.open(requireParentFragment(), "HomeMessages", R.id.smsThread, Nav.smsThread(t.id, t.address)) }
+        r.msgRow.setOnClickListener { keyboard(false); Nav.open(requireParentFragment(), "HomeMessages", R.id.smsThread, Nav.smsThread(t.id, t.address)) }
+    }
+
+    private val clock by lazy { SimpleDateFormat("HH:mm", Locale.getDefault()) }
+    private val day by lazy { dateFormat("dMMM") }
+    private val dayAndYear by lazy { dateFormat("dMMMyyyy") }
+
+    private fun dateFormat(skeleton: String) = Locale.getDefault().let { SimpleDateFormat(DateFormat.getBestDateTimePattern(it, skeleton), it) }
+
+    /** Today: the time; then "Yesterday", the day, and the year once it is another one. */
+    private fun whenText(at: Long): String = when {
+        DateUtils.isToday(at) -> clock.format(Date(at))
+        DateUtils.isToday(at + DateUtils.DAY_IN_MILLIS) -> getString(R.string.home_yesterday)
+        Calendar.getInstance().apply { timeInMillis = at }[Calendar.YEAR] == Calendar.getInstance()[Calendar.YEAR] -> day.format(Date(at))
+        else -> dayAndYear.format(Date(at))
     }
 
     private fun font(id: Int) = ResourcesCompat.getFont(requireContext(), id)
@@ -221,29 +268,20 @@ class MessagesTabFragment : Fragment() {
         _b = null
     }
 
-    private sealed class Item(val key: String) {
-        data class Banner(val spam: Int, val identified: Int) : Item("banner")
-        data class Section(val label: String, val threads: List<SmsThread>, val first: Boolean) : Item("s:$label")
-    }
+    private data class Row(val thread: SmsThread, val place: CardPlace)
 
-    private class VH(val vb: ViewBinding) : RecyclerView.ViewHolder(vb.root)
+    private class VH(val b: MsgRowBinding) : RecyclerView.ViewHolder(b.root)
 
-    private inner class Adapter : ListAdapter<Item, VH>(object : DiffUtil.ItemCallback<Item>() {
-        override fun areItemsTheSame(a: Item, b: Item) = a.key == b.key
-        override fun areContentsTheSame(a: Item, b: Item) = a == b
+    private inner class Adapter : ListAdapter<Row, VH>(object : DiffUtil.ItemCallback<Row>() {
+        override fun areItemsTheSame(a: Row, b: Row) = a.thread.id == b.thread.id
+        override fun areContentsTheSame(a: Row, b: Row) = a == b
     }) {
-        override fun getItemViewType(position: Int) = if (getItem(position) is Item.Banner) 0 else 1
-
-        override fun onCreateViewHolder(p: ViewGroup, type: Int): VH {
-            val i = LayoutInflater.from(p.context)
-            return VH(if (type == 0) MsgBannerBinding.inflate(i, p, false) else MsgSectionBinding.inflate(i, p, false))
-        }
+        override fun onCreateViewHolder(p: ViewGroup, type: Int) = VH(MsgRowBinding.inflate(LayoutInflater.from(p.context), p, false))
 
         override fun onBindViewHolder(h: VH, pos: Int) {
-            when (val it = getItem(pos)) {
-                is Item.Banner -> bindBanner(h.vb as MsgBannerBinding, it)
-                is Item.Section -> bindSection(h.vb as MsgSectionBinding, it)
-            }
+            val row = getItem(pos)
+            h.itemView.clipToCard(row.place)
+            bindRow(h.b, row.thread, rule = !row.place.first)
         }
     }
 

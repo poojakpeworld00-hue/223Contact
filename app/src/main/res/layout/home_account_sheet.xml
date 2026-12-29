@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contacts: which account's contacts to list. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/blk_scrim" />
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:id="@+id/sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:clickable="true"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="20dp"
+        app:bg="@color/surface"
+        app:radii="30 30 0 0">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+            android:layout_width="40dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"
+            app:bg="@color/line"
+            app:radius="3dp" />
+
+        <TextView
+            style="@style/T.M800"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginBottom="10dp"
+            android:text="@string/home_account_title"
+            android:textColor="@color/text"
+            android:textSize="21sp" />
+
+        <!-- wrap_content with a weight: only a list taller than the screen shrinks, and scrolls. -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </androidx.core.widget.NestedScrollView>
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+</FrameLayout>

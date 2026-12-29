@@ -1,5 +1,6 @@
 package com.contacts.phone.sms.call.blocker.call
 
+import com.contacts.phone.sms.call.blocker.ui.common.showOverLock
 import com.contacts.phone.sms.call.blocker.ui.common.lockPortrait
 import android.content.Context
 import android.content.Intent
@@ -24,8 +25,7 @@ class LockedCallerActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         lockPortrait()
-        setShowWhenLocked(true)
-        setTurnScreenOn(true)
+        showOverLock()
         current = WeakReference(this)
         window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         window.setGravity(Gravity.CENTER) // the design centres the card

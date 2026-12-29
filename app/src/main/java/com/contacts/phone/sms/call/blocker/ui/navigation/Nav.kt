@@ -38,8 +38,9 @@ object Nav {
     // ---- In-app interstitial flows (reference AppNavHost go/back): RC `inapp_flow.<screen>.on_click` / `on_back` ----
 
     /** Opens [dest] from [screen] after its `on_click` flow. */
-    fun open(f: Fragment, screen: String, dest: Int, args: Bundle? = null) =
-        Ads.click(f.requireActivity(), screen) { if (f.view != null) open(f, dest, args) }
+    fun open(f: Fragment, screen: String, dest: Int, args: Bundle? = null) {
+        Ads.click(f.activity ?: return, screen) { if (f.view != null) open(f, dest, args) } // a lookup may end after the screen was recreated
+    }
 
     /** Back arrow(s) and system Back of [f] leave it through [screen]'s `on_back` flow. Register before other back callbacks. */
     fun backAd(f: Fragment, screen: String, vararg arrows: View) {

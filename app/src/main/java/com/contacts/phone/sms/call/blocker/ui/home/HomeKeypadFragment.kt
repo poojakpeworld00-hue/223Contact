@@ -1,7 +1,5 @@
 package com.contacts.phone.sms.call.blocker.ui.home
 
-import android.animation.ValueAnimator
-import android.annotation.SuppressLint
 import android.content.ClipboardManager
 import android.os.Bundle
 import android.telephony.PhoneNumberUtils
@@ -13,13 +11,10 @@ import android.text.style.StyleSpan
 import android.util.TypedValue
 import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.view.View
-import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.PopupMenu
-import androidx.core.view.children
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -35,6 +30,7 @@ import com.contacts.phone.sms.call.blocker.databinding.HomeKpFactBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeQuickItemBinding
 import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.domain.model.Contact
+import com.contacts.phone.sms.call.blocker.domain.model.Frequent
 import com.contacts.phone.sms.call.blocker.domain.model.QuickDial
 import com.contacts.phone.sms.call.blocker.domain.model.QuickSlot
 import com.contacts.phone.sms.call.blocker.ui.block.BlockPickFragment
@@ -43,12 +39,10 @@ import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.Box
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import kotlinx.coroutines.launch
-import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
  * Home · Keypad, behaving like the reference dialer: the number, pad and its buttons (delete, video, Call) are fixed; only the list above them scrolls.
- * The line above the pad resizes it (drag or tap) and the icon beside it moves the buttons between side and bottom; both are remembered.
  * Empty: frequent contacts. Typing: the saved contact's card for a full number, else matching contacts, else the typed number's
  * card (Add contact, Identify, Message, WhatsApp, Block). Always the dialer, as in the reference: missing permissions are asked by Home's HOME step on top of it.
  */
@@ -56,17 +50,9 @@ class HomeKeypadFragment : Fragment() {
     private var _b: HomeKeypadBinding? = null
     private val b get() = _b!!
     private val vm get() = home.vm
-    private val settings get() = requireContext().container.settings
     private val keys = mutableListOf<HomeKeypadKeyBinding>()
-    private var size = KeypadSize.Normal
-    private var atBottom = false
     private var keyDp = 0f // key height on screen now
-    private var maxKeyDp = Float.MAX_VALUE // what the screen leaves room for
-    private var dragging = false
-    private var resize: ValueAnimator? = null
     private var quick: List<QuickSlot> = emptyList()
-    private var note: String? = null // shown for a moment in place of the status line
-    private val clearNote = Runnable { note = null; if (_b != null) renderStatus(vm.state.value) }
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?): View {
         _b = HomeKeypadBinding.inflate(i, c, false)
@@ -75,12 +61,9 @@ class HomeKeypadFragment : Fragment() {
 
     override fun onViewCreated(view: View, s: Bundle?) {
         val ctx = requireContext()
-        size = KeypadSize.of(settings.keypadSize)
-        atBottom = settings.keypadButtonsBottom
         buildPad()
-        placeButtons()
-        setKeys(size.key(atBottom, maxKeyDp))
-        setUpResize()
+        setKeys(KEY)
+        fitKeys()
         b.kpDelete.setOnClickListener { vm.setDial(vm.state.value.dialed.dropLast(1)) }
         b.kpDelete.setOnLongClickListener { vm.clearDial(); true }
         // Empty keypad: calls the newest number in the call log (calls are newest first), like the reference.
@@ -152,7 +135,7 @@ class HomeKeypadFragment : Fragment() {
         b.kpQuickRow.rows(quick.size + (if (free == null) 0 else 1), { i, p -> HomeQuickItemBinding.inflate(i, p, false) }) { r, i ->
             val slot = quick.getOrNull(i)
             val name = slot?.let { it.name ?: it.number }
-            r.quAvatar.bind(slot?.name.orEmpty(), unknown = slot?.name == null)
+            r.quAvatar.bind(slot?.name.orEmpty(), unknown = slot?.name == null, slot?.photo)
             r.quAvatar.avIcon.setImageResource(if (slot == null) R.drawable.ic_plus else R.drawable.ic_user)
             r.quKey.text = (slot?.key ?: free).toString()
             r.quName.text = slot?.short ?: getString(R.string.home_add)
@@ -171,19 +154,6 @@ class HomeKeypadFragment : Fragment() {
         }
     }
 
-    /** Video and Call: a column beside the keys, or a row below them with Call under the middle keys. */
-    private fun placeButtons() {
-        // Fresh params: Box works out its gaps again for the new direction.
-        b.kpBody.orientation = if (atBottom) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
-        b.kpGrid.layoutParams = if (atBottom) LinearLayout.LayoutParams(-1, -2) else LinearLayout.LayoutParams(0, -2, 1f)
-        b.kpBar.layoutParams = if (atBottom) LinearLayout.LayoutParams(-1, dp(70f)) else LinearLayout.LayoutParams(dp(68f), -1)
-        b.kpBar.orientation = if (atBottom) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
-        b.kpBar.children.forEach { it.layoutParams = if (atBottom) LinearLayout.LayoutParams(0, -1, 1f) else LinearLayout.LayoutParams(-1, 0, 1f) }
-        b.kpBarEnd.isVisible = atBottom
-        b.kpSwap.setImageResource(if (atBottom) R.drawable.ic_pad_side else R.drawable.ic_pad_bottom)
-        b.kpSwap.contentDescription = getString(if (atBottom) R.string.home_pad_to_side else R.string.home_pad_to_bottom)
-    }
-
     private fun setKeys(dp: Float) {
         if (dp == keyDp) return
         keyDp = dp
@@ -198,81 +168,12 @@ class HomeKeypadFragment : Fragment() {
         }
     }
 
-    private fun animateKeys() {
-        resize?.cancel()
-        val to = size.key(atBottom, maxKeyDp)
-        if (!ValueAnimator.areAnimatorsEnabled()) return setKeys(to)
-        resize = ValueAnimator.ofFloat(keyDp, to).apply {
-            duration = 220
-            addUpdateListener { if (_b != null) setKeys(it.animatedValue as Float) }
-            start()
-        }
-    }
-
-    private fun choose(next: KeypadSize) {
-        size = next
-        settings.keypadSize = next.ordinal
-        describeHandle()
-        say(getString(next.label))
-        animateKeys()
-    }
-
-    private fun describeHandle() { b.kpHandle.contentDescription = getString(R.string.home_pad_resize, getString(size.label)) }
-
-    private fun say(text: String) {
-        note = text
-        renderStatus(vm.state.value)
-        b.root.removeCallbacks(clearNote)
-        b.root.postDelayed(clearNote, 1200)
-    }
-
-    @SuppressLint("ClickableViewAccessibility") // a touch that is not a drag ends in performClick()
-    private fun setUpResize() {
-        describeHandle()
-        b.kpHandle.setOnClickListener { choose(size.next()) }
-        b.kpSwap.setOnClickListener {
-            atBottom = !atBottom
-            settings.keypadButtonsBottom = atBottom
-            resize?.cancel()
-            placeButtons()
-            setKeys(size.key(atBottom, maxKeyDp))
-            say(getString(if (atBottom) R.string.home_pad_at_bottom else R.string.home_pad_at_side))
-        }
-        val slop = ViewConfiguration.get(requireContext()).scaledTouchSlop
-        val density = resources.displayMetrics.density
-        var startY = 0f
-        var startKey = 0f
-        b.kpHandle.setOnTouchListener { v, e ->
-            when (e.actionMasked) {
-                MotionEvent.ACTION_DOWN -> { startY = e.rawY; startKey = keyDp; v.parent.requestDisallowInterceptTouchEvent(true) }
-                MotionEvent.ACTION_MOVE -> {
-                    if (!dragging && abs(e.rawY - startY) > slop) {
-                        dragging = true
-                        resize?.cancel()
-                        b.kpHandleBar.box.fill = v.context.col(R.color.azure)
-                    }
-                    if (dragging) {
-                        // Four rows share the drag, so the line stays under the finger.
-                        val key = startKey + (startY - e.rawY) / density / 4
-                        setKeys(key.coerceIn(KeypadSize.Small.key(atBottom, maxKeyDp), KeypadSize.Large.key(atBottom, maxKeyDp)))
-                        say(getString(KeypadSize.nearest(keyDp, atBottom, maxKeyDp).label))
-                    }
-                }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (dragging) {
-                    dragging = false
-                    b.kpHandleBar.box.fill = v.context.col(R.color.text3)
-                    choose(KeypadSize.nearest(keyDp, atBottom, maxKeyDp))
-                } else if (e.actionMasked == MotionEvent.ACTION_UP) v.performClick()
-            }
-            true
-        }
-        // Short screens (or a taller ad below): the list always keeps room for its title and one person.
-        b.kpMain.addOnLayoutChangeListener { main, _, _, _, _, _, _, _, _ ->
-            val rows = b.kpGrid.getChildAt(0).height * 4
-            maxKeyDp = (main.height - (b.kpPad.height - rows) - dp(130f)) / density / 4
-            val fit = size.key(atBottom, maxKeyDp)
-            if (!dragging && resize?.isRunning != true && fit != keyDp) main.post { if (_b != null && !dragging) setKeys(size.key(atBottom, maxKeyDp)) }
-        }
+    /** Short screens (or a taller ad below): the keys shrink so the list always keeps room for its title and one person. */
+    private fun fitKeys() = b.kpMain.addOnLayoutChangeListener { main, _, _, _, _, _, _, _, _ ->
+        val rows = b.kpGrid.getChildAt(0).height * 4
+        val room = (main.height - (b.kpPad.height - rows) - dp(130f)) / resources.displayMetrics.density / 4
+        val fit = room.coerceIn(MIN_KEY, KEY)
+        if (fit != keyDp) main.post { if (_b != null) setKeys(fit) }
     }
 
     private fun dp(v: Float) = (v * resources.displayMetrics.density).roundToInt()
@@ -287,8 +188,28 @@ class HomeKeypadFragment : Fragment() {
         }.show()
     }
 
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden && _b != null) render(vm.state.value)
+    }
+
+    private var savedFor: Pair<List<Contact>, List<Frequent>>? = null
+    private var saved: List<Contact?> = emptyList()
+
+    /** The saved contact of each frequent number, looked up once per loaded list and only among numbers with the same ending. */
+    private fun savedOf(s: HomeUiState): List<Contact?> {
+        if (savedFor?.first !== s.allContacts || savedFor?.second !== s.frequent) {
+            fun end(n: String) = n.filter(Char::isDigit).takeLast(7)
+            val byEnd = s.allContacts.groupBy { end(it.number) }
+            saved = s.frequent.map { f -> byEnd[end(f.number)]?.firstOrNull { PhoneNumberUtils.compare(it.number, f.number) } }
+            savedFor = s.allContacts to s.frequent
+        }
+        return saved
+    }
+
     private fun render(s: HomeUiState) {
         val b = _b ?: return
+        if (isHidden) return // rendered again when the tab shows
         val ctx = requireContext()
         val num = s.dialed
         val exact = s.dialExact
@@ -307,10 +228,11 @@ class HomeKeypadFragment : Fragment() {
         // Empty: frequent contacts (up to 8), tap opens the saved contact, the round button calls.
         val freq = if (num.isEmpty()) s.frequent.take(8) else emptyList()
         b.kpFreq.root.isVisible = freq.isNotEmpty()
+        val people = if (freq.isEmpty()) emptyList() else savedOf(s)
         b.kpFreq.secCard.rows(freq.size, { i, p -> HomeFrequentRowBinding.inflate(i, p, false) }) { r, i ->
             val f = freq[i]
-            val saved = s.contacts.firstOrNull { PhoneNumberUtils.compare(it.number, f.number) }
-            r.bindPerson(f.name, f.number, listOfNotNull(saved?.types?.takeIf { it.isNotBlank() }, dialFormat(f.number)).joinToString(" · "), saved, i)
+            val saved = people[i]
+            r.bindPerson(f.name, f.number, listOfNotNull(saved?.types?.takeIf { it.isNotBlank() }, dialFormat(f.number)).joinToString(" · "), saved, f.photo, i)
         }
 
         // Typing, no saved full number: matching contacts (number digits or keypad letters), the typed digits highlighted.
@@ -322,7 +244,7 @@ class HomeKeypadFragment : Fragment() {
             val meta = SpannableStringBuilder()
             if (c.types.isNotBlank()) meta.append(c.types).append(" · ")
             meta.append(highlight(c.number, num, ctx.col(R.color.link)))
-            r.bindPerson(c.name, c.number, meta, c, i)
+            r.bindPerson(c.name, c.number, meta, c, c.photo, i)
         }
 
         // A saved full number, or nothing matches: the typed number's card.
@@ -335,11 +257,10 @@ class HomeKeypadFragment : Fragment() {
         return listOfNotNull(s.dialInfo?.location, s.dialInfo?.carrier).filter { it.isNotBlank() && it != unknown }
     }
 
-    /** Status line under the number, as in the reference; for a moment it says what a keypad change did. */
+    /** Status line under the number, as in the reference. */
     private fun renderStatus(s: HomeUiState) {
         val matchCount = if (s.dialMatches.isNotEmpty()) s.dialMatches.size else if (s.dialExact != null) 1 else 0
         when {
-            note != null -> b.kpStatus.status(note!!, R.color.link)
             s.dialed.isEmpty() -> b.kpStatus.status(getString(R.string.home_keypad_hint), R.color.text3)
             matchCount > 0 -> b.kpStatus.status(resources.getQuantityString(R.plurals.home_matches_found, matchCount, matchCount), R.color.link)
             else -> b.kpStatus.status((listOf(getString(R.string.home_no_matching_contacts)) + facts(s)).joinToString(" · "), R.color.danger)
@@ -352,9 +273,9 @@ class HomeKeypadFragment : Fragment() {
     }
 
     /** A frequent / matching person row: avatar, name, [meta]; tap opens the saved contact, the round button calls. */
-    private fun HomeFrequentRowBinding.bindPerson(name: String, number: String, meta: CharSequence, saved: Contact?, i: Int) {
+    private fun HomeFrequentRowBinding.bindPerson(name: String, number: String, meta: CharSequence, saved: Contact?, photo: String?, i: Int) {
         frRule.isVisible = i > 0
-        frAvatar.bind(name)
+        frAvatar.bind(name, photo = photo)
         frName.text = name
         frMeta.text = meta
         frRow.setOnClickListener(saved?.let { c -> View.OnClickListener { Nav.open(home, "Home", R.id.detail, Nav.detail(c.id)) } })
@@ -372,7 +293,7 @@ class HomeKeypadFragment : Fragment() {
         val blocked = ctx.container.blocks.isBlocked(num)
         val openContact = exact?.let { e -> View.OnClickListener { Nav.open(home, "Home", R.id.detail, Nav.detail(e.id)) } }
         if (exact != null) {
-            c.numAvatar.bind(exact.name)
+            c.numAvatar.bind(exact.name, photo = exact.photo)
             c.numTitle.text = exact.name
             c.numSub.text = dialFormat(exact.number.filter { it.isDigit() || it == '+' })
         } else {
@@ -425,16 +346,14 @@ class HomeKeypadFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        resize?.cancel()
-        b.root.removeCallbacks(clearNote)
-        note = null
-        dragging = false
         keyDp = 0f
         keys.clear()
         _b = null
     }
 
     companion object {
+        private const val KEY = 58f // key height, dp
+        private const val MIN_KEY = 46f
         private val LETTERS = linkedMapOf("1" to "", "2" to "ABC", "3" to "DEF", "4" to "GHI", "5" to "JKL", "6" to "MNO", "7" to "PQRS", "8" to "TUV", "9" to "WXYZ", "*" to "", "0" to "+", "#" to "")
 
         /** "98200 1": the first five digits, a space, the rest (as drawn); anything with + * # stays as typed. */

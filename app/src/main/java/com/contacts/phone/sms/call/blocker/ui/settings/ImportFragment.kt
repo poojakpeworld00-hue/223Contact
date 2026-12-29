@@ -70,10 +70,10 @@ class ImportFragment : Fragment() {
         when {
             needsContacts && !Perms.granted(c, Perms.CONTACTS) -> askContacts.launch(Perms.CONTACTS)
             !s.export && s.pick == 0 -> if (s.sim.isEmpty()) toast(R.string.set_imp_sim_none)
-                else vm.importSim { added, skipped -> Toast.makeText(c, getString(R.string.set_imp_done, added, skipped), Toast.LENGTH_LONG).show() }
-            !s.export -> pickVcf.launch(arrayOf("text/x-vcard", "text/vcard", "text/directory"))
+                else vm.importSim { added, skipped -> if (isAdded) Toast.makeText(c, getString(R.string.set_imp_done, added, skipped), Toast.LENGTH_LONG).show() }
+            !s.export -> pickVcf.orNoApp(arrayOf("text/x-vcard", "text/vcard", "text/directory"))
             s.keys.isEmpty() -> Unit
-            s.pick == 0 -> saveVcf.launch("contacts.vcf")
+            s.pick == 0 -> saveVcf.orNoApp("contacts.vcf")
             else -> Intents.open(c, Intent.createChooser(
                 Intent(Intent.ACTION_SEND).setType("text/x-vcard").putExtra(Intent.EXTRA_STREAM, vm.vcardUri()).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), null,
             ))
@@ -141,7 +141,12 @@ class ImportFragment : Fragment() {
         o.root.isSelected = on
     }
 
-    private fun toast(res: Int) = Toast.makeText(requireContext(), res, Toast.LENGTH_SHORT).show()
+    /** An import or export may end after the screen was recreated: then there is nothing to show it on. */
+    private fun toast(res: Int) { context?.let { Toast.makeText(it, res, Toast.LENGTH_SHORT).show() } }
+
+    /** The system Files app can be missing or switched off. */
+    private fun <I> androidx.activity.result.ActivityResultLauncher<I>.orNoApp(input: I) =
+        try { launch(input) } catch (_: android.content.ActivityNotFoundException) { toast(R.string.common_no_app) }
 
     override fun onDestroyView() {
         super.onDestroyView()

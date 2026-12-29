@@ -9,11 +9,11 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
+import androidx.core.text.buildSpannedString
+import androidx.core.text.color
 import androidx.core.view.isVisible
-import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -32,22 +32,20 @@ import com.contacts.phone.sms.call.blocker.databinding.HomeCallTrayBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeChipBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeKpActionBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeRecChipsBinding
-import com.contacts.phone.sms.call.blocker.databinding.HomeRecHeroBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeRecentsBinding
-import com.contacts.phone.sms.call.blocker.databinding.HomeSectionBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeStateEmptyBinding
 import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.domain.model.CallEntry
 import com.contacts.phone.sms.call.blocker.domain.model.CallFilter
-import com.contacts.phone.sms.call.blocker.domain.model.CallType
 import com.contacts.phone.sms.call.blocker.ui.access.SpecialAccess
-import com.contacts.phone.sms.call.blocker.ui.block.CallBlocking
 import com.contacts.phone.sms.call.blocker.ui.block.Overlay
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.Perms
 import com.contacts.phone.sms.call.blocker.ui.common.callTime
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
-import com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+import com.contacts.phone.sms.call.blocker.ui.widget.CardPlace
+import com.contacts.phone.sms.call.blocker.ui.widget.CardRows
+import com.contacts.phone.sms.call.blocker.ui.widget.clipToCard
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 import com.contacts.phone.sms.call.blocker.ui.widget.kf
 import kotlinx.coroutines.flow.combine
@@ -71,13 +69,14 @@ class HomeRecentsFragment : Fragment() {
     override fun onViewCreated(view: View, s: Bundle?) {
         b.recSearch.root.setImageResource(R.drawable.ic_search)
         b.recSearch.root.contentDescription = getString(R.string.home_search_calls)
-        b.recSearch.root.setOnClickListener { Nav.open(home, "Home", R.id.lookup, Nav.lookup()) }
+        b.recSearch.root.setOnClickListener { if (vm.state.value.hasCalls) Nav.open(home, "Home", R.id.callSearch) else home.allowTab("recents") }
         b.recSettings.root.setImageResource(R.drawable.ic_sliders)
         b.recSettings.root.contentDescription = getString(R.string.home_settings)
         b.recSettings.root.setOnClickListener { Nav.open(home, "HomeSettings", R.id.settings) }
         b.recList.layoutManager = LinearLayoutManager(requireContext())
         b.recList.adapter = adapter
         b.recList.itemAnimator = null
+        b.recList.addItemDecoration(CardRows(requireContext()) { (adapter.currentList.getOrNull(it) as? Item.Row)?.place })
         b.recList.addOnItemTouchListener(object : RecyclerView.SimpleOnItemTouchListener() {
             override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean { b.root.removeCallbacks(showHint); hintAnim?.cancel(); return false }
         }) // before SwipeLeft, so the hint is gone when a real swipe takes the row
@@ -122,6 +121,7 @@ class HomeRecentsFragment : Fragment() {
     }
 
     private fun render(s: HomeUiState) {
+        if (isHidden) return // rendered again when the tab shows
         val ctx = requireContext()
         val perm = !s.hasCalls
         val band = !perm && s.callsLoaded && (s.callsError || s.allCallsCount == 0)
@@ -131,36 +131,45 @@ class HomeRecentsFragment : Fragment() {
         b.recBand.root.isVisible = band
         bannerAllowed = !perm && !band
         updateBanner()
+        renderSub(s, shown = !perm && !band)
         if (band) renderBand(s)
         if (perm || band) return
         val items = mutableListOf<Item>(
-            Item.Hero(s.callsLoaded, s.callsToday, s.missedToday, s.blockedToday, s.todaySlots, CallBlocking.active(ctx)),
             Item.Chips(s.filter, s.missedToday),
         )
         if (!s.callsLoaded) items += Item.Loading
         else if (s.calls.isEmpty()) items += Item.Empty
         else {
-            // Reference: the native slot right after the 3rd call, splitting that day's card around it.
-            var before = 0
-            var adPlaced = !AdSlots.nativeSlotOn(ctx, "HomeRecents")
-            s.calls.groupBy { dayLabel(ctx, it.date) }.entries.forEachIndexed { k, (day, list) ->
-                if (adPlaced || before + list.size < 3) items += Item.Section(day, list, k == 0)
-                else {
-                    val cut = 3 - before
-                    items += Item.Section(day, list.take(cut), k == 0)
-                    items += Item.Ad
-                    if (cut < list.size) items += Item.Section(day, list.drop(cut), first = false, head = false)
-                    adPlaced = true
-                }
-                before += list.size
+            // Reference: the native slot right after the 3rd call, splitting the card around it.
+            val cut = if (AdSlots.nativeSlotOn(ctx, "HomeRecents") && s.calls.size >= 3) 3 else 0
+            fun tray(c: CallEntry) = c.missed && c.name == null
+            s.calls.forEachIndexed { i, c ->
+                if (cut > 0 && i == cut) items += Item.Ad
+                val first = i == 0 || i == cut
+                val place = CardPlace(first, last = i == s.calls.lastIndex || i == cut - 1, top = if (i == 0) 12 else 0)
+                items += Item.Row(c, place, tray(c), rule = !first && !tray(s.calls[i - 1]))
             }
+            if (cut == s.calls.size) items += Item.Ad
         }
         adapter.submitList(items) { hintSoon() }
     }
 
+    /** Under the title: "128 calls · 9 missed", the missed part red. Its line is kept while the calls load, so nothing jumps. */
+    private fun renderSub(s: HomeUiState, shown: Boolean) {
+        b.recSub.isVisible = shown
+        if (!shown) return
+        b.recSub.text = if (!s.callsLoaded) "" else buildSpannedString {
+            append(resources.getQuantityString(R.plurals.home_calls_count, s.allCallsCount, s.allCallsCount))
+            if (s.missedCount > 0) {
+                append(getString(R.string.home_meta_sep))
+                color(requireContext().col(R.color.danger)) { append(getString(R.string.home_missed_count, s.missedCount)) }
+            }
+        }
+    }
+
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
-        if (!hidden) hintSoon()
+        if (!hidden && _b != null) { render(vm.state.value); hintSoon() }
     }
 
     private val showHint = Runnable { hint() }
@@ -174,17 +183,16 @@ class HomeRecentsFragment : Fragment() {
         if (!hinted && requireContext().container.settings.swipeHints < SWIPE_HINTS) root.postDelayed(showHint, 900)
     }
 
-    /** The first call slides left twice by itself, pulling "More options" in from its right edge. Any touch stops it. */
+    /** "More" slides in twice by itself from the first call's right edge. Any touch stops it. */
     private fun hint() {
         val b = _b ?: return
         val ctx = context ?: return
         if (hinted || isHidden || !isResumed || !b.root.hasWindowFocus() || !b.recList.isShown || !ValueAnimator.areAnimatorsEnabled()) return
         if (b.recList.scrollState != RecyclerView.SCROLL_STATE_IDLE) return
-        val at = adapter.currentList.indexOfFirst { it is Item.Section }
-        val card = ((b.recList.findViewHolderForAdapterPosition(at) as? VH)?.vb as? HomeSectionBinding)?.secCard ?: return
-        val row = card.getChildAt(0) ?: return
+        val at = adapter.currentList.indexOfFirst { it is Item.Row }
+        val row = b.recList.findViewHolderForAdapterPosition(at)?.itemView ?: return
         val seen = android.graphics.Rect()
-        if (row.width == 0 || !row.getGlobalVisibleRect(seen) || seen.height() < row.height || row.translationX != 0f) return // scrolled away, or being swiped
+        if (row.width == 0 || !row.getGlobalVisibleRect(seen) || seen.height() < row.height) return // scrolled away
         hinted = true
         ctx.container.settings.swipeHints++
 
@@ -223,53 +231,6 @@ class HomeRecentsFragment : Fragment() {
         }
     }
 
-    private fun bindSection(sb: HomeSectionBinding, sec: Item.Section) {
-        val ctx = requireContext()
-        sb.secLabel.text = sec.label
-        (sb.secLabel.parent as View).isVisible = sec.head
-        sb.root.setPadding(sb.root.paddingLeft, ((if (!sec.head) 0 else if (sec.first) 16 else 12) * resources.displayMetrics.density).toInt(), sb.root.paddingRight, 0)
-        sb.secAction.isVisible = sec.first
-        sb.secAction.setText(R.string.home_clear)
-        sb.secAction.setOnClickListener { vm.clearCalls() }
-        val card = sb.secCard
-        val inf = LayoutInflater.from(ctx)
-        sec.calls.forEachIndexed { i, c ->
-            val tray = c.missed && c.name == null
-            val old = card.getChildAt(i)?.tag
-            val fits = if (tray) old is HomeCallTrayBinding else old is HomeCallRowBinding
-            if (!fits) {
-                val nb: ViewBinding = if (tray) HomeCallTrayBinding.inflate(inf, card, false) else HomeCallRowBinding.inflate(inf, card, false)
-                nb.root.tag = nb
-                if (card.getChildAt(i) != null) card.removeViewAt(i)
-                card.addView(nb.root, i)
-            }
-            when (val vb = card.getChildAt(i).tag) {
-                is HomeCallTrayBinding -> bindTray(vb, c)
-                is HomeCallRowBinding -> bindRow(vb, c, rule = i > 0 && !(sec.calls[i - 1].missed && sec.calls[i - 1].name == null))
-            }
-        }
-        while (card.childCount > sec.calls.size) card.removeViewAt(card.childCount - 1)
-    }
-
-    private fun meta(c: CallEntry): String {
-        val parts = mutableListOf<String>()
-        when (c.type) {
-            CallType.Missed -> parts += getString(R.string.home_missed)
-            CallType.Rejected -> parts += getString(R.string.home_declined)
-            CallType.Blocked -> parts += getString(R.string.home_tab_blocked)
-            else -> c.label?.takeIf { it.isNotBlank() }?.let(parts::add)
-        }
-        if (c.name == null) c.location?.takeIf { it.isNotBlank() }?.let(parts::add)
-        if (!c.missed && c.duration > 0) parts += if (c.duration < 60) getString(R.string.home_sec, c.duration.toInt()) else getString(R.string.home_min, (c.duration / 60).toInt())
-        return parts.joinToString(getString(R.string.home_meta_sep))
-    }
-
-    /** A row's second line. The day is in the section header above; the time comes first so a long line never cuts it. */
-    private fun timeAndMeta(c: CallEntry): String {
-        val time = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date(c.date))
-        return listOf(time, meta(c)).filter { it.isNotBlank() }.joinToString(getString(R.string.home_meta_sep))
-    }
-
     private fun open(c: CallEntry) = vm.openNumber(
         c.number,
         { id -> Nav.open(home, "Home", R.id.detail, Nav.detail(id)) },
@@ -278,34 +239,18 @@ class HomeRecentsFragment : Fragment() {
 
     private fun bindRow(r: HomeCallRowBinding, c: CallEntry, rule: Boolean) {
         val ctx = requireContext()
-        val red = ctx.col(R.color.danger)
-        r.rowRule.isVisible = rule
-        r.rowAvatar.bind(c.name ?: c.number, unknown = c.name == null)
-        r.rowName.text = c.name ?: c.number
-        r.rowName.setTextColor(if (c.missed) red else ctx.col(R.color.text))
-        r.rowCount.isVisible = c.count > 1
-        r.rowCount.text = " (${c.count})"
-        // Design "HomeRecents": weight 500; grey on a normal row, the name's red at 75% on a missed one.
-        r.rowCount.setTextColor(if (c.missed) androidx.core.graphics.ColorUtils.setAlphaComponent(red, 191) else ctx.col(R.color.text2))
-        r.rowTypeIcon.setImageResource(if (c.outgoing) R.drawable.ic_call_out_w22 else R.drawable.ic_call_in_w22)
-        r.rowTypeIcon.imageTintList = ColorStateList.valueOf(if (c.missed) red else ctx.col(R.color.text2))
-        r.rowMeta.text = timeAndMeta(c)
-        r.rowCall.contentDescription = getString(R.string.home_call_person, c.name ?: c.number)
+        r.bindCall(c, rule)
         r.rowCall.setOnClickListener { Intents.call(ctx, c.number) }
         r.row.setOnClickListener { open(c) }
         r.row.setOnLongClickListener { confirmBlock(c.name, c.number); true }
         swipeAction(r.row, c)
     }
 
-    /** The call row under a point of the list (rows live inside their day's card). */
+    /** The call row under a point of the list. */
     private fun callAt(x: Float, y: Float): Pair<View, CallEntry>? {
         val item = b.recList.findChildViewUnder(x, y) ?: return null
-        val holder = b.recList.getChildViewHolder(item) as? VH ?: return null
-        val card = (holder.vb as? HomeSectionBinding)?.secCard ?: return null
-        val sec = adapter.currentList.getOrNull(holder.bindingAdapterPosition) as? Item.Section ?: return null
-        val top = android.graphics.Rect().also { b.recList.offsetDescendantRectToMyCoords(card, it) }.top
-        val i = (0 until card.childCount).firstOrNull { y - top >= card.getChildAt(it).top && y - top < card.getChildAt(it).bottom } ?: return null
-        return sec.calls.getOrNull(i)?.let { card.getChildAt(i) to it }
+        val row = adapter.currentList.getOrNull(b.recList.getChildAdapterPosition(item)) as? Item.Row ?: return null
+        return item to row.call
     }
 
     /** Screen readers can't swipe the row: the sheet is in their actions menu instead. */
@@ -320,9 +265,9 @@ class HomeRecentsFragment : Fragment() {
         val s = HomeCallSheetBinding.inflate(LayoutInflater.from(ctx))
         val o = Overlay(home, s.root, s.scrim, s.sheet, sheet = true)
         fun go(act: () -> Unit) = View.OnClickListener { o.close { if (isAdded) act() } }
-        s.csAvatar.bind(c.name ?: c.number, unknown = c.name == null)
+        s.csAvatar.bind(c.name ?: c.number, unknown = c.name == null, c.photo)
         s.csName.text = c.name ?: c.number
-        s.csSub.text = listOfNotNull(c.number.takeIf { c.name != null }, meta(c).takeIf { it.isNotBlank() }, callTime(c.date)).joinToString(getString(R.string.home_meta_sep))
+        s.csSub.text = listOfNotNull(c.number.takeIf { c.name != null }, ctx.callMeta(c).takeIf { it.isNotBlank() }, callTime(c.date)).joinToString(getString(R.string.home_meta_sep))
         class Quick(val icon: Int, val label: Int, val bg: Int, val fg: Int, val act: () -> Unit)
         val quick = listOf(
             Quick(R.drawable.ic_phone, R.string.home_menu_call, R.color.primary, R.color.white) { Intents.call(ctx, c.number) },
@@ -350,7 +295,7 @@ class HomeRecentsFragment : Fragment() {
     private fun bindTray(t: HomeCallTrayBinding, c: CallEntry) {
         val ctx = requireContext()
         t.trayNumber.text = c.number
-        t.trayMeta.text = timeAndMeta(c)
+        t.trayMeta.text = ctx.callTimeAndMeta(c)
         t.trayRow.setOnClickListener { open(c) }
         t.trayRow.setOnLongClickListener { confirmBlock(null, c.number); true }
         swipeAction(t.trayRow, c)
@@ -371,29 +316,6 @@ class HomeRecentsFragment : Fragment() {
         }
     }
 
-    private fun bindHero(h: HomeRecHeroBinding, it: Item.Hero) {
-        h.heroProtected.isVisible = it.protected
-        fun num(n: Int) = if (it.loaded) n.toString() else "–"
-        h.statCalls.statNum.text = num(it.calls); h.statCalls.statLabel.setText(R.string.home_calls_today)
-        h.statMissed.statNum.text = num(it.missed); h.statMissed.statLabel.setText(R.string.home_missed)
-        h.statBlocked.statNum.text = num(it.blocked); h.statBlocked.statLabel.setText(R.string.home_tab_blocked)
-        // 12 bars, one per 2 hours: 6–27 dp tall by calls, the current slot brighter.
-        val d = resources.displayMetrics.density
-        val max = it.slots.maxOrNull()?.coerceAtLeast(1) ?: 1
-        val now = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) / 2
-        if (h.heroBars.childCount == 0) repeat(12) { k ->
-            h.heroBars.addView(
-                BoxView(requireContext()).apply { box.setRadius(3 * d) },
-                LinearLayout.LayoutParams(0, 0, 1f).apply { if (k > 0) marginStart = (5 * d).toInt() },
-            )
-        }
-        it.slots.forEachIndexed { k, n ->
-            val bar = h.heroBars.getChildAt(k) as BoxView
-            bar.box.fill = requireContext().col(if (k == now) R.color.home_bar_now else R.color.home_bar)
-            bar.updateLayoutParams { height = ((6 + 21f * n / max) * d).toInt() }
-        }
-    }
-
     override fun onDestroyView() {
         super.onDestroyView()
         b.root.removeCallbacks(showHint)
@@ -404,9 +326,8 @@ class HomeRecentsFragment : Fragment() {
     private companion object { const val SWIPE_HINTS = 3 }
 
     private sealed class Item(val key: String) {
-        data class Hero(val loaded: Boolean, val calls: Int, val missed: Int, val blocked: Int, val slots: List<Int>, val protected: Boolean) : Item("hero")
         data class Chips(val filter: CallFilter, val missed: Int) : Item("chips")
-        data class Section(val label: String, val calls: List<CallEntry>, val first: Boolean, val head: Boolean = true) : Item((if (head) "s:" else "d:") + label)
+        data class Row(val call: CallEntry, val place: CardPlace, val tray: Boolean, val rule: Boolean) : Item("${call.number}|${call.date}")
         data object Empty : Item("empty")
         data object Loading : Item("loading")
         data object Ad : Item("ad")
@@ -419,10 +340,9 @@ class HomeRecentsFragment : Fragment() {
         override fun areItemsTheSame(a: Item, b: Item) = a.key == b.key
         override fun areContentsTheSame(a: Item, b: Item) = a == b
     }) {
-        override fun getItemViewType(position: Int) = when (getItem(position)) {
-            is Item.Hero -> 0
+        override fun getItemViewType(position: Int) = when (val it = getItem(position)) {
             is Item.Chips -> 1
-            is Item.Section -> 2
+            is Item.Row -> if (it.tray) 6 else 2
             Item.Empty -> 3
             Item.Ad -> 4
             Item.Loading -> 5
@@ -433,9 +353,9 @@ class HomeRecentsFragment : Fragment() {
             if (type == 4) return AdVH(adRow(p, viewLifecycleOwner, "HomeRecents", "mid2", 16, 10))
             return VH(
                 when (type) {
-                    0 -> HomeRecHeroBinding.inflate(i, p, false)
                     1 -> HomeRecChipsBinding.inflate(i, p, false)
-                    2 -> HomeSectionBinding.inflate(i, p, false)
+                    2 -> HomeCallRowBinding.inflate(i, p, false)
+                    6 -> HomeCallTrayBinding.inflate(i, p, false)
                     5 -> skeleton(i, p)
                     else -> HomeStateEmptyBinding.inflate(i, p, false).also { e ->
                         e.root.setPadding(e.root.paddingLeft, (40 * p.resources.displayMetrics.density).toInt(), e.root.paddingRight, 0)
@@ -447,9 +367,11 @@ class HomeRecentsFragment : Fragment() {
 
         override fun onBindViewHolder(h: VH, pos: Int) {
             when (val it = getItem(pos)) {
-                is Item.Hero -> bindHero(h.vb as HomeRecHeroBinding, it)
                 is Item.Chips -> chips((h.vb as HomeRecChipsBinding).chipRow, it.filter, it.missed, onBand = false)
-                is Item.Section -> bindSection(h.vb as HomeSectionBinding, it)
+                is Item.Row -> {
+                    h.itemView.clipToCard(it.place)
+                    if (it.tray) bindTray(h.vb as HomeCallTrayBinding, it.call) else bindRow(h.vb as HomeCallRowBinding, it.call, it.rule)
+                }
                 Item.Empty, Item.Ad, Item.Loading -> Unit
             }
         }

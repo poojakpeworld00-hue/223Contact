@@ -24,7 +24,7 @@ object Intents {
             ctx.startActivity(i)
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(ctx, ctx.getString(R.string.common_no_app), Toast.LENGTH_SHORT).show()
-        } catch (_: SecurityException) {
+        } catch (_: RuntimeException) { // not allowed, or too much data (sharing thousands of contacts)
             Toast.makeText(ctx, ctx.getString(R.string.common_not_allowed), Toast.LENGTH_SHORT).show()
         }
     }
@@ -74,7 +74,8 @@ object Intents {
         open(ctx, Intent(if (direct) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null)).putExtra("android.telecom.extra.START_CALL_WITH_VIDEO_STATE", 3))
     }
 
-    fun sms(ctx: Context, number: String) = com.contacts.phone.sms.call.blocker.Analytics.action(ctx, "sms_click").let { open(ctx, Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null))) }
+    /** The SMS app at [number], with [text] already written. */
+    fun sms(ctx: Context, number: String, text: String? = null) = com.contacts.phone.sms.call.blocker.Analytics.action(ctx, "sms_click").let { open(ctx, Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null)).putExtra("sms_body", text)) }
 
     /** WhatsApp chat with a number in international form ("+91…"); wa.me wants digits only. */
     fun whatsapp(ctx: Context, e164: String) = com.contacts.phone.sms.call.blocker.Analytics.action(ctx, "whatsapp_click").let { open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/" + e164.filter(Char::isDigit)))) }

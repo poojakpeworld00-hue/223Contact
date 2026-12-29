@@ -29,8 +29,13 @@
     <TextView
         android:id="@+id/label"
         style="@style/T.I600"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="16sp"
+        android:autoSizeMaxTextSize="12sp"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeStepGranularity="0.5sp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
         android:maxLines="1"
         android:textSize="12sp" />
 </com.contacts.phone.sms.call.blocker.ui.widget.Box>

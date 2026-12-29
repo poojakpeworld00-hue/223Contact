@@ -26,7 +26,15 @@ class BlockStore(ctx: Context) : BlockListRepository {
         BlockedNumber(n, parts[0].toLongOrNull() ?: 0L, parts.getOrNull(1)?.toIntOrNull() ?: 0)
     }.sortedByDescending { it.at }
 
-    private fun matches(number: String) = _blocked.value.filter { sameNumber(it.number, number, region) }
+    /** The blocked list with its numbers parsed once: lists ask [isBlocked] for every row. */
+    @Volatile private var keyed: Pair<List<BlockedNumber>, List<NumberKey>>? = null
+
+    private fun matches(number: String): List<BlockedNumber> {
+        val all = _blocked.value
+        val keys = keyed?.takeIf { it.first === all }?.second ?: all.map { NumberKey(it.number, region) }.also { keyed = all to it }
+        val asked = NumberKey(number, region)
+        return all.filterIndexed { i, _ -> keys[i].same(asked) }
+    }
 
     override fun isBlocked(number: String) = matches(number).isNotEmpty()
 
@@ -59,13 +67,16 @@ class BlockStore(ctx: Context) : BlockListRepository {
 }
 
 /** Same number in any format: equal digits, or the same country and national number ("+91 98201 77310" = "098201 77310" in India). */
-internal fun sameNumber(a: String, b: String, region: String): Boolean {
-    val da = a.filter(Char::isDigit)
-    val db = b.filter(Char::isDigit)
-    if (da.isEmpty() || db.isEmpty()) return false
-    if (da == db) return true
-    val na = national(a, region) ?: return false
-    return na.second.length >= 6 && na == national(b, region)
+internal class NumberKey(number: String, region: String) {
+    private val digits = number.filter(Char::isDigit)
+    private val national by lazy { national(number, region) }
+
+    fun same(o: NumberKey): Boolean {
+        if (digits.isEmpty() || o.digits.isEmpty()) return false
+        if (digits == o.digits) return true
+        val n = national ?: return false
+        return n.second.length >= 6 && n == o.national
+    }
 }
 
 /**

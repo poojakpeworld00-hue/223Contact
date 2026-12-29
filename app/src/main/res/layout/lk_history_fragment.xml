@@ -122,12 +122,18 @@
                         android:textSize="15sp" />
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
-                <com.contacts.phone.sms.call.blocker.ui.widget.Box
-                    android:id="@+id/filters"
-                    android:layout_width="wrap_content"
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    app:gap="8dp" />
+                    android:scrollbars="none">
+
+                    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                        android:id="@+id/filters"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        app:gap="8dp" />
+                </HorizontalScrollView>
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

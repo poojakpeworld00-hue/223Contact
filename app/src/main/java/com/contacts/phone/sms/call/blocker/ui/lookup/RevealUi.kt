@@ -14,7 +14,6 @@ import com.contacts.phone.sms.call.blocker.databinding.LkxOfflineBinding
 import com.contacts.phone.sms.call.blocker.databinding.LkxRevealDialogBinding
 import com.contacts.phone.sms.call.blocker.ui.block.Overlay
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
-import com.contacts.phone.sms.call.blocker.ui.widget.BoxPainter
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 import com.contacts.phone.sms.call.blocker.ui.widget.kf
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
@@ -42,7 +41,7 @@ internal fun revealDialog(f: Fragment, onWatch: () -> Unit) {
     (d.row3.parent as android.view.ViewGroup).let { p -> p.getChildAt(p.indexOfChild(d.row3) - 1).isVisible = limit > 0 }
     val o = Overlay(f, d.root, d.scrim, d.card, sheet = false)
     d.notNow.setOnClickListener { Analytics.action(ctx, "reveal_dialog_close", "type" to "watch_ad"); o.close() }
-    d.watch.setOnClickListener { Analytics.action(ctx, "reveal_watch_click"); o.close(onWatch) }
+    d.watch.setOnClickListener { Analytics.action(ctx, "reveal_watch_click"); o.close(after = onWatch) }
 }
 
 /** Design "RevealLimit": Daily limit reached, N of N used, Resets in (until local midnight, kept current), Got it. */
@@ -53,7 +52,7 @@ internal fun limitDialog(f: Fragment) {
     listOf(d.pulseA, d.pulseB).forEach { it.painter()?.fill = ContextCompat.getColor(ctx, R.color.danger_soft) }
     pulses(d.pulseA, d.pulseB)
     d.disc.setImageResource(R.drawable.ic_clock)
-    d.disc.painter()?.apply { gradient = ctx.getString(R.string.lkx_grad_limit); shadows = BoxPainter.parseShadows(ctx.getString(R.string.lkx_sh_disc_limit)) }
+    d.disc.painter()?.apply { gradient = ctx.getString(R.string.lkx_grad_limit) }
     val limit = LookupReveal.limit(ctx)
     d.title.setText(R.string.lkx_limit_title)
     d.body.text = ctx.resources.getQuantityString(R.plurals.lkx_limit_body, limit, limit)

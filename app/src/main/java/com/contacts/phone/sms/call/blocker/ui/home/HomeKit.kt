@@ -8,7 +8,6 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
-import android.text.format.DateUtils
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
@@ -29,12 +28,11 @@ import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.ui.block.BlockUi
 import com.contacts.phone.sms.call.blocker.ui.common.Avatar
 import com.contacts.phone.sms.call.blocker.ui.common.initials
+import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 import com.contacts.phone.sms.call.blocker.ui.widget.kf
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
-import java.text.DateFormat
 import java.util.Calendar
-import java.util.Date
 
 /** The Home shell that hosts this tab (its ViewModel is shared by all tabs). */
 internal val Fragment.home get() = requireParentFragment() as HomeFragment
@@ -49,15 +47,10 @@ internal fun greeting(c: Context): String = c.getString(
     },
 )
 
-internal fun dayLabel(c: Context, t: Long): String = when {
-    DateUtils.isToday(t) -> c.getString(R.string.home_today)
-    DateUtils.isToday(t + DateUtils.DAY_IN_MILLIS) -> c.getString(R.string.home_yesterday)
-    else -> DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(t))
-}
-
-/** Initials avatar tinted per name; [unknown] shows the user glyph on the neutral chip instead. */
-internal fun HomeAvatarBinding.bind(name: String, unknown: Boolean = false) {
+/** The contact's [photo], else an initials avatar tinted per name; [unknown] shows the user glyph on the neutral chip instead. */
+internal fun HomeAvatarBinding.bind(name: String, unknown: Boolean = false, photo: String? = null) {
     val c = root.context
+    root.photo(photo)
     avIcon.isVisible = unknown
     avText.isVisible = !unknown
     if (unknown) {
@@ -70,7 +63,8 @@ internal fun HomeAvatarBinding.bind(name: String, unknown: Boolean = false) {
     }
 }
 
-internal fun com.contacts.phone.sms.call.blocker.ui.widget.BoxText.avatar(name: String) {
+internal fun com.contacts.phone.sms.call.blocker.ui.widget.BoxText.avatar(name: String, photo: String?) {
+    photo(photo)
     val (bg, fg) = Avatar.tint(context, name)
     box.fill = bg
     setTextColor(fg)

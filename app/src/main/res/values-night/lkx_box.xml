@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lkx_sh_disc" translatable="false"></string>
-    <string name="lkx_sh_disc_limit" translatable="false"></string>
     <string name="lkx_sh_dialog" translatable="false">0 30 60 0 #59000000</string>
     <string name="lkx_sh_toast" translatable="false">0 10 24 0 #40000000</string>
 </resources>

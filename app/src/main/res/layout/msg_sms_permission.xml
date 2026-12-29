@@ -90,7 +90,7 @@
                     android:layout_marginTop="16dp"
                     android:importantForAccessibility="no"
                     android:padding="8dp"
-                    android:src="@drawable/ic_phone_w22"
+                    android:src="@drawable/ic_phone"
                     app:bg="@color/surface"
                     app:oval="true"
                     app:tint="@color/link" />

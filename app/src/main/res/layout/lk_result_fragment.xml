@@ -320,10 +320,10 @@
                             android:layout_weight="1"
                             android:gravity="center"
                             android:orientation="horizontal"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
                             app:bg="@color/primary"
-                            app:gap="8dp"
+                            app:gap="4dp"
                             app:pill="true"
                             app:press="true">
 
@@ -353,10 +353,10 @@
                             android:layout_weight="1"
                             android:gravity="center"
                             android:orientation="horizontal"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
                             app:bg="@color/soft"
-                            app:gap="8dp"
+                            app:gap="4dp"
                             app:pill="true"
                             app:press="true">
 
@@ -386,10 +386,10 @@
                             android:layout_weight="1"
                             android:gravity="center"
                             android:orientation="horizontal"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
                             app:bg="@color/danger_soft"
-                            app:gap="8dp"
+                            app:gap="4dp"
                             app:pill="true"
                             app:press="true">
 

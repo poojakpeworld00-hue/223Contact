@@ -8,13 +8,14 @@ import android.provider.ContactsContract.PhoneLookup
 import android.provider.Telephony.Sms
 import android.telephony.PhoneNumberUtils
 import androidx.core.content.ContextCompat
+import com.contacts.phone.sms.call.blocker.domain.model.ContactRef
 
 /** The inbox chips, in the design's order after "All". */
 enum class SmsCat { Personal, Otp, Transactions, Offers, Spam }
 
 data class SmsThread(
     val id: Long, val address: String, val name: String?, val contactId: Long?, val body: String, val date: Long,
-    val unread: Int, val cat: SmsCat, val otp: String?,
+    val unread: Int, val cat: SmsCat, val otp: String?, val photo: String? = null,
 ) {
     /** Alphanumeric sender IDs ("AD-HDFCBK") are businesses: no reply, no call. */
     val business get() = isBusiness(address)
@@ -42,7 +43,7 @@ object SmsSource {
         val unread = HashMap<Long, Int>()
         c.contentResolver.query(
             Sms.CONTENT_URI, arrayOf(Sms.THREAD_ID, Sms._ID, Sms.DATE, Sms.READ, Sms.TYPE),
-            only?.let { "${Sms.THREAD_ID} = ?" }, only?.let { arrayOf(it.toString()) }, "${Sms.DATE} DESC",
+            "${Sms.TYPE} != ${Sms.MESSAGE_TYPE_DRAFT}" + if (only != null) " AND ${Sms.THREAD_ID} = ?" else "", only?.let { arrayOf(it.toString()) }, "${Sms.DATE} DESC",
         )?.use { k ->
             while (k.moveToNext()) {
                 val id = k.getLong(0)
@@ -57,12 +58,12 @@ object SmsSource {
                 Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.ADDRESS, Sms.BODY, Sms.DATE), "${Sms._ID} IN (${ids.joinToString(",") { "?" }})", ids.map(Long::toString).toTypedArray(), null,
             )?.use { k -> while (k.moveToNext()) latest[k.getLong(0)] = Triple(k.getString(1).orEmpty(), k.getString(2).orEmpty(), k.getLong(3)) }
         }
-        val names = HashMap<String, Pair<Long, String>?>()
+        val names = HashMap<String, ContactRef?>()
         return newest.mapNotNull { (id, msg) ->
             val (address, body, date) = latest[msg] ?: return@mapNotNull null
             val contact = if (isBusiness(address)) null else names.getOrPut(address) { contactFor(c, address) }
             val cat = classify(address, body, blocked(address), contact != null)
-            SmsThread(id, address, contact?.second, contact?.first, body, date, unread[id] ?: 0, cat, if (cat == SmsCat.Otp) otpIn(body) else null)
+            SmsThread(id, address, contact?.name, contact?.id, body, date, unread[id] ?: 0, cat, if (cat == SmsCat.Otp) otpIn(body) else null, contact?.photo)
         }
     }
 
@@ -71,7 +72,7 @@ object SmsSource {
     fun messages(c: Context, thread: Long): List<SmsMessage> {
         if (!granted(c)) return emptyList()
         val out = ArrayList<SmsMessage>()
-        c.contentResolver.query(Sms.CONTENT_URI, arrayOf(Sms.BODY, Sms.DATE, Sms.TYPE), "${Sms.THREAD_ID} = ?", arrayOf(thread.toString()), "${Sms.DATE} DESC")?.use { k ->
+        c.contentResolver.query(Sms.CONTENT_URI, arrayOf(Sms.BODY, Sms.DATE, Sms.TYPE), "${Sms.THREAD_ID} = ? AND ${Sms.TYPE} != ${Sms.MESSAGE_TYPE_DRAFT}", arrayOf(thread.toString()), "${Sms.DATE} DESC")?.use { k ->
             while (k.moveToNext() && out.size < 500) out += SmsMessage(k.getString(0).orEmpty(), k.getLong(1), k.getInt(2) != Sms.MESSAGE_TYPE_INBOX)
         }
         return out.asReversed()
@@ -100,11 +101,11 @@ object SmsSource {
     /** The sender of [thread] (for a thread opened by id). */
     fun thread(c: Context, id: Long, blocked: (String) -> Boolean): SmsThread? = threads(c, blocked, only = id).firstOrNull()
 
-    fun contactFor(c: Context, number: String): Pair<Long, String>? {
+    fun contactFor(c: Context, number: String): ContactRef? {
         if (number.isBlank() || ContextCompat.checkSelfPermission(c, Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) return null
         return runCatching {
-            c.contentResolver.query(Uri.withAppendedPath(PhoneLookup.CONTENT_FILTER_URI, Uri.encode(number)), arrayOf(PhoneLookup._ID, PhoneLookup.DISPLAY_NAME), null, null, null)?.use {
-                if (it.moveToFirst()) it.getLong(0) to (it.getString(1) ?: number) else null
+            c.contentResolver.query(Uri.withAppendedPath(PhoneLookup.CONTENT_FILTER_URI, Uri.encode(number)), arrayOf(PhoneLookup._ID, PhoneLookup.DISPLAY_NAME, PhoneLookup.PHOTO_URI), null, null, null)?.use {
+                if (it.moveToFirst()) ContactRef(it.getLong(0), it.getString(1) ?: number, it.getString(2)) else null
             }
         }.getOrNull()
     }

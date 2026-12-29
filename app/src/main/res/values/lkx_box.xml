@@ -4,7 +4,6 @@
     <string name="lkx_sh_dialog" translatable="false">0 30 60 0 #59031432</string>
     <!-- Icon disc glow: 0 14px 30px rgba(10,108,219,.35) / limit rgba(217,45,58,.3). -->
     <string name="lkx_sh_disc" translatable="false">0 14 30 0 #590A6CDB</string>
-    <string name="lkx_sh_disc_limit" translatable="false">0 14 30 0 #4DD92D3A</string>
     <string name="lkx_grad_limit" translatable="false">linear:135:#FFC96B@0,#F59E0B@0.6,#B45309@1</string>
     <!-- Toast: 0 10px 24px rgba(3,20,50,.25). -->
     <string name="lkx_sh_toast" translatable="false">0 10 24 0 #40031432</string>

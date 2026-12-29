@@ -17,7 +17,7 @@ object QuickDial {
 }
 
 /** A used key; [name] is null when the number is no longer a saved contact. */
-data class QuickSlot(val key: Int, val number: String, val name: String?) {
+data class QuickSlot(val key: Int, val number: String, val name: String?, val photo: String? = null) {
     /** The first word with a letter in it (names may start with emoji), for the small labels. */
     val short: String get() = name?.split(' ')?.firstOrNull { it.any(Char::isLetter) } ?: name ?: number
 }

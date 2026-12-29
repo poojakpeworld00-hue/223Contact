@@ -44,7 +44,7 @@
                     <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="218dp" android:layout_height="wrap_content" android:layout_marginStart="150dp" android:layout_marginTop="128dp" android:orientation="vertical" android:padding="14dp" app:bg="@color/surface" app:radius="22dp" app:shadow="@string/sh_dialog" app:stroke="@color/card_stroke">
                         <TextView style="@style/T.I700" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineHeight="17.55sp" android:text="@string/onb_m_role_q" android:textSize="13sp" />
                         <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingTop="8dp" android:paddingEnd="10dp" android:paddingBottom="8dp" app:bg="@color/soft" app:gap="8dp" app:radius="12dp">
-                            <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="22dp" android:layout_height="22dp" android:padding="5.5dp" android:src="@drawable/ic_phone_w2" app:gradient="@string/onb_grad_icon" app:radius="7dp" app:stroke="@color/onb_white35" app:strokeW="1dp" app:tint="@color/white" />
+                            <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="22dp" android:layout_height="22dp" android:padding="5.5dp" android:src="@drawable/ic_phone" app:gradient="@string/onb_grad_icon" app:radius="7dp" app:stroke="@color/onb_white35" app:strokeW="1dp" app:tint="@color/white" />
                             <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_app_name" android:textSize="12sp" android:textColor="@color/on_soft" android:layout_weight="1" />
                             <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame android:layout_width="22dp" android:layout_height="22dp" app:oval="true" app:stroke="@color/primary" app:strokeW="2dp">
                                 <com.contacts.phone.sms.call.blocker.ui.widget.BoxView android:layout_width="11dp" android:layout_height="11dp" android:layout_gravity="center" app:bg="@color/primary" app:oval="true" />
@@ -134,12 +134,12 @@
                 android:layout_marginTop="10dp"
                 android:text="@string/onb_d_body" />
 
-            <com.contacts.phone.sms.call.blocker.ui.widget.Box
-                android:layout_width="wrap_content"
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:orientation="horizontal"
-                app:gap="8dp">
+                app:chipSpacingHorizontal="8dp"
+                app:chipSpacingVertical="8dp">
                 <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="32dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="12dp" app:bg="@color/surface" app:gap="6dp" app:pill="true" app:stroke="@color/line" app:strokeW="1dp">
                     <ImageView android:layout_width="15dp" android:layout_height="15dp" android:importantForAccessibility="no" android:src="@drawable/ic_block" app:tint="@color/link" />
                     <TextView style="@style/OnbChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_d_chip_auto" />
@@ -152,7 +152,7 @@
                     <ImageView android:layout_width="15dp" android:layout_height="15dp" android:importantForAccessibility="no" android:src="@drawable/ic_zap" app:tint="@color/link" />
                     <TextView style="@style/OnbChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_d_chip_fast" />
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+            </com.google.android.material.chip.ChipGroup>
 
             <!-- Reference app's onboarding top_slot (default_caller): after the page content, like the reference, filled by AdSlots; GONE while there is no ad. -->
             <FrameLayout

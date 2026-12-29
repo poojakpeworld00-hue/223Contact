@@ -11,7 +11,7 @@
     app:stroke="@color/card_stroke">
 
     <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="14dp" android:paddingTop="11dp" android:paddingEnd="14dp" android:paddingBottom="11dp" app:bg="@color/primary" app:gap="8dp" app:radii="22 22 0 0">
-        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="20dp" android:layout_height="20dp" android:padding="5dp" android:src="@drawable/ic_phone_w2" app:gradient="@string/onb_grad_icon" app:radius="6dp" app:stroke="@color/onb_white35" app:strokeW="1dp" app:tint="@color/white" />
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="20dp" android:layout_height="20dp" android:padding="5dp" android:src="@drawable/ic_phone" app:gradient="@string/onb_grad_icon" app:radius="6dp" app:stroke="@color/onb_white35" app:strokeW="1dp" app:tint="@color/white" />
         <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_after_bar" android:textSize="12sp" android:textColor="@color/white" />
     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 

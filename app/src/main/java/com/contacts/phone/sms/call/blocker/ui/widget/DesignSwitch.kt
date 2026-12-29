@@ -13,13 +13,13 @@ import androidx.core.content.ContextCompat
 import com.contacts.phone.sms.call.blocker.R
 
 /**
- * The design's switch: 50×30 pill, primary when on / line colour when off, 24dp white thumb inset 3dp with a soft shadow.
+ * The design's switch: 50×30 pill, primary when on / line colour when off, 24dp white thumb inset 3dp.
  * The thumb slides in 180 ms (cubic-bezier .2,.8,.2,1). Tap toggles; [onChange] gets the new state.
  */
 class DesignSwitch @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? = null) : View(ctx, attrs), Checkable {
     private val d = resources.displayMetrics.density
     private val track = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val thumb = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt(); setShadowLayer(1.5f * d, 0f, 1f * d, 0x40000000) }
+    private val thumb = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt() }
     private val rect = RectF()
     private var pos = 0f // 0 off … 1 on
     private var anim: ValueAnimator? = null
@@ -29,7 +29,6 @@ class DesignSwitch @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? 
     init {
         isClickable = true
         isFocusable = true
-        setLayerType(LAYER_TYPE_SOFTWARE, null) // shadowLayer on a circle needs software before API 28
         setOnClickListener { toggle(); onChange?.invoke(on) }
     }
 
@@ -54,6 +53,7 @@ class DesignSwitch @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? 
     }
 
     override fun onDraw(c: Canvas) {
+        if (layoutDirection == LAYOUT_DIRECTION_RTL) c.scale(-1f, 1f, width / 2f, 0f)
         val off = ContextCompat.getColor(context, R.color.line)
         val onC = ContextCompat.getColor(context, R.color.primary)
         track.color = androidx.core.graphics.ColorUtils.blendARGB(off, onC, pos)

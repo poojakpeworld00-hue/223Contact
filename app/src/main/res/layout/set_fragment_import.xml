@@ -195,7 +195,7 @@
                                 android:layout_height="56dp"
                                 android:importantForAccessibility="no"
                                 android:padding="14dp"
-                                android:src="@drawable/ic_phone_w2"
+                                android:src="@drawable/ic_phone"
                                 app:gradient="@string/set_grad_app_icon"
                                 app:radius="18dp"
                                 app:stroke="@color/set_white35"

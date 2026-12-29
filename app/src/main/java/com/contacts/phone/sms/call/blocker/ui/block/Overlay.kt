@@ -3,6 +3,8 @@ package com.contacts.phone.sms.call.blocker.ui.block
 import com.contacts.phone.sms.call.blocker.ui.common.hideNavigationBar
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.ScrollView
 import androidx.activity.ComponentDialog
 import androidx.activity.addCallback
 import androidx.core.view.WindowCompat
@@ -36,6 +38,11 @@ internal class Overlay(f: Fragment, root: View, private val scrim: View, private
         // Sheet: nav bar (and keyboard) under its bottom padding; dialog: card placed below the status bar.
         (if (sheet) panel else panel.parent as View).applySystemBars(top = !sheet, bottom = true)
         scrim.setOnClickListener { close() }
+        if (!sheet) (panel.parent as View).apply { // inside the dialog's scroller, which covers the scrim
+            setOnClickListener { close() }
+            // Typing on a small screen: the field and the buttons come up above the keyboard.
+            addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> if (dialog.currentFocus is EditText) v.post { (v.parent as? ScrollView)?.scrollTo(0, v.height) } }
+        }
         dialog.onBackPressedDispatcher.addCallback { close() }
         dialog.setOnDismissListener { owner.lifecycle.removeObserver(watch) }
         owner.lifecycle.addObserver(watch)
@@ -56,13 +63,13 @@ internal class Overlay(f: Fragment, root: View, private val scrim: View, private
         }
     }
 
-    /** Plays the exit, then dismisses and runs [after]. */
-    fun close(after: () -> Unit = {}) {
+    /** Plays the exit, then dismisses and runs [after]. [holdMs]: the empty window stays that much longer, for something still drawn on it. */
+    fun close(holdMs: Long = 0, after: () -> Unit = {}) {
         if (closing) return
         closing = true
         scrim.animate().alpha(0f).setDuration(200).setInterpolator(Ease.easeIn).start()
         val a = if (sheet) panel.animate().translationY(panel.height.toFloat()).setDuration(220)
         else panel.animate().alpha(0f).scaleX(.96f).scaleY(.96f).setDuration(160)
-        a.setInterpolator(Ease.easeIn).withEndAction { dialog.dismiss(); after() }.start()
+        a.setInterpolator(Ease.easeIn).withEndAction { if (holdMs == 0L) { dialog.dismiss(); after() } else scrim.postDelayed({ dialog.dismiss(); after() }, holdMs) }.start()
     }
 }

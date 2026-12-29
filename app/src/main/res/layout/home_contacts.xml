@@ -22,39 +22,53 @@
             android:paddingTop="8dp">
 
             <LinearLayout
+                android:id="@+id/conAccount"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="vertical">
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal">
 
-                <TextView
-                    style="@style/T.I600"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="true"
-                    android:text="@string/home_your_people"
-                    android:textColor="@color/text2"
-                    android:textSize="13sp" />
+                <ImageView
+                    android:id="@+id/conIcon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginEnd="10dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_users"
+                    app:tint="@color/on_soft" />
 
-                <TextView
-                    style="@style/T.ScreenTitle"
-                    android:layout_width="match_parent"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:lineHeight="33sp"
-                    android:text="@string/home_tab_contacts" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <!-- The chevron is set in code as the text's end drawable, so it stays right behind a name of any length. -->
+                    <TextView
+                        android:id="@+id/conTitle"
+                        style="@style/T.M800"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="6dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/home_tab_contacts"
+                        android:textColor="@color/text"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:id="@+id/conCount"
+                        style="@style/T.I600"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:textColor="@color/text2"
+                        android:textSize="13sp" />
+                </LinearLayout>
             </LinearLayout>
-
-            <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
-                android:id="@+id/conCount"
-                style="@style/T.I700"
-                android:layout_width="wrap_content"
-                android:layout_height="28dp"
-                android:gravity="center"
-                android:paddingHorizontal="10dp"
-                android:textColor="@color/on_soft"
-                android:textSize="13sp"
-                app:bg="@color/soft"
-                app:pill="true" />
 
             <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
                 android:id="@+id/conFavs"
@@ -138,18 +152,6 @@
                     android:textColor="@color/text"
                     android:textColorHint="@color/text2"
                     android:textSize="15sp" />
-
-                <View
-                    android:layout_width="1dp"
-                    android:layout_height="22dp"
-                    android:background="@color/line" />
-
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_sliders"
-                    app:tint="@color/link" />
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
         </FrameLayout>
 

@@ -28,8 +28,8 @@
     <color name="badge">#E5484D</color>
     <!-- Light blue line used on mock cards (#9DC3F3; dark #2C4A75). -->
     <color name="soft_line">#9DC3F3</color>
-    <!-- Dark mode draws a 1px ring around cards; light uses the shadow only. -->
-    <color name="card_stroke">#00000000</color>
+    <!-- 1px line around cards (the app has no shadows). -->
+    <color name="card_stroke">#E2E8F1</color>
     <!-- Avatar tints (bg / fg). -->
     <color name="av_blue_bg">#E3EEFF</color>
     <color name="av_blue_fg">#0A5BC0</color>

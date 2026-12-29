@@ -48,6 +48,14 @@
             android:name="io.lighthouse.push.LightHouseDisclosureActivity"
             android:screenOrientation="portrait"
             tools:node="merge" />
+        <!-- Lets the camera app write the one picture it was asked for. -->
+        <provider
+            android:name=".ui.common.PhotoFiles"
+            android:authorities="${applicationId}.photo"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/photo_files" />
+        </provider>
         <activity
             android:name=".MainActivity"
             android:exported="true"

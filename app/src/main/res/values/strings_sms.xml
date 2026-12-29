@@ -12,6 +12,9 @@
     <string name="sms_view_only">View only.</string>
     <string name="sms_view_only_sub">Messages are shown here to help you spot spam. To reply, use your SMS app.</string>
     <string name="sms_reply_in_app">Reply in your SMS app</string>
+    <string name="sms_write_hint">Write a message</string>
+    <string name="sms_send_cd">Continue in your SMS app</string>
+    <string name="sms_write_note">Your SMS app opens with this text. Tap Send there.</string>
     <string name="sms_spam_alert">Spam alert</string>
     <string name="sms_spam_alert_sub">Don’t open links or share OTPs. This number was reported by many people.</string>
     <string name="sms_block_number">Block number</string>
