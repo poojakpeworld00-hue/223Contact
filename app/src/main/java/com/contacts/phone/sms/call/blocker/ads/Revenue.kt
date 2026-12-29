@@ -18,6 +18,7 @@ import java.util.concurrent.TimeUnit
 object Revenue {
     private const val PREFS = "revenue"
 
+    // LOCKED: ad_impression and its paid value must never change. checkAdImpression (app/build.gradle.kts) stops every build if it does.
     fun paid(c: Context, value: AdValue, format: String, unit: String?, info: ResponseInfo?, placement: String) = runCatching {
         val usd = value.valueMicros / 1_000_000.0
         val params = Bundle().apply {
@@ -32,6 +33,7 @@ object Revenue {
             putString("placement", placement)
         }
         if (Analytics.firebaseOn(c)) FirebaseAnalytics.getInstance(c.applicationContext).logEvent(FirebaseAnalytics.Event.AD_IMPRESSION, params)
+        // LOCK END
         // The same value under a custom name, with micros and precision, for the ad funnel.
         Analytics.log(
             c, "ad_paid", "format" to format, "placement" to placement, "ad_unit" to unit.orEmpty(), "value" to usd, "value_micros" to value.valueMicros,

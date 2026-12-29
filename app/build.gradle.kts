@@ -1,3 +1,4 @@
+import java.security.MessageDigest
 import java.util.Properties
 
 plugins {
@@ -58,6 +59,21 @@ android {
         buildConfig = true
     }
 }
+
+// The owner's rule: ad_impression with its paid value never changes. Every build stops when the locked part of Revenue.kt differs,
+// or when an ad's paid listener is removed or no longer reports to Revenue.paid. Update these values only when the owner asks for it.
+val checkAdImpression by tasks.registering {
+    val ads = file("src/main/java/com/contacts/phone/sms/call/blocker/ads")
+    inputs.dir(ads)
+    doLast {
+        val locked = File(ads, "Revenue.kt").readText().replace("\r\n", "\n").substringAfter("// LOCKED:", "").substringBefore("// LOCK END")
+        val sha = MessageDigest.getInstance("SHA-256").digest("// LOCKED:$locked".toByteArray()).joinToString("") { "%02x".format(it) }
+        if (sha != "94a766cd606a50ac1f3dc7d895616bc62fecd1c6803b10ff3fff721acda98147") throw GradleException("LOCKED: the ad_impression code in Revenue.kt was changed. Undo that change.")
+        val listeners = ads.walk().filter { it.extension == "kt" }.flatMap { it.readLines() }.filter { "setOnPaidEventListener" in it }.toList()
+        if (listeners.size < 6 || listeners.any { "Revenue.paid(" !in it }) throw GradleException("LOCKED: an ad no longer sends its paid value to Revenue.paid. Undo that change.")
+    }
+}
+tasks.named("preBuild") { dependsOn(checkAdImpression) }
 
 dependencies {
     implementation(libs.androidx.core.ktx)
