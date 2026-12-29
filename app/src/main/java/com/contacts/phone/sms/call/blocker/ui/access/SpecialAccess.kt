@@ -62,11 +62,8 @@ object SpecialAccess {
     /** Ends [AccessWatchService]: we are back, by ourselves or by the user. */
     fun stopWatch(c: Context) { runCatching { c.stopService(Intent(c, AccessWatchService::class.java)) } }
 
-    /** Special access needs phone access and something to show: Caller ID or the after-call screen; full-screen alerts need the after-call screen. */
-    private fun useful(c: Context, p: Perms.P): Boolean {
-        val id = c.container.settings.callerId
-        return Perms.granted(c, Perms.P.PHONE_STATE) && (id.enabled || id.afterCall) && (p != Perms.P.FSI || id.afterCall)
-    }
+    /** Special access is for the caller card and the after-call screen (always on): both need phone access. */
+    private fun useful(c: Context) = Perms.granted(c, Perms.P.PHONE_STATE)
 
     /**
      * The reference SpecialAccessPrompt: at [place], opens the access page of the RC-placed special access that is due
@@ -75,7 +72,7 @@ object SpecialAccess {
      */
     fun prompt(f: Fragment, place: String, overlay: Boolean = true): Boolean {
         val c = f.context ?: return false
-        val p = Perms.due(c, place, special = true).firstOrNull { useful(c, it) && (overlay || it != Perms.P.OVERLAY) } ?: return false
+        val p = Perms.due(c, place, special = true).firstOrNull { useful(c) && (overlay || it != Perms.P.OVERLAY) } ?: return false
         Perms.asked(c, place, listOf(p))
         Nav.open(f, R.id.access, Nav.access(p.key, place = place))
         return true

@@ -77,7 +77,7 @@ enum class CallFilter { All, Missed, Incoming, Outgoing }
 
 enum class ThemeMode { Light, Dark, Auto }
 
-data class CallerIdSettings(val enabled: Boolean, val popup: Boolean, val afterCall: Boolean, val warnSpam: Boolean = true, val blockSpam: Boolean = false)
+data class CallerIdSettings(val enabled: Boolean, val popup: Boolean, val warnSpam: Boolean = true, val blockSpam: Boolean = false)
 
 /** The result as the user wants to see it: without the red spam warning when "Warn about spam" is off. */
 fun LookupResult.spamWarning(on: Boolean) = if (on || remote?.spam != true) this else copy(remote = remote.copy(spam = false))

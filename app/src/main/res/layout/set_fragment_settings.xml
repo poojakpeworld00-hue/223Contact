@@ -458,14 +458,6 @@
                     android:background="@color/line" />
 
                 <include android:id="@+id/rowCard" layout="@layout/set_row" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="70dp"
-                    android:background="@color/line" />
-
-                <include android:id="@+id/rowAfterCall" layout="@layout/set_row" />
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
             <TextView
@@ -818,14 +810,6 @@
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
                 <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="70dp"
-                    android:background="@color/line" />
-
-                <include android:id="@+id/rowNotifications" layout="@layout/set_row" />
-
-                <View
                     android:id="@+id/reminderRule"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
@@ -883,17 +867,6 @@
 
                 <include android:id="@+id/rowAdPrivacy" layout="@layout/set_row" android:visibility="gone" />
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-
-            <TextView
-                android:id="@+id/uninstall"
-                style="@style/T.I600"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:paddingTop="4dp"
-                android:text="@string/set_uninstall_link"
-                android:textColor="@color/danger"
-                android:textSize="14sp" />
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
     </LinearLayout>
 </ScrollView>

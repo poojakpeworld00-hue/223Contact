@@ -35,10 +35,8 @@ object UninstallFlow {
 
     fun advanced(c: Context) = cfg(c)?.optString("type").equals("advance", ignoreCase = true)
 
-    /** Opens the first page; [reset] clears the back stack (the shortcut's cold start). */
-    fun start(f: Fragment, reset: Boolean = false) {
-        if (reset) Nav.reset(f, R.id.uninstall) else Nav.open(f, R.id.uninstall)
-    }
+    /** Opens the first page (from the launcher shortcut, its only way in). */
+    fun start(f: Fragment) = Nav.reset(f, R.id.uninstall)
 
     /** "Keep Contacts": Home, or onboarding when the shortcut skipped it. */
     fun keep(f: Fragment) = if (f.requireContext().container.settings.onboarded) Nav.reset(f, R.id.home, Nav.home()) else Nav.firstRunNext(f, null)

@@ -7,7 +7,6 @@ import com.contacts.phone.sms.call.blocker.Analytics
 import com.contacts.phone.sms.call.blocker.notify.Comeback
 import android.net.Uri
 import android.os.Bundle
-import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -100,11 +99,9 @@ class SettingsFragment : Fragment() {
 
         b.rowCallerId.bind(R.drawable.ic_id_card, R.color.soft, R.color.on_soft, R.string.set_caller_id, R.string.set_caller_id_sub, switch = true)
         b.rowCard.bind(R.drawable.ic_layers, R.color.soft, R.color.on_soft, R.string.set_caller_card, R.string.set_caller_card_sub, switch = true)
-        b.rowAfterCall.bind(R.drawable.ic_phone, R.color.soft, R.color.on_soft, R.string.set_after_call, R.string.set_after_call_sub, switch = true)
         // The switch flips itself on tap; snap it back to the saved value while a permission request is pending.
         b.rowCallerId.sw.onChange = { on -> gate.setEnabled(on); b.rowCallerId.sw.setChecked(cid.state.value.settings.enabled) }
         b.rowCard.sw.onChange = { on -> cid.setPopup(on); if (on) gate.overlay() }
-        b.rowAfterCall.sw.onChange = { on -> cid.setAfterCall(on); if (on) gate.overlay() }
         // The row itself opens the full Caller ID page; its switch keeps the quick toggle.
         b.rowCallerId.root.setOnClickListener { Nav.open(this, "Settings", R.id.callerId) }
 
@@ -113,11 +110,6 @@ class SettingsFragment : Fragment() {
         b.themeAuto.setOnClickListener { vm.setTheme(ThemeMode.Auto) }
 
         b.rowLanguage.setOnClickListener { Nav.open(this, "Settings", R.id.language, Nav.language(false)) }
-        b.rowNotifications.bind(R.drawable.ic_bell, R.color.soft, R.color.on_soft, R.string.set_notifications, R.string.set_notifications_sub, trail = R.drawable.ic_chevron_right)
-        b.rowNotifications.root.setOnClickListener {
-            val c = requireContext()
-            Intents.open(c, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, c.packageName))
-        }
 
         val reminderShown = Comeback.reminderShown(requireContext())
         b.reminderRule.isVisible = reminderShown
@@ -145,7 +137,6 @@ class SettingsFragment : Fragment() {
         b.rowAdPrivacy.root.isVisible = privacyOptions
         b.rowAdPrivacy.bind(R.drawable.ic_shield_check, R.color.soft, R.color.on_soft, R.string.set_ad_privacy_options, R.string.set_ad_privacy_options_sub, trail = R.drawable.ic_chevron_right)
         b.rowAdPrivacy.root.setOnClickListener { Ads.showPrivacyOptions(requireActivity()) }
-        b.uninstall.setOnClickListener { com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallFlow.start(this) }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -169,7 +160,6 @@ class SettingsFragment : Fragment() {
                         val c = s.settings
                         b.rowCallerId.sw.setChecked(c.enabled)
                         b.rowCard.sw.setChecked(c.popup)
-                        b.rowAfterCall.sw.setChecked(c.afterCall)
                     }
                 }
                 launch { vm.theme.collect(::renderTheme) }

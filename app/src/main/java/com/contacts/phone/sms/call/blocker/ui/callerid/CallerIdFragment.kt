@@ -46,7 +46,6 @@ class CallerIdFragment : Fragment() {
         b.rowWarn.bind(R.drawable.ic_alert, R.color.danger_soft, R.color.on_danger_soft, R.string.set_cid_warn, R.string.set_cid_warn_sub, switch = true)
         b.rowBlock.bind(R.drawable.ic_block, R.color.danger_soft, R.color.on_danger_soft, R.string.set_cid_block, R.string.set_cid_block_sub, switch = true)
         b.rowCard.bind(R.drawable.ic_layers, R.color.soft, R.color.on_soft, R.string.set_cid_card, R.string.set_cid_card_sub, switch = true)
-        b.rowAfterCall.bind(R.drawable.ic_phone, R.color.soft, R.color.on_soft, R.string.set_after_call, R.string.set_after_call_sub, switch = true)
         // One callerid_toggle (option, on) per switch flip, as the reference.
         fun toggled(option: String, set: (Boolean) -> Unit): (Boolean) -> Unit = { on ->
             com.contacts.phone.sms.call.blocker.Analytics.action(requireContext(), "callerid_toggle", "option" to option, "on" to on)
@@ -55,12 +54,8 @@ class CallerIdFragment : Fragment() {
         b.rowWarn.sw.onChange = toggled("warn_spam", vm::setWarnSpam)
         b.rowBlock.sw.onChange = toggled("block_spam", vm::setBlockSpam)
         b.rowCard.sw.onChange = toggled("popup") { on -> vm.setPopup(on); if (on) gate.overlay() }
-        b.rowAfterCall.sw.onChange = toggled("after_call") { on -> vm.setAfterCall(on); if (on) gate.overlay() }
 
-        val preview = View.OnClickListener {
-            val c = requireContext()
-            if (Perms.overlay(c)) CallerOverlay.show(c, vm.sampleNumber) else gate.overlay()
-        }
+        val preview = View.OnClickListener { CallerOverlay.preview(this, vm.sampleNumber) }
         b.preview.setOnClickListener(preview)
         b.previewChip.setOnClickListener(preview)
 
@@ -72,7 +67,6 @@ class CallerIdFragment : Fragment() {
                     b.rowWarn.sw.setChecked(c.warnSpam)
                     b.rowBlock.sw.setChecked(c.blockSpam)
                     b.rowCard.sw.setChecked(c.popup)
-                    b.rowAfterCall.sw.setChecked(c.afterCall)
                 }
             }
         }

@@ -24,7 +24,7 @@ class CallReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         if (intent.action != TelephonyManager.ACTION_PHONE_STATE_CHANGED) return
         val c = ctx.container
-        // No early return on the Caller ID switch: the call-back screen has its own (afterCall); the popup needs both.
+        // No early return on the Caller ID switch: the call-back screen always comes (no user switch); the popup needs Caller ID and its own.
         val cfg = c.settings.callerId
         val session = c.callSession
         val app = ctx.applicationContext
@@ -75,9 +75,8 @@ class CallReceiver : BroadcastReceiver() {
                 session.rang = false
                 session.answeredAt = 0L
                 val locked = app.getSystemService(KeyguardManager::class.java).isKeyguardLocked
-                // Gates, in order: the user's switch, RC `after_call.show`, the gap since the last screen, not already open.
+                // Gates, in order: RC `after_call.show`, the gap since the last screen, not already open.
                 val gate = when {
-                    !cfg.afterCall -> "user switch off"
                     !AfterCallConfig.show(app) -> "RC after_call.show off"
                     !AfterCallConfig.due(app) -> "inside the after_hours gap"
                     AfterCallActivity.isActive -> "screen already open"

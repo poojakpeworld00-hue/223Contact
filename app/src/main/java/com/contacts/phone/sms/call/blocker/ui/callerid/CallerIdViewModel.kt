@@ -34,7 +34,6 @@ class CallerIdViewModel(private val settings: SettingsRepository, private val lo
     // The incoming-call popup starts off and follows the Caller ID switch; it can still be changed on its own after.
     fun setEnabled(on: Boolean) = save { it.copy(enabled = on, popup = on) }
     fun setPopup(on: Boolean) = save { it.copy(popup = on) }
-    fun setAfterCall(on: Boolean) = save { it.copy(afterCall = on) }
     fun setWarnSpam(on: Boolean) = save { it.copy(warnSpam = on) }
     fun setBlockSpam(on: Boolean) = save { it.copy(blockSpam = on) }
 

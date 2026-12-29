@@ -38,8 +38,8 @@ class SettingsStore(ctx: Context) : SettingsRepository, CallSessionRepository {
 
     /** Caller ID is off until the user turns it on. */
     override var callerId: CallerIdSettings
-        get() = CallerIdSettings(sp.getBoolean("callerId", false), sp.getBoolean("popup", false), sp.getBoolean("afterCall", true), sp.getBoolean("warnSpam", true), sp.getBoolean("blockSpam", false))
-        set(v) = sp.edit { putBoolean("callerId", v.enabled); putBoolean("popup", v.popup); putBoolean("afterCall", v.afterCall); putBoolean("warnSpam", v.warnSpam); putBoolean("blockSpam", v.blockSpam) }
+        get() = CallerIdSettings(sp.getBoolean("callerId", false), sp.getBoolean("popup", false), sp.getBoolean("warnSpam", true), sp.getBoolean("blockSpam", false))
+        set(v) = sp.edit { putBoolean("callerId", v.enabled); putBoolean("popup", v.popup); putBoolean("warnSpam", v.warnSpam); putBoolean("blockSpam", v.blockSpam) }
 
     override var recentsSeen: Long
         get() = sp.getLong("recentsSeen", 0L)

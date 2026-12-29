@@ -35,22 +35,17 @@
     <string name="set_caller_id_sub">Names for unknown callers</string>
     <string name="set_caller_card">Caller card</string>
     <string name="set_caller_card_sub">Shows while your phone rings</string>
-    <string name="set_after_call">After-call screen</string>
-    <string name="set_after_call_sub">Quick actions after a call</string>
     <string name="set_sec_appearance">Appearance</string>
     <string name="set_theme_light">Light</string>
     <string name="set_theme_dark">Dark</string>
     <string name="set_theme_auto">Auto</string>
     <string name="set_sec_general">General</string>
     <string name="set_language">Language</string>
-    <string name="set_notifications">Notifications</string>
-    <string name="set_notifications_sub">Blocked-call alerts</string>
     <string name="set_sec_support">Support</string>
     <string name="set_rate">Rate the app</string>
     <string name="set_share">Share with friends</string>
     <string name="set_share_text">Try %1$s: %2$s</string>
     <string name="set_privacy">Privacy policy</string>
-    <string name="set_uninstall_link">Uninstall Contacts</string>
     <string name="set_perm_denied">Caller ID needs the phone permissions</string>
 
     <!-- Caller ID -->
@@ -138,8 +133,6 @@
     <string name="set_un_try">Try one of these first</string>
     <string name="set_un_hide_card">Hide the caller card</string>
     <string name="set_un_hide_card_sub">Keep blocking, skip the pop-up</string>
-    <string name="set_un_after_call">Turn off after-call screen</string>
-    <string name="set_un_after_call_sub">No screen when a call ends</string>
     <string name="set_un_adfree">Get ad-free time</string>
     <string name="set_un_adfree_sub">Short videos for an ad break</string>
     <string name="set_un_keep">Keep Contacts</string>

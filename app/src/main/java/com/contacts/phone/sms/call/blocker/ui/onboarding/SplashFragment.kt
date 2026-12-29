@@ -165,7 +165,7 @@ class SplashFragment : Fragment(R.layout.onb_fragment_splash) {
 
     private fun next() {
         val main = activity as? MainActivity
-        if (main?.action == MainActivity.UNINSTALL) { main.action = null; return UninstallFlow.start(this, reset = true) }
+        if (main?.action == MainActivity.UNINSTALL) { main.action = null; return UninstallFlow.start(this) }
         if (requireContext().container.settings.onboarded) Nav.reset(this, R.id.home, Nav.home())
         else Nav.firstRunNext(this, null)
     }
