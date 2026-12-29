@@ -1,13 +1,11 @@
 package com.contacts.phone.sms.call.blocker.ui.common
 
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.contacts.phone.sms.call.blocker.Analytics
-import com.contacts.phone.sms.call.blocker.R
 
 /**
  * The View-world `rememberPermStep` / ask queue of the reference app. Create it as a Fragment property (it registers its
@@ -20,8 +18,6 @@ class PermAsker(private val f: Fragment) : DefaultLifecycleObserver {
     private var place = ""
     private var asking: Perms.P? = null
     private var waiting = false
-    private var explainBefore = false
-    private var blockedToSettings = false
     private var onResult: () -> Unit = {}
     private var onDone: (() -> Unit)? = null
     private val launcher = f.registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { answered() }
@@ -40,7 +36,7 @@ class PermAsker(private val f: Fragment) : DefaultLifecycleObserver {
         val ps = Perms.due(c, place).sortedBy { ORDER.indexOf(it).let { i -> if (i < 0) ORDER.size else i } }
         if (ps.isEmpty() || busy) return then()
         Perms.asked(c, place, ps)
-        run(place, ps, false, {}, then)
+        run(place, ps, {}, then)
     }
 
     /**
@@ -54,30 +50,32 @@ class PermAsker(private val f: Fragment) : DefaultLifecycleObserver {
         prefs.edit().putBoolean(place, true).apply()
         val wanted = REASK_ORDER.filter { it in kinds && !Perms.granted(c, it) }
         wanted.filter { Perms.deniedTwice(c, it) }.forEach { Analytics.perm(c, "bypassed", it.key, place, "denied_twice") }
-        run(place, wanted.filter { !Perms.deniedTwice(c, it) }, false, onResult, done)
+        run(place, wanted, onResult, done)
         return true
     }
 
     /**
      * An Allow button (the user's own tap, so no once-ever marks): asks what is still off of [order], in that order, then [done].
-     * When Android refuses by itself (no rationale before or after: denied for good, or a restricted setting), App info opens
-     * with a hint and [done] does not run.
+     * When all of it was refused twice there is nothing to ask: a short message, and [done] does not run.
      */
     fun allow(place: String, order: List<Perms.P>, onResult: () -> Unit, done: () -> Unit) {
         val c = f.context ?: return
-        run(place, order.filter { it.runtime && !Perms.granted(c, it) }, true, onResult, done)
+        val off = order.filter { it.runtime && !Perms.granted(c, it) }
+        if (off.isNotEmpty() && off.all { Perms.deniedTwice(c, it) }) { Perms.blocked(c, place, *off.toTypedArray()); return }
+        run(place, off, onResult, done)
     }
 
-    /** Asks [ps] one dialog at a time (no blocked-to-Settings), then [done]. */
-    fun ask(place: String, ps: List<Perms.P>, onResult: () -> Unit, done: () -> Unit) = run(place, ps.filter { it.runtime }, false, onResult, done)
+    /** Asks [ps] one dialog at a time, then [done]. */
+    fun ask(place: String, ps: List<Perms.P>, onResult: () -> Unit, done: () -> Unit) = run(place, ps.filter { it.runtime }, onResult, done)
 
-    private fun run(place: String, ps: List<Perms.P>, toSettings: Boolean, onResult: () -> Unit, done: () -> Unit) {
-        if (busy) return done()
+    /** Every ask goes through here: what was refused twice is left out. */
+    private fun run(place: String, ps: List<Perms.P>, onResult: () -> Unit, done: () -> Unit) {
+        val c = f.context
+        if (busy || c == null) return done()
         this.place = place
-        blockedToSettings = toSettings
         this.onResult = onResult
         onDone = done
-        queue.clear(); queue.addAll(ps)
+        queue.clear(); queue.addAll(ps.filter { !Perms.deniedTwice(c, it) })
         next()
     }
 
@@ -93,25 +91,13 @@ class PermAsker(private val f: Fragment) : DefaultLifecycleObserver {
         // System dialogs only over our own screen, never while the app is in the background.
         if (!f.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) { queue.addFirst(p); asking = null; waiting = true; return }
         Analytics.perm(c, "shown", p.key, place)
-        explainBefore = explain(p)
         launcher.launch(p.perms)
     }
-
-    private fun explain(p: Perms.P) = f.activity?.let { a -> p.perms.any { a.shouldShowRequestPermissionRationale(it) } } == true
 
     private fun answered() {
         val c = f.context ?: return
         val p = asking ?: return
-        val blocked = blockedToSettings && !explainBefore && !Perms.granted(c, p) && !explain(p)
-        if (blocked) {
-            Analytics.perm(c, "settings_opened", p.key, place)
-            queue.clear(); asking = null; onDone = null
-            onResult()
-            Toast.makeText(c, R.string.home_perm_blocked_hint, Toast.LENGTH_LONG).show()
-            Intents.open(c, Perms.appSettings(c))
-            return
-        }
-        if (Perms.granted(c, p)) Analytics.perm(c, "granted", p.key, place) else { Perms.denied(c, p); Analytics.perm(c, "denied", p.key, place) }
+        Perms.answered(c, place, p)
         onResult()
         next()
     }

@@ -32,10 +32,10 @@ object Intents {
     private const val CALL_PERM_REQ = 4107
     private var pendingCall: String? = null
 
-    /** Calls [number] directly; without CALL_PHONE, asks for it once from the app's screens, else opens the dialer. */
+    /** Calls [number] directly; without CALL_PHONE, asks for it from the app's screens (until refused twice), else opens the dialer. */
     fun call(ctx: Context, number: String) {
         val main = generateSequence(ctx) { (it as? android.content.ContextWrapper)?.baseContext }.firstOrNull { it is com.contacts.phone.sms.call.blocker.MainActivity } as? Activity
-        if (main == null || ContextCompat.checkSelfPermission(ctx, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED) return place(ctx, number)
+        if (main == null || ContextCompat.checkSelfPermission(ctx, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED || Perms.deniedTwice(ctx, Perms.P.CALLS)) return place(ctx, number)
         pendingCall = number
         androidx.core.app.ActivityCompat.requestPermissions(main, arrayOf(Manifest.permission.CALL_PHONE), CALL_PERM_REQ)
     }
@@ -43,6 +43,7 @@ object Intents {
     /** MainActivity's permission result: the pending call goes ahead, direct when allowed, through the dialer when not. */
     fun onPermissionResult(a: Activity, code: Int) {
         if (code != CALL_PERM_REQ) return
+        Perms.answered(a, "call", Perms.P.CALLS)
         pendingCall?.let { pendingCall = null; place(a, it) }
     }
 

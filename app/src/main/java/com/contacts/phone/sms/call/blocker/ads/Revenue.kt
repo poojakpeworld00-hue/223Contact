@@ -11,8 +11,8 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import java.util.concurrent.TimeUnit
 
 /**
- * Paid-event logging for every format. With AdMob linked to Firebase, `ad_impression` with revenue arrives by itself and
- * logging it again doubles revenue, so it is sent from here only when RC `manual_ad_impression` is true.
+ * Paid-event logging for every format: AdMob is not linked to Firebase, so `ad_impression` with its paid value is always sent
+ * from here. Never link the two: Firebase would then log it too and revenue would double.
  * Every paid event also adds to the revenue totals that drive the marketing thresholds (`ad_rev_d0_002`, `total_ads_revenue_100`, …).
  */
 object Revenue {
@@ -20,21 +20,19 @@ object Revenue {
 
     fun paid(c: Context, value: AdValue, format: String, unit: String?, info: ResponseInfo?, placement: String) = runCatching {
         val usd = value.valueMicros / 1_000_000.0
-        if (AdConfig.bool(c, "manual_ad_impression")) {
-            val params = Bundle().apply {
-                putString(FirebaseAnalytics.Param.AD_PLATFORM, "AdMob")
-                putString(FirebaseAnalytics.Param.AD_SOURCE, info?.loadedAdapterResponseInfo?.adSourceName?.takeIf { it.isNotBlank() } ?: "AdMob Network")
-                putString(FirebaseAnalytics.Param.AD_FORMAT, format)
-                putString(FirebaseAnalytics.Param.AD_UNIT_NAME, unit.orEmpty())
-                putDouble(FirebaseAnalytics.Param.VALUE, usd)
-                putString(FirebaseAnalytics.Param.CURRENCY, value.currencyCode.ifBlank { "USD" })
-                putString("segment", if (c.container.settings.marketingUser) "paid" else "organic")
-                putInt("precision", value.precisionType)
-                putString("placement", placement)
-            }
-            if (Analytics.firebaseOn(c)) FirebaseAnalytics.getInstance(c.applicationContext).logEvent(FirebaseAnalytics.Event.AD_IMPRESSION, params)
+        val params = Bundle().apply {
+            putString(FirebaseAnalytics.Param.AD_PLATFORM, "admob")
+            putString(FirebaseAnalytics.Param.AD_SOURCE, info?.loadedAdapterResponseInfo?.adSourceName?.takeIf { it.isNotBlank() } ?: "AdMob Network")
+            putString(FirebaseAnalytics.Param.AD_FORMAT, format)
+            putString(FirebaseAnalytics.Param.AD_UNIT_NAME, unit.orEmpty())
+            putDouble(FirebaseAnalytics.Param.VALUE, usd)
+            putString(FirebaseAnalytics.Param.CURRENCY, value.currencyCode.ifBlank { "USD" })
+            putString("segment", if (c.container.settings.marketingUser) "paid" else "organic")
+            putInt("precision", value.precisionType)
+            putString("placement", placement)
         }
-        // Always sent (custom name, so it never doubles Firebase's ad_impression revenue): the paid value of each impression.
+        if (Analytics.firebaseOn(c)) FirebaseAnalytics.getInstance(c.applicationContext).logEvent(FirebaseAnalytics.Event.AD_IMPRESSION, params)
+        // The same value under a custom name, with micros and precision, for the ad funnel.
         Analytics.log(
             c, "ad_paid", "format" to format, "placement" to placement, "ad_unit" to unit.orEmpty(), "value" to usd, "value_micros" to value.valueMicros,
             "currency" to value.currencyCode.ifBlank { "USD" }, "precision" to value.precisionType,

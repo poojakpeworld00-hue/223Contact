@@ -31,7 +31,6 @@ class UninstallProgressFragment : Fragment(R.layout.set_fragment_uninstall_progr
         val b = SetFragmentUninstallProgressBinding.bind(view)
         b.root.applySystemBars()
         UninstallFlow.onBack(this) {}
-        Analytics.log(requireContext(), "uninstall_progress_open")
         val c = requireContext()
         fun col(id: Int) = ContextCompat.getColor(c, id)
         val dp = resources.displayMetrics.density

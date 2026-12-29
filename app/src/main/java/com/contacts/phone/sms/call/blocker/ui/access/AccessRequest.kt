@@ -33,13 +33,13 @@ class AccessRequest(
     private var waiting = false
     private var left = false
     private var job: Job? = null
-    private val notify = f.registerForActivityResult(ActivityResultContracts.RequestPermission()) { open() }
+    private val notify = f.registerForActivityResult(ActivityResultContracts.RequestPermission()) { f.context?.let { Perms.answered(it, place, Perms.P.NOTIFICATION) }; open() }
 
     init { f.lifecycle.addObserver(this) }
 
     fun start() {
         val c = f.context ?: return
-        val askNotify = kind == SpecialAccess.FSI && Build.VERSION.SDK_INT >= 33 && !Perms.granted(c, Perms.NOTIFICATIONS) &&
+        val askNotify = kind == SpecialAccess.FSI && Build.VERSION.SDK_INT >= 33 && !Perms.granted(c, Perms.NOTIFICATIONS) && !Perms.deniedTwice(c, Perms.P.NOTIFICATION) &&
             AdConfig.obj(c, "onboarding_flow", "fsi")?.optBoolean("ask_notification", false) == true
         if (askNotify) notify.launch(Manifest.permission.POST_NOTIFICATIONS) else open()
     }

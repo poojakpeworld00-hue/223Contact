@@ -8,8 +8,11 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
+import com.contacts.phone.sms.call.blocker.Analytics
+import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.ads.AdConfig
 
 /**
@@ -18,8 +21,9 @@ import com.contacts.phone.sms.call.blocker.ads.AdConfig
  * `{"notification": "splash,language,onboarding,home", "phone_state": "splash,home", "contacts": "home", ...}`.
  * Places: `splash`, `language`, `onboarding`, `home`, `callerid` (Caller ID turned on), or `off`; a missing key = [DEFAULTS].
  * `overlay` and `fsi` are special access (the access page, which opens their Settings switch), only at `home` and `callerid`.
- * Each place asks a permission at most once, and each permission is asked at most [MAX_ASKS] times in all. Runtime asks
- * never open the Settings page by themselves.
+ * Each place asks a runtime permission at most once, and nothing asks one again after [MAX_ASKS] asks or refusals; the app never
+ * sends the user to App info for one. Special access has no such limit: each place asks it once per app open until it is on
+ * (RC `perm_special_max` > 0 caps the total). The call-screening role (default Caller ID app) has no limit either.
  */
 object Perms {
     val CONTACTS = arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS)
@@ -74,6 +78,18 @@ object Perms {
     /** Pure: whether [place] may ask a permission that was asked [asks] times and already at [askedAt]. */
     internal fun mayAsk(asks: Int, askedAt: Set<String>, place: String) = asks < MAX_ASKS && place !in askedAt
 
+    /** Pure: the same for special access: once per app open at each place, [max] times in all (0 = no limit). */
+    internal fun mayAskSpecial(asks: Int, max: Int, askedThisOpen: Boolean) = !askedThisOpen && (max <= 0 || asks < max)
+
+    private val askedThisOpen = mutableSetOf<String>()
+
+    /** The app was opened anew (MainActivity created, not restored): special access may be asked again. */
+    fun newOpen() = askedThisOpen.clear()
+
+    private fun mayAsk(c: Context, p: P, place: String) =
+        if (p.special) mayAskSpecial(asks(c, p), AdConfig.int(c, "perm_special_max", 0), "${p.key}@$place" in askedThisOpen)
+        else mayAsk(asks(c, p), askedAt(c, p), place) && !deniedTwice(c, p)
+
     /**
      * RC `perm_allow`: what each tab's Allow button asks, in order, e.g. `{"recents":"call_log,contacts,sms,overlay"}`.
      * A permission left out is not asked; `off` asks nothing; a missing tab uses [ALLOW_DEFAULTS]. `overlay` = the access page, last.
@@ -112,16 +128,16 @@ object Perms {
     /** What the banner may still ask: [missing] minus runtime permissions denied twice. */
     fun pending(c: Context) = missing(c).filter { !deniedTwice(c, it) }
 
-    /** What [place] asks now ([special] access or runtime): placed there by RC, not granted, not yet asked there, asked fewer than [MAX_ASKS] times. */
+    /** What [place] asks now ([special] access or runtime): placed there by RC, not granted, within the ask limits. */
     fun due(c: Context, place: String, special: Boolean = false): List<P> {
         val block = AdConfig.obj(c, "perm_placement")
         return P.entries.filter { p ->
-            p.special == special && (special || p.runtime) && place in places(block?.optString(p.key), p.key) && !granted(c, p) && mayAsk(asks(c, p), askedAt(c, p), place)
+            p.special == special && (special || p.runtime) && place in places(block?.optString(p.key), p.key) && !granted(c, p) && mayAsk(c, p, place)
         }
     }
 
     /** Whether the first-run page for [p] should show: not granted, within the ask limits. */
-    fun pageDue(c: Context, p: P) = !granted(c, p) && mayAsk(asks(c, p), askedAt(c, p), FIRST_RUN)
+    fun pageDue(c: Context, p: P) = !granted(c, p) && mayAsk(c, p, FIRST_RUN)
 
     /** What [place] holds that needs no ask: already granted, or not needed on this Android version. */
     fun bypassed(c: Context, place: String): List<Pair<P, String>> {
@@ -132,7 +148,7 @@ object Perms {
 
     /** Counts this ask for every permission in [ps], at [place]. */
     fun asked(c: Context, place: String, ps: List<P>) = prefs(c).edit {
-        ps.forEach { p -> putInt("n_${p.key}", asks(c, p) + 1); putStringSet("at_${p.key}", askedAt(c, p) + place) }
+        ps.forEach { p -> putInt("n_${p.key}", asks(c, p) + 1); putStringSet("at_${p.key}", askedAt(c, p) + place); askedThisOpen += "${p.key}@$place" }
     }
 
     /** "Display over other apps" (caller card and after-call screen). */
@@ -149,12 +165,25 @@ object Perms {
     /** The system switch for full-screen alerts (Android 14+), on this app's own row. */
     fun fsiSettings(c: Context) = Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.fromParts("package", c.packageName, null))
 
-    /** Counts a refusal of [p]; after two, nothing in the app asks for it again by itself. */
-    fun denied(c: Context, p: P) = prefs(c).edit { putInt("deny_${p.key}", prefs(c).getInt("deny_${p.key}", 0) + 1) }
-    fun deniedTwice(c: Context, p: P) = p.runtime && prefs(c).getInt("deny_${p.key}", 0) >= 2
+    /**
+     * Before a tap asks for [ps]: true, with a short message, when one that is still off was refused twice. The caller then
+     * neither shows the system dialog nor opens Settings.
+     */
+    fun blocked(c: Context, place: String, vararg ps: P): Boolean {
+        val no = ps.filter { !granted(c, it) && deniedTwice(c, it) }.ifEmpty { return false }
+        no.forEach { Analytics.perm(c, "bypassed", it.key, place, "denied_twice") }
+        Toast.makeText(c, R.string.home_perm_blocked, Toast.LENGTH_SHORT).show()
+        return true
+    }
 
-    /** App info, where a permission refused for good can still be turned on (only on the user's own tap). */
-    fun appSettings(c: Context) = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", c.packageName, null))
+    /** The system dialog for [ps] was answered: logs each and counts the refusals. */
+    fun answered(c: Context, place: String, vararg ps: P) = ps.forEach { p ->
+        if (granted(c, p)) Analytics.perm(c, "granted", p.key, place) else { denied(c, p); Analytics.perm(c, "denied", p.key, place) }
+    }
+
+    /** Counts a refusal of [p]; after two, nothing in the app asks for it again. */
+    private fun denied(c: Context, p: P) = prefs(c).edit { putInt("deny_${p.key}", prefs(c).getInt("deny_${p.key}", 0) + 1) }
+    fun deniedTwice(c: Context, p: P) = p.runtime && prefs(c).getInt("deny_${p.key}", 0) >= 2
 
     private fun prefs(c: Context) = c.getSharedPreferences("perm_asks", Context.MODE_PRIVATE)
     private fun asks(c: Context, p: P) = prefs(c).getInt("n_${p.key}", 0)

@@ -58,6 +58,7 @@ class HomeFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, s: Bundle?) {
+        Analytics.endFirstSession(requireContext())
         if (s == null) com.contacts.phone.sms.call.blocker.notify.Migration.prompt(requireActivity(), com.contacts.phone.sms.call.blocker.notify.Migration.Where.HOME)
         if (s == null && shownTab == -1) vm.selectTab(arguments?.getInt("tab", Nav.TAB_RECENTS) ?: Nav.TAB_RECENTS)
         shownTab = -1
@@ -120,13 +121,13 @@ class HomeFragment : Fragment() {
         ContactSharing.run(requireContext(), this)
         val a = requireActivity()
         if (Perms.P.entries.all { it == Perms.P.SMS || Perms.granted(a, it) }) Analytics.once(a, "perm_all_granted")
-        if (permsDone) SpecialAccess.prompt(this, Perms.HOME, overlay = false)
+        if (permsDone) homeAccess()
     }
 
     /**
      * As the reference Home, whichever tab is selected (the dialogs show over it): the `home` step of RC perm_placement,
      * then the once-ever home re-ask of what it left out (Notifications, Phone, Contacts, Call log; SMS where RC places it at
-     * home), then the display-over-apps page once ever, then full-screen alerts via [SpecialAccess.prompt] on resume.
+     * home), then [homeAccess].
      */
     private fun homeAsks() {
         val c = requireContext()
@@ -136,23 +137,23 @@ class HomeFragment : Fragment() {
         val homeReask = HOME_REASK.filter { Perms.placedAt(c, it, Perms.HOME) }.toSet()
         perms.step(Perms.HOME) {
             vm.refresh()
-            val ran = perms.reask(Perms.HOME, homeReask - stepAsks, vm::refresh) {
-                val ctx = context ?: return@reask
-                val overlay = Perms.reaskOn(ctx, Perms.HOME) && Perms.placedAt(ctx, Perms.P.OVERLAY, Perms.HOME) && !Perms.overlay(ctx) && !reaskPrefs(ctx).getBoolean("home_overlay", false)
-                permsDone = true
-                if (overlay && view != null) {
-                    reaskPrefs(ctx).edit().putBoolean("home_overlay", true).apply()
-                    overlayRequest.start()
-                } else if (isResumed) SpecialAccess.prompt(this, Perms.HOME, overlay = false)
-            }
-            if (!ran) { permsDone = true; if (isResumed && view != null) SpecialAccess.prompt(this, Perms.HOME, overlay = false) }
+            val then = { permsDone = true; homeAccess() }
+            if (!perms.reask(Perms.HOME, homeReask - stepAsks, vm::refresh, then)) then()
         }
+    }
+
+    /** Display over other apps (straight to its switch), then full-screen alerts: each once per app open until it is on. */
+    private fun homeAccess() {
+        val c = context ?: return
+        if (view == null || !isResumed) return // onResume runs it again
+        if (Perms.reaskOn(c, Perms.HOME) && Perms.P.OVERLAY in Perms.due(c, Perms.HOME, special = true)) {
+            Perms.asked(c, Perms.HOME, listOf(Perms.P.OVERLAY))
+            overlayRequest.start()
+        } else SpecialAccess.prompt(this, Perms.HOME, overlay = false)
     }
 
     /** The reference Home's overlay request: straight to the Settings switch, guide on top, back by itself. */
     private val overlayRequest = AccessRequest(this, SpecialAccess.OVERLAY, Perms.HOME) { vm.refresh() }
-
-    private fun reaskPrefs(c: android.content.Context) = c.getSharedPreferences("perm_reask", android.content.Context.MODE_PRIVATE)
 
     /**
      * A tab's Allow button ([tab] "recents" | "contacts" | "sms"): RC perm_allow sets the asks and their order, one dialog
@@ -173,6 +174,7 @@ class HomeFragment : Fragment() {
     /** Switches the child fragment (kept alive) and marks its tab. No cross-fade: the tabs are see-through, so both would show. */
     private fun showTab(tab: Int) {
         if (tab == shownTab) return
+        Analytics.log(requireContext(), listOf("keypad", "recents", "contacts", "blocked", "messages")[tab] + "_open") // indexed by Nav.TAB_*
         shownTab = tab
         val fm = childFragmentManager
         val tx = fm.beginTransaction().setReorderingAllowed(true)

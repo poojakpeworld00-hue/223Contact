@@ -70,7 +70,7 @@ object SpecialAccess {
 
     /**
      * The reference SpecialAccessPrompt: at [place], opens the access page of the RC-placed special access that is due
-     * (overlay, then fsi; [overlay] false leaves overlay out), once per place. Call it on resume once the place is ready.
+     * (overlay, then fsi; [overlay] false leaves overlay out), once per place and app open. Call it on resume once the place is ready.
      * Returns whether it opened one.
      */
     fun prompt(f: Fragment, place: String, overlay: Boolean = true): Boolean {

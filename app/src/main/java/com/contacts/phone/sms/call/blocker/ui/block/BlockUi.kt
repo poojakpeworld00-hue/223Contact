@@ -83,8 +83,10 @@ object BlockUi {
     internal fun pickContact(f: Fragment) {
         val ctx = f.requireContext()
         if (Perms.granted(ctx, arrayOf(Manifest.permission.READ_CONTACTS))) return contactsSheet(f)
+        if (Perms.deniedTwice(ctx, Perms.P.CONTACTS)) return systemPicker(f)
         launch(f, ActivityResultContracts.RequestPermission(), Manifest.permission.READ_CONTACTS) { ok ->
             if (!f.isAdded) return@launch
+            Perms.answered(ctx, "block", Perms.P.CONTACTS)
             if (ok) contactsSheet(f) else systemPicker(f)
         }
     }
@@ -108,8 +110,10 @@ object BlockUi {
     internal fun pickRecent(f: Fragment) {
         val ctx = f.requireContext()
         if (Perms.granted(ctx, Perms.CALL_LOG)) return recentsSheet(f)
+        if (Perms.blocked(ctx, "block", Perms.P.CALL_LOG)) return
         launch(f, ActivityResultContracts.RequestPermission(), Manifest.permission.READ_CALL_LOG) { ok ->
             if (!f.isAdded) return@launch
+            Perms.answered(ctx, "block", Perms.P.CALL_LOG)
             if (ok) recentsSheet(f) else toast(f, f.getString(R.string.blk_need_call_log))
         }
     }

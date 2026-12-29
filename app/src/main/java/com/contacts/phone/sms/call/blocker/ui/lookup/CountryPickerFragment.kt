@@ -79,7 +79,6 @@ class CountryPickerFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         b.root.applySystemBars()
         val ctx = requireContext()
-        if (savedInstanceState == null) Analytics.log(ctx, "country_picker_open")
         selected = arguments?.getString(REGION).orEmpty().ifBlank { regionFor(arguments?.getString(CODE).orEmpty(), simRegion(ctx)) }
         b.back.setOnClickListener { Nav.back(this) }
         val adapter = Adapter(::pick)

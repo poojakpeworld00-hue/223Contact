@@ -54,7 +54,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(b.root)
         // Screens draw edge to edge; each pads its own content by the system bars (Insets.applySystemBars).
         if (savedInstanceState == null) { action = intent.action; smsAddress = intent.getStringExtra(com.contacts.phone.sms.call.blocker.sms.SmsAlertActivity.EXTRA_THREAD_ADDRESS) }
-        if (savedInstanceState == null) { Ads.onColdStart(this); logNotifOpen(intent) }
+        if (savedInstanceState == null) { com.contacts.phone.sms.call.blocker.ui.common.Perms.newOpen(); Ads.onColdStart(this); logNotifOpen(intent) }
         val host = supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment
         // Set on every create: after a recreate (language change, theme, process death) setGraph restores the saved back stack;
         // without it the restored screens' next navigate() crashes with "You must call setGraph()".
@@ -64,6 +64,9 @@ class MainActivity : AppCompatActivity() {
         val uninstallStart = savedInstanceState == null && intent.action == UNINSTALL
         if (container.settings.onboarded && !uninstallStart) graph.setStartDestination(R.id.home)
         host.navController.setGraph(graph, null)
+        // `<label>_open` for every screen of the graph; Home has no label, its tabs log their own. A recreate replays the current one: skipped.
+        var replay = savedInstanceState != null
+        host.navController.addOnDestinationChangedListener { _, to, _ -> if (!replay) to.label?.let { Analytics.log(this, "${it}_open") }; replay = false }
         if (savedInstanceState == null) {
             // Splash skipped: its start-up work (Remote Config, consent, MobileAds) runs behind Home, like the reference quietStart.
             if (container.settings.onboarded && !uninstallStart) {

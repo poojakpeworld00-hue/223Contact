@@ -2,69 +2,69 @@
 <!-- Every screen of the design. Owners: see design/README_IMPL.md. -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph" app:startDestination="@id/splash">
-    <fragment android:id="@+id/splash" android:name="com.contacts.phone.sms.call.blocker.ui.onboarding.SplashFragment">
+    <fragment android:id="@+id/splash" android:label="splash" android:name="com.contacts.phone.sms.call.blocker.ui.onboarding.SplashFragment">
     </fragment>
-    <fragment android:id="@+id/language" android:name="com.contacts.phone.sms.call.blocker.ui.onboarding.LanguageFragment">
+    <fragment android:id="@+id/language" android:label="language" android:name="com.contacts.phone.sms.call.blocker.ui.onboarding.LanguageFragment">
         <argument android:name="onboarding" app:argType="boolean" android:defaultValue="false" />
         <argument android:name="uninstall" app:argType="boolean" android:defaultValue="false" />
     </fragment>
-    <fragment android:id="@+id/intro" android:name="com.contacts.phone.sms.call.blocker.ui.onboarding.IntroFragment">
+    <fragment android:id="@+id/intro" android:label="intro" android:name="com.contacts.phone.sms.call.blocker.ui.onboarding.IntroFragment">
     </fragment>
-    <fragment android:id="@+id/permission" android:name="com.contacts.phone.sms.call.blocker.ui.onboarding.PermissionFragment">
+    <fragment android:id="@+id/permission" android:label="permission" android:name="com.contacts.phone.sms.call.blocker.ui.onboarding.PermissionFragment">
     </fragment>
-    <fragment android:id="@+id/defaultCaller" android:name="com.contacts.phone.sms.call.blocker.ui.onboarding.DefaultCallerFragment">
+    <fragment android:id="@+id/defaultCaller" android:label="default_caller" android:name="com.contacts.phone.sms.call.blocker.ui.onboarding.DefaultCallerFragment">
     </fragment>
     <fragment android:id="@+id/home" android:name="com.contacts.phone.sms.call.blocker.ui.home.HomeFragment">
         <argument android:name="tab" app:argType="integer" android:defaultValue="1" />
         <argument android:name="missed" app:argType="boolean" android:defaultValue="false" />
     </fragment>
-    <fragment android:id="@+id/favorites" android:name="com.contacts.phone.sms.call.blocker.ui.home.FavoritesFragment">
+    <fragment android:id="@+id/favorites" android:label="favorites" android:name="com.contacts.phone.sms.call.blocker.ui.home.FavoritesFragment">
     </fragment>
-    <fragment android:id="@+id/detail" android:name="com.contacts.phone.sms.call.blocker.ui.detail.ContactDetailFragment">
+    <fragment android:id="@+id/detail" android:label="contact_detail" android:name="com.contacts.phone.sms.call.blocker.ui.detail.ContactDetailFragment">
         <argument android:name="id" app:argType="long" android:defaultValue="0L" />
     </fragment>
-    <fragment android:id="@+id/lookup" android:name="com.contacts.phone.sms.call.blocker.ui.lookup.LookupFragment">
+    <fragment android:id="@+id/lookup" android:label="lookup" android:name="com.contacts.phone.sms.call.blocker.ui.lookup.LookupFragment">
         <argument android:name="number" app:argType="string" android:defaultValue="" />
     </fragment>
-    <fragment android:id="@+id/lookupResult" android:name="com.contacts.phone.sms.call.blocker.ui.lookup.LookupResultFragment">
+    <fragment android:id="@+id/lookupResult" android:label="lookup_result" android:name="com.contacts.phone.sms.call.blocker.ui.lookup.LookupResultFragment">
         <argument android:name="number" app:argType="string" android:defaultValue="" />
     </fragment>
-    <fragment android:id="@+id/lookupHistory" android:name="com.contacts.phone.sms.call.blocker.ui.lookup.LookupHistoryFragment">
+    <fragment android:id="@+id/lookupHistory" android:label="lookup_history" android:name="com.contacts.phone.sms.call.blocker.ui.lookup.LookupHistoryFragment">
     </fragment>
-    <fragment android:id="@+id/settings" android:name="com.contacts.phone.sms.call.blocker.ui.settings.SettingsFragment">
+    <fragment android:id="@+id/settings" android:label="settings" android:name="com.contacts.phone.sms.call.blocker.ui.settings.SettingsFragment">
     </fragment>
-    <fragment android:id="@+id/callerId" android:name="com.contacts.phone.sms.call.blocker.ui.callerid.CallerIdFragment">
+    <fragment android:id="@+id/callerId" android:label="caller_id" android:name="com.contacts.phone.sms.call.blocker.ui.callerid.CallerIdFragment">
     </fragment>
-    <fragment android:id="@+id/importExport" android:name="com.contacts.phone.sms.call.blocker.ui.settings.ImportFragment">
+    <fragment android:id="@+id/importExport" android:label="import_export" android:name="com.contacts.phone.sms.call.blocker.ui.settings.ImportFragment">
     </fragment>
-    <fragment android:id="@+id/adFree" android:name="com.contacts.phone.sms.call.blocker.ui.settings.AdFreeFragment">
+    <fragment android:id="@+id/adFree" android:label="ad_free" android:name="com.contacts.phone.sms.call.blocker.ui.settings.AdFreeFragment">
     </fragment>
-    <fragment android:id="@+id/callSearch" android:name="com.contacts.phone.sms.call.blocker.ui.home.CallSearchFragment">
+    <fragment android:id="@+id/callSearch" android:label="call_search" android:name="com.contacts.phone.sms.call.blocker.ui.home.CallSearchFragment">
     </fragment>
-    <fragment android:id="@+id/quickDial" android:name="com.contacts.phone.sms.call.blocker.ui.home.QuickDialFragment">
+    <fragment android:id="@+id/quickDial" android:label="quick_dial" android:name="com.contacts.phone.sms.call.blocker.ui.home.QuickDialFragment">
     </fragment>
-    <fragment android:id="@+id/blockPick" android:name="com.contacts.phone.sms.call.blocker.ui.block.BlockPickFragment">
+    <fragment android:id="@+id/blockPick" android:label="block_pick" android:name="com.contacts.phone.sms.call.blocker.ui.block.BlockPickFragment">
         <argument android:name="recents" app:argType="boolean" android:defaultValue="false" />
     </fragment>
-    <fragment android:id="@+id/uninstall" android:name="com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallFragment">
+    <fragment android:id="@+id/uninstall" android:label="uninstall" android:name="com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallFragment">
     </fragment>
-    <fragment android:id="@+id/uninstallReason" android:name="com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallReasonFragment">
+    <fragment android:id="@+id/uninstallReason" android:label="uninstall_reason" android:name="com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallReasonFragment">
     </fragment>
-    <fragment android:id="@+id/uninstallProgress" android:name="com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallProgressFragment" />
-    <fragment android:id="@+id/uninstallConfirm" android:name="com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallConfirmFragment">
+    <fragment android:id="@+id/uninstallProgress" android:label="uninstall_progress" android:name="com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallProgressFragment" />
+    <fragment android:id="@+id/uninstallConfirm" android:label="uninstall_confirm" android:name="com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallConfirmFragment">
     </fragment>
-    <fragment android:id="@+id/access" android:name="com.contacts.phone.sms.call.blocker.ui.access.AccessFragment">
+    <fragment android:id="@+id/access" android:label="access" android:name="com.contacts.phone.sms.call.blocker.ui.access.AccessFragment">
         <!-- "fsi" (full-screen alerts) or "overlay" (display over apps); "onboarding" = a first-run step -->
         <argument android:name="kind" app:argType="string" android:defaultValue="fsi" />
         <argument android:name="onboarding" app:argType="boolean" android:defaultValue="false" />
     </fragment>
-    <fragment android:id="@+id/smsPermission" android:name="com.contacts.phone.sms.call.blocker.ui.messages.SmsPermissionFragment">
+    <fragment android:id="@+id/smsPermission" android:label="sms_permission" android:name="com.contacts.phone.sms.call.blocker.ui.messages.SmsPermissionFragment">
         <argument android:name="onboarding" app:argType="boolean" android:defaultValue="false" />
     </fragment>
-    <fragment android:id="@+id/smsThread" android:name="com.contacts.phone.sms.call.blocker.ui.messages.SmsThreadFragment">
+    <fragment android:id="@+id/smsThread" android:label="sms_thread" android:name="com.contacts.phone.sms.call.blocker.ui.messages.SmsThreadFragment">
         <argument android:name="thread" app:argType="long" android:defaultValue="0L" />
         <argument android:name="address" app:argType="string" android:defaultValue="" />
     </fragment>
-    <fragment android:id="@+id/countryPicker" android:name="com.contacts.phone.sms.call.blocker.ui.lookup.CountryPickerFragment">
+    <fragment android:id="@+id/countryPicker" android:label="country_picker" android:name="com.contacts.phone.sms.call.blocker.ui.lookup.CountryPickerFragment">
     </fragment>
 </navigation>

@@ -26,6 +26,13 @@ class PermsTest {
         assertFalse(Perms.mayAsk(Perms.MAX_ASKS, setOf("splash", "language"), "home"))
     }
 
+    @Test fun specialAccessAsksEveryOpen() {
+        assertTrue(Perms.mayAskSpecial(500, 0, false))
+        assertFalse(Perms.mayAskSpecial(0, 0, true))
+        assertTrue(Perms.mayAskSpecial(2, 3, false))
+        assertFalse(Perms.mayAskSpecial(3, 3, false))
+    }
+
     @Test fun allowOrderDefaultsAndRc() {
         assertEquals(listOf(Perms.P.CALL_LOG, Perms.P.CONTACTS, Perms.P.SMS, Perms.P.OVERLAY), Perms.allowOrder(null, "recents"))
         assertEquals(listOf(Perms.P.SMS, Perms.P.CONTACTS, Perms.P.CALL_LOG, Perms.P.OVERLAY), Perms.allowOrder("", "sms"))

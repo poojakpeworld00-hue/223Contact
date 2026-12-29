@@ -35,7 +35,7 @@ object FirstRunSteps {
     fun due(c: Context, dest: Int) = when (dest) {
         R.id.access -> Perms.pageDue(c, Perms.P.FSI)
         R.id.permission -> Perms.pageDue(c, Perms.P.OVERLAY)
-        R.id.smsPermission -> Perms.pageDue(c, Perms.P.SMS) && !Perms.deniedTwice(c, Perms.P.SMS)
+        R.id.smsPermission -> Perms.pageDue(c, Perms.P.SMS)
         R.id.defaultCaller -> CallBlocking.supported(c) && !CallBlocking.active(c)
         else -> true
     }

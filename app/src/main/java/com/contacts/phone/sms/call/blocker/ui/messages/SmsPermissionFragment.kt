@@ -15,18 +15,16 @@ import com.contacts.phone.sms.call.blocker.ui.onboarding.onbScreen
 
 /**
  * "SMS sender names" (design "SmsPermission"): the last first-run step, or a page opened from the Messages tab.
- * "Show sender names" asks for SMS (App info after two refusals); then first run moves on, otherwise the page closes.
+ * "Show sender names" asks for SMS (only a short message after two refusals); then first run moves on, otherwise the page closes.
  */
 class SmsPermissionFragment : Fragment(R.layout.msg_sms_permission) {
     private val onboarding get() = arguments?.getBoolean("onboarding") == true
     private val place get() = if (onboarding) "onboarding_sms" else "messages"
-    /** Sent to App info; on return, leave once it is granted. */
-    private var toSettings = false
     private var left = false
 
     private val ask = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         val c = context ?: return@registerForActivityResult
-        if (Perms.sms(c)) Analytics.perm(c, "granted", "sms", place) else { Perms.denied(c, Perms.P.SMS); Analytics.perm(c, "denied", "sms", place) }
+        Perms.answered(c, place, Perms.P.SMS)
         if (onboarding || Perms.sms(c)) done()
     }
 
@@ -40,7 +38,7 @@ class SmsPermissionFragment : Fragment(R.layout.msg_sms_permission) {
             val c = requireContext()
             when {
                 Perms.sms(c) -> done()
-                Perms.deniedTwice(c, Perms.P.SMS) -> { toSettings = true; runCatching { startActivity(Perms.appSettings(c)) }.onFailure { done() } }
+                Perms.blocked(c, place, Perms.P.SMS) -> done()
                 else -> {
                     // First run: counts toward the page's ask limits (Perms.pageDue), as the reference's SMS page.
                     if (onboarding) Perms.asked(c, Perms.FIRST_RUN, listOf(Perms.P.SMS))
@@ -54,7 +52,6 @@ class SmsPermissionFragment : Fragment(R.layout.msg_sms_permission) {
     override fun onResume() {
         super.onResume()
         onbLightIcons(true)
-        if (toSettings && Perms.sms(requireContext())) done()
     }
 
     override fun onPause() { onbLightIcons(false); super.onPause() }
@@ -62,7 +59,6 @@ class SmsPermissionFragment : Fragment(R.layout.msg_sms_permission) {
     private fun done() {
         if (left || view == null) return
         left = true
-        toSettings = false
         if (onboarding) Nav.firstRunNext(this, R.id.smsPermission) else Nav.back(this)
     }
 }

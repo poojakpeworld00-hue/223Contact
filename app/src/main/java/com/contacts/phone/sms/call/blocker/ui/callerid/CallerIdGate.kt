@@ -15,8 +15,11 @@ import com.contacts.phone.sms.call.blocker.ui.common.Perms
  * Create as a fragment property.
  */
 class CallerIdGate(private val f: Fragment, private val vm: () -> CallerIdViewModel) {
-    private val ask = f.registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r ->
-        if (r.values.all { it }) on() else {
+    private var asked = emptyList<Perms.P>()
+    private val ask = f.registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        val c = f.requireContext()
+        Perms.answered(c, "caller_id", *NEEDS.filter { it in asked }.toTypedArray())
+        if (Perms.granted(c, Perms.PHONE)) on() else {
             event("CBS_Deactivated", "reason" to "perm_denied")
             Toast.makeText(f.requireContext(), R.string.set_perm_denied, Toast.LENGTH_SHORT).show()
         }
@@ -24,7 +27,7 @@ class CallerIdGate(private val f: Fragment, private val vm: () -> CallerIdViewMo
 
     private fun event(name: String, vararg p: Pair<String, Any?>) = com.contacts.phone.sms.call.blocker.Analytics.action(f.requireContext(), name, *p)
 
-    /** On: the RC-placed special access of the `callerid` place (overlay, then fsi), once, as the reference's SpecialAccessPrompt. */
+    /** On: the RC-placed special access of the `callerid` place (overlay, then fsi), once per app open, as the reference's SpecialAccessPrompt. */
     private fun on() {
         event("CBS_Activated")
         event("callerid_toggle", "option" to "caller_id", "on" to true)
@@ -37,7 +40,12 @@ class CallerIdGate(private val f: Fragment, private val vm: () -> CallerIdViewMo
         !enable -> { event("callerid_toggle", "option" to "caller_id", "on" to false); vm().setEnabled(false) }
         else -> {
             event("callerid_activate_click")
-            if (Perms.granted(f.requireContext(), Perms.PHONE)) on() else ask.launch(Perms.PHONE)
+            val c = f.requireContext()
+            when {
+                Perms.granted(c, Perms.PHONE) -> on()
+                Perms.blocked(c, "caller_id", *NEEDS) -> Unit
+                else -> { asked = NEEDS.filter { !Perms.granted(c, it) }; ask.launch(Perms.PHONE) }
+            }
         }
     }
 
@@ -46,4 +54,6 @@ class CallerIdGate(private val f: Fragment, private val vm: () -> CallerIdViewMo
 
     /** As the reference Caller ID screen: the Settings switch with the guide, back by itself once it is on. */
     private val overlayRequest = AccessRequest(f, SpecialAccess.OVERLAY, "caller_id") { vm().refresh() }
+
+    private companion object { val NEEDS = arrayOf(Perms.P.PHONE_STATE, Perms.P.CALL_LOG, Perms.P.CALLS) } // Perms.PHONE
 }

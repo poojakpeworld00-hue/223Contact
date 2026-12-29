@@ -947,7 +947,6 @@
         "end_warning_seconds": 60
       }
     },
-    "manual_ad_impression": false,
     "lookup_reveal": {
       "enabled": true,
       "daily_limit": 5
@@ -1059,6 +1058,7 @@
     "preload_native": true,
     "ad_wait_sec": 5,
     "app_open_max_age_min": 240,
+    "perm_special_max": 0,
     "perm_allow": {
       "recents": "call_log,contacts,sms,overlay",
       "contacts": "contacts,call_log,sms,overlay",
@@ -2035,7 +2035,6 @@
         "end_warning_seconds": 60
       }
     },
-    "manual_ad_impression": false,
     "lookup_reveal": {
       "enabled": true,
       "daily_limit": 5
@@ -2147,6 +2146,7 @@
     "preload_native": true,
     "ad_wait_sec": 5,
     "app_open_max_age_min": 240,
+    "perm_special_max": 0,
     "perm_allow": {
       "recents": "call_log,contacts,sms,overlay",
       "contacts": "contacts,call_log,sms,overlay",

@@ -50,7 +50,6 @@ class SplashFragment : Fragment(R.layout.onb_fragment_splash) {
         if (s == null || !started) {
             started = true
             SplashOrbit.startedAt = 0L
-            Analytics.log(activity, "splash_open")
             Analytics.log(activity, "app_start", "cold" to true, "ms" to (android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()))
             // RC, consent and MobileAds start now; the install source only picks the half (Ads.start).
             Ads.prefetch(activity)

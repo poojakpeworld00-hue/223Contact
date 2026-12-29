@@ -32,6 +32,7 @@ class ImportFragment : Fragment() {
     private val vm by appViewModel { ImportViewModel(requireContext().applicationContext) }
 
     private val askContacts = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r ->
+        context?.let { Perms.answered(it, "import", Perms.P.CONTACTS) }
         if (r.values.all { it }) vm.load() else toast(R.string.set_imp_need_perm)
     }
     private val pickVcf = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -68,7 +69,7 @@ class ImportFragment : Fragment() {
         if (s.busy) return
         val needsContacts = s.export || s.pick == 0
         when {
-            needsContacts && !Perms.granted(c, Perms.CONTACTS) -> askContacts.launch(Perms.CONTACTS)
+            needsContacts && !Perms.granted(c, Perms.CONTACTS) -> if (!Perms.blocked(c, "import", Perms.P.CONTACTS)) askContacts.launch(Perms.CONTACTS)
             !s.export && s.pick == 0 -> if (s.sim.isEmpty()) toast(R.string.set_imp_sim_none)
                 else vm.importSim { added, skipped -> if (isAdded) Toast.makeText(c, getString(R.string.set_imp_done, added, skipped), Toast.LENGTH_LONG).show() }
             !s.export -> pickVcf.orNoApp(arrayOf("text/x-vcard", "text/vcard", "text/directory"))

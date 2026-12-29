@@ -149,7 +149,7 @@
         <item quantity="other">%d matches found</item>
     </plurals>
     <!-- Toast when Android refused a permission on its own after an Allow tap; App info opens. -->
-    <string name="home_perm_blocked_hint">Turn it on in Permissions. If it\'s greyed out, tap ⋮ › Allow restricted settings first.</string>
+    <string name="home_perm_blocked">Permission is off, so this isn\'t available</string>
     <string name="home_quick">Quick dial</string>
     <string name="home_quick_edit">Edit</string>
     <string name="home_quick_help">On an empty keypad, press and hold a key to call the person saved on it.</string>

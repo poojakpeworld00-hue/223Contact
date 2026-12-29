@@ -31,6 +31,7 @@ import com.contacts.phone.sms.call.blocker.ui.block.CallBlocking
 import com.contacts.phone.sms.call.blocker.ui.callerid.CallerIdGate
 import com.contacts.phone.sms.call.blocker.ui.callerid.CallerIdViewModel
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
+import com.contacts.phone.sms.call.blocker.ui.common.Perms
 import com.contacts.phone.sms.call.blocker.ui.common.appViewModel
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.flag
@@ -52,7 +53,7 @@ class SettingsFragment : Fragment() {
 
     private val askNotif = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         val c = context ?: return@registerForActivityResult
-        Analytics.perm(c, if (ok) "granted" else "denied", "notification", "settings")
+        Perms.answered(c, "settings", Perms.P.NOTIFICATION)
         Comeback.setReminder(c, ok)
         syncReminder()
     }
@@ -61,8 +62,10 @@ class SettingsFragment : Fragment() {
     private fun setReminder(on: Boolean) {
         val c = requireContext()
         if (on && android.os.Build.VERSION.SDK_INT >= 33 && !NotificationManagerCompat.from(c).areNotificationsEnabled()) {
-            Analytics.perm(c, "shown", "notification", "settings")
-            askNotif.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            if (!Perms.blocked(c, "settings", Perms.P.NOTIFICATION)) {
+                Analytics.perm(c, "shown", "notification", "settings")
+                askNotif.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }
         } else Comeback.setReminder(c, on)
         syncReminder()
     }
