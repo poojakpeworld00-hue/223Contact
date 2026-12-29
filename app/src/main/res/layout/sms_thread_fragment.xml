@@ -134,7 +134,7 @@
                                 android:text="@string/sms_not_spam" android:textColor="@color/on_soft" android:textSize="14sp" />
                         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
                         <com.contacts.phone.sms.call.blocker.ui.widget.BoxText android:id="@+id/replySpam" style="@style/T.I600" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1"
-                            android:ellipsize="end" android:gravity="center" android:maxLines="1" android:text="@string/sms_reply_in_app" android:textColor="@color/link"
+                            android:ellipsize="end" android:gravity="center" android:maxLines="2" android:text="@string/sms_reply_in_app" android:textColor="@color/link"
                             android:textSize="14sp" app:pill="true" app:press="true" />
                     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
                     <TextView style="@style/T.I400" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"

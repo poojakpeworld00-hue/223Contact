@@ -39,8 +39,8 @@
     <string name="msg_demo_unknown">Unknown · No name</string>
     <string name="msg_demo_initials" translatable="false">RT</string>
     <string name="msg_demo_name">Ravi Traders</string>
-    <string name="msg_demo_identified">Identified just now</string>
-    <string name="msg_name_found">Name found</string>
+    <string name="msg_demo_identified">Identified</string>
+    <string name="msg_name_found">Found</string>
     <string name="msg_off_f1">Names for unknown senders</string>
     <string name="msg_off_f1_sub">Like caller ID, for SMS</string>
     <string name="msg_off_f2">Spam and scam alerts</string>

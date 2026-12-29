@@ -41,6 +41,7 @@
     <string name="det_unblocked">%1$s unblocked</string>
     <string name="det_not_found">Contact not found</string>
     <string name="det_delete">Delete contact</string>
+    <string name="det_delete_ok">Delete</string>
     <string name="det_delete_title">Delete %s?</string>
     <string name="det_delete_body">This contact is removed from your phone and every account it syncs with.</string>
     <string name="det_delete_failed">Couldn’t delete this contact</string>

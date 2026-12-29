@@ -174,7 +174,7 @@
                         <TextView style="@style/T.I600" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/blk_auto_spam"
                             android:textSize="16sp" android:textColor="@color/text" android:maxLines="1" android:ellipsize="end" />
                         <TextView style="@style/T.I400" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp"
-                            android:text="@string/blk_auto_spam_sub" android:textSize="13sp" android:textColor="@color/text2" android:maxLines="1" android:ellipsize="end" />
+                            android:text="@string/blk_auto_spam_sub" android:textSize="13sp" android:textColor="@color/text2" android:maxLines="2" android:ellipsize="end" />
                     </LinearLayout>
                     <com.contacts.phone.sms.call.blocker.ui.widget.DesignSwitch android:id="@+id/autoSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:contentDescription="@string/blk_auto_spam" />

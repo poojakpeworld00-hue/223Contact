@@ -3,7 +3,7 @@
     <!-- SmsThread / SmsThreadSpam -->
     <string name="sms_back_cd">Back to messages</string>
     <string name="sms_more_cd">More</string>
-    <string name="sms_business_verified">Business sender · Verified</string>
+    <string name="sms_business_verified">Business · Verified</string>
     <string name="sms_likely_spam">Likely spam</string>
     <string name="sms_today">Today</string>
     <string name="sms_yesterday">Yesterday</string>

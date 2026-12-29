@@ -370,7 +370,7 @@ class ContactDetailFragment : Fragment() {
         d.icon.setImageResource(R.drawable.ic_trash_alt)
         d.title.text = getString(R.string.det_delete_title, c.name)
         d.body.setText(R.string.det_delete_body)
-        d.ok.setText(R.string.det_delete)
+        d.ok.setText(R.string.det_delete_ok)
         val o = Overlay(this, d.root, d.scrim, d.card, sheet = false)
         d.cancel.setOnClickListener { o.close() }
         d.ok.setOnClickListener {
