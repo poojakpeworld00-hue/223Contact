@@ -84,7 +84,8 @@ class BlockPickFragment : Fragment() {
             val search = SearchContactsUseCase()
             b.label.text = if (recents) getString(R.string.blk_label_recents) else getString(R.string.blk_label_contacts, picks.size)
             var searching: Job? = null
-            fun show(q: String) { searching?.cancel(); searching = launch {
+            // Not a child of this loading coroutine: that is over once the list is in, and nothing more would start in it.
+            fun show(q: String) { searching?.cancel(); searching = viewLifecycleOwner.lifecycleScope.launch {
                 val shown = withContext(Dispatchers.Default) { search(asContacts, q).map { picks[it.id.toInt()] } }
                 b.clear.isVisible = q.isNotEmpty()
                 b.label.isVisible = shown.isNotEmpty()
@@ -95,6 +96,7 @@ class BlockPickFragment : Fragment() {
                 b.noneSub.text = getString(R.string.blk_no_match_sub, q.trim())
                 adapter.items = shown
                 adapter.notifyDataSetChanged()
+                b.list.scrollToPosition(0)
             } }
             b.search.doAfterTextChanged { if (_b != null) show(it?.toString().orEmpty()) }
             show(b.search.text?.toString().orEmpty())

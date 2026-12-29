@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Onboarding colours with no shared token (light; values-night has the dark pairs). -->
 <resources>
-    <!-- Splash ground: blue band in light, app ground in dark. -->
-    <color name="onb_splash_bg">#0A6CDB</color>
-    <color name="onb_splash_bubble">#1AFFFFFF</color>
-    <color name="onb_splash_bubble_icon">#47FFFFFF</color>
-    <color name="onb_splash_text2">#FFFFFF</color>
-    <color name="onb_splash_dot">#FFFFFF</color>
+    <!-- Splash ground: white in light, app ground in dark. -->
+    <color name="onb_splash_bg">#FFFFFF</color>
     <!-- Same in both modes. -->
     <color name="onb_star">#E8A100</color>
     <color name="onb_white10">#1AFFFFFF</color>
@@ -23,7 +19,7 @@
     <color name="onb_phone_avatar_fg">#8EC5FF</color>
     <color name="onb_decline">#FF5A5F</color>
     <color name="onb_accept">#22C55E</color>
-    <color name="onb_splash_track">#40FFFFFF</color>
+    <color name="onb_splash_track">#DDE8F6</color>
     <color name="onb_caller_stroke">#00000000</color>
     <color name="onb_white06">#0FFFFFFF</color>
     <color name="onb_white14">#24FFFFFF</color>

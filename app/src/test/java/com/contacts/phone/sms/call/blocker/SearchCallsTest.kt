@@ -2,6 +2,8 @@ package com.contacts.phone.sms.call.blocker
 
 import com.contacts.phone.sms.call.blocker.domain.model.CallEntry
 import com.contacts.phone.sms.call.blocker.domain.model.CallType
+import com.contacts.phone.sms.call.blocker.domain.model.Contact
+import com.contacts.phone.sms.call.blocker.domain.usecase.SearchContactsUseCase
 import com.contacts.phone.sms.call.blocker.domain.usecase.searchCalls
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -11,6 +13,13 @@ class SearchCallsTest {
     private val asha = c("Asha Patel", "+919820012345")
     private val unknown = c(null, "022 5550 100")
     private val all = listOf(asha, unknown)
+
+    @Test fun bestNameFirst() {
+        val names = listOf("Ajay", "Ravi Jayesh", "Sanjay", "Jayesh", "\u2764 Jay", "Jay")
+        val want = listOf("Jay", "Jayesh", "Ravi Jayesh", "\u2764 Jay", "Ajay", "Sanjay")
+        assertEquals(want, searchCalls(names.map { c(it, "1") }, "jay").map { it.name })
+        assertEquals(want, SearchContactsUseCase()(names.mapIndexed { i, n -> Contact(i.toLong(), n, "1", "", false) }, "JAY").map { it.name })
+    }
 
     @Test fun findsByNameOrDigits() {
         assertEquals(all, searchCalls(all, " "))

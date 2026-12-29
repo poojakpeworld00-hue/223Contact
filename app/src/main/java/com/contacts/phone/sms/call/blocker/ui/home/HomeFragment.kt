@@ -3,6 +3,9 @@ package com.contacts.phone.sms.call.blocker.ui.home
 import com.contacts.phone.sms.call.blocker.ui.access.AccessRequest
 import android.content.res.ColorStateList
 import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
+import android.widget.Toast
+import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
@@ -58,6 +61,7 @@ class HomeFragment : Fragment() {
         if (s == null) com.contacts.phone.sms.call.blocker.notify.Migration.prompt(requireActivity(), com.contacts.phone.sms.call.blocker.notify.Migration.Where.HOME)
         if (s == null && shownTab == -1) vm.selectTab(arguments?.getInt("tab", Nav.TAB_RECENTS) ?: Nav.TAB_RECENTS)
         shownTab = -1
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, exitBack)
         // Pads by the bars here and hands the tabs no insets, so a hosted tab never pads twice; the dock steps aside for the keyboard.
         ViewCompat.setOnApplyWindowInsetsListener(b.root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -88,6 +92,23 @@ class HomeFragment : Fragment() {
                     badge.isVisible = st.missedNew > 0
                     badge.text = if (st.missedNew > 99) getString(R.string.home_badge_more) else st.missedNew.toString()
                 }
+            }
+        }
+    }
+
+    /** Back leaves the app only when pressed twice within 2 s, from whichever tab. */
+    private val exitBack = object : OnBackPressedCallback(true) {
+        private var last = 0L
+        override fun handleOnBackPressed() {
+            val now = SystemClock.elapsedRealtime()
+            if (last > 0 && now - last < 2000) {
+                last = 0
+                isEnabled = false
+                requireActivity().onBackPressedDispatcher.onBackPressed()
+                isEnabled = true // the system may keep the app in the background
+            } else {
+                last = now
+                Toast.makeText(requireContext(), R.string.home_back_again, Toast.LENGTH_SHORT).show()
             }
         }
     }

@@ -20,6 +20,7 @@
     <string name="home_good_afternoon">Good afternoon</string>
     <string name="home_good_evening">Good evening</string>
     <string name="home_search_calls">Search calls</string>
+    <string name="home_back_again">Press back again to exit</string>
     <string name="home_today">Today</string>
     <string name="home_yesterday">Yesterday</string>
     <string name="home_protected">Protected</string>

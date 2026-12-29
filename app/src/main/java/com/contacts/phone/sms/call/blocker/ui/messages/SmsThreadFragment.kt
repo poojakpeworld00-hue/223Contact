@@ -7,7 +7,6 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Typeface
 import android.os.Bundle
-import android.telephony.PhoneNumberUtils
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.format.DateUtils
@@ -39,6 +38,7 @@ import com.contacts.phone.sms.call.blocker.data.source.SmsMessage
 import com.contacts.phone.sms.call.blocker.data.source.SmsSource
 import com.contacts.phone.sms.call.blocker.data.source.isBusiness
 import com.contacts.phone.sms.call.blocker.data.source.otpIn
+import com.contacts.phone.sms.call.blocker.data.source.sameSender
 import com.contacts.phone.sms.call.blocker.databinding.HomeChipBinding
 import com.contacts.phone.sms.call.blocker.databinding.SmsBubbleBinding
 import com.contacts.phone.sms.call.blocker.databinding.SmsDayBinding
@@ -97,7 +97,7 @@ class SmsThreadViewModel(handle: SavedStateHandle, private val c: AppContainer, 
         val (t, msgs) = withContext(Dispatchers.IO) {
             runCatching {
                 val t = if (s0.thread != 0L) SmsSource.thread(app, s0.thread, blocked)
-                else SmsSource.threads(app, blocked).firstOrNull { PhoneNumberUtils.compare(it.address, s0.address) }
+                else SmsSource.threads(app, blocked).firstOrNull { sameSender(it.address, s0.address) }
                 t to (t?.let { SmsSource.messages(app, it.id) }.orEmpty())
             }.getOrDefault(null to emptyList())
         }

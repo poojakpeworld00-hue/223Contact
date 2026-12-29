@@ -313,7 +313,7 @@ class HomeKeypadFragment : Fragment() {
         }
 
         val message = Action(R.drawable.ic_message, R.string.home_kp_message, R.color.raised, R.color.text) { Intents.sms(ctx, num) }
-        val whatsapp = Action(R.drawable.ic_whatsapp, R.string.home_kp_whatsapp, R.color.av_green_bg, R.color.av_green_fg) { Intents.whatsapp(ctx, e164 ?: num) }
+        val whatsapp = Action(R.drawable.ic_whatsapp, R.string.home_kp_whatsapp, R.color.av_green_bg, R.color.whatsapp) { Intents.whatsapp(ctx, e164 ?: num) }
         val identify = Action(R.drawable.ic_search, R.string.home_kp_identify, R.color.soft, R.color.on_soft) { Nav.open(home, "Home", R.id.lookup, Nav.lookup(num)) }
         val block = Action(R.drawable.ic_block, if (blocked) R.string.home_kp_unblock else R.string.home_block, R.color.danger_soft, R.color.danger, danger = true) {
             if (blocked) ctx.container.blocks.unblock(num) else confirmBlock(exact?.name, num)

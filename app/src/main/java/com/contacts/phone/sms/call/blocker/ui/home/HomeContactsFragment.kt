@@ -54,6 +54,7 @@ class HomeContactsFragment : Fragment() {
     private val adapter = Adapter()
     private var railLetters: List<String> = emptyList()
     private var activeLetter: String? = null
+    private var shownQuery = "" // the search the list was last scrolled to the top for
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?): View {
         _b = HomeContactsBinding.inflate(i, c, false)
@@ -118,12 +119,16 @@ class HomeContactsFragment : Fragment() {
         else if (list) {
             if (s.contactQuery.isBlank() && s.account == null) items += Item.Favs(s.favorites.take(4))
             if (s.contacts.isEmpty()) items += Item.Empty
+            // A search is one card, best match first: letters would pull "Ajay" back above it.
+            else if (s.contactQuery.isNotBlank()) s.contacts.forEachIndexed { i, one -> items += Item.Row(one, "", CardPlace(i == 0, i == s.contacts.lastIndex, top = if (i == 0) 12 else 0)) }
             else s.contacts.groupBy(::letterOf).entries.forEachIndexed { k, (l, c) -> 
                 items += Item.Letter(l, k == 0)
                 c.forEachIndexed { i, one -> items += Item.Row(one, l, CardPlace(i == 0, i == c.lastIndex, top = 8)) }
             }
         }
-        adapter.submitList(items) { syncRail() }
+        val newQuery = s.contactQuery != shownQuery
+        shownQuery = s.contactQuery
+        adapter.submitList(items) { if (newQuery) _b?.conList?.scrollToPosition(0); syncRail() }
         val letters = items.filterIsInstance<Item.Letter>().map { it.letter }
         if (letters != railLetters) { railLetters = letters; buildRail() }
         b.conRail.isVisible = list && letters.isNotEmpty()
@@ -186,7 +191,7 @@ class HomeContactsFragment : Fragment() {
             r.root.isSelected = on
             r.acIcon.setImageResource(accountIcon(a))
             r.acIcon.box.fill = ctx.col(if (on) R.color.surface else if (green) R.color.av_green_bg else R.color.raised)
-            r.acIcon.imageTintList = ColorStateList.valueOf(ctx.col(if (green) R.color.av_green_fg else if (on) R.color.on_soft else R.color.text))
+            r.acIcon.imageTintList = ColorStateList.valueOf(ctx.col(if (green) R.color.whatsapp else if (on) R.color.on_soft else R.color.text))
             r.acTitle.text = accountTitle(a, s.accounts)
             r.acSub.text = accountSub(a, r.acTitle.text.toString())
             r.acSub.isVisible = r.acSub.text.isNotEmpty()

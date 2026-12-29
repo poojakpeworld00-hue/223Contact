@@ -84,12 +84,6 @@ object OnbAnim {
             "float" -> v.kf(5000) { ease = Ease.easeInOut; ty(0f to 0f, .5f to -8f, 1f to 0f) }
             "floatB" -> v.kf(6000) { ease = Ease.easeInOut; ty(0f to 0f, .5f to -8f, 1f to 0f) }.also { it.currentPlayTime = 2500 }
             "floaty" -> v.kf(5000) { ease = Ease.easeInOut; ty(0f to 0f, .5f to -10f, 1f to 0f); rot(0f to 0f, .5f to -6f, 1f to 0f) }
-            // Splash's floaty (3.6s): translate + rotate + scale through four stops.
-            "floatyS" -> v.kf(3600) {
-                ease = Ease.easeInOut
-                tx(0f to 0f, .25f to 6f, .5f to 0f, .75f to -6f, 1f to 0f); ty(0f to 0f, .25f to -14f, .5f to -22f, .75f to -10f, 1f to 0f)
-                rot(0f to 0f, .25f to 8f, .5f to -6f, .75f to -10f, 1f to 0f); scale(0f to 1f, .25f to 1.08f, .5f to 1f, .75f to .94f, 1f to 1f)
-            }
             "spin" -> v.kf(60000) { ease = Ease.linear; rot(0f to 0f, 1f to 360f) }
             "glow" -> v.kf(4000) { ease = Ease.easeInOut; alpha(0f to .55f, .5f to 1f, 1f to .55f) }
             "pulse", "pulseB" -> v.kf(2400) { ease = Ease.easeOut; if (w[0] == "pulseB") delay = 1200; scale(0f to .9f, 1f to 2f); alpha(0f to .55f, 1f to 0f) }

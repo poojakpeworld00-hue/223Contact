@@ -3,6 +3,9 @@ package com.contacts.phone.sms.call.blocker.ui.onboarding
 import com.contacts.phone.sms.call.blocker.MainActivity
 import com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallFlow
 import android.animation.ValueAnimator
+import android.graphics.LinearGradient
+import android.graphics.Matrix
+import android.graphics.Shader
 import android.os.Bundle
 import com.contacts.phone.sms.call.blocker.data.local.syncUserSource
 import io.lighthouse.push.LightHouse
@@ -22,6 +25,8 @@ import com.contacts.phone.sms.call.blocker.ui.common.PermAsker
 import com.contacts.phone.sms.call.blocker.ui.common.Perms
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
+import com.contacts.phone.sms.call.blocker.ui.widget.Ease
+import com.contacts.phone.sms.call.blocker.ui.widget.kf
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -37,7 +42,6 @@ class SplashFragment : Fragment(R.layout.onb_fragment_splash) {
     override fun onViewCreated(view: View, s: Bundle?) {
         val b = OnbFragmentSplashBinding.bind(view)
         b.root.applySystemBars()
-        OnbAnim.loops(b.root)
         val activity = requireActivity()
         // From the Uninstall shortcut: a plain spinner, no permissions and no splash ad; the funnel's own `splash_ad` instead.
         val uninstall = (activity as? MainActivity)?.action == MainActivity.UNINSTALL
@@ -45,6 +49,7 @@ class SplashFragment : Fragment(R.layout.onb_fragment_splash) {
         // Once per launch: a recreated splash keeps waiting on the load already running; after process death it starts again.
         if (s == null || !started) {
             started = true
+            SplashOrbit.startedAt = 0L
             Analytics.log(activity, "splash_open")
             Analytics.log(activity, "app_start", "cold" to true, "ms" to (android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()))
             // RC, consent and MobileAds start now; the install source only picks the half (Ads.start).
@@ -57,6 +62,7 @@ class SplashFragment : Fragment(R.layout.onb_fragment_splash) {
                 done.complete(Unit)
             }
         }
+        if (!uninstall) shine(b.name)
         // The bar creeps to 90% while start-up runs (up to ~5 s for the splash ad), then fills before moving on.
         val bar = fill(b.fill, 0.9f, 4000, DecelerateInterpolator())
         viewLifecycleOwner.lifecycleScope.launch {
@@ -114,7 +120,7 @@ class SplashFragment : Fragment(R.layout.onb_fragment_splash) {
         }, android.widget.FrameLayout.LayoutParams(-2, -2, android.view.Gravity.CENTER))
     }
 
-    /** Animates the fill's width from where it is to [to] of the 160dp track. */
+    /** Animates the fill's width from where it is to [to] of its track. */
     private fun fill(v: View, to: Float, ms: Long, interp: android.animation.TimeInterpolator?): ValueAnimator {
         val track = (v.parent as View).layoutParams.width
         return ValueAnimator.ofInt(v.layoutParams.width, (track * to).toInt()).apply {
@@ -123,6 +129,16 @@ class SplashFragment : Fragment(R.layout.onb_fragment_splash) {
             addUpdateListener { v.layoutParams.width = it.animatedValue as Int; v.requestLayout() }
             start()
         }
+    }
+
+    /** A blue glint runs across the name every 4 s. */
+    private fun shine(name: android.widget.TextView) {
+        if (!ValueAnimator.areAnimatorsEnabled()) return
+        val w = resources.displayMetrics.widthPixels.toFloat(); val text = name.currentTextColor
+        val glint = LinearGradient(-w * .12f, 0f, w * .12f, 0f, intArrayOf(text, 0xFF2C8DF5.toInt(), text), null, Shader.TileMode.CLAMP)
+        val at = Matrix()
+        name.paint.shader = glint
+        name.kf(4000) { ease = Ease.easeInOut; custom(0f to -.2f, .3f to -.2f, .6f to 1.2f, 1f to 1.2f) { at.setTranslate(it * w, 0f); glint.setLocalMatrix(at); name.invalidate() } }
     }
 
     /** After the splash ad closes; waits until this screen is in front again (a view recreated meanwhile routes itself). */
@@ -154,9 +170,6 @@ class SplashFragment : Fragment(R.layout.onb_fragment_splash) {
         if (requireContext().container.settings.onboarded) Nav.reset(this, R.id.home, Nav.home())
         else Nav.firstRunNext(this, null)
     }
-
-    override fun onResume() { super.onResume(); onbLightIcons(true) }
-    override fun onPause() { onbLightIcons(false); super.onPause() }
 
     private var disclosing = false
 

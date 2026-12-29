@@ -92,7 +92,7 @@ object SmsSource {
         )?.use { k ->
             while (k.moveToNext()) {
                 val address = k.getString(1).orEmpty()
-                if (k.getLong(0) !in out && numbers.any { PhoneNumberUtils.compare(it, address) }) out[k.getLong(0)] = k.getLong(2)
+                if (k.getLong(0) !in out && numbers.any { sameSender(it, address) }) out[k.getLong(0)] = k.getLong(2)
             }
         }
         return out
@@ -112,6 +112,9 @@ object SmsSource {
 }
 
 internal fun isBusiness(address: String) = address.any(Char::isLetter)
+
+/** One sender under two spellings. Sender IDs ("JK-BOBSMS-S") must match as text: [PhoneNumberUtils.compare] sees only digits and calls any two of them equal. */
+internal fun sameSender(a: String, b: String) = a.equals(b, ignoreCase = true) || !isBusiness(a) && !isBusiness(b) && PhoneNumberUtils.compare(a, b)
 
 /** India's DLT sender IDs end in -P for promotional texts ("AD-AIRTEL-P"); -T, -S and -G are transactional, service and government. */
 internal fun isPromo(address: String) = address.endsWith("-P", ignoreCase = true)

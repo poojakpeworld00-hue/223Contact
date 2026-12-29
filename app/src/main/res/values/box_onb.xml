@@ -4,7 +4,6 @@
     <string name="onb_grad_icon" translatable="false">linear:145:#5AB0FF@0,#0A84FF@0.45,#0A5BC0@1</string>
     <!-- glow: 270px circle rgba(90,176,255,.45) under blur(60px), drawn as a soft radial on a 510px box. -->
     <string name="onb_grad_glow" translatable="false">radial:0.5,0.5,0.5:#735AB0FF@0,#6E5AB0FF@0.18,#3A5AB0FF@0.53,#105AB0FF@0.78,#005AB0FF@1</string>
-    <string name="onb_sh_icon" translatable="false">0 20 50 0 #47000000</string>
     <string name="onb_sh_chip" translatable="false">0 14 30 0 #4D031432</string>
     <string name="onb_sh_keypad" translatable="false">0 18 36 0 #59031432</string>
     <string name="onb_sh_saved" translatable="false">0 10 24 0 #4D031432</string>

@@ -108,12 +108,26 @@ class SetContactSharingUseCase(
 
 // ---- Pure rules (no repository): kept here so they are tested without Android ----
 
-/** Calls whose name contains [query], or, for a query without letters, whose number contains its digits; newest first as given. */
+private val WORD_GAP = Regex("[^\\p{L}\\p{M}\\p{N}]+")
+
+/** How well [name] answers [q], best first: 0 is exactly it, 1 starts with it, 2 has a word starting with it ("Ravi Jay"), 3 contains it ("Ajay"); null: not at all. */
+fun nameRank(name: String, q: String): Int? = when {
+    !name.contains(q, true) -> null
+    name.equals(q, true) -> 0
+    name.startsWith(q, true) -> 1
+    name.split(WORD_GAP).any { it.startsWith(q, true) } -> 2
+    else -> 3
+}
+
+/** Calls whose name contains [query], best match first ([nameRank]), or, for a query without letters, whose number contains its digits; newest first within each. */
 fun searchCalls(calls: List<CallEntry>, query: String): List<CallEntry> {
     val q = query.trim()
     if (q.isEmpty()) return calls
     val digits = if (q.any(Char::isLetter)) "" else q.filter(Char::isDigit)
-    return calls.filter { c -> c.name?.contains(q, true) == true || (digits.isNotEmpty() && c.number.filter(Char::isDigit).contains(digits)) }
+    return calls.mapNotNull { c ->
+        val rank = c.name?.let { nameRank(it, q) } ?: if (digits.isNotEmpty() && c.number.filter(Char::isDigit).contains(digits)) 4 else null
+        rank?.let { c to it }
+    }.sortedBy { it.second }.map { it.first }
 }
 
 class FilterCallsUseCase {
@@ -141,21 +155,15 @@ class FilterCallsUseCase {
     }
 }
 
-/** Smart search: "jay" lists Jay first, then names with a word starting "jay" ("Ravi Jayesh"), then names containing it ("Ajay"), then number matches. */
+/** Smart search: names by [nameRank], then number matches. */
 class SearchContactsUseCase {
     operator fun invoke(contacts: List<Contact>, query: String): List<Contact> {
         val q = query.trim()
         if (q.isEmpty()) return contacts
         val digits = q.filter(Char::isDigit)
-        fun rank(c: Contact): Int = when {
-            c.name.startsWith(q, true) -> 0
-            c.name.split(' ').any { it.startsWith(q, true) } -> 1
-            c.name.contains(q, true) -> 2
-            digits.isNotEmpty() && c.number.filter(Char::isDigit).contains(digits) -> 3
-            else -> 4
-        }
+        fun rank(c: Contact): Int? = nameRank(c.name, q) ?: if (digits.isNotEmpty() && c.number.filter(Char::isDigit).contains(digits)) 4 else null
         // Stable sort: each rank keeps the A–Z order the contacts came in.
-        return contacts.map { it to rank(it) }.filter { it.second < 4 }.sortedBy { it.second }.map { it.first }
+        return contacts.mapNotNull { c -> rank(c)?.let { c to it } }.sortedBy { it.second }.map { it.first }
     }
 }
 

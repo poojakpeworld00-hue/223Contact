@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solid heart; tint via app:tint. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M12 20.500C5.500 16.500 2.500 13 2.500 8.800 2.500 5.800 4.700 3.700 7.300 3.700c2 0 3.700 1.100 4.700 2.900 1-1.800 2.700-2.900 4.700-2.900 2.600 0 4.800 2.100 4.800 5.100 0 4.200-3 7.700-9.500 11.700z" android:fillColor="#FF000000"/>
+</vector>

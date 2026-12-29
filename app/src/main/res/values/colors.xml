@@ -43,6 +43,7 @@
     <color name="av_teal_fg">#0B6A80</color>
     <color name="call_green">#15803D</color>
     <color name="av_green_bg">#E3F6EC</color>
+    <color name="whatsapp">#0FA14E</color>
     <color name="av_green_fg">#0F7A4F</color>
     <!-- Brand gradient stops (135deg): 3AA0FF / 0A84FF / 0A5BC0. -->
     <color name="grad_a">#3AA0FF</color>

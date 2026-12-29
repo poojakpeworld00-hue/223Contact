@@ -272,7 +272,7 @@ class HomeRecentsFragment : Fragment() {
         val quick = listOf(
             Quick(R.drawable.ic_phone, R.string.home_menu_call, R.color.primary, R.color.white) { Intents.call(ctx, c.number) },
             Quick(R.drawable.ic_message, R.string.home_menu_message, R.color.raised, R.color.text) { Intents.sms(ctx, c.number) },
-            Quick(R.drawable.ic_whatsapp, R.string.home_menu_whatsapp, R.color.av_green_bg, R.color.av_green_fg) { Intents.whatsapp(ctx, c.number) },
+            Quick(R.drawable.ic_whatsapp, R.string.home_menu_whatsapp, R.color.av_green_bg, R.color.whatsapp) { Intents.whatsapp(ctx, c.number) },
             Quick(R.drawable.ic_search, R.string.home_look_up, R.color.soft, R.color.on_soft) { Nav.open(home, "Home", R.id.lookup, Nav.lookup(c.number)) },
         )
         s.csActions.rows(quick.size, { i, p -> HomeKpActionBinding.inflate(i, p, false) }) { r, i ->

@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="onb_splash_bg">#080C13</color>
-    <color name="onb_splash_bubble">#1A0A84FF</color>
-    <color name="onb_splash_bubble_icon">#4D4DA3FF</color>
-    <color name="onb_splash_text2">#9AA7B8</color>
-    <color name="onb_splash_dot">#0A84FF</color>
     <color name="onb_splash_track">#243042</color>
     <color name="onb_caller_stroke">#2E3B50</color>
     <color name="onb_knob">#1C6FD6</color>

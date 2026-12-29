@@ -12,6 +12,7 @@ import com.contacts.phone.sms.call.blocker.sms.SmsNotSpam
 import com.contacts.phone.sms.call.blocker.domain.repository.BlockListRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import com.contacts.phone.sms.call.blocker.domain.usecase.nameRank
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -91,8 +92,12 @@ class MessagesViewModel(private val app: Context, private val blocks: BlockListR
         return MessagesUi(
             granted = true,
             all = all,
-            shown = all.filter { t ->
-                (c == null || t.cat == c) && (q.isEmpty() || listOfNotNull(t.name, t.address, t.body).any { it.contains(q, ignoreCase = true) })
+            // Best sender match first, then texts that only mention it; newest first within each.
+            shown = all.filter { c == null || it.cat == c }.let { list ->
+                if (q.isEmpty()) list else list.mapNotNull { t ->
+                    val rank = t.name?.let { nameRank(it, q) } ?: nameRank(t.address, q) ?: if (t.body.contains(q, ignoreCase = true)) 4 else null
+                    rank?.let { t to it }
+                }.sortedBy { it.second }.map { it.first }
             },
             cat = c,
             query = q,
