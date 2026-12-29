@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Avatar ring: linear-gradient(135deg,#7CC0FF,#0A84FF 60%,#0A5BC0) (same in dark). -->
+    <string name="det_grad_ring" translatable="false">linear:135:#7CC0FF@0,#0A84FF@0.6,#0A5BC0@1</string>
+    <!-- Contact-actions menu: 0 2 6 rgba(11,27,46,.06), 0 20 48 rgba(11,27,46,.14). -->
+    <string name="det_sh_menu" translatable="false">0 2 6 0 #0F0B1B2E;0 20 48 0 #240B1B2E</string>
+    <!-- Spam verdict hero (no artboard; red twin of grad_brand). -->
+    <string name="lk_grad_spam" translatable="false">linear:135:#F0646C@0,#D92D3A@0.42,#A3192A@1</string>
+</resources>

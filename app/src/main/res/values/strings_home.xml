@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dock -->
+    <string name="home_tab_keypad">Keypad</string>
+    <string name="home_tab_recents">Recents</string>
+    <string name="home_tab_contacts">Contacts</string>
+    <string name="home_tab_blocked">Blocked</string>
+    <string name="home_tab_messages">Messages</string>
+    <string name="home_badge_more">99+</string>
+
+    <!-- Keypad -->
+    <string name="home_settings">Settings</string>
+    <string name="home_add_to_contacts">Add to contacts</string>
+    <string name="home_video_call">Video call</string>
+    <string name="home_call">Call</string>
+    <string name="home_delete_digit">Delete digit</string>
+
+    <!-- Recents -->
+    <string name="home_good_morning">Good morning</string>
+    <string name="home_good_afternoon">Good afternoon</string>
+    <string name="home_good_evening">Good evening</string>
+    <string name="home_search_calls">Search calls</string>
+    <string name="home_today">Today</string>
+    <string name="home_yesterday">Yesterday</string>
+    <string name="home_protected">Protected</string>
+    <string name="home_calls_today">Calls today</string>
+    <string name="home_missed">Missed</string>
+    <string name="home_declined">Declined</string>
+    <string name="home_all">All</string>
+    <string name="home_incoming">Incoming</string>
+    <string name="home_outgoing">Outgoing</string>
+    <string name="home_clear">Clear</string>
+    <string name="home_call_back">Call back</string>
+    <string name="home_look_up">Look up</string>
+    <string name="home_block">Block</string>
+    <string name="home_call_person">Call %1$s</string>
+    <string name="home_meta_sep">" · "</string>
+    <string name="home_min">%1$d min</string>
+    <string name="home_sec">%1$d sec</string>
+    <string name="home_no_contacts_yet">No contacts yet</string>
+    <string name="home_no_contacts_yet_text">People you save will show up here, ready to call.</string>
+    <string name="home_search_calls_numbers">Search calls and numbers</string>
+    <string name="home_no_calls">No calls yet</string>
+    <string name="home_no_calls_text">Calls you make and receive will show up here.</string>
+    <string name="home_no_calls_filtered">No calls here</string>
+    <string name="home_no_calls_filtered_text">Calls that match this filter will show up here.</string>
+    <string name="home_open_keypad">Open keypad</string>
+    <string name="home_calls_error">Couldn’t load your calls</string>
+    <string name="home_contacts_error">Couldn’t load your contacts</string>
+    <string name="home_error_text">Something went wrong while reading your phone. Please try again.</string>
+
+    <!-- Permission needed (Recents / Contacts) -->
+    <string name="home_perm_calls_on">Call log on</string>
+    <string name="home_perm_contacts_on">Contacts on</string>
+    <string name="home_perm_allow_calls">Allow <b>Contacts</b> to access your call log?</string>
+    <string name="home_perm_allow_contacts">Allow <b>Contacts</b> to access your contacts?</string>
+    <string name="home_perm_deny">Deny</string>
+    <string name="home_perm_allow">Allow</string>
+    <string name="home_perm_calls_title">See your recent calls here</string>
+    <string name="home_perm_calls_text">Give Contacts one-time access and your call history shows up here.</string>
+    <string name="home_perm_calls_b1">See all your recent calls in one place</string>
+    <string name="home_perm_calls_b2">Name unknown callers</string>
+    <string name="home_perm_contacts_title">See your contacts here</string>
+    <string name="home_perm_contacts_text">Give Contacts one-time access and all your people show up here, ready to call.</string>
+    <string name="home_perm_contacts_b1">See and call all your contacts</string>
+    <string name="home_perm_contacts_b2">Show names on caller ID</string>
+    <string name="home_perm_private">Stays on your phone, never shared</string>
+    <string name="home_perm_calls_cta">Show my calls</string>
+    <string name="home_perm_contacts_cta">Show my contacts</string>
+
+    <!-- Contacts -->
+    <string name="home_your_people">Your people</string>
+    <string name="home_favourites">Favourites</string>
+    <string name="home_add_contact">Add contact</string>
+    <string name="home_search_contacts">Search name or number</string>
+    <string name="home_search_n_contacts">Search %1$d contacts</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_add">Add</string>
+    <plurals name="home_people">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d people</item>
+    </plurals>
+    <string name="home_no_contacts">No contacts found</string>
+    <string name="home_no_contacts_text">Try another name or number.</string>
+
+    <!-- Favourites -->
+    <plurals name="home_fav_count">
+        <item quantity="one">%1$d person · tap to call</item>
+        <item quantity="other">%1$d people · tap to call</item>
+    </plurals>
+    <string name="home_reorder">Reorder</string>
+    <string name="home_done">Done</string>
+    <string name="home_message_person">Message %1$s</string>
+    <string name="home_frequently">Frequently contacted</string>
+    <plurals name="home_calls_month">
+        <item quantity="one">%1$d call this month</item>
+        <item quantity="other">%1$d calls this month</item>
+    </plurals>
+    <string name="home_add_fav">Add %1$s to favourites</string>
+    <!-- Recents row options menu -->
+    <string name="home_tip_options">More options</string>
+    <string name="home_more_for">More options for %1$s</string>
+    <string name="home_menu_call">Call</string>
+    <string name="home_menu_fav">Add to favourites</string>
+    <string name="home_menu_message">Message</string>
+    <string name="home_menu_whatsapp">WhatsApp</string>
+    <string name="home_menu_lookup">Look up number</string>
+    <string name="home_menu_history">Call history</string>
+    <!-- Keypad: frequent contacts, matches and the typed number's card (behaviour from the reference dialer). -->
+    <string name="home_frequent_contacts">Frequent contacts</string>
+    <string name="home_suggestions">Suggestions</string>
+    <string name="home_pad_small">Keypad size: Small</string>
+    <string name="home_pad_normal">Keypad size: Normal</string>
+    <string name="home_pad_large">Keypad size: Large</string>
+    <string name="home_pad_resize">%1$s. Tap to change, or drag up and down</string>
+    <string name="home_pad_at_side">Buttons on the side</string>
+    <string name="home_pad_at_bottom">Buttons at the bottom</string>
+    <string name="home_pad_to_side">Move buttons to the side</string>
+    <string name="home_pad_to_bottom">Move buttons to the bottom</string>
+    <string name="home_keypad_hint">Hold a key for quick dial</string>
+    <string name="home_no_matching_contacts">No matching contacts</string>
+    <string name="home_not_in_contacts">Not in your contacts</string>
+    <string name="home_kp_message">Message</string>
+    <string name="home_kp_whatsapp">WhatsApp</string>
+    <string name="home_kp_favorite">Favorite</string>
+    <string name="home_kp_favorited">Favorited</string>
+    <string name="home_kp_identify">Identify</string>
+    <string name="home_kp_unblock">Unblock</string>
+    <string name="home_kp_create_contact">Create new contact</string>
+    <string name="home_kp_add_existing">Add to existing contact</string>
+    <string name="home_kp_paste">Paste</string>
+    <plurals name="home_match_count">
+        <item quantity="one">%d match</item>
+        <item quantity="other">%d matches</item>
+    </plurals>
+    <plurals name="home_matches_found">
+        <item quantity="one">%d match found</item>
+        <item quantity="other">%d matches found</item>
+    </plurals>
+    <!-- Toast when Android refused a permission on its own after an Allow tap; App info opens. -->
+    <string name="home_perm_blocked_hint">Turn it on in Permissions. If it\'s greyed out, tap ⋮ › Allow restricted settings first.</string>
+    <string name="home_quick">Quick dial</string>
+    <string name="home_quick_edit">Edit</string>
+    <string name="home_quick_help">On an empty keypad, press and hold a key to call the person saved on it.</string>
+    <string name="home_quick_key">Quick dial key %1$d</string>
+    <string name="home_quick_key_cd">%1$d, quick dial %2$s</string>
+    <string name="home_quick_remove">Remove %1$s from key %2$d</string>
+    <string name="home_quick_add">Add contact</string>
+    <string name="home_quick_voicemail">Voicemail</string>
+    <string name="home_quick_fixed">Fixed</string>
+</resources>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ad-free time</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.85}
+button{cursor:pointer}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.85}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(-6deg)}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+@keyframes tapHand{0%,100%{transform:translate(6px,10px) scale(1)}40%{transform:translate(0,0) scale(1)}50%{transform:translate(0,0) scale(.88)}60%{transform:translate(0,0) scale(1)}}
+@keyframes tapRing{0%,45%{transform:scale(.6);opacity:0}50%{opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@keyframes tapPress{0%,45%,60%,100%{transform:scale(1)}50%{transform:scale(.94)}}
+.tapHand{animation:tapHand 1.8s ease-in-out infinite}.tapRing{animation:tapRing 1.8s ease-out infinite}.tapPress{animation:tapPress 1.8s ease-in-out infinite}
+@keyframes pcDim{0%,36%{opacity:1}44%,94%{opacity:.3}100%{opacity:1}}
+@keyframes pcL1{0%,36%{opacity:1}40%,100%{opacity:0}}
+@keyframes pcL2{0%,38%{opacity:0}42%,94%{opacity:1}100%{opacity:0}}
+@keyframes pcCard{0%,42%{transform:translateY(110%);opacity:0}50%{transform:translateY(-4px);opacity:1}54%,92%{transform:none;opacity:1}100%{transform:translateY(110%);opacity:0}}
+@keyframes pcS1{0%,40%{background:#FFFFFF;color:#0A5BC0}46%,100%{background:rgba(255,255,255,.16);color:#FFFFFF}}
+@keyframes pcS2{0%,44%{background:rgba(255,255,255,.16);color:#FFFFFF}50%,94%{background:#FFFFFF;color:#0A5BC0}100%{background:rgba(255,255,255,.16);color:#FFFFFF}}
+.pcDim{animation:pcDim 9s ease-in-out infinite}.pcL1{opacity:0;animation:pcL1 9s ease-in-out infinite}.pcL2{animation:pcL2 9s ease-in-out infinite}.pcCard{animation:pcCard 9s cubic-bezier(.2,.8,.2,1) infinite}@keyframes dcCall{0%,36%{opacity:1}44%,94%{opacity:0}100%{opacity:1}}
+@keyframes dcNote{0%,42%{transform:translateY(-140%);opacity:0}50%{transform:translateY(4px);opacity:1}54%,92%{transform:none;opacity:1}100%{transform:translateY(-140%);opacity:0}}
+@keyframes dcRing{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.8);opacity:0}}
+.dcCall{opacity:0;animation:dcCall 9s ease-in-out infinite}.dcNote{animation:dcNote 9s cubic-bezier(.2,.8,.2,1) infinite}.dcRing{animation:dcRing 1.4s ease-out infinite}
+.pcS1{background:rgba(255,255,255,.16);color:#FFFFFF;animation:pcS1 9s ease-in-out infinite}.pcS2{background:#FFFFFF;color:#0A5BC0;animation:pcS2 9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.floaty,.tapHand,.tapRing,.tapPress,.pcDim,.pcL1,.pcL2,.pcCard,.pcS1,.pcS2,.dcCall,.dcNote,.dcRing{animation:none}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F4F7FB;color:#0B1B2E;font-family:Inter,system-ui,sans-serif;"><div style="display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0"><button aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:1px solid #E2E8F1;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg></button><div style="flex:1;min-width:0;margin-left:12px"><div style="font-size:13px;font-weight:600;color:#5B6B7F">Take a break</div><div style="font-family:'Manrope',Inter,system-ui,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.15">Ad-free time</div></div></div><div style="border-radius:26px;background:linear-gradient(135deg,#3AA0FF 0%,#0A84FF 42%,#0A5BC0 100%);color:#FFFFFF;padding:20px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(10,108,219,.28);margin:14px 16px 0"><div aria-hidden="true" style="position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1)"></div><div aria-hidden="true" style="position:absolute;left:-30px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.06)"></div><div style="position:relative"><div style="display:flex;flex-direction:column;align-items:center;text-align:center"><div style="position:relative;width:150px;height:150px"><svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="2 of 3 videos watched"><circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="13"></circle><circle cx="75" cy="75" r="62" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-dasharray="259.7 389.6" transform="rotate(-90 75 75)"></circle></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-family:'Manrope',Inter,system-ui,sans-serif;font-weight:800;font-size:36px">2/3</div><div style="font-size:12px;font-weight:600">videos today</div></div></div><div style="font-family:'Manrope',Inter,system-ui,sans-serif;font-weight:800;font-size:20px;margin-top:12px">Ads are off for 24 more min</div><div style="font-size:14px;margin-top:4px">One more video unlocks a full day</div><div style="width:100%;margin-top:16px;display:flex"><button style="flex:1;height:44px;border-radius:999px;border:none;background:#FFFFFF;color:#0A5BC0;font:700 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M6 4l14 8-14 8V4z"></path></svg>Watch a video</button></div></div></div></div><div style="padding:18px 16px 0;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px;margin:2px 0 -4px"><div style="font-size:13px;font-weight:700;color:#5B6B7F;letter-spacing:.02em">How it works</div></div><div style="background:#FFFFFF;border-radius:22px;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07);padding:16px;"><div style="display:flex;gap:14px"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:40px;height:40px;border-radius:50%;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M6 4l14 8-14 8V4z"></path></svg></div><span style="flex:1;width:2px;background:#E2E8F1;margin:4px 0"></span></div><div style="padding:8px 0 18px"><div style="font-size:15px;font-weight:700">Watch a short video</div><div style="font-size:13px;color:#5B6B7F">About 30 seconds each</div></div></div><div style="display:flex;gap:14px"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:40px;height:40px;border-radius:50%;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"></path></svg></div><span style="flex:1;width:2px;background:#E2E8F1;margin:4px 0"></span></div><div style="padding:8px 0 18px"><div style="font-size:15px;font-weight:700">Ads pause for an hour</div><div style="font-size:13px;color:#5B6B7F">Banners and pop-ups stop</div></div></div><div style="display:flex;gap:14px"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:40px;height:40px;border-radius:50%;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg></div></div><div style="padding:8px 0 0px"><div style="font-size:15px;font-weight:700">Three videos, a full day</div><div style="font-size:13px;color:#5B6B7F">Resets every midnight</div></div></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

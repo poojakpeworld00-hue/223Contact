@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_sh_disc" translatable="false"></string>
+    <string name="msg_sh_float" translatable="false">0 18 40 0 #33000000</string>
+</resources>

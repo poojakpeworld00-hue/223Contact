@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Messages tab -->
+    <string name="msg_title">Messages</string>
+    <string name="msg_read_only">Read only</string>
+    <string name="msg_unread">%1$d unread</string>
+    <string name="msg_read_only_off">Read only · Off</string>
+    <string name="msg_search">Search messages</string>
+    <string name="msg_all">All</string>
+    <string name="msg_personal">Personal</string>
+    <string name="msg_otp">OTP</string>
+    <string name="msg_transactions">Transactions</string>
+    <string name="msg_offers">Offers</string>
+    <string name="msg_spam">Spam</string>
+    <plurals name="msg_spam_flagged">
+        <item quantity="one">%1$d spam text flagged</item>
+        <item quantity="other">%1$d spam texts flagged</item>
+    </plurals>
+    <plurals name="msg_identified_week">
+        <item quantity="one">%1$d sender identified this week</item>
+        <item quantity="other">%1$d senders identified this week</item>
+    </plurals>
+    <string name="msg_review">Review</string>
+    <string name="msg_likely_spam">Likely spam</string>
+    <string name="msg_badge_more">99+</string>
+    <string name="msg_loading">Loading your messages</string>
+    <string name="msg_empty_title">No messages yet</string>
+    <string name="msg_empty_text">SMS you receive will show up here.</string>
+    <string name="msg_alerts">New message alerts</string>
+    <string name="msg_alerts_sub">New &amp; spam SMS on lock screen</string>
+    <string name="msg_none_title">Nothing here</string>
+    <string name="msg_none_text">No messages match this filter.</string>
+    <string name="msg_show_all">Show all messages</string>
+    <!-- SMS access off -->
+    <string name="msg_off_badge">SMS access off</string>
+    <string name="msg_off_title">See who’s texting you</string>
+    <string name="msg_off_text">Turn on SMS access to show names for unsaved numbers and warn you about spam.</string>
+    <string name="msg_demo_number">+91 98200 12345</string>
+    <string name="msg_demo_unknown">Unknown · No name</string>
+    <string name="msg_demo_initials" translatable="false">RT</string>
+    <string name="msg_demo_name">Ravi Traders</string>
+    <string name="msg_demo_identified">Identified just now</string>
+    <string name="msg_name_found">Name found</string>
+    <string name="msg_off_f1">Names for unknown senders</string>
+    <string name="msg_off_f1_sub">Like caller ID, for SMS</string>
+    <string name="msg_off_f2">Spam and scam alerts</string>
+    <string name="msg_off_f2_sub">Risky texts flagged right away</string>
+    <string name="msg_off_f3_sub">We never send, change or delete SMS</string>
+    <string name="msg_off_cta">Turn on sender names</string>
+    <!-- SMS permission (first run) -->
+    <string name="msg_p_optional">Optional</string>
+    <string name="msg_p_new_sms">New SMS · Unsaved</string>
+    <string name="msg_p_demo_body">Your order #4471 is packed and ships today.</string>
+    <string name="msg_p_business">Business</string>
+    <string name="msg_p_spam_flagged">Spam SMS flagged</string>
+    <string name="msg_p_spam_sub">Scam texts flagged right away</string>
+    <string name="msg_p_found">Identified senders · 12 found</string>
+    <string name="msg_p_num" translatable="false">07</string>
+    <string name="msg_p_kicker">SMS sender names</string>
+    <string name="msg_p_title">Know who’s texting</string>
+    <string name="msg_p_body">See names for SMS from numbers you haven’t saved. Only numbers are checked, never your messages.</string>
+    <string name="msg_p_chip_names">Sender names</string>
+    <string name="msg_p_chip_spam">Spam alerts</string>
+    <string name="msg_p_not_now">Not now</string>
+    <string name="msg_p_cta">Show sender names</string>
+    <!-- Shadows (Box syntax), same in both themes. Empty-state disc: 0 14 30 rgba(10,108,219,.35); Off floating card: 0 18 40 rgba(3,20,50,.2). -->
+    <string name="msg_sh_disc" translatable="false">0 14 30 0 #590A6CDB</string>
+    <string name="msg_sh_float" translatable="false">0 18 40 0 #33031432</string>
+</resources>

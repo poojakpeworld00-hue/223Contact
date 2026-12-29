@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reference app's native ad badge and icon placeholder (same in light and dark). -->
+<resources>
+    <color name="ad_badge_bg">#FFF1C2</color>
+    <color name="ad_badge_fg">#854D0E</color>
+    <color name="ad_icon_bg">#11000000</color>
+</resources>

@@ -1,0 +1,3982 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Remote Config · Contacts: Lookup</title><style>
+body{font:14px Inter,system-ui,sans-serif;margin:0;background:#F3F4F6;color:#111827}main{max-width:900px;margin:0 auto;padding:24px}
+h1{font-size:22px;margin:0 0 4px}p{color:#6B7280;margin:0 0 18px}section{background:#fff;border:1px solid #E5E7EB;border-radius:16px;margin-bottom:16px;overflow:hidden}
+.h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #E5E7EB}.h b{font-family:ui-monospace,monospace;font-size:15px}.h span{color:#6B7280;margin-left:8px;font-size:12px}
+button{background:#087F5B;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}button.ok{background:#111827}
+pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;background:#FAFAFA}</style></head><body><main>
+<h1>Remote Config · Contacts: Lookup</h1><p>Firebase console → Remote Config → add each key as type JSON and paste its value. Package com.contacts.callerid.number.lookup.</p><section><div class="h"><div><b>ad_config</b><span>2 · JSON · 47,050 bytes</span></div><button onclick="cp('ad_config',this)">Copy value</button></div><pre id="ad_config">{
+  &quot;atlas_onic&quot;: {
+    &quot;IsAdsON&quot;: true,
+    &quot;IsAdType&quot;: &quot;Google&quot;,
+    &quot;InterAds&quot;: true,
+    &quot;BannerAds&quot;: true,
+    &quot;NativeAd&quot;: true,
+    &quot;AppopenAds&quot;: true,
+    &quot;IsBack&quot;: true,
+    &quot;is_preload_ads&quot;: true,
+    &quot;googleInter&quot;: &quot;&quot;,
+    &quot;googleS_Inter&quot;: &quot;&quot;,
+    &quot;googleBackInter&quot;: &quot;&quot;,
+    &quot;googleAppopen&quot;: &quot;&quot;,
+    &quot;googleNative&quot;: &quot;&quot;,
+    &quot;googleBanner&quot;: &quot;&quot;,
+    &quot;InterCounter&quot;: 15,
+    &quot;InterBackCounter&quot;: 50,
+    &quot;AppopenCooldownSec&quot;: 30,
+    &quot;placements&quot;: {
+      &quot;onboarding&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;splash&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;back&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;appOpen&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;uninstall&quot;: {
+        &quot;ads_on&quot;: true
+      }
+    },
+    &quot;splash&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;wait_ms&quot;: 6000,
+      &quot;rule&quot;: {
+        &quot;skip_launches&quot;: 0,
+        &quot;max_shows&quot;: 0,
+        &quot;every&quot;: 1
+      },
+      &quot;flow&quot;: {
+        &quot;mode&quot;: &quot;show_one&quot;,
+        &quot;steps&quot;: [
+          {
+            &quot;type&quot;: &quot;app_open&quot;,
+            &quot;enabled&quot;: true,
+            &quot;id&quot;: &quot;&quot;
+          },
+          {
+            &quot;type&quot;: &quot;inter&quot;,
+            &quot;enabled&quot;: false,
+            &quot;id&quot;: &quot;&quot;
+          }
+        ]
+      }
+    },
+    &quot;uninstall_flow&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;type&quot;: &quot;simple&quot;,
+      &quot;thanks_delay&quot;: 3,
+      &quot;splash_ad&quot;: {
+        &quot;show&quot;: true,
+        &quot;type&quot;: &quot;app_open&quot;
+      },
+      &quot;pages&quot;: {
+        &quot;language&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;sorry&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;reason&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;progress&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;thanks&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: false
+        }
+      }
+    },
+    &quot;onboarding_ads&quot;: {
+      &quot;onboarding&quot;: {
+        &quot;language&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;big_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 1,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_1&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;mid2_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_2&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_3&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;top&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;fsi&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;native_banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;overlay&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;native_banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;default_caller&quot;: {
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    &quot;inapp_flow&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;default&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 3,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 50,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;HomeRecents&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Settings&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Blocked&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Detail&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;CallerId&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Import&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Language&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Lookup&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;AfterCallActivity&quot;: {
+        &quot;bottom_ad&quot;: &quot;banner&quot;,
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;inline&quot;,
+          &quot;id&quot;: &quot;&quot;,
+          &quot;max_height&quot;: 300
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: false,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 15,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 50,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;UninstallActivity&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 15,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 50,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;CountryActivity&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Home&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      }
+    },
+    &quot;googleRewarded&quot;: &quot;&quot;,
+    &quot;RewardedAds&quot;: true,
+    &quot;rewarded&quot;: {
+      &quot;nofill_mode&quot;: &quot;free&quot;,
+      &quot;nofill_cooldown_sec&quot;: 120,
+      &quot;nofill_backoff&quot;: true,
+      &quot;nofill_cooldown_max_sec&quot;: 900,
+      &quot;max_retries&quot;: 2
+    },
+    &quot;custom_inter_close_sec&quot;: 3,
+    &quot;custom_link_mode&quot;: &quot;random&quot;,
+    &quot;In_App_Update_Show&quot;: false,
+    &quot;In_App_Update_Force_Show&quot;: false,
+    &quot;In_App_Update_Mode&quot;: &quot;flexible&quot;,
+    &quot;In_App_Update_Min_Version&quot;: 0,
+    &quot;In_App_Update_Interval&quot;: 1,
+    &quot;IsCustomADS&quot;: true,
+    &quot;DirectLink&quot;: &quot;https://play.google.com/store/apps/details?id=com.contacts.phone.callerid.lookup&quot;,
+    &quot;custom_ads&quot;: [
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Who called you?&quot;,
+        &quot;description&quot;: &quot;Look up any number: location, carrier and name.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Look up&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Name unknown callers&quot;,
+        &quot;description&quot;: &quot;See who is calling before you answer.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Turn on&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Spot spam calls&quot;,
+        &quot;description&quot;: &quot;See likely scam and spam numbers before you answer.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Check now&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Save contacts fast&quot;,
+        &quot;description&quot;: &quot;Turn any recent caller into a saved contact.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Save now&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;A faster dialer&quot;,
+        &quot;description&quot;: &quot;Smart keypad with your frequent contacts on top.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Open&quot;,
+        &quot;link&quot;: &quot;&quot;
+      }
+    ],
+    &quot;freemium&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;reset&quot;: &quot;local_midnight&quot;,
+      &quot;ad_free_sessions&quot;: {
+        &quot;enabled&quot;: true,
+        &quot;max_sessions_per_day&quot;: 3,
+        &quot;progress_keep_minutes&quot;: 10,
+        &quot;block&quot;: [
+          &quot;banner&quot;,
+          &quot;native&quot;,
+          &quot;interstitial&quot;,
+          &quot;app_open&quot;
+        ],
+        &quot;tiers&quot;: [
+          {
+            &quot;id&quot;: &quot;s15&quot;,
+            &quot;minutes&quot;: 15,
+            &quot;rewards&quot;: 1
+          },
+          {
+            &quot;id&quot;: &quot;s30&quot;,
+            &quot;minutes&quot;: 30,
+            &quot;rewards&quot;: 2,
+            &quot;badge&quot;: &quot;POPULAR&quot;
+          },
+          {
+            &quot;id&quot;: &quot;s60&quot;,
+            &quot;minutes&quot;: 60,
+            &quot;rewards&quot;: 3,
+            &quot;badge&quot;: &quot;BEST VALUE&quot;
+          }
+        ],
+        &quot;end_warning_seconds&quot;: 60
+      }
+    },
+    &quot;manual_ad_impression&quot;: false,
+    &quot;lookup_reveal&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;daily_limit&quot;: 5
+    },
+    &quot;perm_placement&quot;: {
+      &quot;notification&quot;: &quot;splash,language,onboarding,home&quot;,
+      &quot;phone_state&quot;: &quot;splash,language,onboarding,home&quot;,
+      &quot;contacts&quot;: &quot;home&quot;,
+      &quot;call_log&quot;: &quot;home&quot;,
+      &quot;call_phone&quot;: &quot;home&quot;,
+      &quot;overlay&quot;: &quot;callerid,home&quot;,
+      &quot;fsi&quot;: &quot;callerid,home&quot;
+    },
+    &quot;onboarding_flow&quot;: {
+      &quot;order&quot;: &quot;language,fsi,intro,overlay,default_caller&quot;,
+      &quot;default_caller&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true
+      },
+      &quot;intro_pages&quot;: &quot;onb_1,onb_2,onb_3&quot;,
+      &quot;language&quot;: {
+        &quot;show&quot;: true,
+        &quot;on_back&quot;: &quot;exit&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 0
+      },
+      &quot;fsi&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;ask_notification&quot;: false,
+        &quot;on_back&quot;: &quot;next&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 8
+      },
+      &quot;onb_1&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;exit&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;onb_2&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;prev&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;onb_3&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;prev&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;overlay&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;next&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 8
+      }
+    },
+    &quot;after_call&quot;: {
+      &quot;show&quot;: true,
+      &quot;type&quot;: &quot;nb&quot;,
+      &quot;after_hours&quot;: 0,
+      &quot;locked&quot;: &quot;unlock&quot;
+    },
+    &quot;reminder_setting&quot;: true,
+    &quot;share_app_setting&quot;: true,
+    &quot;rate_app_setting&quot;: true,
+    &quot;In_App_Review_Show&quot;: false,
+    &quot;In_App_Review_Interval&quot;: 1,
+    &quot;In_App_Review_Max&quot;: 3,
+    &quot;combackNotification&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;leave_delay_minutes&quot;: 30,
+      &quot;min_gap_minutes&quot;: 180,
+      &quot;max_per_day&quot;: 2,
+      &quot;skip_when_overlay&quot;: true,
+      &quot;triggers&quot;: {
+        &quot;background&quot;: true,
+        &quot;home&quot;: true,
+        &quot;recents&quot;: true,
+        &quot;unlock&quot;: true,
+        &quot;charger_in&quot;: true,
+        &quot;charger_out&quot;: true,
+        &quot;boot&quot;: true
+      }
+    },
+    &quot;migration&quot;: {
+      &quot;enabled&quot;: false,
+      &quot;force&quot;: false,
+      &quot;prompt_interval&quot;: 0,
+      &quot;app_url&quot;: &quot;&quot;,
+      &quot;title&quot;: &quot;&quot;,
+      &quot;message&quot;: &quot;&quot;,
+      &quot;cta&quot;: &quot;&quot;,
+      &quot;call_end&quot;: {
+        &quot;enabled&quot;: false,
+        &quot;option&quot;: &quot;dialog&quot;
+      }
+    },
+    &quot;recent_playstore&quot;: false,
+    &quot;recent_playstore_window_sec&quot;: 0,
+    &quot;ad_loader&quot;: true,
+    &quot;preload_native&quot;: true,
+    &quot;ad_wait_sec&quot;: 5,
+    &quot;app_open_max_age_min&quot;: 240
+  },
+  &quot;atlas_pid&quot;: {
+    &quot;IsAdsON&quot;: true,
+    &quot;IsAdType&quot;: &quot;Google&quot;,
+    &quot;InterAds&quot;: true,
+    &quot;BannerAds&quot;: true,
+    &quot;NativeAd&quot;: true,
+    &quot;AppopenAds&quot;: true,
+    &quot;IsBack&quot;: true,
+    &quot;is_preload_ads&quot;: true,
+    &quot;googleInter&quot;: &quot;&quot;,
+    &quot;googleS_Inter&quot;: &quot;&quot;,
+    &quot;googleBackInter&quot;: &quot;&quot;,
+    &quot;googleAppopen&quot;: &quot;&quot;,
+    &quot;googleNative&quot;: &quot;&quot;,
+    &quot;googleBanner&quot;: &quot;&quot;,
+    &quot;InterCounter&quot;: 2,
+    &quot;InterBackCounter&quot;: 3,
+    &quot;AppopenCooldownSec&quot;: 30,
+    &quot;placements&quot;: {
+      &quot;onboarding&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;splash&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;back&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;appOpen&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;uninstall&quot;: {
+        &quot;ads_on&quot;: true
+      }
+    },
+    &quot;splash&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;wait_ms&quot;: 6000,
+      &quot;rule&quot;: {
+        &quot;skip_launches&quot;: 0,
+        &quot;max_shows&quot;: 0,
+        &quot;every&quot;: 1
+      },
+      &quot;flow&quot;: {
+        &quot;mode&quot;: &quot;show_one&quot;,
+        &quot;steps&quot;: [
+          {
+            &quot;type&quot;: &quot;app_open&quot;,
+            &quot;enabled&quot;: true,
+            &quot;id&quot;: &quot;&quot;
+          },
+          {
+            &quot;type&quot;: &quot;inter&quot;,
+            &quot;enabled&quot;: false,
+            &quot;id&quot;: &quot;&quot;
+          }
+        ]
+      }
+    },
+    &quot;uninstall_flow&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;type&quot;: &quot;advance&quot;,
+      &quot;thanks_delay&quot;: 3,
+      &quot;splash_ad&quot;: {
+        &quot;show&quot;: true,
+        &quot;type&quot;: &quot;app_open&quot;
+      },
+      &quot;pages&quot;: {
+        &quot;language&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;sorry&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;reason&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;progress&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;thanks&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: false
+        }
+      }
+    },
+    &quot;onboarding_ads&quot;: {
+      &quot;onboarding&quot;: {
+        &quot;language&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;big_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 1,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_1&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid2_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_2&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 1,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_3&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;top&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;fsi&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;native_banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;overlay&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;native_banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;default_caller&quot;: {
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    &quot;inapp_flow&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;default&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 3,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 4,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;HomeRecents&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Settings&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Blocked&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Detail&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;CallerId&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Import&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Language&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Lookup&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;AfterCallActivity&quot;: {
+        &quot;bottom_ad&quot;: &quot;banner&quot;,
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;inline&quot;,
+          &quot;id&quot;: &quot;&quot;,
+          &quot;max_height&quot;: 300
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: false,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 3,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 4,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;UninstallActivity&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 3,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 4,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;CountryActivity&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Home&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      }
+    },
+    &quot;googleRewarded&quot;: &quot;&quot;,
+    &quot;RewardedAds&quot;: true,
+    &quot;rewarded&quot;: {
+      &quot;nofill_mode&quot;: &quot;free&quot;,
+      &quot;nofill_cooldown_sec&quot;: 120,
+      &quot;nofill_backoff&quot;: true,
+      &quot;nofill_cooldown_max_sec&quot;: 900,
+      &quot;max_retries&quot;: 2
+    },
+    &quot;custom_inter_close_sec&quot;: 3,
+    &quot;custom_link_mode&quot;: &quot;random&quot;,
+    &quot;In_App_Update_Show&quot;: false,
+    &quot;In_App_Update_Force_Show&quot;: false,
+    &quot;In_App_Update_Mode&quot;: &quot;flexible&quot;,
+    &quot;In_App_Update_Min_Version&quot;: 0,
+    &quot;In_App_Update_Interval&quot;: 1,
+    &quot;IsCustomADS&quot;: true,
+    &quot;DirectLink&quot;: &quot;https://play.google.com/store/apps/details?id=com.contacts.phone.callerid.lookup&quot;,
+    &quot;custom_ads&quot;: [
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Who called you?&quot;,
+        &quot;description&quot;: &quot;Look up any number: location, carrier and name.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Look up&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Name unknown callers&quot;,
+        &quot;description&quot;: &quot;See who is calling before you answer.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Turn on&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Spot spam calls&quot;,
+        &quot;description&quot;: &quot;See likely scam and spam numbers before you answer.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Check now&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Save contacts fast&quot;,
+        &quot;description&quot;: &quot;Turn any recent caller into a saved contact.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Save now&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;A faster dialer&quot;,
+        &quot;description&quot;: &quot;Smart keypad with your frequent contacts on top.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Open&quot;,
+        &quot;link&quot;: &quot;&quot;
+      }
+    ],
+    &quot;freemium&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;reset&quot;: &quot;local_midnight&quot;,
+      &quot;ad_free_sessions&quot;: {
+        &quot;enabled&quot;: true,
+        &quot;max_sessions_per_day&quot;: 3,
+        &quot;progress_keep_minutes&quot;: 10,
+        &quot;block&quot;: [
+          &quot;banner&quot;,
+          &quot;native&quot;,
+          &quot;interstitial&quot;,
+          &quot;app_open&quot;
+        ],
+        &quot;tiers&quot;: [
+          {
+            &quot;id&quot;: &quot;s15&quot;,
+            &quot;minutes&quot;: 15,
+            &quot;rewards&quot;: 1
+          },
+          {
+            &quot;id&quot;: &quot;s30&quot;,
+            &quot;minutes&quot;: 30,
+            &quot;rewards&quot;: 2,
+            &quot;badge&quot;: &quot;POPULAR&quot;
+          },
+          {
+            &quot;id&quot;: &quot;s60&quot;,
+            &quot;minutes&quot;: 60,
+            &quot;rewards&quot;: 3,
+            &quot;badge&quot;: &quot;BEST VALUE&quot;
+          }
+        ],
+        &quot;end_warning_seconds&quot;: 60
+      }
+    },
+    &quot;manual_ad_impression&quot;: false,
+    &quot;lookup_reveal&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;daily_limit&quot;: 5
+    },
+    &quot;perm_placement&quot;: {
+      &quot;notification&quot;: &quot;splash,language,onboarding,home&quot;,
+      &quot;phone_state&quot;: &quot;splash,language,onboarding,home&quot;,
+      &quot;contacts&quot;: &quot;home&quot;,
+      &quot;call_log&quot;: &quot;home&quot;,
+      &quot;call_phone&quot;: &quot;home&quot;,
+      &quot;overlay&quot;: &quot;callerid,home&quot;,
+      &quot;fsi&quot;: &quot;callerid,home&quot;
+    },
+    &quot;onboarding_flow&quot;: {
+      &quot;order&quot;: &quot;language,fsi,intro,overlay,default_caller&quot;,
+      &quot;default_caller&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true
+      },
+      &quot;intro_pages&quot;: &quot;onb_1,onb_2,onb_3&quot;,
+      &quot;language&quot;: {
+        &quot;show&quot;: true,
+        &quot;on_back&quot;: &quot;exit&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 0
+      },
+      &quot;fsi&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;ask_notification&quot;: false,
+        &quot;on_back&quot;: &quot;next&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 8
+      },
+      &quot;onb_1&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;exit&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;onb_2&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;prev&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;onb_3&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;prev&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;overlay&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;next&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 8
+      }
+    },
+    &quot;after_call&quot;: {
+      &quot;show&quot;: true,
+      &quot;type&quot;: &quot;nb&quot;,
+      &quot;after_hours&quot;: 0,
+      &quot;locked&quot;: &quot;unlock&quot;
+    },
+    &quot;reminder_setting&quot;: true,
+    &quot;share_app_setting&quot;: true,
+    &quot;rate_app_setting&quot;: true,
+    &quot;In_App_Review_Show&quot;: false,
+    &quot;In_App_Review_Interval&quot;: 1,
+    &quot;In_App_Review_Max&quot;: 3,
+    &quot;combackNotification&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;leave_delay_minutes&quot;: 30,
+      &quot;min_gap_minutes&quot;: 180,
+      &quot;max_per_day&quot;: 2,
+      &quot;skip_when_overlay&quot;: true,
+      &quot;triggers&quot;: {
+        &quot;background&quot;: true,
+        &quot;home&quot;: true,
+        &quot;recents&quot;: true,
+        &quot;unlock&quot;: true,
+        &quot;charger_in&quot;: true,
+        &quot;charger_out&quot;: true,
+        &quot;boot&quot;: true
+      }
+    },
+    &quot;migration&quot;: {
+      &quot;enabled&quot;: false,
+      &quot;force&quot;: false,
+      &quot;prompt_interval&quot;: 0,
+      &quot;app_url&quot;: &quot;&quot;,
+      &quot;title&quot;: &quot;&quot;,
+      &quot;message&quot;: &quot;&quot;,
+      &quot;cta&quot;: &quot;&quot;,
+      &quot;call_end&quot;: {
+        &quot;enabled&quot;: false,
+        &quot;option&quot;: &quot;dialog&quot;
+      }
+    },
+    &quot;recent_playstore&quot;: false,
+    &quot;recent_playstore_window_sec&quot;: 0,
+    &quot;ad_loader&quot;: true,
+    &quot;preload_native&quot;: true,
+    &quot;ad_wait_sec&quot;: 5,
+    &quot;app_open_max_age_min&quot;: 240
+  }
+}</pre></section><section><div class="h"><div><b>debug_ad_config</b><span>2 · JSON · 52,826 bytes</span></div><button onclick="cp('debug_ad_config',this)">Copy value</button></div><pre id="debug_ad_config">{
+  &quot;atlas_onic&quot;: {
+    &quot;IsAdsON&quot;: true,
+    &quot;IsAdType&quot;: &quot;Google&quot;,
+    &quot;InterAds&quot;: true,
+    &quot;BannerAds&quot;: true,
+    &quot;NativeAd&quot;: true,
+    &quot;AppopenAds&quot;: true,
+    &quot;IsBack&quot;: true,
+    &quot;is_preload_ads&quot;: true,
+    &quot;googleInter&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;,
+    &quot;googleS_Inter&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;,
+    &quot;googleBackInter&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;,
+    &quot;googleAppopen&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;,
+    &quot;googleNative&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+    &quot;googleBanner&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+    &quot;InterCounter&quot;: 15,
+    &quot;InterBackCounter&quot;: 50,
+    &quot;AppopenCooldownSec&quot;: 30,
+    &quot;placements&quot;: {
+      &quot;onboarding&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;splash&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;back&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;appOpen&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;uninstall&quot;: {
+        &quot;ads_on&quot;: true
+      }
+    },
+    &quot;splash&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;wait_ms&quot;: 6000,
+      &quot;rule&quot;: {
+        &quot;skip_launches&quot;: 0,
+        &quot;max_shows&quot;: 0,
+        &quot;every&quot;: 1
+      },
+      &quot;flow&quot;: {
+        &quot;mode&quot;: &quot;show_one&quot;,
+        &quot;steps&quot;: [
+          {
+            &quot;type&quot;: &quot;app_open&quot;,
+            &quot;enabled&quot;: true,
+            &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+          },
+          {
+            &quot;type&quot;: &quot;inter&quot;,
+            &quot;enabled&quot;: false,
+            &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+          }
+        ]
+      }
+    },
+    &quot;uninstall_flow&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;type&quot;: &quot;simple&quot;,
+      &quot;thanks_delay&quot;: 3,
+      &quot;splash_ad&quot;: {
+        &quot;show&quot;: true,
+        &quot;type&quot;: &quot;app_open&quot;
+      },
+      &quot;pages&quot;: {
+        &quot;language&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;sorry&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;reason&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;progress&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;thanks&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: false
+        }
+      }
+    },
+    &quot;onboarding_ads&quot;: {
+      &quot;onboarding&quot;: {
+        &quot;language&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;big_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 1,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_1&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;mid2_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_2&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_3&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;top&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;fsi&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;native_banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;overlay&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;native_banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;default_caller&quot;: {
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    &quot;inapp_flow&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;default&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 3,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 50,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;HomeRecents&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Settings&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Blocked&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Detail&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;CallerId&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Import&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Language&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Lookup&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;AfterCallActivity&quot;: {
+        &quot;bottom_ad&quot;: &quot;banner&quot;,
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;inline&quot;,
+          &quot;id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+          &quot;max_height&quot;: 300
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: false,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 15,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 50,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;UninstallActivity&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 15,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 50,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;CountryActivity&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Home&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      }
+    },
+    &quot;googleRewarded&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;,
+    &quot;RewardedAds&quot;: true,
+    &quot;rewarded&quot;: {
+      &quot;nofill_mode&quot;: &quot;free&quot;,
+      &quot;nofill_cooldown_sec&quot;: 120,
+      &quot;nofill_backoff&quot;: true,
+      &quot;nofill_cooldown_max_sec&quot;: 900,
+      &quot;max_retries&quot;: 2
+    },
+    &quot;custom_inter_close_sec&quot;: 3,
+    &quot;custom_link_mode&quot;: &quot;random&quot;,
+    &quot;In_App_Update_Show&quot;: false,
+    &quot;In_App_Update_Force_Show&quot;: false,
+    &quot;In_App_Update_Mode&quot;: &quot;flexible&quot;,
+    &quot;In_App_Update_Min_Version&quot;: 0,
+    &quot;In_App_Update_Interval&quot;: 1,
+    &quot;IsCustomADS&quot;: true,
+    &quot;DirectLink&quot;: &quot;https://play.google.com/store/apps/details?id=com.contacts.phone.callerid.lookup&quot;,
+    &quot;custom_ads&quot;: [
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Who called you?&quot;,
+        &quot;description&quot;: &quot;Look up any number: location, carrier and name.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Look up&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Name unknown callers&quot;,
+        &quot;description&quot;: &quot;See who is calling before you answer.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Turn on&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Spot spam calls&quot;,
+        &quot;description&quot;: &quot;See likely scam and spam numbers before you answer.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Check now&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Save contacts fast&quot;,
+        &quot;description&quot;: &quot;Turn any recent caller into a saved contact.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Save now&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;A faster dialer&quot;,
+        &quot;description&quot;: &quot;Smart keypad with your frequent contacts on top.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Open&quot;,
+        &quot;link&quot;: &quot;&quot;
+      }
+    ],
+    &quot;freemium&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;reset&quot;: &quot;local_midnight&quot;,
+      &quot;ad_free_sessions&quot;: {
+        &quot;enabled&quot;: true,
+        &quot;max_sessions_per_day&quot;: 3,
+        &quot;progress_keep_minutes&quot;: 10,
+        &quot;block&quot;: [
+          &quot;banner&quot;,
+          &quot;native&quot;,
+          &quot;interstitial&quot;,
+          &quot;app_open&quot;
+        ],
+        &quot;tiers&quot;: [
+          {
+            &quot;id&quot;: &quot;s15&quot;,
+            &quot;minutes&quot;: 15,
+            &quot;rewards&quot;: 1
+          },
+          {
+            &quot;id&quot;: &quot;s30&quot;,
+            &quot;minutes&quot;: 30,
+            &quot;rewards&quot;: 2,
+            &quot;badge&quot;: &quot;POPULAR&quot;
+          },
+          {
+            &quot;id&quot;: &quot;s60&quot;,
+            &quot;minutes&quot;: 60,
+            &quot;rewards&quot;: 3,
+            &quot;badge&quot;: &quot;BEST VALUE&quot;
+          }
+        ],
+        &quot;end_warning_seconds&quot;: 60
+      }
+    },
+    &quot;manual_ad_impression&quot;: false,
+    &quot;lookup_reveal&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;daily_limit&quot;: 3
+    },
+    &quot;perm_placement&quot;: {
+      &quot;notification&quot;: &quot;splash,language,onboarding,home&quot;,
+      &quot;phone_state&quot;: &quot;splash,language,onboarding,home&quot;,
+      &quot;contacts&quot;: &quot;home&quot;,
+      &quot;call_log&quot;: &quot;home&quot;,
+      &quot;call_phone&quot;: &quot;home&quot;,
+      &quot;overlay&quot;: &quot;callerid,home&quot;,
+      &quot;fsi&quot;: &quot;callerid,home&quot;
+    },
+    &quot;onboarding_flow&quot;: {
+      &quot;order&quot;: &quot;language,fsi,intro,overlay,default_caller&quot;,
+      &quot;default_caller&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true
+      },
+      &quot;intro_pages&quot;: &quot;onb_1,onb_2,onb_3&quot;,
+      &quot;language&quot;: {
+        &quot;show&quot;: true,
+        &quot;on_back&quot;: &quot;exit&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 0
+      },
+      &quot;fsi&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;ask_notification&quot;: false,
+        &quot;on_back&quot;: &quot;next&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 8
+      },
+      &quot;onb_1&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;exit&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;onb_2&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;prev&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;onb_3&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;prev&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;overlay&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;next&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 8
+      }
+    },
+    &quot;after_call&quot;: {
+      &quot;show&quot;: true,
+      &quot;type&quot;: &quot;nb&quot;,
+      &quot;after_hours&quot;: 0,
+      &quot;locked&quot;: &quot;unlock&quot;
+    },
+    &quot;reminder_setting&quot;: true,
+    &quot;share_app_setting&quot;: true,
+    &quot;rate_app_setting&quot;: true,
+    &quot;In_App_Review_Show&quot;: false,
+    &quot;In_App_Review_Interval&quot;: 1,
+    &quot;In_App_Review_Max&quot;: 3,
+    &quot;combackNotification&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;leave_delay_minutes&quot;: 30,
+      &quot;min_gap_minutes&quot;: 180,
+      &quot;max_per_day&quot;: 2,
+      &quot;skip_when_overlay&quot;: true,
+      &quot;triggers&quot;: {
+        &quot;background&quot;: true,
+        &quot;home&quot;: true,
+        &quot;recents&quot;: true,
+        &quot;unlock&quot;: true,
+        &quot;charger_in&quot;: true,
+        &quot;charger_out&quot;: true,
+        &quot;boot&quot;: true
+      }
+    },
+    &quot;migration&quot;: {
+      &quot;enabled&quot;: false,
+      &quot;force&quot;: false,
+      &quot;prompt_interval&quot;: 0,
+      &quot;app_url&quot;: &quot;&quot;,
+      &quot;title&quot;: &quot;&quot;,
+      &quot;message&quot;: &quot;&quot;,
+      &quot;cta&quot;: &quot;&quot;,
+      &quot;call_end&quot;: {
+        &quot;enabled&quot;: false,
+        &quot;option&quot;: &quot;dialog&quot;
+      }
+    },
+    &quot;recent_playstore&quot;: false,
+    &quot;recent_playstore_window_sec&quot;: 0,
+    &quot;ad_loader&quot;: true,
+    &quot;preload_native&quot;: true,
+    &quot;ad_wait_sec&quot;: 5,
+    &quot;app_open_max_age_min&quot;: 240
+  },
+  &quot;atlas_pid&quot;: {
+    &quot;IsAdsON&quot;: true,
+    &quot;IsAdType&quot;: &quot;Google&quot;,
+    &quot;InterAds&quot;: true,
+    &quot;BannerAds&quot;: true,
+    &quot;NativeAd&quot;: true,
+    &quot;AppopenAds&quot;: true,
+    &quot;IsBack&quot;: true,
+    &quot;is_preload_ads&quot;: true,
+    &quot;googleInter&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;,
+    &quot;googleS_Inter&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;,
+    &quot;googleBackInter&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;,
+    &quot;googleAppopen&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;,
+    &quot;googleNative&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+    &quot;googleBanner&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+    &quot;InterCounter&quot;: 2,
+    &quot;InterBackCounter&quot;: 3,
+    &quot;AppopenCooldownSec&quot;: 30,
+    &quot;placements&quot;: {
+      &quot;onboarding&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;splash&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;back&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;appOpen&quot;: {
+        &quot;ads_on&quot;: true
+      },
+      &quot;uninstall&quot;: {
+        &quot;ads_on&quot;: true
+      }
+    },
+    &quot;splash&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;wait_ms&quot;: 6000,
+      &quot;rule&quot;: {
+        &quot;skip_launches&quot;: 0,
+        &quot;max_shows&quot;: 0,
+        &quot;every&quot;: 1
+      },
+      &quot;flow&quot;: {
+        &quot;mode&quot;: &quot;show_one&quot;,
+        &quot;steps&quot;: [
+          {
+            &quot;type&quot;: &quot;app_open&quot;,
+            &quot;enabled&quot;: true,
+            &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+          },
+          {
+            &quot;type&quot;: &quot;inter&quot;,
+            &quot;enabled&quot;: false,
+            &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+          }
+        ]
+      }
+    },
+    &quot;uninstall_flow&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;type&quot;: &quot;advance&quot;,
+      &quot;thanks_delay&quot;: 3,
+      &quot;splash_ad&quot;: {
+        &quot;show&quot;: true,
+        &quot;type&quot;: &quot;app_open&quot;
+      },
+      &quot;pages&quot;: {
+        &quot;language&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;sorry&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;reason&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;progress&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: true
+        },
+        &quot;thanks&quot;: {
+          &quot;native&quot;: true,
+          &quot;inter&quot;: false
+        }
+      }
+    },
+    &quot;onboarding_ads&quot;: {
+      &quot;onboarding&quot;: {
+        &quot;language&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;big_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 1,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_1&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid2_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_2&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 1,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_3&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;top&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;fsi&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;native_banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;overlay&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;native_banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;default_caller&quot;: {
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    &quot;inapp_flow&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;default&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 3,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 4,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;HomeRecents&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Settings&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Blocked&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Detail&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;CallerId&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Import&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Language&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Lookup&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;AfterCallActivity&quot;: {
+        &quot;bottom_ad&quot;: &quot;banner&quot;,
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;inline&quot;,
+          &quot;id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+          &quot;max_height&quot;: 300
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: false,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 3,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 4,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;UninstallActivity&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;big&quot;,
+          &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+        },
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 3,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        },
+        &quot;on_back&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 4,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;CountryActivity&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;Home&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      }
+    },
+    &quot;googleRewarded&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;,
+    &quot;RewardedAds&quot;: true,
+    &quot;rewarded&quot;: {
+      &quot;nofill_mode&quot;: &quot;free&quot;,
+      &quot;nofill_cooldown_sec&quot;: 120,
+      &quot;nofill_backoff&quot;: true,
+      &quot;nofill_cooldown_max_sec&quot;: 900,
+      &quot;max_retries&quot;: 2
+    },
+    &quot;custom_inter_close_sec&quot;: 3,
+    &quot;custom_link_mode&quot;: &quot;random&quot;,
+    &quot;In_App_Update_Show&quot;: false,
+    &quot;In_App_Update_Force_Show&quot;: false,
+    &quot;In_App_Update_Mode&quot;: &quot;flexible&quot;,
+    &quot;In_App_Update_Min_Version&quot;: 0,
+    &quot;In_App_Update_Interval&quot;: 1,
+    &quot;IsCustomADS&quot;: true,
+    &quot;DirectLink&quot;: &quot;https://play.google.com/store/apps/details?id=com.contacts.phone.callerid.lookup&quot;,
+    &quot;custom_ads&quot;: [
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Who called you?&quot;,
+        &quot;description&quot;: &quot;Look up any number: location, carrier and name.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Look up&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Name unknown callers&quot;,
+        &quot;description&quot;: &quot;See who is calling before you answer.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Turn on&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Spot spam calls&quot;,
+        &quot;description&quot;: &quot;See likely scam and spam numbers before you answer.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Check now&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;Save contacts fast&quot;,
+        &quot;description&quot;: &quot;Turn any recent caller into a saved contact.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Save now&quot;,
+        &quot;link&quot;: &quot;&quot;
+      },
+      {
+        &quot;icon&quot;: &quot;&quot;,
+        &quot;title&quot;: &quot;A faster dialer&quot;,
+        &quot;description&quot;: &quot;Smart keypad with your frequent contacts on top.&quot;,
+        &quot;bannerImage&quot;: &quot;&quot;,
+        &quot;buttonText&quot;: &quot;Open&quot;,
+        &quot;link&quot;: &quot;&quot;
+      }
+    ],
+    &quot;freemium&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;reset&quot;: &quot;local_midnight&quot;,
+      &quot;ad_free_sessions&quot;: {
+        &quot;enabled&quot;: true,
+        &quot;max_sessions_per_day&quot;: 3,
+        &quot;progress_keep_minutes&quot;: 10,
+        &quot;block&quot;: [
+          &quot;banner&quot;,
+          &quot;native&quot;,
+          &quot;interstitial&quot;,
+          &quot;app_open&quot;
+        ],
+        &quot;tiers&quot;: [
+          {
+            &quot;id&quot;: &quot;s15&quot;,
+            &quot;minutes&quot;: 15,
+            &quot;rewards&quot;: 1
+          },
+          {
+            &quot;id&quot;: &quot;s30&quot;,
+            &quot;minutes&quot;: 30,
+            &quot;rewards&quot;: 2,
+            &quot;badge&quot;: &quot;POPULAR&quot;
+          },
+          {
+            &quot;id&quot;: &quot;s60&quot;,
+            &quot;minutes&quot;: 60,
+            &quot;rewards&quot;: 3,
+            &quot;badge&quot;: &quot;BEST VALUE&quot;
+          }
+        ],
+        &quot;end_warning_seconds&quot;: 60
+      }
+    },
+    &quot;manual_ad_impression&quot;: false,
+    &quot;lookup_reveal&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;daily_limit&quot;: 3
+    },
+    &quot;perm_placement&quot;: {
+      &quot;notification&quot;: &quot;splash,language,onboarding,home&quot;,
+      &quot;phone_state&quot;: &quot;splash,language,onboarding,home&quot;,
+      &quot;contacts&quot;: &quot;home&quot;,
+      &quot;call_log&quot;: &quot;home&quot;,
+      &quot;call_phone&quot;: &quot;home&quot;,
+      &quot;overlay&quot;: &quot;callerid,home&quot;,
+      &quot;fsi&quot;: &quot;callerid,home&quot;
+    },
+    &quot;onboarding_flow&quot;: {
+      &quot;order&quot;: &quot;language,fsi,intro,overlay,default_caller&quot;,
+      &quot;default_caller&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true
+      },
+      &quot;intro_pages&quot;: &quot;onb_1,onb_2,onb_3&quot;,
+      &quot;language&quot;: {
+        &quot;show&quot;: true,
+        &quot;on_back&quot;: &quot;exit&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 0
+      },
+      &quot;fsi&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;ask_notification&quot;: false,
+        &quot;on_back&quot;: &quot;next&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 8
+      },
+      &quot;onb_1&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;exit&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;onb_2&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;prev&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;onb_3&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;prev&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 5
+      },
+      &quot;overlay&quot;: {
+        &quot;show&quot;: true,
+        &quot;skip&quot;: true,
+        &quot;on_back&quot;: &quot;next&quot;,
+        &quot;auto_next&quot;: false,
+        &quot;auto_next_sec&quot;: 8
+      }
+    },
+    &quot;after_call&quot;: {
+      &quot;show&quot;: true,
+      &quot;type&quot;: &quot;nb&quot;,
+      &quot;after_hours&quot;: 0,
+      &quot;locked&quot;: &quot;unlock&quot;
+    },
+    &quot;reminder_setting&quot;: true,
+    &quot;share_app_setting&quot;: true,
+    &quot;rate_app_setting&quot;: true,
+    &quot;In_App_Review_Show&quot;: false,
+    &quot;In_App_Review_Interval&quot;: 1,
+    &quot;In_App_Review_Max&quot;: 3,
+    &quot;combackNotification&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;leave_delay_minutes&quot;: 30,
+      &quot;min_gap_minutes&quot;: 180,
+      &quot;max_per_day&quot;: 2,
+      &quot;skip_when_overlay&quot;: true,
+      &quot;triggers&quot;: {
+        &quot;background&quot;: true,
+        &quot;home&quot;: true,
+        &quot;recents&quot;: true,
+        &quot;unlock&quot;: true,
+        &quot;charger_in&quot;: true,
+        &quot;charger_out&quot;: true,
+        &quot;boot&quot;: true
+      }
+    },
+    &quot;migration&quot;: {
+      &quot;enabled&quot;: false,
+      &quot;force&quot;: false,
+      &quot;prompt_interval&quot;: 0,
+      &quot;app_url&quot;: &quot;&quot;,
+      &quot;title&quot;: &quot;&quot;,
+      &quot;message&quot;: &quot;&quot;,
+      &quot;cta&quot;: &quot;&quot;,
+      &quot;call_end&quot;: {
+        &quot;enabled&quot;: false,
+        &quot;option&quot;: &quot;dialog&quot;
+      }
+    },
+    &quot;recent_playstore&quot;: false,
+    &quot;recent_playstore_window_sec&quot;: 0,
+    &quot;ad_loader&quot;: true,
+    &quot;preload_native&quot;: true,
+    &quot;ad_wait_sec&quot;: 5,
+    &quot;app_open_max_age_min&quot;: 240
+  }
+}</pre></section><section><div class="h"><div><b>lighthouse</b><span> · JSON · 445 bytes</span></div><button onclick="cp('lighthouse',this)">Copy value</button></div><pre id="lighthouse">{
+  &quot;api_key&quot;: &quot;sk_47rlffvvwz47dw7zgugtmx&quot;,
+  &quot;base_url&quot;: &quot;https://api.falconpush.com/&quot;,
+  &quot;bot_signature&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;signatures&quot;: [
+      {
+        &quot;utm_campaign&quot;: &quot;fb4a&quot;,
+        &quot;gclid&quot;: &quot;123456789&quot;
+      }
+    ],
+    &quot;ip&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;endpoint&quot;: &quot;https://ipconfig.io/json&quot;,
+      &quot;field&quot;: &quot;asn_org&quot;,
+      &quot;match&quot;: [
+        &quot;Google LLC&quot;,
+        &quot;GOOGLE&quot;
+      ]
+    },
+    &quot;gclid_min_length&quot;: 30
+  }
+}</pre></section><section><div class="h"><div><b>lighthouse_disclosure</b><span> · JSON · 1,174 bytes</span></div><button onclick="cp('lighthouse_disclosure',this)">Copy value</button></div><pre id="lighthouse_disclosure">{
+  &quot;show&quot;: true,
+  &quot;title&quot;: &quot;Data &amp; Privacy&quot;,
+  &quot;intro&quot;: &quot;Before you continue, here is how Contacts: Lookup uses your data.&quot;,
+  &quot;collectHeading&quot;: &quot;We collect:&quot;,
+  &quot;bullets&quot;: [
+    &quot;Device identifiers such as a push token, advertising ID and installation ID, used to send notifications, show ads and keep the app secure&quot;,
+    &quot;Phone numbers you look up, sent to our caller-ID service to find the caller&#x27;s name, location and spam reports&quot;,
+    &quot;App activity and diagnostics, such as screens you open and crash logs, to improve the app&quot;
+  ],
+  &quot;footer&quot;: &quot;Your contacts are uploaded only if you turn on contact sharing, and you can turn it off at any time. We never sell your data. Read the full details in our Privacy Policy.&quot;,
+  &quot;links&quot;: [
+    {
+      &quot;label&quot;: &quot;Privacy Policy&quot;,
+      &quot;url&quot;: &quot;PASTE_PRIVACY_POLICY_URL&quot;
+    },
+    {
+      &quot;label&quot;: &quot;Terms of Service&quot;,
+      &quot;url&quot;: &quot;PASTE_TERMS_URL&quot;
+    }
+  ],
+  &quot;ctaText&quot;: &quot;Accept &amp; Continue&quot;,
+  &quot;checkbox&quot;: {
+    &quot;label&quot;: &quot;I agree to the data collection described above&quot;,
+    &quot;defaultChecked&quot;: false,
+    &quot;required&quot;: true,
+    &quot;show&quot;: true
+  },
+  &quot;organic&quot;: {
+    &quot;show&quot;: true
+  },
+  &quot;marketing&quot;: {
+    &quot;show&quot;: false
+  }
+}</pre></section></main>
+<script>function cp(id,b){navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>{b.textContent='Copied';b.className='ok';setTimeout(()=>{b.textContent='Copy value';b.className=''},1500)})}</script></body></html>

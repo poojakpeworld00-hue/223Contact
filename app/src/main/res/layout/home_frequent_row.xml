@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:id="@+id/frRule"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="72dp"
+        android:background="@color/line" />
+
+    <LinearLayout
+        android:id="@+id/frRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?android:attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <include
+            android:id="@+id/frAvatar"
+            layout="@layout/home_avatar" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/frName"
+                style="@style/T.Name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="true" />
+
+            <TextView
+                android:id="@+id/frMeta"
+                style="@style/T.Meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:includeFontPadding="true"
+                android:maxLines="1" />
+        </LinearLayout>
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+            android:id="@+id/frStar"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="14dp"
+            android:padding="10.5dp"
+            android:src="@drawable/ic_star"
+            app:bg="@color/surface"
+            app:oval="true"
+            app:press="true"
+            app:stroke="@color/line"
+            app:strokeW="1dp"
+            app:tint="@color/text" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="lookup" android:enabled="true" android:icon="@drawable/ic_shortcut_lookup" android:shortcutShortLabel="@string/shortcut_lookup">
+        <intent android:action="com.contacts.phone.sms.call.blocker.LOOKUP" android:targetPackage="com.contacts.phone.sms.call.blocker" android:targetClass="com.contacts.phone.sms.call.blocker.MainActivity" />
+    </shortcut>
+</shortcuts>

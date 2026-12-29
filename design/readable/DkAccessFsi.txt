@@ -1,0 +1,101 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#080C13;color:#F3F6FA;font-family:Inter,system-ui,sans-serif;">
+  <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 0">
+    <button aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:1px solid #243042;background:#111823;color:#F3F6FA;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_arrow_left 20dp]
+    </button>
+    <div style="flex:1;min-width:0">
+      <div style="MANROPE;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+        Special access
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+    </div>
+  </div>
+  <div style="margin:16px 16px 0;border-radius:30px;background:#10294A;padding:18px 0 20px;position:relative;overflow:hidden">
+    <div aria-hidden="true" class="glow" style="position:absolute;left:90px;top:40px;width:200px;height:200px;border-radius:50%;background:rgba(10,132,255,.25);filter:blur(50px)">
+    </div>
+    <div style="text-align:center;margin-bottom:12px;position:relative">
+      <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;background:#1A2331;color:#9AA7B8;font-size:12px;font-weight:700;white-space:nowrap">
+        [ICON @drawable/ic_eye_w22 13dp]On the lock screen
+      </span>
+    </div>
+    <div style="position:relative">
+      <div style="position:relative;width:200px;height:250px;margin:0 auto;border-radius:30px;background:linear-gradient(170deg,#0A6CDB,#0B2A55 70%,#060A12);border:6px solid #1E2A3B;box-shadow:0 24px 50px rgba(3,20,50,.35);overflow:hidden">
+        <div style="text-align:center;color:#FFFFFF;margin-top:22px">
+          <div style="font:300 40px 'Manrope',Inter,system-ui,sans-serif;line-height:1">
+            10:42
+          </div>
+          <div style="font-size:10px;opacity:.8">
+            Wednesday, 16 December
+          </div>
+        </div>
+        <div class="floaty" style="position:absolute;left:10px;right:10px;top:96px;background:#111823;border-radius:18px;padding:10px;box-shadow:0 10px 24px rgba(0,0,0,.35)">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="width:34px;height:34px;border-radius:50%;background:#13294A;color:#8EC5FF;display:flex;align-items:center;justify-content:center;MANROPE;font-weight:800;font-size:12px;flex-shrink:0;">
+              RT
+            </div>
+            <div style="min-width:0">
+              <div style="font-size:12px;font-weight:800;color:#F3F6FA">
+                Ravi Traders
+              </div>
+              <div style="font-size:10px;color:#9AA7B8">
+                Call ended · 02:14
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <span style="flex:1;height:26px;border-radius:999px;background:#0071E3;color:#FFFFFF;display:flex;align-items:center;justify-content:center">
+              [ICON @drawable/ic_phone 13dp]
+            </span>
+            <span style="flex:1;height:26px;border-radius:999px;background:#10294A;color:#8EC5FF;display:flex;align-items:center;justify-content:center">
+              [ICON @drawable/ic_message 13dp]
+            </span>
+            <span style="flex:1;height:26px;border-radius:999px;background:#3A1619;color:#FF9A9A;display:flex;align-items:center;justify-content:center">
+              [ICON @drawable/ic_block 13dp]
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:16px 20px 0">
+    <div style="MANROPE;font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.2;color:#F3F6FA;">
+      Never miss who’s calling
+    </div>
+    <p style="margin:0;font-size:14px;line-height:1.5;color:#9AA7B8;margin-top:6px">
+      Show the caller’s details on your lock screen the moment a call ends.
+    </p>
+  </div>
+  <div style="display:flex;gap:8px;padding:14px 16px 0">
+    <div style="flex:1;border-radius:18px;background:#0071E3;color:#FFFFFF;padding:10px 12px;font-size:13px;font-weight:700">
+      1 · Turn it on
+      <div style="font-size:11px;font-weight:500;opacity:.85;margin-top:2px">
+        One switch in settings
+      </div>
+    </div>
+    <div style="flex:1;border-radius:18px;background:#111823;border:1px solid #243042;box-shadow:0 1px 2px rgba(0,0,0,.4);padding:10px 12px;font-size:13px;font-weight:700">
+      2 · See who called
+      <div style="font-size:11px;font-weight:500;color:#9AA7B8;margin-top:2px">
+        Every call, instantly
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:24px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#9AA7B8">
+      [ICON @drawable/ic_refresh 13dp]We’ll bring you back automatically
+    </div>
+    <button style="width:100%;flex:1 1 auto;min-width:0;height:52px;border-radius:999px;background:#0071E3;color:#FFFFFF;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:16px;padding:0 22px;box-sizing:border-box;white-space:nowrap">
+      Turn on[ICON @drawable/ic_arrow_right 18dp]
+    </button>
+    <button style="width:100%;flex:1 1 auto;min-width:0;height:40px;border-radius:999px;background:transparent;color:#4DA3FF;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:15px;padding:0 22px;box-sizing:border-box;white-space:nowrap">
+      Not now
+    </button>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Permission hero, dark artboard: the after-call card. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="294dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    app:bg="@color/surface"
+    app:radius="22dp"
+    app:shadow="@string/sh_dialog"
+    app:stroke="@color/card_stroke">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="14dp" android:paddingTop="11dp" android:paddingEnd="14dp" android:paddingBottom="11dp" app:bg="@color/primary" app:gap="8dp" app:radii="22 22 0 0">
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="20dp" android:layout_height="20dp" android:padding="5dp" android:src="@drawable/ic_phone_w2" app:gradient="@string/onb_grad_icon" app:radius="6dp" app:stroke="@color/onb_white35" app:strokeW="1dp" app:tint="@color/white" />
+        <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_after_bar" android:textSize="12sp" android:textColor="@color/white" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" app:gap="10dp">
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxText style="@style/T.M800" android:layout_width="46dp" android:layout_height="46dp" android:gravity="center" android:text="RT" android:textColor="@color/av_blue_fg" android:textSize="17sp" app:bg="@color/av_blue_bg" app:oval="true" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" app:gap="5dp">
+                    <TextView style="@style/T.M800" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_ravi" android:textSize="17sp" />
+                    <ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/ic_shield_check" app:tint="@color/azure" />
+                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+                <TextView style="@style/T.I400" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_number_city" android:textSize="12sp" android:textColor="@color/text2" />
+            </LinearLayout>
+        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal" app:gap="6dp">
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="24dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="10dp" app:bg="@color/soft" app:gap="4dp" app:pill="true">
+                <ImageView android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/ic_shield_check_w22" app:tint="@color/on_soft" />
+                <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_safe_short" android:textSize="12sp" android:textColor="@color/on_soft" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="24dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="10dp" app:bg="@color/raised" app:gap="4dp" app:pill="true">
+                <ImageView android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/ic_signal_w22" app:tint="@color/text2" />
+                <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_jio" android:textSize="12sp" android:textColor="@color/text2" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="24dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="10dp" app:bg="@color/raised" app:gap="4dp" app:pill="true">
+                <ImageView android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/ic_building_w22" app:tint="@color/text2" />
+                <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_business" android:textSize="12sp" android:textColor="@color/text2" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal" android:paddingStart="4dp" android:paddingEnd="4dp">
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" app:gap="4dp">
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="38dp" android:layout_height="38dp" android:padding="11dp" android:src="@drawable/ic_phone" app:bg="@color/soft" app:oval="true" app:tint="@color/on_soft" />
+                <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_call" android:textSize="10sp" android:textColor="@color/text" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+            <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" app:gap="4dp">
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="38dp" android:layout_height="38dp" android:padding="11dp" android:src="@drawable/ic_message" app:bg="@color/soft" app:oval="true" app:tint="@color/on_soft" />
+                <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_sms" android:textSize="10sp" android:textColor="@color/text" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+            <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" app:gap="4dp">
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="38dp" android:layout_height="38dp" android:padding="11dp" android:src="@drawable/ic_user_plus" app:bg="@color/soft" app:oval="true" app:tint="@color/on_soft" />
+                <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_save" android:textSize="10sp" android:textColor="@color/text" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+            <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" app:gap="4dp">
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="38dp" android:layout_height="38dp" android:padding="11dp" android:src="@drawable/ic_block" app:bg="@color/danger_soft" app:oval="true" app:tint="@color/on_danger_soft" />
+                <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/onb_m_block" android:textSize="10sp" android:textColor="@color/on_danger_soft" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+        </LinearLayout>
+    </LinearLayout>
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

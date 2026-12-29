@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- List row (padding 12 16, gap 14): round icon tile, 16/600 title + 13 meta line, then a switch or a trailing icon.
+     Icon, colours and sizes are set by SetRowBinding.bind (ui/settings/SetUi.kt). -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp"
+    app:gap="14dp">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+        android:id="@+id/icon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:importantForAccessibility="no"
+        android:padding="10dp"
+        app:oval="true" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/title"
+            style="@style/T.Name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/sub"
+            style="@style/T.Meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.DesignSwitch
+        android:id="@+id/sw"
+        android:layout_width="50dp"
+        android:layout_height="30dp"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/trail"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron_right"
+        android:visibility="gone"
+        app:tint="@color/text" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

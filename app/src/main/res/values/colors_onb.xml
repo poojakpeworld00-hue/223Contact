@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding colours with no shared token (light; values-night has the dark pairs). -->
+<resources>
+    <!-- Splash ground: blue band in light, app ground in dark. -->
+    <color name="onb_splash_bg">#0A6CDB</color>
+    <color name="onb_splash_bubble">#1AFFFFFF</color>
+    <color name="onb_splash_bubble_icon">#47FFFFFF</color>
+    <color name="onb_splash_text2">#FFFFFF</color>
+    <color name="onb_splash_dot">#FFFFFF</color>
+    <!-- Same in both modes. -->
+    <color name="onb_star">#E8A100</color>
+    <color name="onb_white10">#1AFFFFFF</color>
+    <color name="onb_white18">#2EFFFFFF</color>
+    <color name="onb_white40">#66FFFFFF</color>
+    <color name="onb_white28">#47FFFFFF</color>
+    <color name="onb_white35">#59FFFFFF</color>
+    <color name="onb_phone_bg">#061631</color>
+    <color name="onb_phone_rim">#1B3A66</color>
+    <color name="onb_phone_text">#F3F6FA</color>
+    <color name="onb_phone_text2">#9AA7B8</color>
+    <color name="onb_phone_pulse">#804DA3FF</color>
+    <color name="onb_phone_avatar">#10294A</color>
+    <color name="onb_phone_avatar_fg">#8EC5FF</color>
+    <color name="onb_decline">#FF5A5F</color>
+    <color name="onb_accept">#22C55E</color>
+    <color name="onb_splash_track">#40FFFFFF</color>
+    <color name="onb_caller_stroke">#00000000</color>
+    <color name="onb_white06">#0FFFFFFF</color>
+    <color name="onb_white14">#24FFFFFF</color>
+    <color name="onb_white95">#F2FFFFFF</color>
+    <!-- Intro 3 switch knob. -->
+    <color name="onb_knob">#0A84FF</color>
+    <color name="onb_white22">#38FFFFFF</color>
+    <!-- Intro 4: avatar ring gap and verified shield. -->
+    <color name="onb_ring_gap">#F4F7FB</color>
+    <color name="onb_verify">#0A84FF</color>
+</resources>

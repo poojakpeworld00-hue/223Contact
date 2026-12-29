@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_open">Open</string>
+    <string name="ads_close_in">Close in %1$d</string>
+    <string name="ads_loader_text">Loading, please wait…</string>
+    <string name="ads_close_ad">Close ad</string>
+    <string name="ads_no_video">No video right now. Try again in %1$ds.</string>
+    <string name="update_restart">An update has been downloaded. Restart to finish installing it.</string>
+    <string name="update_restart_action">Restart</string>
+</resources>

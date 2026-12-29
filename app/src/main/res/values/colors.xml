@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Azure Flow design tokens (light). Every light colour in the design maps to one of these; values-night holds the dark pair. -->
+<resources>
+    <color name="ground">#F4F7FB</color>
+    <color name="surface">#FFFFFF</color>
+    <!-- Neutral chips / unknown-caller avatar (#EEF2F8). -->
+    <color name="raised">#EEF2F8</color>
+    <color name="text">#0B1B2E</color>
+    <color name="text2">#5B6B7F</color>
+    <!-- Tertiary meta / disabled labels (#7A889A). -->
+    <color name="text3">#7A889A</color>
+    <color name="line">#E2E8F1</color>
+    <!-- Filled buttons, selected chips, switches (#0A6CDB; dark #0071E3). -->
+    <color name="primary">#0A6CDB</color>
+    <!-- Links and text-coloured accents (#0A6CDB; dark #4DA3FF). -->
+    <color name="link">#0A6CDB</color>
+    <!-- Blue hero bands (#0A6CDB; dark deep navy #0B3E86). -->
+    <color name="hero">#0A6CDB</color>
+    <color name="azure">#0A84FF</color>
+    <color name="soft">#E6F0FD</color>
+    <color name="on_soft">#0A5BC0</color>
+    <color name="danger">#D92D3A</color>
+    <color name="danger_soft">#FDECEC</color>
+    <color name="on_danger_soft">#B4202C</color>
+    <color name="amber">#E8A100</color>
+    <color name="amber_soft">#FFF3D6</color>
+    <color name="on_amber">#7A4A00</color>
+    <color name="badge">#E5484D</color>
+    <!-- Light blue line used on mock cards (#9DC3F3; dark #2C4A75). -->
+    <color name="soft_line">#9DC3F3</color>
+    <!-- Dark mode draws a 1px ring around cards; light uses the shadow only. -->
+    <color name="card_stroke">#00000000</color>
+    <!-- Avatar tints (bg / fg). -->
+    <color name="av_blue_bg">#E3EEFF</color>
+    <color name="av_blue_fg">#0A5BC0</color>
+    <color name="av_purple_bg">#EEE8FF</color>
+    <color name="av_purple_fg">#5B3CC4</color>
+    <color name="av_amber_bg">#FFF1D6</color>
+    <color name="av_amber_fg">#8A5300</color>
+    <color name="av_pink_bg">#FFE6EC</color>
+    <color name="av_pink_fg">#B0234A</color>
+    <color name="av_teal_bg">#DDF4FA</color>
+    <color name="av_teal_fg">#0B6A80</color>
+    <color name="call_green">#15803D</color>
+    <color name="av_green_bg">#E3F6EC</color>
+    <color name="av_green_fg">#0F7A4F</color>
+    <!-- Brand gradient stops (135deg): 3AA0FF / 0A84FF / 0A5BC0. -->
+    <color name="grad_a">#3AA0FF</color>
+    <color name="grad_b">#0A84FF</color>
+    <color name="grad_c">#0A5BC0</color>
+    <color name="white">#FFFFFF</color>
+    <color name="white16">#29FFFFFF</color>
+    <color name="scrim">#730B1B2E</color>
+    <color name="launcher_bg">#0198FE</color>
+    <!-- Launcher shortcut tiles (fixed in dark mode too, like system shortcuts). -->
+    <color name="shortcut_lookup_bg">#FFFFFF</color>
+    <color name="shortcut_uninstall_bg">#E5352B</color>
+</resources>

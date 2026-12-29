@@ -1,0 +1,88 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#080C13;color:#F3F6FA;font-family:Inter,system-ui,sans-serif;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 20px 0">
+    <div>
+      <div style="font-size:13px;font-weight:600;color:#9AA7B8">
+        3 unread · Read only
+      </div>
+      <div style="MANROPE;font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1.1">
+        Messages
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span style="height:28px;border-radius:999px;background:#10294A;color:#8EC5FF;font-size:12px;font-weight:700;padding:0 10px;display:flex;align-items:center;gap:5px">
+        [ICON @drawable/ic_eye 14dp]Read only
+      </span>
+      <button aria-label="Settings" style="width:40px;height:40px;border-radius:50%;border:1px solid #243042;background:#111823;color:#F3F6FA;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+        [ICON @drawable/ic_sliders 20dp]
+      </button>
+    </div>
+  </div>
+  <div style="padding:14px 16px 0">
+    <label style="display:flex;align-items:center;gap:10px;height:48px;border-radius:18px;background:#111823;box-shadow:0 1px 2px rgba(0,0,0,.4);border:1px solid #243042;padding:0 16px;color:#9AA7B8">
+      [ICON @drawable/ic_search 19dp]
+      <input placeholder="Search messages" aria-label="Search messages" style="border:none;outline:none;background:transparent;font:500 15px Inter,sans-serif;color:#F3F6FA;flex:1;min-width:0">
+    </label>
+  </div>
+  <div style="display:flex;gap:8px;padding:14px 16px 0;overflow:hidden">
+    <div style="display:flex;gap:8px;margin-left:-190px">
+      <button style="height:36px;border-radius:999px;background:#111823;color:#F3F6FA;border:1px solid #243042;padding:0 14px;display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;flex-shrink:0">
+        All
+      </button>
+      <button style="height:36px;border-radius:999px;background:#111823;color:#F3F6FA;border:1px solid #243042;padding:0 14px;display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;flex-shrink:0">
+        Personal
+      </button>
+      <button style="height:36px;border-radius:999px;background:#111823;color:#F3F6FA;border:1px solid #243042;padding:0 14px;display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;flex-shrink:0">
+        OTP
+      </button>
+      <button style="height:36px;border-radius:999px;background:#111823;color:#F3F6FA;border:1px solid #243042;padding:0 14px;display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;flex-shrink:0">
+        Transactions
+      </button>
+      <button style="height:36px;border-radius:999px;background:#0071E3;color:#FFFFFF;border:none;padding:0 14px;display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;flex-shrink:0">
+        Offers
+      </button>
+      <button style="height:36px;border-radius:999px;background:#111823;color:#F3F6FA;border:1px solid #243042;padding:0 14px;display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;flex-shrink:0">
+        Spam
+      </button>
+    </div>
+  </div>
+  <div style="padding:70px 28px 0;text-align:center">
+    <div style="width:96px;height:96px;border-radius:50%;background:#1A2331;color:#9AA7B8;margin:0 auto;display:flex;align-items:center;justify-content:center">
+      [ICON @drawable/ic_search 40dp]
+    </div>
+    <div style="MANROPE;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.2;color:#F3F6FA;margin-top:18px">
+      Nothing here
+    </div>
+    <p style="margin:0;font-size:15px;line-height:1.5;color:#9AA7B8;margin-top:6px">
+      No messages match this filter.
+    </p>
+    <div style="display:flex;justify-content:center;margin-top:20px">
+      <button style="flex-shrink:0;height:44px;border-radius:999px;background:#10294A;color:#8EC5FF;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;padding:0 22px;box-sizing:border-box;white-space:nowrap">
+        Show all messages
+      </button>
+    </div>
+  </div>
+  <nav style="position:absolute;left:16px;right:16px;bottom:16px;height:64px;border-radius:32px;background:#111823;border:1px solid #243042;box-shadow:0 12px 32px rgba(11,27,46,.16),0 2px 6px rgba(11,27,46,.06);display:flex;align-items:center;justify-content:space-between;padding:0 8px;box-sizing:border-box;z-index:5">
+    <button aria-label="Keypad" style="position:relative;width:46px;height:48px;border-radius:999px;border:none;background:transparent;color:#9AA7B8;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_keypad_w3 22dp]
+    </button>
+    <button aria-label="Recents" style="position:relative;width:46px;height:48px;border-radius:999px;border:none;background:transparent;color:#9AA7B8;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_clock 22dp]
+    </button>
+    <button aria-label="Contacts" style="position:relative;width:46px;height:48px;border-radius:999px;border:none;background:transparent;color:#9AA7B8;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_users 22dp]
+    </button>
+    <button aria-label="Messages" style="position:relative;height:48px;border-radius:999px;border:none;background:linear-gradient(135deg,#1C6FD6 0%,#0E4FA8 50%,#0B2F66 100%);color:#FFFFFF;display:flex;align-items:center;gap:7px;padding:0 14px 0 12px;font:700 13px Inter,sans-serif;box-shadow:0 6px 16px rgba(10,132,255,.35);flex-shrink:0">
+      [ICON @drawable/ic_message 19dp]Messages
+    </button>
+    <button aria-label="Blocked" style="position:relative;width:46px;height:48px;border-radius:999px;border:none;background:transparent;color:#9AA7B8;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_block 22dp]
+    </button>
+  </nav>
+</div>

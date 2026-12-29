@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- After-call action: 50dp tinted circle + 12sp/600 label, 6dp gap. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    app:gap="6dp"
+    app:press="true">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+        android:id="@+id/circle"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        app:bg="@color/soft"
+        app:oval="true">
+
+        <ImageView
+            android:id="@+id/icon"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            app:tint="@color/on_soft" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+
+    <TextView
+        android:id="@+id/label"
+        style="@style/T.I600"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textSize="12sp" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

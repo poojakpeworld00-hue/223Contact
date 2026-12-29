@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="det_block_stroke">#4A1E22</color>
+    <color name="det_menu_scrim">#59000000</color>
+</resources>

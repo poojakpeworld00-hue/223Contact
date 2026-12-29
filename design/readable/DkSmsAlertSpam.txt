@@ -1,0 +1,77 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#080C13;color:#F3F6FA;font-family:Inter,system-ui,sans-serif;">
+  <div style="position:absolute;inset:0;background:linear-gradient(170deg,#0B2F66 0%,#080C13 70%)">
+  </div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px);background-size:20px 20px">
+  </div>
+  <div style="position:absolute;left:0;right:0;top:70px;text-align:center;color:#FFFFFF">
+    <div style="display:flex;justify-content:center;opacity:.85">
+      [ICON @drawable/ic_lock 18dp]
+    </div>
+    <div style="font:300 76px 'Manrope',Inter,system-ui,sans-serif;letter-spacing:-.03em;line-height:1;margin-top:8px">
+      10:42
+    </div>
+    <div style="font-size:15px;font-weight:600;opacity:.85;margin-top:4px">
+      Wednesday, 16 December
+    </div>
+  </div>
+  <div role="dialog" style="position:absolute;left:14px;right:14px;top:220px;background:#111823;border-radius:26px;overflow:hidden;border:1px solid #243042;box-shadow:0 30px 60px rgba(0,0,0,.4)">
+    <div style="background:#D92D3A;color:#FFFFFF;padding:11px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700">
+      <div aria-hidden="true" style="width:20px;height:20px;border-radius:6px;flex-shrink:0;background:linear-gradient(145deg,#5AB0FF 0%,#0A84FF 45%,#0A5BC0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:#FFFFFF">
+        [ICON @drawable/ic_phone_w2 10dp]
+      </div>
+      <span style="flex:1">
+        Spam alert · now
+      </span>
+      <span style="display:flex" aria-label="Close">
+        [ICON @drawable/ic_close 17dp]
+      </span>
+    </div>
+    <div style="padding:16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:48px;height:48px;border-radius:50%;background:#3A1619;color:#FF9A9A;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          [ICON @drawable/ic_alert 22dp]
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font:800 18px 'Manrope',Inter,system-ui,sans-serif;display:flex;align-items:center;gap:5px;color:#FF6B6B">
+            +91 140 220 9981
+          </div>
+          <div style="font-size:12px;color:#9AA7B8">
+            Likely spam · 212 reports
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;background:#3A1619;color:#FF9A9A;font-size:12px;font-weight:700;white-space:nowrap">
+          [ICON @drawable/ic_alert_w22 13dp]Likely spam
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;background:#1A2331;color:#9AA7B8;font-size:12px;font-weight:700;white-space:nowrap">
+          [ICON @drawable/ic_map_pin_w22 13dp]Delhi
+        </span>
+      </div>
+      <div style="margin-top:12px;padding:12px 14px;border-radius:16px;background:#1A2331;font-size:14px;line-height:1.45">
+        Congrats! You won ₹25,000. Claim at bit.ly/…
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12px;font-weight:700;color:#FF9A9A;background:#3A1619;border-radius:12px;padding:8px 10px">
+        [ICON @drawable/ic_alert 14dp]Don’t open links or share OTPs
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button style="flex:1;height:44px;border-radius:999px;border:none;background:#D92D3A;color:#FFFFFF;font:700 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px">
+          [ICON @drawable/ic_block 16dp]Block number
+        </button>
+        <button style="flex:1;height:44px;border-radius:999px;border:none;background:#10294A;color:#8EC5FF;font:700 14px Inter,sans-serif">
+          Not spam
+        </button>
+      </div>
+      <div style="text-align:center;font-size:11px;color:#9AA7B8;margin-top:12px">
+        Read only · Reply in your SMS app
+      </div>
+    </div>
+  </div>
+</div>

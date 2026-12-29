@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uninstall `advance` route's wrap-up (reference UninstallProgressScreen): ring 0→100 in 3 s, three steps, then Uninstall. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <FrameLayout
+            android:layout_width="140dp"
+            android:layout_height="140dp">
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/ring"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:max="100"
+                app:indicatorColor="@color/primary"
+                app:indicatorInset="0dp"
+                app:indicatorSize="140dp"
+                app:trackColor="@color/soft"
+                app:trackCornerRadius="5dp"
+                app:trackThickness="10dp" />
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                android:id="@+id/bin"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:padding="24dp"
+                android:src="@drawable/ic_trash"
+                app:bg="@color/surface"
+                app:radius="30dp"
+                app:tint="@color/danger" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/pct"
+            style="@style/T.M800"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textColor="@color/text"
+            android:textSize="22sp" />
+
+        <TextView
+            style="@style/T.I500"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="8dp"
+            android:gravity="center"
+            android:text="@string/set_un_progress_sub"
+            android:textColor="@color/text2"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/steps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical" />
+    </LinearLayout>
+
+    <!-- Space kept from the start, so the ad below does not move when the button appears. -->
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:id="@+id/uninstall"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="12dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="invisible"
+        app:bg="@color/danger"
+        app:gap="8dp"
+        app:pill="true"
+        app:press="true">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_trash"
+            app:tint="@color/white" />
+
+        <TextView
+            style="@style/T.I700"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/set_un_uninstall"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+    <FrameLayout
+        android:id="@+id/adSlot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+</LinearLayout>

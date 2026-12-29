@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- History filter: 36dp pill, padding 0 14, gap 6; label 14/600 + count 14/700 at .9. Selected = primary fill. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="36dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    app:gap="6dp"
+    app:pill="true"
+    app:press="true">
+
+    <TextView
+        android:id="@+id/label"
+        style="@style/T.I600"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/count"
+        style="@style/T.I700"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0.9"
+        android:textSize="14sp" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

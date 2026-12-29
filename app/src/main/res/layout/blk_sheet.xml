@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Bottom sheet · add to blocked" (also the recents / contacts pickers: options gone, list shown). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/scrim" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/blk_scrim" />
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/sheet" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+        android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingTop="10dp" android:paddingBottom="28dp"
+        android:clickable="true" app:bg="@color/surface" app:radii="30 30 0 0">
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxView android:layout_width="40dp" android:layout_height="5dp" android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp" app:bg="@color/line" app:radius="3dp" />
+        <TextView android:id="@+id/title" style="@style/T.M800" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/blk_sheet_title" android:textSize="21sp" android:textColor="@color/text" />
+        <TextView android:id="@+id/sub" style="@style/T.I400" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:layout_marginBottom="8dp" android:text="@string/blk_sheet_sub" android:textSize="14sp" android:textColor="@color/text2" />
+        <LinearLayout android:id="@+id/options" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <include android:id="@+id/optContacts" layout="@layout/blk_sheet_option" />
+            <include android:id="@+id/optRecents" layout="@layout/blk_sheet_option" />
+            <include android:id="@+id/optNumber" layout="@layout/blk_sheet_option" />
+            <include android:id="@+id/optSeries" layout="@layout/blk_sheet_option" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:overScrollMode="never" android:visibility="gone" />
+        <TextView android:id="@+id/none" style="@style/T.I400" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingVertical="24dp" android:gravity="center" android:text="@string/blk_pick_none" android:textSize="14sp"
+            android:textColor="@color/text2" android:visibility="gone" />
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxText android:id="@+id/cancel" style="@style/T.I600" android:layout_width="match_parent" android:layout_height="48dp"
+            android:layout_marginTop="10dp" android:gravity="center" android:paddingHorizontal="22dp" android:text="@string/blk_cancel"
+            android:textSize="15sp" android:textColor="@color/text" app:pill="true" app:stroke="@color/line" app:strokeW="1.5dp" app:press="true" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+</FrameLayout>

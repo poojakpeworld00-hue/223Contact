@@ -1,0 +1,12 @@
+
+body{margin:0}
+a{color:inherit}a:hover{opacity:.85}
+button{cursor:pointer}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.85}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(-6deg)}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+@keyframes tapHand{0%,100%{transform:translate(6px,10px) scale(1)}40%{transform:translate(0,0) scale(1)}50%{transform:translate(0,0) scale(.88)}60%{transform:translate(0,0) scale(1)}}
+@keyframes tapRing{0%,45%{transform:scale(.6);opacity:0}50%{opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@keyframes tapPress{0%,45%,60%,100%{transform:scale(1)}50%{transform:scale(.94)}}
+.tapHand{animation:tapHand 1.8s ease-in-out infinite}.tapRing{animation:tapRing 1.8s ease-out infinite}.tapPress{animation:tapPress 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.floaty,.tapHand,.tapRing,.tapPress{animation:none}}

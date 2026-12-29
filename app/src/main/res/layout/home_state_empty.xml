@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty / error message: 92dp icon circle, title, text and an optional button. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="36dp"
+    android:paddingTop="80dp">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+        android:id="@+id/emptyIcon"
+        android:layout_width="92dp"
+        android:layout_height="92dp"
+        android:importantForAccessibility="no"
+        android:padding="26dp"
+        app:bg="@color/soft"
+        app:oval="true"
+        app:tint="@color/on_soft" />
+
+    <TextView
+        android:id="@+id/emptyTitle"
+        style="@style/T.M800"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:textSize="22sp" />
+
+    <TextView
+        android:id="@+id/emptyText"
+        style="@style/T.I400"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:lineHeight="23.25sp"
+        android:textColor="@color/text2"
+        android:textSize="15sp" />
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:id="@+id/emptyBtn"
+        android:layout_width="220dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="22dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="22dp"
+        app:bg="@color/primary"
+        app:gap="8dp"
+        app:pill="true"
+        app:press="true">
+
+        <ImageView
+            android:id="@+id/emptyBtnIcon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:importantForAccessibility="no"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/emptyBtnText"
+            style="@style/T.I600"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+</LinearLayout>

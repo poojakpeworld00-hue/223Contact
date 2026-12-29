@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accessibility action on a call row: opens its options sheet. -->
+    <item name="recSheet" type="id" />
+</resources>

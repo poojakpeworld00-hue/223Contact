@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CountryPicker -->
+    <string name="lkx_country_title">Country code</string>
+    <string name="lkx_country_search">Search country or code</string>
+    <string name="lkx_suggested">Suggested</string>
+    <string name="lkx_all_countries">All countries</string>
+    <string name="lkx_no_match">No country matches “%1$s”</string>
+    <string name="lkx_selected_cd">Selected</string>
+    <!-- HiddenName / NameUnlocked -->
+    <string name="lkx_eyebrow">Lookup</string>
+    <string name="lkx_details_title">Number details</string>
+    <string name="lkx_hidden_name">Hidden name</string>
+    <string name="lkx_name_unlocked">Name unlocked</string>
+    <string name="lkx_reveal_name">Reveal this name</string>
+    <string name="lkx_free_reveals">Free reveals</string>
+    <string name="lkx_watch_to_reveal">Watch an ad to reveal</string>
+    <string name="lkx_watch_sub">~15 sec · Free, no sign-up</string>
+    <string name="lkx_left_of">%1$d of %2$d left</string>
+    <string name="lkx_unlimited">Unlimited</string>
+    <string name="lkx_call">Call</string>
+    <string name="lkx_save">Save</string>
+    <string name="lkx_open">Open</string>
+    <string name="lkx_block">Block</string>
+    <string name="lkx_unblock">Unblock</string>
+    <plurals name="lkx_revealed_left">
+        <item quantity="one">Name revealed · %d free reveal left today</item>
+        <item quantity="other">Name revealed · %d free reveals left today</item>
+    </plurals>
+    <string name="lkx_revealed">Name revealed</string>
+    <!-- RevealDialog -->
+    <string name="lkx_dialog_body">Watch a short video ad to see this saved name. Free, no sign-up.</string>
+    <string name="lkx_ad_length">Ad length</string>
+    <string name="lkx_ad_length_value">About 15 seconds</string>
+    <string name="lkx_unlock">You’ll unlock</string>
+    <string name="lkx_unlock_value">1 name</string>
+    <string name="lkx_free_left">Free reveals left today</string>
+    <string name="lkx_of">%1$d of %2$d</string>
+    <string name="lkx_not_now">Not now</string>
+    <string name="lkx_watch_ad">Watch ad</string>
+    <!-- RevealLimit -->
+    <string name="lkx_limit_title">Daily limit reached</string>
+    <plurals name="lkx_limit_body">
+        <item quantity="one">You’ve used all %d free reveal for today. Come back tomorrow for more.</item>
+        <item quantity="other">You’ve used all %d free reveals for today. Come back tomorrow for more.</item>
+    </plurals>
+    <string name="lkx_reveals_today">Reveals today</string>
+    <string name="lkx_used_of">%1$d of %2$d used</string>
+    <string name="lkx_resets_in">Resets in</string>
+    <string name="lkx_hm">%1$dh %2$dm</string>
+    <string name="lkx_got_it">Got it</string>
+    <!-- Offline -->
+    <string name="lkx_lookup_title">Number Lookup</string>
+    <string name="lkx_offline_title">You’re offline</string>
+    <string name="lkx_offline_body">Number Lookup needs the internet to check a number. Your contacts and calls still work offline.</string>
+    <string name="lkx_calling">Calling</string>
+    <string name="lkx_contacts_favs">Contacts and favourites</string>
+    <string name="lkx_number_lookup">Number Lookup</string>
+    <string name="lkx_caller_id">Caller ID names</string>
+    <string name="lkx_works_offline">Works offline</string>
+    <string name="lkx_needs_internet">Needs internet</string>
+    <string name="lkx_try_again">Try again</string>
+    <string name="lkx_network_settings">Open network settings</string>
+    <string name="lkx_still_offline">Still offline. Check Wi‑Fi or mobile data.</string>
+</resources>

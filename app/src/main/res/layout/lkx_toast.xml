@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NameUnlocked: "Name revealed · N free reveals left today", bottom 28, left/right 16. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="28dp"
+    android:accessibilityLiveRegion="polite"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="14dp"
+    android:visibility="gone"
+    app:bg="@color/lkx_toast_bg"
+    app:gap="10dp"
+    app:radius="18dp"
+    app:shadow="@string/lkx_sh_toast">
+
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_check_w24"
+        app:tint="@color/lkx_toast_fg" />
+
+    <TextView
+        android:id="@+id/toastText"
+        style="@style/T.I600"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/lkx_toast_fg"
+        android:textSize="14sp" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

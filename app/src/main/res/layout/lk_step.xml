@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How-it-works step: 28dp soft circle (Manrope 800 13), title 13/700, text 12/1.35 text2; gap 6. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    app:gap="6dp">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+        android:id="@+id/num"
+        style="@style/T.M800"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:gravity="center"
+        android:textColor="@color/on_soft"
+        android:textSize="13sp"
+        app:bg="@color/soft"
+        app:oval="true" />
+
+    <TextView
+        android:id="@+id/title"
+        style="@style/T.I700"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/text"
+        style="@style/T.I400"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineHeight="16.2sp"
+        android:textColor="@color/text2"
+        android:textSize="12sp" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 40dp outlined round icon button (search, settings, back). -->
+<com.contacts.phone.sms.call.blocker.ui.widget.BoxImage xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="40dp"
+    android:layout_height="40dp"
+    android:padding="10dp"
+    app:bg="@color/surface"
+    app:oval="true"
+    app:press="true"
+    app:stroke="@color/line"
+    app:strokeW="1dp"
+    app:tint="@color/text" />

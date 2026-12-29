@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- United Kingdom flag from the Settings artboard (viewBox 60x30); shown centre-cropped in a 34dp circle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="68dp" android:height="34dp" android:viewportWidth="60" android:viewportHeight="30">
+    <path android:fillColor="#012169" android:pathData="M0,0h60v30h-60z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="6" android:pathData="M0,0 L60,30 M60,0 L0,30" />
+    <path android:strokeColor="#C8102E" android:strokeWidth="2" android:pathData="M0,0 L60,30 M60,0 L0,30" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="10" android:pathData="M30,0 V30 M0,15 H60" />
+    <path android:strokeColor="#C8102E" android:strokeWidth="6" android:pathData="M30,0 V30 M0,15 H60" />
+</vector>

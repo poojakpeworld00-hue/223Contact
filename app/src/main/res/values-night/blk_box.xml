@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blk_grad_off" translatable="false">linear:135:#B4202C@0,#7A1A22@0.6,#3A1619@1</string>
+    <string name="blk_sh_dialog" translatable="false">0 2 6 0 #66000000;0 24 56 0 #8C000000</string>
+    <string name="blk_sh_off" translatable="false"></string>
+    <string name="blk_sh_shield" translatable="false"></string>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home shell: the tab content and the bottom bar under it (Keypad · Recents · Contacts · Messages · Blocked), then the Home banner. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/homeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ground"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/homeContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:id="@+id/dock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/line" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include android:id="@+id/tabKeypad" layout="@layout/home_dock_tab" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <include android:id="@+id/tabRecents" layout="@layout/home_dock_tab" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <include android:id="@+id/tabContacts" layout="@layout/home_dock_tab" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <include android:id="@+id/tabMessages" layout="@layout/home_dock_tab" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <include android:id="@+id/tabBlocked" layout="@layout/home_dock_tab" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Reference ScreenBanner("Home"): one banner under every tab, gone while the keyboard is open. -->
+    <FrameLayout
+        android:id="@+id/adBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+</LinearLayout>

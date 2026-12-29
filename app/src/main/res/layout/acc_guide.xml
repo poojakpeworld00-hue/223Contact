@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design "AccessGuide": a dim scrim over the real Settings page; at the bottom the highlighted Contacts switch row
+     (tap hand on it) above the hint sheet. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/accGuideRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/scrim"
+    android:clipChildren="false">
+
+    <LinearLayout
+        android:id="@+id/accGuideBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:clipChildren="false"
+        android:orientation="vertical">
+
+        <!-- Contacts row: surface, radius 16, 2dp azure ring, padding 10 14, margin 0 16 16; drawn above the sheet so the hand overlaps it. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="16dp"
+            android:clipChildren="false"
+            android:importantForAccessibility="noHideDescendants"
+            android:outlineProvider="none"
+            android:translationZ="1dp">
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp"
+                app:bg="@color/surface"
+                app:gap="12dp"
+                app:radius="16dp"
+                app:shadow="@string/acc_sh_sheet"
+                app:stroke="@color/azure"
+                app:strokeW="2dp">
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_phone_w2"
+                    app:gradient="@string/acc_grad_app"
+                    app:radius="10dp"
+                    app:stroke="@color/acc_white35"
+                    app:strokeW="1dp"
+                    app:tint="@color/white" />
+
+                <TextView
+                    style="@style/T.I700"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:text="@string/acc_guide_app_contacts"
+                    android:textColor="@color/on_soft"
+                    android:textSize="15sp" />
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.DesignSwitch
+                    android:id="@+id/accSwContacts"
+                    android:layout_width="50dp"
+                    android:layout_height="30dp" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+            <ImageView
+                android:id="@+id/accGuideHand"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="33dp"
+                android:layout_marginEnd="9dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/onb_hand_tap" />
+        </FrameLayout>
+
+        <!-- The hint sheet (role=dialog): surface, 30dp top corners, padding 10 20 24. -->
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box
+            android:id="@+id/accGuideSheet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="false"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="24dp"
+            app:bg="@color/surface"
+            app:radii="30 30 0 0"
+            app:shadow="@string/acc_sh_sheet"
+            app:stroke="@color/card_stroke"
+            app:strokeW="1dp">
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+                android:layout_width="40dp"
+                android:layout_height="5dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp"
+                app:bg="@color/line"
+                app:radius="3dp" />
+
+            <TextView
+                android:id="@+id/accGuideSheetTitle"
+                style="@style/T.M800"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:letterSpacing="-0.02"
+                android:lineHeight="25.2sp"
+                android:textColor="@color/text"
+                android:textSize="21sp" />
+
+            <TextView
+                android:id="@+id/accGuideSheetText"
+                style="@style/T.I400"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineHeight="19.5sp"
+                android:textColor="@color/text2"
+                android:textSize="13sp" />
+
+            <!-- Hint card: brand gradient, radius 22, padding 14 16, gap 12. -->
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp"
+                app:gap="12dp"
+                app:gradient="@string/grad_brand"
+                app:radius="22dp">
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:importantForAccessibility="no"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_hand"
+                    app:bg="@color/acc_white20"
+                    app:oval="true"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/accGuideHint"
+                    style="@style/T.I700"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:lineHeight="19.6sp"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                app:gap="10dp">
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+                    android:id="@+id/accGuideNotNow"
+                    style="@style/T.I600"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="@string/acc_not_now"
+                    android:textColor="@color/on_soft"
+                    android:textSize="15sp"
+                    app:bg="@color/soft"
+                    app:pill="true"
+                    app:press="true" />
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+                    android:id="@+id/accGuideEnable"
+                    style="@style/T.I600"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="@string/acc_enable_now"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    app:bg="@color/primary"
+                    app:pill="true"
+                    app:press="true" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+            <TextView
+                style="@style/T.I400"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_horizontal"
+                android:text="@string/acc_bring_back"
+                android:textColor="@color/text2"
+                android:textSize="12sp" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+    </LinearLayout>
+</FrameLayout>

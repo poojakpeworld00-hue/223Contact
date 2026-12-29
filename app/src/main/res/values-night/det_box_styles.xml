@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 0 2 6 rgba(0,0,0,.4), 0 24 56 rgba(0,0,0,.55). -->
+    <string name="det_sh_menu" translatable="false">0 2 6 0 #66000000;0 24 56 0 #8C000000</string>
+    <string name="lk_grad_spam" translatable="false">linear:135:#C8404A@0,#9E1F2B@0.5,#5E1018@1</string>
+</resources>

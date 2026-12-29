@@ -1,0 +1,28 @@
+body{margin:0}
+a{color:inherit}a:hover{opacity:.85}
+button{cursor:pointer}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.85}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(-6deg)}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+@keyframes tapHand{0%,100%{transform:translate(6px,10px) scale(1)}40%{transform:translate(0,0) scale(1)}50%{transform:translate(0,0) scale(.88)}60%{transform:translate(0,0) scale(1)}}
+@keyframes tapRing{0%,45%{transform:scale(.6);opacity:0}50%{opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@keyframes tapPress{0%,45%,60%,100%{transform:scale(1)}50%{transform:scale(.94)}}
+.tapHand{animation:tapHand 1.8s ease-in-out infinite}.tapRing{animation:tapRing 1.8s ease-out infinite}.tapPress{animation:tapPress 1.8s ease-in-out infinite}
+@keyframes obPulse{0%{transform:scale(.9);opacity:.55}100%{transform:scale(2);opacity:0}}
+.pulse{animation:obPulse 2.4s ease-out infinite}.pulseB{animation:obPulse 2.4s ease-out 1.2s infinite}
+@keyframes obShine{0%,60%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
+@keyframes obSpin{to{transform:rotate(360deg)}}
+@keyframes obGlow{0%,100%{opacity:.55}50%{opacity:1}}
+.shine{animation:obShine 3.8s ease-in-out infinite}.spin{animation:obSpin 60s linear infinite}.glow{animation:obGlow 4s ease-in-out infinite}
+@keyframes pcDim{0%,36%{opacity:1}44%,94%{opacity:.3}100%{opacity:1}}
+@keyframes pcL1{0%,36%{opacity:1}40%,100%{opacity:0}}
+@keyframes pcL2{0%,38%{opacity:0}42%,94%{opacity:1}100%{opacity:0}}
+@keyframes pcCard{0%,42%{transform:translateY(110%);opacity:0}50%{transform:translateY(-4px);opacity:1}54%,92%{transform:none;opacity:1}100%{transform:translateY(110%);opacity:0}}
+@keyframes pcS1{0%,40%{background:#FFFFFF;color:#0A5BC0}46%,100%{background:rgba(6,22,49,.55);color:#FFFFFF}}
+@keyframes pcS2{0%,44%{background:rgba(6,22,49,.55);color:#FFFFFF}50%,94%{background:#FFFFFF;color:#0A5BC0}100%{background:rgba(6,22,49,.55);color:#FFFFFF}}
+.pcDim{animation:pcDim 9s ease-in-out infinite}.pcL1{opacity:0;animation:pcL1 9s ease-in-out infinite}.pcL2{animation:pcL2 9s ease-in-out infinite}.pcCard{animation:pcCard 9s cubic-bezier(.2,.8,.2,1) infinite}@keyframes dcCall{0%,36%{opacity:1}44%,94%{opacity:0}100%{opacity:1}}
+@keyframes dcNote{0%,42%{transform:translateY(-140%);opacity:0}50%{transform:translateY(4px);opacity:1}54%,92%{transform:none;opacity:1}100%{transform:translateY(-140%);opacity:0}}
+@keyframes dcRing{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.8);opacity:0}}
+.dcCall{opacity:0;animation:dcCall 9s ease-in-out infinite}.dcNote{animation:dcNote 9s cubic-bezier(.2,.8,.2,1) infinite}.dcRing{animation:dcRing 1.4s ease-out infinite}
+.pcS1{background:rgba(6,22,49,.55);color:#FFFFFF;animation:pcS1 9s ease-in-out infinite}.pcS2{background:#FFFFFF;color:#0A5BC0;animation:pcS2 9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.floaty,.tapHand,.tapRing,.tapPress,.pcDim,.pcL1,.pcL2,.pcCard,.pcS1,.pcS2,.dcCall,.dcNote,.dcRing,.shine,.spin,.glow,.pulse,.pulseB{animation:none}}

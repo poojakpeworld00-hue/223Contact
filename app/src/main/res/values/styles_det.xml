@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared by the detail (det_) and lookup (lk_) screens. -->
+<resources>
+    <!-- 40dp round header button: surface, 1px line border. -->
+    <style name="Det.CircleBtn" parent="">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="bg">@color/surface</item>
+        <item name="stroke">@color/line</item>
+        <item name="strokeW">1dp</item>
+        <item name="oval">true</item>
+        <item name="press">true</item>
+        <item name="tint">@color/text</item>
+    </style>
+    <!-- Grouped list card: r22 surface, sh_card, dark ring. -->
+    <style name="Det.Card" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="bg">@color/surface</item>
+        <item name="radius">22dp</item>
+        <item name="shadow">@string/sh_card</item>
+        <item name="stroke">@color/card_stroke</item>
+        <item name="strokeW">1dp</item>
+    </style>
+    <!-- 24dp pill tag: 12/700, padding 0 10, gap 4. -->
+    <style name="Det.Chip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="pill">true</item>
+        <item name="gap">4dp</item>
+    </style>
+    <style name="Det.ChipText" parent="T.I700">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <!-- 40dp round icon tile in a row (20dp icon). -->
+    <style name="Det.Tile" parent="">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="oval">true</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="Det.Divider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/line</item>
+    </style>
+    <!-- Section label row: 13/700 text2 +.02em, padding 0 6, margin 2 0 -4 (inside a 12dp gap column). -->
+    <style name="Det.Link" parent="T.I600">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/link</item>
+    </style>
+</resources>

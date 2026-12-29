@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RecentsPerm / ContactsPerm: animated permission mock, reasons, "Show my …", Not now, and the ad slot. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/permScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:id="@+id/permColumn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+                android:id="@+id/permHero"
+                android:clipChildren="false"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="12dp">
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="noHideDescendants"
+                app:clip="true"
+                app:radius="26dp">
+
+                <!-- The locked list behind the dialog: a .92 skeleton card with the .shim sweep. -->
+                <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                    android:id="@+id/permSkel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="14dp"
+                    android:layout_marginTop="12dp"
+                    android:alpha="0.92"
+                    android:orientation="vertical"
+                    app:bg="@color/surface"
+                    app:clip="true"
+                    app:radius="18dp"
+                    app:shadow="@string/home_sh_skel"
+                    app:stroke="@color/line"
+                    app:strokeW="1dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+                        <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="28dp" android:layout_height="28dp" app:pill="true" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="10dp" android:weightSum="100">
+                                <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="0dp" android:layout_height="10dp" android:layout_weight="62" app:radius="5dp" />
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="6dp" android:weightSum="100">
+                                <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="0dp" android:layout_height="8dp" android:layout_weight="40" app:radius="4dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                        <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="30dp" android:layout_height="8dp" android:layout_marginStart="10dp" android:tag="permTrail" app:radius="4dp" />
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="52dp" android:background="@color/line" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+                        <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="28dp" android:layout_height="28dp" app:pill="true" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="10dp" android:weightSum="100">
+                                <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="0dp" android:layout_height="10dp" android:layout_weight="48" app:radius="5dp" />
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="6dp" android:weightSum="100">
+                                <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="0dp" android:layout_height="8dp" android:layout_weight="32" app:radius="4dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                        <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="30dp" android:layout_height="8dp" android:layout_marginStart="10dp" android:tag="permTrail" app:radius="4dp" />
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="52dp" android:background="@color/line" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+                        <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="28dp" android:layout_height="28dp" app:pill="true" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="10dp" android:weightSum="100">
+                                <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="0dp" android:layout_height="10dp" android:layout_weight="56" app:radius="5dp" />
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="6dp" android:weightSum="100">
+                                <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="0dp" android:layout_height="8dp" android:layout_weight="36" app:radius="4dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                        <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="30dp" android:layout_height="8dp" android:layout_marginStart="10dp" android:tag="permTrail" app:radius="4dp" />
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="52dp" android:background="@color/line" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+                        <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="28dp" android:layout_height="28dp" app:pill="true" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="10dp" android:weightSum="100">
+                                <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="0dp" android:layout_height="10dp" android:layout_weight="44" app:radius="5dp" />
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="6dp" android:weightSum="100">
+                                <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="0dp" android:layout_height="8dp" android:layout_weight="28" app:radius="4dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                        <com.contacts.phone.sms.call.blocker.ui.home.HomeShimView android:layout_width="30dp" android:layout_height="8dp" android:layout_marginStart="10dp" android:tag="permTrail" app:radius="4dp" />
+                    </LinearLayout>
+                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginEnd="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp"
+                    app:bg="@color/home_perm_chip"
+                    app:gap="5dp"
+                    app:pill="true">
+                    <ImageView
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:src="@drawable/ic_check_w26"
+                        app:tint="@color/home_fixed_blue" />
+                    <TextView
+                        android:id="@+id/permOn"
+                        style="@style/T.I700"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/home_fixed_blue"
+                        android:textSize="11sp" />
+                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                    android:layout_width="164dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="40dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    app:bg="@color/surface"
+                    app:radius="16dp"
+                    app:shadow="@string/home_sh_dialog"
+                    app:stroke="@color/line"
+                    app:strokeW="1dp">
+                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                        android:id="@+id/permDlgIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:padding="3.5dp"
+                        app:bg="@color/soft"
+                        app:oval="true"
+                        app:tint="@color/on_soft" />
+                    <TextView
+                        android:id="@+id/permDlgText"
+                        style="@style/T.I400"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:lineHeight="14.85sp"
+                        android:textSize="11sp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:clipChildren="false"
+                        android:orientation="horizontal">
+                        <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+                            style="@style/T.I700"
+                            android:layout_width="0dp"
+                            android:layout_height="26dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="@string/home_perm_deny"
+                            android:textColor="@color/text2"
+                            android:textSize="12sp"
+                            app:bg="@color/raised"
+                            app:pill="true" />
+                        <FrameLayout
+                            android:layout_width="0dp"
+                            android:layout_height="26dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:clipChildren="false">
+                            <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+                                android:id="@+id/permTapRing"
+                                android:layout_width="54dp"
+                                android:layout_height="54dp"
+                                android:layout_gravity="center"
+                                android:alpha="0"
+                                app:bg="@color/azure"
+                                app:oval="true" />
+                            <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+                                android:id="@+id/permTapPress"
+                                style="@style/T.I700"
+                                android:layout_width="match_parent"
+                                android:layout_height="26dp"
+                                android:gravity="center"
+                                android:text="@string/home_perm_allow"
+                                android:textColor="@color/white"
+                                android:textSize="12sp"
+                                app:bg="@color/primary"
+                                app:pill="true" />
+                        </FrameLayout>
+                    </LinearLayout>
+                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+            </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+
+            <!-- Outside the clipped card so the hand and its shadow are never cut; placed over Allow in code. -->
+            <com.contacts.phone.sms.call.blocker.ui.onboarding.OnbHand
+                android:id="@+id/permTapHand"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitXY"
+                android:src="@drawable/onb_hand_tap" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="22dp"
+                android:paddingTop="14dp">
+
+                <TextView
+                    android:id="@+id/permTitle"
+                    style="@style/T.M800"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="true"
+                    android:letterSpacing="-0.02"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/permText"
+                    style="@style/T.I400"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineHeight="21.75sp"
+                    android:textColor="@color/text2"
+                    android:textSize="14.5sp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                        android:id="@+id/permB1Icon"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:importantForAccessibility="no"
+                        android:padding="9.5dp"
+                        app:bg="@color/soft"
+                        app:oval="true"
+                        app:tint="@color/on_soft" />
+                    <TextView
+                        android:id="@+id/permB1Text"
+                        style="@style/T.I600"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:textSize="14sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                        android:id="@+id/permB2Icon"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:importantForAccessibility="no"
+                        android:padding="9.5dp"
+                        app:bg="@color/soft"
+                        app:oval="true"
+                        app:tint="@color/on_soft" />
+                    <TextView
+                        android:id="@+id/permB2Text"
+                        style="@style/T.I600"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:textSize="14sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                        android:id="@+id/permB3Icon"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:importantForAccessibility="no"
+                        android:padding="9.5dp"
+                        app:bg="@color/soft"
+                        app:oval="true"
+                        app:tint="@color/on_soft" />
+                    <TextView
+                        android:id="@+id/permB3Text"
+                        style="@style/T.I600"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:textSize="14sp" />
+                </LinearLayout>
+                <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                    android:id="@+id/permCta"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    app:gap="8dp"
+                    app:gradient="@string/grad_brand"
+                    app:pill="true"
+                    app:press="true"
+                    app:shadow="@string/sh_cta">
+                    <ImageView
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_check"
+                        app:tint="@color/white" />
+                    <TextView
+                        android:id="@+id/permCtaText"
+                        style="@style/T.I700"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/white"
+                        android:textSize="16sp" />
+                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+                    android:id="@+id/permLater"
+                    style="@style/T.I600"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:layout_gravity="center_horizontal"
+                    android:gravity="center"
+                    android:paddingHorizontal="22dp"
+                    android:text="@string/common_not_now"
+                    android:textColor="@color/link"
+                    android:textSize="14sp"
+                    app:pill="true"
+                    app:press="true" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</FrameLayout>

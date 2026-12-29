@@ -1,0 +1,40 @@
+package com.contacts.phone.sms.call.blocker
+
+import com.contacts.phone.sms.call.blocker.ui.common.Perms
+import com.contacts.phone.sms.call.blocker.ui.navigation.FirstRunSteps
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class PermsTest {
+    @Test fun placesUseDefaultsWhenBlank() {
+        assertEquals(setOf("splash", "language", "onboarding", "home"), Perms.places(null, "notification"))
+        assertEquals(setOf("home"), Perms.places("", "contacts"))
+        assertEquals(emptySet<String>(), Perms.places(null, "sms"))
+    }
+
+    @Test fun placesParseRcAndOff() {
+        assertEquals(setOf("splash", "home"), Perms.places(" Splash , home ,", "phone_state"))
+        assertEquals(emptySet<String>(), Perms.places("home,off", "contacts"))
+    }
+
+    @Test fun mayAskOncePerPlaceAndTwiceInAll() {
+        assertTrue(Perms.mayAsk(0, emptySet(), "home"))
+        assertFalse(Perms.mayAsk(1, setOf("home"), "home"))
+        assertTrue(Perms.mayAsk(1, setOf("splash"), "home"))
+        assertFalse(Perms.mayAsk(Perms.MAX_ASKS, setOf("splash", "language"), "home"))
+    }
+
+    @Test fun allowOrderDefaultsAndRc() {
+        assertEquals(listOf(Perms.P.CALL_LOG, Perms.P.CONTACTS, Perms.P.SMS, Perms.P.OVERLAY), Perms.allowOrder(null, "recents"))
+        assertEquals(listOf(Perms.P.SMS, Perms.P.CONTACTS, Perms.P.CALL_LOG, Perms.P.OVERLAY), Perms.allowOrder("", "sms"))
+        assertEquals(listOf(Perms.P.CONTACTS, Perms.P.CALL_LOG), Perms.allowOrder("contacts, nope, call_log, contacts", "contacts"))
+        assertEquals(emptyList<Perms.P>(), Perms.allowOrder("off", "recents"))
+    }
+
+    @Test fun firstRunOrderNames() {
+        assertEquals(listOf("language", "fsi", "intro", "overlay", "default_caller", "sms"), FirstRunSteps.names(null))
+        assertEquals(listOf("intro", "language"), FirstRunSteps.names("Intro, bogus, language, intro"))
+    }
+}

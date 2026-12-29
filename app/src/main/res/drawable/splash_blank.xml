@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The system launch screen shows no icon: it is a plain field of the design splash colour that the Splash screen fades in over. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="@android:color/transparent" /></shape>

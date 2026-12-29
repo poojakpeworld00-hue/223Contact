@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day's group of lookups: grouped list card, padding 4 0. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Det.Card"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp" />

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blocked tab + block overlays: colours with no shared token (values-night has the dark pairs). -->
+<resources>
+    <!-- Hero decorations: rgba(255,255,255,.1 / .06 / .12 / .14 / .2). -->
+    <color name="blk_white10">#1AFFFFFF</color>
+    <color name="blk_white06">#0FFFFFFF</color>
+    <color name="blk_white12">#1FFFFFFF</color>
+    <color name="blk_white14">#24FFFFFF</color>
+    <color name="blk_white20">#33FFFFFF</color>
+    <!-- Week bars: rgba(255,255,255,.35), today .95. -->
+    <color name="blk_bar">#59FFFFFF</color>
+    <color name="blk_bar_today">#F2FFFFFF</color>
+    <!-- "3 blocked" pill on the hero: .16 light, .12 dark. -->
+    <color name="blk_hero_pill">#29FFFFFF</color>
+    <!-- Off card CTA text (#B4202C in both modes). -->
+    <color name="blk_off_cta">#B4202C</color>
+    <!-- Dialog Block button (#D92D3A in both modes). -->
+    <color name="blk_danger_btn">#D92D3A</color>
+    <!-- Overlay scrim: rgba(11,27,46,.48) light, rgba(0,0,0,.62) dark. -->
+    <color name="blk_scrim">#7A0B1B2E</color>
+</resources>

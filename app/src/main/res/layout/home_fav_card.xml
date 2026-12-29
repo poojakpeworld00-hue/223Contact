@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="6dp">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+        android:id="@+id/fcCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:clip="true"
+        app:press="true"
+        app:radius="24dp">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="-24dp"
+            android:layout_marginEnd="-24dp"
+            app:bg="@color/home_fav_blob"
+            app:oval="true" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:clipChildren="false">
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+                    android:id="@+id/fcRing"
+                    android:layout_width="58dp"
+                    android:layout_height="58dp"
+                    android:layout_marginStart="-3dp"
+                    android:layout_marginTop="-3dp"
+                    android:padding="3dp"
+                    app:bg="@color/surface"
+                    app:oval="true">
+
+                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+                        android:id="@+id/fcAvatar"
+                        style="@style/T.M800"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:gravity="center"
+                        android:textSize="19sp"
+                        app:oval="true" />
+                </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+
+                <ImageView
+                    android:id="@+id/fcStar"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_gravity="top|end"
+                    android:src="@drawable/ic_star"
+                    app:tint="@color/amber" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/fcName"
+                style="@style/T.M800"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:ellipsize="end"
+                android:includeFontPadding="true"
+                android:maxLines="1"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/fcLabel"
+                style="@style/T.I600"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.85"
+                android:ellipsize="end"
+                android:includeFontPadding="true"
+                android:maxLines="1"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                    android:id="@+id/fcCall"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    app:bg="@color/primary"
+                    app:gap="5dp"
+                    app:pill="true"
+                    app:press="true">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_phone"
+                        app:tint="@color/white" />
+
+                    <TextView
+                        style="@style/T.I700"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_call"
+                        android:textColor="@color/white"
+                        android:textSize="13sp" />
+                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                    android:id="@+id/fcMessage"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="6dp"
+                    android:padding="10.5dp"
+                    android:src="@drawable/ic_message"
+                    app:bg="@color/surface"
+                    app:oval="true"
+                    app:press="true"
+                    app:tint="@color/text" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+</FrameLayout>

@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="nav_slide">-24dp</dimen>
+    <dimen name="nav_slide_back">24dp</dimen>
+</resources>

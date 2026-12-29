@@ -1,0 +1,201 @@
+package com.contacts.phone.sms.call.blocker.ui.home
+
+import com.contacts.phone.sms.call.blocker.ui.access.AccessRequest
+import android.content.res.ColorStateList
+import android.os.Bundle
+import android.view.HapticFeedbackConstants
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.contacts.phone.sms.call.blocker.Analytics
+import com.contacts.phone.sms.call.blocker.R
+import com.contacts.phone.sms.call.blocker.ads.AdSlots
+import com.contacts.phone.sms.call.blocker.ads.Ads
+import com.contacts.phone.sms.call.blocker.ads.InAppReview
+import com.contacts.phone.sms.call.blocker.ads.InAppUpdate
+import com.contacts.phone.sms.call.blocker.databinding.HomeDockTabBinding
+import com.contacts.phone.sms.call.blocker.databinding.HomeFragmentBinding
+import com.contacts.phone.sms.call.blocker.ui.block.BlockedTabFragment
+import com.contacts.phone.sms.call.blocker.ui.access.SpecialAccess
+import com.contacts.phone.sms.call.blocker.ui.common.PermAsker
+import com.contacts.phone.sms.call.blocker.ui.common.Perms
+import com.contacts.phone.sms.call.blocker.ui.common.appViewModel
+import com.contacts.phone.sms.call.blocker.ui.messages.MessagesTabFragment
+import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
+import kotlinx.coroutines.launch
+
+/** Home: the tab content (child fragments) and the bottom bar. */
+class HomeFragment : Fragment() {
+    val vm by appViewModel {
+        HomeViewModel(it, getContacts, getCallLog, findContact, contactsRepo, callLogRepo, settings, filterCalls, searchContacts, keypadMatch, frequentContacts, numberInfo)
+    }
+
+    private var _b: HomeFragmentBinding? = null
+    private val b get() = _b!!
+    private lateinit var tabs: List<HomeDockTabBinding>
+    private var shownTab = -1
+
+    /** Home's permission asks: the HOME step, the home re-ask, the banner and the tabs' Allow buttons. */
+    val perms = PermAsker(this)
+    /** The HOME step and re-ask are over: the special-access prompt may show (the reference's `permsDone`). */
+    private var permsDone = false
+
+    override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?): View {
+        _b = HomeFragmentBinding.inflate(i, c, false)
+        return b.root
+    }
+
+    override fun onViewCreated(view: View, s: Bundle?) {
+        if (s == null) com.contacts.phone.sms.call.blocker.notify.Migration.prompt(requireActivity(), com.contacts.phone.sms.call.blocker.notify.Migration.Where.HOME)
+        if (s == null && shownTab == -1) vm.selectTab(arguments?.getInt("tab", Nav.TAB_RECENTS) ?: Nav.TAB_RECENTS)
+        shownTab = -1
+        // Pads by the bars here and hands the tabs no insets, so a hosted tab never pads twice; the dock steps aside for the keyboard.
+        ViewCompat.setOnApplyWindowInsetsListener(b.root) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            v.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = maxOf(bars.bottom, ime.bottom))
+            b.dock.isVisible = !insets.isVisible(WindowInsetsCompat.Type.ime())
+            WindowInsetsCompat.CONSUMED
+        }
+        AdSlots.screenBanner(viewLifecycleOwner, b.adBottom, "Home")
+        AdSlots.hideWithKeyboard(b.adBottom)
+        requireActivity().let { a -> Ads.whenReadyOnce { if (!a.isFinishing) { InAppUpdate.check(a); InAppReview.ask(a) } } }
+        homeAsks()
+        tabs = listOf(b.tabKeypad, b.tabRecents, b.tabContacts, b.tabBlocked, b.tabMessages) // indexed by Nav.TAB_*; the dock order is in the layout
+        val names = listOf(R.string.home_tab_keypad, R.string.home_tab_recents, R.string.home_tab_contacts, R.string.home_tab_blocked, R.string.home_tab_messages)
+        tabs.forEachIndexed { k, t ->
+            t.tabLabel.setText(names[k])
+            t.root.contentDescription = getString(names[k])
+            t.root.setOnClickListener {
+                if (vm.state.value.tab != k) it.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                vm.selectTab(k)
+            }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                vm.state.collect { st ->
+                    showTab(st.tab)
+                    val badge = b.tabRecents.tabBadge
+                    badge.isVisible = st.missedNew > 0
+                    badge.text = if (st.missedNew > 99) getString(R.string.home_badge_more) else st.missedNew.toString()
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        vm.refresh()
+        InAppUpdate.resume(requireActivity())
+        ContactSharing.run(requireContext(), this)
+        val a = requireActivity()
+        if (Perms.P.entries.all { it == Perms.P.SMS || Perms.granted(a, it) }) Analytics.once(a, "perm_all_granted")
+        if (permsDone) SpecialAccess.prompt(this, Perms.HOME, overlay = false)
+    }
+
+    /**
+     * As the reference Home, whichever tab is selected (the dialogs show over it): the `home` step of RC perm_placement,
+     * then the once-ever home re-ask of what it left out (Notifications, Phone, Contacts, Call log; SMS where RC places it at
+     * home), then the display-over-apps page once ever, then full-screen alerts via [SpecialAccess.prompt] on resume.
+     */
+    private fun homeAsks() {
+        val c = requireContext()
+        // What the normal Home step asks is not asked twice: the re-ask only covers what it left out.
+        val stepAsks = Perms.due(c, Perms.HOME).toSet()
+        // The re-ask follows RC perm_placement too: only what it places at home.
+        val homeReask = HOME_REASK.filter { Perms.placedAt(c, it, Perms.HOME) }.toSet()
+        perms.step(Perms.HOME) {
+            vm.refresh()
+            val ran = perms.reask(Perms.HOME, homeReask - stepAsks, vm::refresh) {
+                val ctx = context ?: return@reask
+                val overlay = Perms.reaskOn(ctx, Perms.HOME) && Perms.placedAt(ctx, Perms.P.OVERLAY, Perms.HOME) && !Perms.overlay(ctx) && !reaskPrefs(ctx).getBoolean("home_overlay", false)
+                permsDone = true
+                if (overlay && view != null) {
+                    reaskPrefs(ctx).edit().putBoolean("home_overlay", true).apply()
+                    overlayRequest.start()
+                } else if (isResumed) SpecialAccess.prompt(this, Perms.HOME, overlay = false)
+            }
+            if (!ran) { permsDone = true; if (isResumed && view != null) SpecialAccess.prompt(this, Perms.HOME, overlay = false) }
+        }
+    }
+
+    /** The reference Home's overlay request: straight to the Settings switch, guide on top, back by itself. */
+    private val overlayRequest = AccessRequest(this, SpecialAccess.OVERLAY, Perms.HOME) { vm.refresh() }
+
+    private fun reaskPrefs(c: android.content.Context) = c.getSharedPreferences("perm_reask", android.content.Context.MODE_PRIVATE)
+
+    /**
+     * A tab's Allow button ([tab] "recents" | "contacts" | "sms"): RC perm_allow sets the asks and their order, one dialog
+     * each; the display-over-apps page follows only when the list has it and it is still off.
+     */
+    fun allowTab(tab: String, onResult: () -> Unit = {}) {
+        val c = requireContext()
+        val order = Perms.allowOrder(c, tab)
+        perms.allow("allow_$tab", order, { vm.refresh(); onResult() }) {
+            if (view != null && Perms.P.OVERLAY in order && !Perms.overlay(requireContext()))
+                overlayRequest.start()
+        }
+    }
+
+    /** Opens another tab from inside one (e.g. "Open keypad", "Not now"). */
+    fun selectTab(tab: Int) = vm.selectTab(tab)
+
+    /** Switches the child fragment (kept alive) and marks its tab. No cross-fade: the tabs are see-through, so both would show. */
+    private fun showTab(tab: Int) {
+        if (tab == shownTab) return
+        shownTab = tab
+        val fm = childFragmentManager
+        val tx = fm.beginTransaction().setReorderingAllowed(true)
+        for (k in tabs.indices) {
+            val tag = "tab$k"
+            val f = fm.findFragmentByTag(tag)
+            if (k == tab) {
+                if (f == null) tx.add(R.id.homeContent, tabFragment(k), tag) else tx.show(f)
+            } else if (f != null && !f.isHidden) tx.hide(f)
+        }
+        tx.commitNow()
+        styleDock(tab)
+    }
+
+    private fun tabFragment(k: Int): Fragment = when (k) {
+        Nav.TAB_KEYPAD -> HomeKeypadFragment()
+        Nav.TAB_RECENTS -> HomeRecentsFragment()
+        Nav.TAB_CONTACTS -> HomeContactsFragment()
+        Nav.TAB_MESSAGES -> MessagesTabFragment()
+        else -> BlockedTabFragment()
+    }
+
+    /** Selected: filled icon and bold label in the link colour; the rest outlined and grey. */
+    private fun styleDock(active: Int) {
+        val ctx = requireContext()
+        tabs.forEachIndexed { k, t ->
+            val on = k == active
+            t.root.isSelected = on
+            t.tabIcon.setImageResource(if (on) ICONS_ON[k] else ICONS[k])
+            t.tabIcon.imageTintList = if (on) null else ColorStateList.valueOf(ctx.col(R.color.text2))
+            t.tabLabel.setTextColor(ctx.col(if (on) R.color.link else R.color.text2))
+            t.tabLabel.typeface = ResourcesCompat.getFont(ctx, if (on) R.font.inter_bold else R.font.inter_medium)
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _b = null
+    }
+}
+
+// Indexed by Nav.TAB_*.
+private val ICONS = listOf(R.drawable.ic_keypad_w3, R.drawable.ic_clock, R.drawable.ic_users, R.drawable.ic_block, R.drawable.ic_message)
+private val ICONS_ON = listOf(R.drawable.ic_nav_keypad_on, R.drawable.ic_nav_recents_on, R.drawable.ic_nav_contacts_on, R.drawable.ic_nav_blocked_on, R.drawable.ic_nav_messages_on)
+
+/** What Home may re-ask; only those RC `perm_placement` puts at `home` are asked. */
+private val HOME_REASK = setOf(Perms.P.NOTIFICATION, Perms.P.PHONE_STATE, Perms.P.CONTACTS, Perms.P.SMS, Perms.P.CALL_LOG)

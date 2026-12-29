@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blk_eyebrow">Protection</string>
+    <string name="blk_title">Blocked</string>
+    <string name="blk_settings">Settings</string>
+    <string name="blk_this_week">This week</string>
+    <plurals name="blk_calls_stopped">
+        <item quantity="one">call stopped</item>
+        <item quantity="other">calls stopped</item>
+    </plurals>
+    <string name="blk_n_blocked">%d blocked</string>
+    <string name="blk_auto_spam">Auto-block spam</string>
+    <string name="blk_auto_spam_sub">Stops numbers with many reports</string>
+    <string name="blk_add_section">Block a number</string>
+    <string name="blk_tile_recents">From recents</string>
+    <string name="blk_tile_recents_sub">Calls &amp; SMS</string>
+    <string name="blk_tile_contacts">From contacts</string>
+    <string name="blk_tile_contacts_sub">Saved people</string>
+    <string name="blk_tile_number">Enter number</string>
+    <string name="blk_tile_number_sub">Any number</string>
+    <string name="blk_list_section">Blocked numbers</string>
+    <string name="blk_list_paused">Your blocked list · %d</string>
+    <string name="blk_edit">Edit</string>
+    <string name="blk_unblock">Unblock</string>
+    <string name="blk_paused">Paused</string>
+    <string name="blk_kind_contact">Contact</string>
+    <string name="blk_kind_number">Number</string>
+    <string name="blk_kind_series">Series</string>
+    <string name="blk_since">since %s</string>
+    <plurals name="blk_attempts">
+        <item quantity="one">%d attempt</item>
+        <item quantity="other">%d attempts</item>
+    </plurals>
+    <string name="blk_will_ring">will ring</string>
+    <string name="blk_sub">%1$s · %2$s</string>
+    <string name="blk_series_title">%s…</string>
+    <string name="blk_empty_title">No blocked numbers yet</string>
+    <string name="blk_empty_body">Block a caller once and they never ring again. Choose how you want to add a number.</string>
+    <string name="blk_off_title">Blocking is paused</string>
+    <string name="blk_off_sub">Contacts isn’t your caller ID &amp; spam app</string>
+    <string name="blk_off_b1">Blocked numbers can still ring</string>
+    <string name="blk_off_b2">Spam isn’t stopped automatically</string>
+    <string name="blk_off_b3">Unknown callers show no name</string>
+    <string name="blk_off_cta">Turn on caller ID &amp; blocking</string>
+    <string name="blk_off_info">Your list is kept. Blocking restarts as soon as you turn it on.</string>
+
+    <!-- Dialog · confirm block -->
+    <string name="blk_confirm_title">Block %s?</string>
+    <string name="blk_confirm_body">Calls from this number are turned away before your phone rings. You can unblock it anytime.</string>
+    <string name="blk_cancel">Cancel</string>
+    <string name="blk_block">Block</string>
+
+    <!-- Bottom sheet · add to blocked -->
+    <string name="blk_sheet_title">Add to blocked</string>
+    <string name="blk_sheet_sub">Choose how to add a number</string>
+    <string name="blk_opt_contacts">From contacts</string>
+    <string name="blk_opt_contacts_sub">Pick someone saved on your phone</string>
+    <string name="blk_opt_recents">From recents</string>
+    <string name="blk_opt_recents_sub">A number that called you</string>
+    <string name="blk_opt_number">Enter a number</string>
+    <string name="blk_opt_number_sub">Type any number to block</string>
+    <string name="blk_opt_series">Block a series</string>
+    <string name="blk_opt_series_sub">Every number starting with a prefix</string>
+
+    <!-- Flows behind the sheet's options (no artboard: built from the dialog / sheet above). -->
+    <string name="blk_number_body">Calls from this number are turned away before your phone rings.</string>
+    <string name="blk_number_hint">Phone number</string>
+    <string name="blk_series_body">Every number that starts with this prefix is turned away, e.g. +91 140.</string>
+    <string name="blk_series_hint">Prefix, e.g. +91 140</string>
+    <string name="blk_pick_recents_sub">Tap a number to block it</string>
+    <string name="blk_pick_contacts_sub">Tap someone to block them</string>
+    <string name="blk_pick_none">Nothing here yet</string>
+    <string name="blk_no_match">No matches</string>
+    <string name="blk_no_match_sub">Nothing matches “%1$s”. Check the spelling or enter the number instead.</string>
+    <string name="blk_pick_contacts_title">Block a contact</string>
+    <string name="blk_pick_recents_title">Block from recents</string>
+    <string name="blk_search_contacts">Search contacts</string>
+    <string name="blk_search_recents">Search recent calls</string>
+    <string name="blk_label_contacts">Contacts · %1$d</string>
+    <string name="blk_label_recents">Recent calls</string>
+    <string name="blk_blocked_chip">Blocked</string>
+    <string name="blk_enter_number">Enter number</string>
+    <string name="blk_close">Close</string>
+    <string name="blk_pick_eyebrow">Blocked</string>
+    <string name="blk_clear_search">Clear search</string>
+    <string name="blk_already">Already blocked</string>
+    <string name="blk_need_call_log">Allow call log access to pick from recents</string>
+    <string name="blk_err_empty">Type a number first</string>
+    <string name="blk_err_invalid">That doesn’t look like a phone number</string>
+    <string name="blk_err_emergency">Emergency numbers can’t be blocked</string>
+    <string name="blk_err_series">Use 3 to 12 digits, with an optional + first</string>
+    <string name="blk_toast_blocked">%s blocked</string>
+    <string name="blk_toast_unblocked">%s unblocked</string>
+</resources>

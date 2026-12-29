@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pages 1–3: page dots + Next inside its progress ring. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/dots"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:tag="rise d6" />
+
+    <FrameLayout
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:clipChildren="false"
+        android:tag="pop d7">
+
+        <com.contacts.phone.sms.call.blocker.ui.onboarding.OnbRing
+            android:id="@+id/ring"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+            android:id="@+id/next"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/onb_next"
+            app:bg="@color/primary"
+            app:oval="true"
+            app:press="true"
+            app:shadow="@string/onb_sh_next">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_arrow_right_w22"
+                android:tag="nudge"
+                app:tint="@color/white" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+    </FrameLayout>
+</LinearLayout>

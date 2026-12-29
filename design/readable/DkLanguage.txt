@@ -1,0 +1,262 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#080C13;color:#F3F6FA;font-family:Inter,system-ui,sans-serif;">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0;position:relative;z-index:3">
+    <div style="MANROPE;font-weight:800;font-size:28px;letter-spacing:-.02em">
+      Language
+    </div>
+    <div style="position:relative">
+      <span class="tapRing" aria-hidden="true" style="position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:#0A84FF">
+      </span>
+      <div class="tapPress" style="position:relative">
+        <button style="flex-shrink:0;height:46px;border-radius:999px;background:#0071E3;color:#FFFFFF;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;padding:0 22px;box-sizing:border-box;white-space:nowrap">
+          Continue[ICON @drawable/ic_arrow_right 18dp]
+        </button>
+      </div>
+      <img class="tapHand" src="/_blob/fa63c8ccd2ab349e8ffb59186deec610" alt="" aria-hidden="true" style="position:absolute;left:44px;top:26px;width:46px;height:46px;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))">
+    </div>
+  </div>
+  <div style="padding:16px 16px 0">
+    <div style="background:#111823;border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.4);border:1px solid #243042;padding:0px;overflow:hidden">
+      <label style="display:flex;align-items:center;gap:14px;padding:13px 16px;background:#10294A;">
+        <span role="img" aria-label="United Kingdom flag" style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;box-shadow:0 0 0 1px #243042,0 2px 6px rgba(0,0,0,.12)">
+          <svg viewBox="0 0 60 30" width="34" height="34" preserveAspectRatio="xMidYMid slice">
+            <rect width="60" height="30" fill="#012169">
+          </rect>
+          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6">
+        </path>
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2">
+      </path>
+      <path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10">
+    </path>
+    <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6">
+  </path>
+</svg>
+</span>
+<div style="flex:1">
+  <div style="font-size:16px;font-weight:700;color:#8EC5FF">
+    English
+  </div>
+  <div style="font-size:12px;color:#8EC5FF">
+    English
+  </div>
+</div>
+<span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;border:2px solid #0071E3;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box">
+  <span style="width:11px;height:11px;border-radius:50%;background:#0071E3">
+  </span>
+</span>
+</label>
+<div style="height:1px;background:#243042;margin-left:64px">
+</div>
+<label style="display:flex;align-items:center;gap:14px;padding:13px 16px;">
+  <span role="img" aria-label="India flag" style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;box-shadow:0 0 0 1px #243042,0 2px 6px rgba(0,0,0,.12)">
+    <svg viewBox="0 0 36 36" width="34" height="34">
+      <rect width="36" height="12" fill="#FF9933">
+    </rect>
+    <rect y="12" width="36" height="12" fill="#FFFFFF">
+  </rect>
+  <rect y="24" width="36" height="12" fill="#138808">
+</rect>
+<circle cx="18" cy="18" r="4.4" fill="none" stroke="#000080" stroke-width="1.1">
+</circle>
+<circle cx="18" cy="18" r="1" fill="#000080">
+</circle>
+</svg>
+</span>
+<div style="flex:1">
+  <div style="font-size:16px;font-weight:600;color:#F3F6FA">
+    हिन्दी
+  </div>
+  <div style="font-size:12px;color:#9AA7B8">
+    Hindi
+  </div>
+</div>
+<span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #8592A4;flex-shrink:0;box-sizing:border-box">
+</span>
+</label>
+<div style="height:1px;background:#243042;margin-left:64px">
+</div>
+<label style="display:flex;align-items:center;gap:14px;padding:13px 16px;">
+  <span role="img" aria-label="India flag" style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;box-shadow:0 0 0 1px #243042,0 2px 6px rgba(0,0,0,.12)">
+    <svg viewBox="0 0 36 36" width="34" height="34">
+      <rect width="36" height="12" fill="#FF9933">
+    </rect>
+    <rect y="12" width="36" height="12" fill="#FFFFFF">
+  </rect>
+  <rect y="24" width="36" height="12" fill="#138808">
+</rect>
+<circle cx="18" cy="18" r="4.4" fill="none" stroke="#000080" stroke-width="1.1">
+</circle>
+<circle cx="18" cy="18" r="1" fill="#000080">
+</circle>
+</svg>
+</span>
+<div style="flex:1">
+  <div style="font-size:16px;font-weight:600;color:#F3F6FA">
+    ગુજરાતી
+  </div>
+  <div style="font-size:12px;color:#9AA7B8">
+    Gujarati
+  </div>
+</div>
+<span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #8592A4;flex-shrink:0;box-sizing:border-box">
+</span>
+</label>
+<div style="height:1px;background:#243042;margin-left:64px">
+</div>
+<label style="display:flex;align-items:center;gap:14px;padding:13px 16px;">
+  <span role="img" aria-label="India flag" style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;box-shadow:0 0 0 1px #243042,0 2px 6px rgba(0,0,0,.12)">
+    <svg viewBox="0 0 36 36" width="34" height="34">
+      <rect width="36" height="12" fill="#FF9933">
+    </rect>
+    <rect y="12" width="36" height="12" fill="#FFFFFF">
+  </rect>
+  <rect y="24" width="36" height="12" fill="#138808">
+</rect>
+<circle cx="18" cy="18" r="4.4" fill="none" stroke="#000080" stroke-width="1.1">
+</circle>
+<circle cx="18" cy="18" r="1" fill="#000080">
+</circle>
+</svg>
+</span>
+<div style="flex:1">
+  <div style="font-size:16px;font-weight:600;color:#F3F6FA">
+    मराठी
+  </div>
+  <div style="font-size:12px;color:#9AA7B8">
+    Marathi
+  </div>
+</div>
+<span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #8592A4;flex-shrink:0;box-sizing:border-box">
+</span>
+</label>
+<div style="height:1px;background:#243042;margin-left:64px">
+</div>
+<label style="display:flex;align-items:center;gap:14px;padding:13px 16px;">
+  <span role="img" aria-label="India flag" style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;box-shadow:0 0 0 1px #243042,0 2px 6px rgba(0,0,0,.12)">
+    <svg viewBox="0 0 36 36" width="34" height="34">
+      <rect width="36" height="12" fill="#FF9933">
+    </rect>
+    <rect y="12" width="36" height="12" fill="#FFFFFF">
+  </rect>
+  <rect y="24" width="36" height="12" fill="#138808">
+</rect>
+<circle cx="18" cy="18" r="4.4" fill="none" stroke="#000080" stroke-width="1.1">
+</circle>
+<circle cx="18" cy="18" r="1" fill="#000080">
+</circle>
+</svg>
+</span>
+<div style="flex:1">
+  <div style="font-size:16px;font-weight:600;color:#F3F6FA">
+    தமிழ்
+  </div>
+  <div style="font-size:12px;color:#9AA7B8">
+    Tamil
+  </div>
+</div>
+<span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #8592A4;flex-shrink:0;box-sizing:border-box">
+</span>
+</label>
+<div style="height:1px;background:#243042;margin-left:64px">
+</div>
+<label style="display:flex;align-items:center;gap:14px;padding:13px 16px;">
+  <span role="img" aria-label="India flag" style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;box-shadow:0 0 0 1px #243042,0 2px 6px rgba(0,0,0,.12)">
+    <svg viewBox="0 0 36 36" width="34" height="34">
+      <rect width="36" height="12" fill="#FF9933">
+    </rect>
+    <rect y="12" width="36" height="12" fill="#FFFFFF">
+  </rect>
+  <rect y="24" width="36" height="12" fill="#138808">
+</rect>
+<circle cx="18" cy="18" r="4.4" fill="none" stroke="#000080" stroke-width="1.1">
+</circle>
+<circle cx="18" cy="18" r="1" fill="#000080">
+</circle>
+</svg>
+</span>
+<div style="flex:1">
+  <div style="font-size:16px;font-weight:600;color:#F3F6FA">
+    తెలుగు
+  </div>
+  <div style="font-size:12px;color:#9AA7B8">
+    Telugu
+  </div>
+</div>
+<span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #8592A4;flex-shrink:0;box-sizing:border-box">
+</span>
+</label>
+<div style="height:1px;background:#243042;margin-left:64px">
+</div>
+<label style="display:flex;align-items:center;gap:14px;padding:13px 16px;">
+  <span role="img" aria-label="India flag" style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;box-shadow:0 0 0 1px #243042,0 2px 6px rgba(0,0,0,.12)">
+    <svg viewBox="0 0 36 36" width="34" height="34">
+      <rect width="36" height="12" fill="#FF9933">
+    </rect>
+    <rect y="12" width="36" height="12" fill="#FFFFFF">
+  </rect>
+  <rect y="24" width="36" height="12" fill="#138808">
+</rect>
+<circle cx="18" cy="18" r="4.4" fill="none" stroke="#000080" stroke-width="1.1">
+</circle>
+<circle cx="18" cy="18" r="1" fill="#000080">
+</circle>
+</svg>
+</span>
+<div style="flex:1">
+  <div style="font-size:16px;font-weight:600;color:#F3F6FA">
+    বাংলা
+  </div>
+  <div style="font-size:12px;color:#9AA7B8">
+    Bengali
+  </div>
+</div>
+<span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #8592A4;flex-shrink:0;box-sizing:border-box">
+</span>
+</label>
+<div style="height:1px;background:#243042;margin-left:64px">
+</div>
+<label style="display:flex;align-items:center;gap:14px;padding:13px 16px;">
+  <span role="img" aria-label="India flag" style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;box-shadow:0 0 0 1px #243042,0 2px 6px rgba(0,0,0,.12)">
+    <svg viewBox="0 0 36 36" width="34" height="34">
+      <rect width="36" height="12" fill="#FF9933">
+    </rect>
+    <rect y="12" width="36" height="12" fill="#FFFFFF">
+  </rect>
+  <rect y="24" width="36" height="12" fill="#138808">
+</rect>
+<circle cx="18" cy="18" r="4.4" fill="none" stroke="#000080" stroke-width="1.1">
+</circle>
+<circle cx="18" cy="18" r="1" fill="#000080">
+</circle>
+</svg>
+</span>
+<div style="flex:1">
+  <div style="font-size:16px;font-weight:600;color:#F3F6FA">
+    ಕನ್ನಡ
+  </div>
+  <div style="font-size:12px;color:#9AA7B8">
+    Kannada
+  </div>
+</div>
+<span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #8592A4;flex-shrink:0;box-sizing:border-box">
+</span>
+</label>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+  class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

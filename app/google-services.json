@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "340113970323",
+    "project_id": "contacts-6805d",
+    "storage_bucket": "contacts-6805d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:340113970323:android:6874d0416e77d725b12966",
+        "android_client_info": {
+          "package_name": "com.contacts.phone.call.blocker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdj4jhh_yCUPQ8zwS7restCX6uwxz1q5E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:340113970323:android:89981eaa79b2866cb12966",
+        "android_client_info": {
+          "package_name": "com.contacts.phone.sms.call.blocker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdj4jhh_yCUPQ8zwS7restCX6uwxz1q5E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

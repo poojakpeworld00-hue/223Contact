@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gradients and box-shadows as Box attribute strings (see ui/widget/BoxPainter.kt); values-night has the dark pairs.
+     Shadow syntax: "x y blur spread #AARRGGBB", several separated by ';'. Gradient: "linear:<deg>:#c@0,#c@1". -->
+<resources>
+    <string name="grad_brand" translatable="false">linear:135:#3AA0FF@0,#0A84FF@0.42,#0A5BC0@1</string>
+    <string name="grad_onb_hero" translatable="false">linear:170:#0A6CDB@0,#0959BA@0.55,#0B2A55@1</string>
+    <!-- Grouped list cards: 0 1 2 rgba(11,27,46,.05), 0 8 24 rgba(11,27,46,.07). Pair with stroke=@color/card_stroke. -->
+    <string name="sh_card" translatable="false">0 1 2 0 #0D0B1B2E;0 8 24 0 #120B1B2E</string>
+    <!-- Floating dock: 0 12 32 rgba(11,27,46,.16), 0 2 6 rgba(11,27,46,.06). -->
+    <!-- Active dock pill / small gradient buttons: 0 6 16 rgba(10,132,255,.35). -->
+    <string name="sh_pill" translatable="false">0 6 16 0 #590A84FF</string>
+    <!-- Gradient Today card / hero cards: 0 14 30 rgba(10,108,219,.28). -->
+    <string name="sh_hero" translatable="false">0 14 30 0 #470A6CDB</string>
+    <!-- Big CTA: 0 10 24 rgba(10,132,255,.35). -->
+    <string name="sh_cta" translatable="false">0 10 24 0 #590A84FF</string>
+    <!-- Dialogs and sheets: 0 24 50 rgba(3,20,50,.32), 0 4 12 rgba(3,20,50,.18). -->
+    <string name="sh_dialog" translatable="false">0 24 50 0 #52031432;0 4 12 0 #2E031432</string>
+    <!-- Switch thumb: 0 1 3 rgba(0,0,0,.25). -->
+    <string name="sh_thumb" translatable="false">0 1 3 0 #40000000</string>
+    <!-- Menu: 0 1 2 rgba(0,0,0,.08), 0 12 32 rgba(0,0,0,.12). -->
+    <string name="sh_menu" translatable="false">0 1 2 0 #14000000;0 12 32 0 #1F000000</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="det_back">Back</string>
+    <string name="det_favourite_cd">Favourite</string>
+    <string name="det_edit_cd">Edit contact</string>
+    <string name="det_more_cd">More options</string>
+    <string name="det_message_cd">Message</string>
+    <string name="det_video_cd">Video call</string>
+    <string name="det_whatsapp_cd">WhatsApp</string>
+    <string name="det_copy_number_cd">Copy number</string>
+    <string name="det_copy_email_cd">Copy email</string>
+    <string name="det_favourite">Favourite</string>
+    <string name="det_saved">Saved contact</string>
+    <string name="det_call">Call</string>
+    <string name="det_default">Default</string>
+    <string name="det_personal">Personal</string>
+    <string name="det_dot">%1$s · %2$s</string>
+    <string name="det_history_title">Call history</string>
+    <plurals name="det_history_meta">
+        <item quantity="one">%1$d call · %2$s this month</item>
+        <item quantity="other">%1$d calls · %2$s this month</item>
+    </plurals>
+    <string name="det_h_min">%1$d h %2$d min</string>
+    <string name="det_min">%1$d min</string>
+    <string name="det_see_all">See all</string>
+    <string name="det_incoming">Incoming</string>
+    <string name="det_outgoing">Outgoing</string>
+    <string name="det_missed">Missed</string>
+    <string name="det_today_at">Today %1$s</string>
+    <string name="det_block">Block this number</string>
+    <string name="det_unblock">Unblock this number</string>
+    <string name="det_menu_edit">Edit contact</string>
+    <string name="det_menu_share">Share contact</string>
+    <string name="det_menu_fav_add">Add to favourites</string>
+    <string name="det_menu_fav_remove">Remove from favourites</string>
+    <string name="det_menu_copy">Copy number</string>
+    <string name="det_menu_block">Block number</string>
+    <string name="det_menu_unblock">Unblock number</string>
+    <string name="det_copied">Copied</string>
+    <string name="det_blocked">%1$s blocked</string>
+    <string name="det_unblocked">%1$s unblocked</string>
+    <string name="det_not_found">Contact not found</string>
+    <string name="det_delete">Delete contact</string>
+    <string name="det_delete_title">Delete %s?</string>
+    <string name="det_delete_body">This contact is removed from your phone and every account it syncs with.</string>
+    <string name="det_delete_failed">Couldn’t delete this contact</string>
+    <string name="det_quick_on">Hold %1$d on the keypad to call</string>
+    <string name="det_quick_off">Call with one long press</string>
+    <string name="det_change">Change</string>
+    <string name="det_key_title">Choose a key</string>
+    <string name="det_key_for">For %1$s</string>
+    <string name="det_key_empty">Empty</string>
+    <string name="det_sms_title">SMS history</string>
+    <string name="det_sms_allow">Allow SMS access to see your messages with this contact</string>
+    <string name="det_sms_received">Received</string>
+    <string name="det_sms_sent">Sent</string>
+</resources>

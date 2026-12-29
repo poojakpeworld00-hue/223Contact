@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hero decoration, clipped to the r26 card: 170dp rgba(255,255,255,.1) at right -40 / top -50, 140dp .06 at left -30 / bottom -60. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:importantForAccessibility="no"
+    app:clip="true"
+    app:radius="26dp">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+        android:layout_width="170dp"
+        android:layout_height="170dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-50dp"
+        android:layout_marginEnd="-40dp"
+        app:bg="@color/lk_white10"
+        app:oval="true" />
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="-30dp"
+        android:layout_marginBottom="-60dp"
+        app:bg="@color/lk_white06"
+        app:oval="true" />
+</com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>

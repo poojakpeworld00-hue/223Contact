@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filter chip: 36dp pill, label and optional count (700, .9). -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="36dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="14dp"
+    app:gap="6dp"
+    app:pill="true"
+    app:press="true">
+
+    <TextView
+        android:id="@+id/chipLabel"
+        style="@style/T.I600"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/chipCount"
+        style="@style/T.I700"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0.9"
+        android:maxLines="1"
+        android:textSize="14sp"
+        android:visibility="gone" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

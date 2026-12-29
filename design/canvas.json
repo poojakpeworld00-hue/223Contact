@@ -1,0 +1,1294 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "AdFree.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Ad-free time",
+   "w": 390,
+   "x": 3990,
+   "y": 8004
+  },
+  "AfterCall.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "After-call screen",
+   "w": 390,
+   "x": 3990,
+   "y": 5436
+  },
+  "Blocked.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Blocked numbers",
+   "w": 390,
+   "x": 4930,
+   "y": 5436
+  },
+  "CallerCard.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Incoming caller card",
+   "w": 390,
+   "x": 3520,
+   "y": 5436
+  },
+  "CallerId.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Caller ID settings",
+   "w": 390,
+   "x": 4460,
+   "y": 5436
+  },
+  "ContactDetail.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Contact detail",
+   "w": 390,
+   "x": 1640,
+   "y": 5436
+  },
+  "DefaultCaller.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Default caller ID & spam app",
+   "w": 390,
+   "x": 4930,
+   "y": 300
+  },
+  "DkAdFree.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Ad-free time · dark",
+   "w": 390,
+   "x": 3990,
+   "y": 9904
+  },
+  "DkAfterCall.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "After-call screen · dark",
+   "w": 390,
+   "x": 3990,
+   "y": 6720
+  },
+  "DkBlocked.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Blocked numbers · dark",
+   "w": 390,
+   "x": 4930,
+   "y": 6720
+  },
+  "DkCallerCard.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Incoming caller card · dark",
+   "w": 390,
+   "x": 3520,
+   "y": 6720
+  },
+  "DkCallerId.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Caller ID settings · dark",
+   "w": 390,
+   "x": 4460,
+   "y": 6720
+  },
+  "DkContactDetail.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Contact detail · dark",
+   "w": 390,
+   "x": 1640,
+   "y": 6720
+  },
+  "DkDefaultCaller.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Default caller ID & spam app · dark",
+   "w": 390,
+   "x": 4930,
+   "y": 1584
+  },
+  "DkHomeContacts.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Home · Contacts · dark",
+   "w": 390,
+   "x": 2110,
+   "y": 4152
+  },
+  "DkHomeFavorites.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Favourites · dark",
+   "w": 390,
+   "x": 3050,
+   "y": 4152
+  },
+  "DkHomeKeypad.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Home · Keypad · dark",
+   "w": 390,
+   "x": 2580,
+   "y": 4152
+  },
+  "DkHomeRecents.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Home · Recents · dark",
+   "w": 390,
+   "x": 1640,
+   "y": 4152
+  },
+  "DkImport.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Import & export · dark",
+   "w": 390,
+   "x": 2110,
+   "y": 9904
+  },
+  "DkIntro.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Onboarding · 1 Contacts & favourites · dark",
+   "w": 390,
+   "x": 2110,
+   "y": 1584
+  },
+  "DkIntro2.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Onboarding · 2 Caller ID · dark",
+   "w": 390,
+   "x": 2580,
+   "y": 1584
+  },
+  "DkIntro3.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Onboarding · 3 Spam blocking · dark",
+   "w": 390,
+   "x": 3050,
+   "y": 1584
+  },
+  "DkLanguage.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Language · dark",
+   "w": 390,
+   "x": 3990,
+   "y": 1584
+  },
+  "DkLookup.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Number Lookup · dark",
+   "w": 390,
+   "x": 2110,
+   "y": 6720
+  },
+  "DkLookupHistory.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Lookup history · dark",
+   "w": 390,
+   "x": 3050,
+   "y": 6720
+  },
+  "DkLookupResult.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Number details · dark",
+   "w": 390,
+   "x": 2580,
+   "y": 6720
+  },
+  "DkOverlays.dc.html": {
+   "h": 974,
+   "page": "light",
+   "title": "Dialogs, sheets & menus · dark",
+   "w": 1330,
+   "x": 3480,
+   "y": 13218
+  },
+  "DkPermission.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Permission · Display over apps · dark",
+   "w": 390,
+   "x": 4460,
+   "y": 1584
+  },
+  "DkSettings.dc.html": {
+   "h": 1460,
+   "page": "light",
+   "title": "Settings (full scroll) · dark",
+   "w": 390,
+   "x": 1640,
+   "y": 9904
+  },
+  "DkSplash.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Splash · dark",
+   "w": 390,
+   "x": 1640,
+   "y": 1584
+  },
+  "DkStates.dc.html": {
+   "h": 974,
+   "page": "light",
+   "title": "Empty, loading, error & permission states · dark",
+   "w": 1760,
+   "x": 1640,
+   "y": 13218
+  },
+  "DkUninstall.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Uninstall · Before you go · dark",
+   "w": 390,
+   "x": 2580,
+   "y": 9904
+  },
+  "DkUninstallConfirm.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Uninstall · Confirm · dark",
+   "w": 390,
+   "x": 3520,
+   "y": 9904
+  },
+  "DkUninstallReason.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Uninstall · Why are you leaving? · dark",
+   "w": 390,
+   "x": 3050,
+   "y": 9904
+  },
+  "HomeContacts.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Home · Contacts",
+   "w": 390,
+   "x": 2110,
+   "y": 2868
+  },
+  "HomeFavorites.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Favourites",
+   "w": 390,
+   "x": 3050,
+   "y": 2868
+  },
+  "HomeKeypad.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Home · Keypad",
+   "w": 390,
+   "x": 2580,
+   "y": 2868
+  },
+  "HomeRecents.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Home · Recents",
+   "w": 390,
+   "x": 1640,
+   "y": 2868
+  },
+  "Import.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Import & export",
+   "w": 390,
+   "x": 2110,
+   "y": 8004
+  },
+  "Intro.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Onboarding · 1 Contacts & favourites",
+   "w": 390,
+   "x": 2110,
+   "y": 300
+  },
+  "Intro2.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Onboarding · 2 Caller ID",
+   "w": 390,
+   "x": 2580,
+   "y": 300
+  },
+  "Intro3.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Onboarding · 3 Spam blocking",
+   "w": 390,
+   "x": 3050,
+   "y": 300
+  },
+  "Language.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Language",
+   "w": 390,
+   "x": 3990,
+   "y": 300
+  },
+  "Lookup.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Number Lookup",
+   "w": 390,
+   "x": 2110,
+   "y": 5436
+  },
+  "LookupHistory.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Lookup history",
+   "w": 390,
+   "x": 3050,
+   "y": 5436
+  },
+  "LookupResult.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Number details",
+   "w": 390,
+   "x": 2580,
+   "y": 5436
+  },
+  "Main.dc.html": {
+   "h": 3700,
+   "page": "light",
+   "title": "Azure Flow · design system",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Overlays.dc.html": {
+   "h": 974,
+   "page": "light",
+   "title": "Dialogs, sheets & menus",
+   "w": 1330,
+   "x": 3480,
+   "y": 11804
+  },
+  "Permission.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Permission · Display over apps",
+   "w": 390,
+   "x": 4460,
+   "y": 300
+  },
+  "Settings.dc.html": {
+   "h": 1460,
+   "page": "light",
+   "title": "Settings (full scroll)",
+   "w": 390,
+   "x": 1640,
+   "y": 8004
+  },
+  "Splash.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Splash",
+   "w": 390,
+   "x": 1640,
+   "y": 300
+  },
+  "States.dc.html": {
+   "h": 974,
+   "page": "light",
+   "title": "Empty, loading, error & permission states",
+   "w": 1760,
+   "x": 1640,
+   "y": 11804
+  },
+  "Uninstall.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Uninstall · Before you go",
+   "w": 390,
+   "x": 2580,
+   "y": 8004
+  },
+  "UninstallConfirm.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Uninstall · Confirm",
+   "w": 390,
+   "x": 3520,
+   "y": 8004
+  },
+  "UninstallReason.dc.html": {
+   "h": 844,
+   "page": "light",
+   "title": "Uninstall · Why are you leaving?",
+   "w": 390,
+   "x": 3050,
+   "y": 8004
+  },
+  "RxIntro.dc.html": {
+   "x": 1640,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "page": "neon",
+   "title": "Intro · 1 Contacts · Neon"
+  },
+  "RxIntro2.dc.html": {
+   "x": 2110,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "page": "neon",
+   "title": "Intro · 2 Caller ID · Neon"
+  },
+  "RxIntro3.dc.html": {
+   "x": 2580,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "page": "neon",
+   "title": "Intro · 3 Number Lookup · Neon"
+  },
+  "RxPermission.dc.html": {
+   "x": 3050,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "page": "neon",
+   "title": "Permission · Display over apps · Neon"
+  },
+  "RxDefaultCaller.dc.html": {
+   "x": 3520,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "page": "neon",
+   "title": "Default caller ID & spam app · Neon"
+  },
+  "Onb1.dc.html": {
+   "x": 1640,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "page": "onboarding",
+   "title": "Onboarding · 1 Contacts & favourites"
+  },
+  "Onb2.dc.html": {
+   "x": 2110,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "page": "onboarding",
+   "title": "Onboarding · 2 Caller ID"
+  },
+  "Onb3.dc.html": {
+   "x": 2580,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "page": "onboarding",
+   "title": "Onboarding · 3 Spam blocking"
+  },
+  "Onb4.dc.html": {
+   "x": 3050,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "page": "onboarding",
+   "title": "Onboarding · 4 Number lookup"
+  },
+  "Intro4.dc.html": {
+   "x": 3520,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Onboarding · 4 Number lookup"
+  },
+  "DkIntro4.dc.html": {
+   "x": 3520,
+   "y": 1584,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Onboarding · 4 Number lookup · dark"
+  },
+  "BlockedEmpty.dc.html": {
+   "x": 5400,
+   "y": 5436,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Blocked · empty list"
+  },
+  "BlockedOff.dc.html": {
+   "x": 5870,
+   "y": 5436,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Blocked · caller ID off"
+  },
+  "DkBlockedEmpty.dc.html": {
+   "x": 5400,
+   "y": 6720,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Blocked · empty list · dark"
+  },
+  "DkBlockedOff.dc.html": {
+   "x": 5870,
+   "y": 6720,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Blocked · caller ID off · dark"
+  },
+  "RecentsPerm.dc.html": {
+   "x": 3520,
+   "y": 2868,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Recents · permission needed"
+  },
+  "ContactsPerm.dc.html": {
+   "x": 3990,
+   "y": 2868,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Contacts · permission needed"
+  },
+  "DkRecentsPerm.dc.html": {
+   "x": 3520,
+   "y": 4152,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Recents · permission needed · dark"
+  },
+  "DkContactsPerm.dc.html": {
+   "x": 3990,
+   "y": 4152,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Contacts · permission needed · dark"
+  },
+  "RecentsPermAd.dc.html": {
+   "x": 4460,
+   "y": 2868,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Recents · permission · ad loading"
+  },
+  "ContactsPermAd.dc.html": {
+   "x": 4930,
+   "y": 2868,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Contacts · permission · ad loading"
+  },
+  "DkRecentsPermAd.dc.html": {
+   "x": 4460,
+   "y": 4152,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Recents · permission · ad loading · dark"
+  },
+  "DkContactsPermAd.dc.html": {
+   "x": 4930,
+   "y": 4152,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Contacts · permission · ad loading · dark"
+  },
+  "NativeAds.dc.html": {
+   "x": 4890,
+   "y": 11804,
+   "w": 1760,
+   "h": 660,
+   "page": "light",
+   "title": "Native ad formats"
+  },
+  "DkNativeAds.dc.html": {
+   "x": 4890,
+   "y": 13218,
+   "w": 1760,
+   "h": 660,
+   "page": "light",
+   "title": "Native ad formats · dark"
+  },
+  "SmsPermission.dc.html": {
+   "x": 1640,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS sender names · permission"
+  },
+  "Messages.dc.html": {
+   "x": 2110,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Messages · inbox"
+  },
+  "MessagesLoading.dc.html": {
+   "x": 2580,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Messages · loading"
+  },
+  "MessagesOff.dc.html": {
+   "x": 3050,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Messages · SMS access off"
+  },
+  "MessagesEmpty.dc.html": {
+   "x": 3520,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Messages · empty"
+  },
+  "MessagesNone.dc.html": {
+   "x": 3990,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Messages · no results"
+  },
+  "SmsThread.dc.html": {
+   "x": 4460,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS conversation · OTP"
+  },
+  "SmsThreadSpam.dc.html": {
+   "x": 4930,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS conversation · spam"
+  },
+  "SmsAlert.dc.html": {
+   "x": 5400,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS alert · new message"
+  },
+  "SmsAlertAd.dc.html": {
+   "x": 5870,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS alert · with ad"
+  },
+  "SmsAlertSpam.dc.html": {
+   "x": 6340,
+   "y": 14632,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS alert · spam"
+  },
+  "DkSmsPermission.dc.html": {
+   "x": 1640,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS sender names · permission · dark"
+  },
+  "DkMessages.dc.html": {
+   "x": 2110,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Messages · inbox · dark"
+  },
+  "DkMessagesLoading.dc.html": {
+   "x": 2580,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Messages · loading · dark"
+  },
+  "DkMessagesOff.dc.html": {
+   "x": 3050,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Messages · SMS access off · dark"
+  },
+  "DkMessagesEmpty.dc.html": {
+   "x": 3520,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Messages · empty · dark"
+  },
+  "DkMessagesNone.dc.html": {
+   "x": 3990,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Messages · no results · dark"
+  },
+  "DkSmsThread.dc.html": {
+   "x": 4460,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS conversation · OTP · dark"
+  },
+  "DkSmsThreadSpam.dc.html": {
+   "x": 4930,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS conversation · spam · dark"
+  },
+  "DkSmsAlert.dc.html": {
+   "x": 5400,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS alert · new message · dark"
+  },
+  "DkSmsAlertAd.dc.html": {
+   "x": 5870,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS alert · with ad · dark"
+  },
+  "DkSmsAlertSpam.dc.html": {
+   "x": 6340,
+   "y": 15916,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "SMS alert · spam · dark"
+  },
+  "AccessOverlay.dc.html": {
+   "x": 1640,
+   "y": 17200,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Special access · Display over apps"
+  },
+  "AccessFsi.dc.html": {
+   "x": 2110,
+   "y": 17200,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Special access · Full-screen alerts"
+  },
+  "AccessGuide.dc.html": {
+   "x": 2580,
+   "y": 17200,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Special access · How to turn on"
+  },
+  "PermBanner.dc.html": {
+   "x": 3050,
+   "y": 17200,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Recents · finish-setup banner"
+  },
+  "CountryPicker.dc.html": {
+   "x": 3520,
+   "y": 17200,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Country code picker"
+  },
+  "HiddenName.dc.html": {
+   "x": 3990,
+   "y": 17200,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Number details · hidden name"
+  },
+  "RevealDialog.dc.html": {
+   "x": 4460,
+   "y": 17200,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Reveal this name"
+  },
+  "RevealLimit.dc.html": {
+   "x": 4930,
+   "y": 17200,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Reveal · daily limit reached"
+  },
+  "NameUnlocked.dc.html": {
+   "x": 5400,
+   "y": 17200,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Name unlocked"
+  },
+  "Offline.dc.html": {
+   "x": 5870,
+   "y": 17200,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "You’re offline"
+  },
+  "DkAccessOverlay.dc.html": {
+   "x": 1640,
+   "y": 18484,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Special access · Display over apps · dark"
+  },
+  "DkAccessFsi.dc.html": {
+   "x": 2110,
+   "y": 18484,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Special access · Full-screen alerts · dark"
+  },
+  "DkAccessGuide.dc.html": {
+   "x": 2580,
+   "y": 18484,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Special access · How to turn on · dark"
+  },
+  "DkPermBanner.dc.html": {
+   "x": 3050,
+   "y": 18484,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Recents · finish-setup banner · dark"
+  },
+  "DkCountryPicker.dc.html": {
+   "x": 3520,
+   "y": 18484,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Country code picker · dark"
+  },
+  "DkHiddenName.dc.html": {
+   "x": 3990,
+   "y": 18484,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Number details · hidden name · dark"
+  },
+  "DkRevealDialog.dc.html": {
+   "x": 4460,
+   "y": 18484,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Reveal this name · dark"
+  },
+  "DkRevealLimit.dc.html": {
+   "x": 4930,
+   "y": 18484,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Reveal · daily limit reached · dark"
+  },
+  "DkNameUnlocked.dc.html": {
+   "x": 5400,
+   "y": 18484,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "Name unlocked · dark"
+  },
+  "DkOffline.dc.html": {
+   "x": 5870,
+   "y": 18484,
+   "w": 390,
+   "h": 844,
+   "page": "light",
+   "title": "You’re offline · dark"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-16T09:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "light",
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "light_onb",
+  "light_home",
+  "light_calls",
+  "light_settings",
+  "light_states",
+  "dark_onb",
+  "dark_home",
+  "dark_calls",
+  "dark_settings",
+  "dark_states",
+  "neon_onb",
+  "onb_title",
+  "light_msgs",
+  "dark_msgs",
+  "light_access",
+  "dark_access"
+ ],
+ "notes": {
+  "dark_calls": {
+   "kind": "title1",
+   "maxW": 4620,
+   "page": "light",
+   "text": "Contact, calls & lookup · dark",
+   "w": 240,
+   "x": 1640,
+   "y": 6420
+  },
+  "dark_home": {
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "light",
+   "text": "Home · dark",
+   "w": 240,
+   "x": 1640,
+   "y": 3852
+  },
+  "dark_onb": {
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "light",
+   "text": "Onboarding & permissions · dark",
+   "w": 240,
+   "x": 1640,
+   "y": 1284
+  },
+  "dark_settings": {
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "light",
+   "text": "Settings & more · dark",
+   "w": 240,
+   "x": 1640,
+   "y": 9604
+  },
+  "dark_states": {
+   "kind": "title1",
+   "maxW": 5010,
+   "page": "light",
+   "text": "States & overlays · dark",
+   "w": 240,
+   "x": 1640,
+   "y": 12918
+  },
+  "light_calls": {
+   "kind": "title1",
+   "maxW": 4620,
+   "page": "light",
+   "text": "Contact, calls & lookup · light",
+   "w": 240,
+   "x": 1640,
+   "y": 5136
+  },
+  "light_home": {
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "light",
+   "text": "Home · light",
+   "w": 240,
+   "x": 1640,
+   "y": 2568
+  },
+  "light_onb": {
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "light",
+   "text": "Onboarding & permissions · light",
+   "w": 240,
+   "x": 1640,
+   "y": 0
+  },
+  "light_settings": {
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "light",
+   "text": "Settings & more · light",
+   "w": 240,
+   "x": 1640,
+   "y": 7704
+  },
+  "light_states": {
+   "kind": "title1",
+   "maxW": 5010,
+   "page": "light",
+   "text": "States & overlays · light",
+   "w": 240,
+   "x": 1640,
+   "y": 11504
+  },
+  "neon_onb": {
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "neon",
+   "text": "Onboarding & permissions · Neon remix",
+   "w": 240,
+   "x": 1640,
+   "y": 0
+  },
+  "onb_title": {
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "onboarding",
+   "text": "Animated onboarding · 4 screens",
+   "w": 240,
+   "x": 1640,
+   "y": 0
+  },
+  "light_msgs": {
+   "kind": "title1",
+   "maxW": 5090,
+   "page": "light",
+   "text": "Messages & SMS · light",
+   "w": 260,
+   "x": 1640,
+   "y": 14332
+  },
+  "dark_msgs": {
+   "kind": "title1",
+   "maxW": 5090,
+   "page": "light",
+   "text": "Messages & SMS · dark",
+   "w": 260,
+   "x": 1640,
+   "y": 15616
+  },
+  "light_access": {
+   "kind": "title1",
+   "maxW": 4620,
+   "page": "light",
+   "text": "Setup, access & prompts · light",
+   "w": 300,
+   "x": 1640,
+   "y": 16900
+  },
+  "dark_access": {
+   "kind": "title1",
+   "maxW": 4620,
+   "page": "light",
+   "text": "Setup, access & prompts · dark",
+   "w": 300,
+   "x": 1640,
+   "y": 18184
+  }
+ },
+ "order": [
+  "DkSplash.dc.html",
+  "DkIntro.dc.html",
+  "DkIntro2.dc.html",
+  "DkIntro3.dc.html",
+  "DkLanguage.dc.html",
+  "DkPermission.dc.html",
+  "DkDefaultCaller.dc.html",
+  "DkHomeRecents.dc.html",
+  "DkHomeContacts.dc.html",
+  "DkHomeKeypad.dc.html",
+  "DkHomeFavorites.dc.html",
+  "DkContactDetail.dc.html",
+  "DkLookup.dc.html",
+  "DkLookupResult.dc.html",
+  "DkLookupHistory.dc.html",
+  "DkCallerCard.dc.html",
+  "DkAfterCall.dc.html",
+  "DkCallerId.dc.html",
+  "DkBlocked.dc.html",
+  "DkSettings.dc.html",
+  "DkImport.dc.html",
+  "DkUninstall.dc.html",
+  "DkUninstallReason.dc.html",
+  "DkUninstallConfirm.dc.html",
+  "DkAdFree.dc.html",
+  "DkStates.dc.html",
+  "DkOverlays.dc.html",
+  "Main.dc.html",
+  "Splash.dc.html",
+  "Intro.dc.html",
+  "Intro2.dc.html",
+  "Intro3.dc.html",
+  "Language.dc.html",
+  "Permission.dc.html",
+  "DefaultCaller.dc.html",
+  "HomeRecents.dc.html",
+  "HomeContacts.dc.html",
+  "HomeKeypad.dc.html",
+  "HomeFavorites.dc.html",
+  "ContactDetail.dc.html",
+  "Lookup.dc.html",
+  "LookupResult.dc.html",
+  "LookupHistory.dc.html",
+  "CallerCard.dc.html",
+  "AfterCall.dc.html",
+  "CallerId.dc.html",
+  "Blocked.dc.html",
+  "Settings.dc.html",
+  "Import.dc.html",
+  "Uninstall.dc.html",
+  "UninstallReason.dc.html",
+  "UninstallConfirm.dc.html",
+  "AdFree.dc.html",
+  "States.dc.html",
+  "Overlays.dc.html",
+  "RxIntro.dc.html",
+  "RxIntro2.dc.html",
+  "RxIntro3.dc.html",
+  "RxPermission.dc.html",
+  "RxDefaultCaller.dc.html",
+  "Onb1.dc.html",
+  "Onb2.dc.html",
+  "Onb3.dc.html",
+  "Onb4.dc.html",
+  "Intro4.dc.html",
+  "DkIntro4.dc.html",
+  "BlockedEmpty.dc.html",
+  "BlockedOff.dc.html",
+  "DkBlockedEmpty.dc.html",
+  "DkBlockedOff.dc.html",
+  "RecentsPerm.dc.html",
+  "ContactsPerm.dc.html",
+  "DkRecentsPerm.dc.html",
+  "DkContactsPerm.dc.html",
+  "RecentsPermAd.dc.html",
+  "ContactsPermAd.dc.html",
+  "DkRecentsPermAd.dc.html",
+  "DkContactsPermAd.dc.html",
+  "NativeAds.dc.html",
+  "DkNativeAds.dc.html",
+  "SmsPermission.dc.html",
+  "Messages.dc.html",
+  "MessagesLoading.dc.html",
+  "MessagesOff.dc.html",
+  "MessagesEmpty.dc.html",
+  "MessagesNone.dc.html",
+  "SmsThread.dc.html",
+  "SmsThreadSpam.dc.html",
+  "SmsAlert.dc.html",
+  "SmsAlertAd.dc.html",
+  "SmsAlertSpam.dc.html",
+  "DkSmsPermission.dc.html",
+  "DkMessages.dc.html",
+  "DkMessagesLoading.dc.html",
+  "DkMessagesOff.dc.html",
+  "DkMessagesEmpty.dc.html",
+  "DkMessagesNone.dc.html",
+  "DkSmsThread.dc.html",
+  "DkSmsThreadSpam.dc.html",
+  "DkSmsAlert.dc.html",
+  "DkSmsAlertAd.dc.html",
+  "DkSmsAlertSpam.dc.html",
+  "AccessOverlay.dc.html",
+  "AccessFsi.dc.html",
+  "AccessGuide.dc.html",
+  "PermBanner.dc.html",
+  "CountryPicker.dc.html",
+  "HiddenName.dc.html",
+  "RevealDialog.dc.html",
+  "RevealLimit.dc.html",
+  "NameUnlocked.dc.html",
+  "Offline.dc.html",
+  "DkAccessOverlay.dc.html",
+  "DkAccessFsi.dc.html",
+  "DkAccessGuide.dc.html",
+  "DkPermBanner.dc.html",
+  "DkCountryPicker.dc.html",
+  "DkHiddenName.dc.html",
+  "DkRevealDialog.dc.html",
+  "DkRevealLimit.dc.html",
+  "DkNameUnlocked.dc.html",
+  "DkOffline.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "light",
+   "name": "Light & Dark"
+  },
+  {
+   "id": "neon",
+   "name": "Neon remix"
+  },
+  {
+   "id": "onboarding",
+   "name": "Onboarding"
+  }
+ ],
+ "title": "Contacts – Azure Flow redesign"
+}

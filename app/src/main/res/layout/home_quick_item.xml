@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keypad: one quick-dial person (or the "Add" circle) with its key's number. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="66dp"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackgroundBorderless"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="58dp"
+        android:layout_height="54dp">
+
+        <include
+            android:id="@+id/quAvatar"
+            layout="@layout/home_avatar"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_gravity="center_horizontal" />
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+            android:id="@+id/quKey"
+            style="@style/T.I700"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="bottom|end"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="11dp"
+            app:bg="@color/primary"
+            app:oval="true"
+            app:stroke="@color/ground"
+            app:strokeW="2dp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/quName"
+        style="@style/T.I500"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text"
+        android:textSize="12sp" />
+</LinearLayout>

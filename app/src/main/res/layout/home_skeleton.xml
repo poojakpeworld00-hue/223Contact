@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recents and Contacts while loading: placeholder rows on the page itself, where the real ones will be. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="16dp"
+    android:orientation="vertical"
+    android:paddingVertical="2dp"
+    app:bg="@color/surface"
+    app:radius="22dp"
+    app:shadow="@string/sh_card"
+    app:stroke="@color/card_stroke"
+    app:strokeW="1dp" />

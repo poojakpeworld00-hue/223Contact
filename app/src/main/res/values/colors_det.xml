@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Block this number" outline: 1.5px #FDECEC (dark #4A1E22). -->
+    <color name="det_block_stroke">#FDECEC</color>
+    <!-- Contact-actions menu scrim: rgba(11,27,46,.12) (dark rgba(0,0,0,.35)). -->
+    <color name="det_menu_scrim">#1F0B1B2E</color>
+</resources>

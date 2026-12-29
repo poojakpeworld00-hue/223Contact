@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acc_sh_phone" translatable="false">0 24 50 0 #59000000</string>
+    <string name="acc_sh_float" translatable="false">0 10 24 0 #4D000000</string>
+    <string name="acc_sh_sheet" translatable="false">0 -12 40 0 #40000000</string>
+</resources>

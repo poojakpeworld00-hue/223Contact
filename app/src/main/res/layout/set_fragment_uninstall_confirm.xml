@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uninstall step 3 artboard (UninstallConfirm / DkUninstallConfirm). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ground">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="170dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:orientation="vertical">
+
+            <include android:id="@+id/top" layout="@layout/set_topbar" />
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="14dp"
+                app:gap="6dp">
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_weight="1"
+                app:bg="@color/azure"
+                app:radius="3dp" />
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_weight="1"
+                app:bg="@color/azure"
+                app:radius="3dp" />
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_weight="1"
+                app:bg="@color/azure"
+                app:radius="3dp" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingHorizontal="28dp"
+                android:paddingTop="30dp">
+
+                <FrameLayout
+                    android:layout_width="110dp"
+                    android:layout_height="110dp">
+
+                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.6"
+                        app:bg="@color/danger_soft"
+                        app:oval="true" />
+
+                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="14dp"
+                        android:importantForAccessibility="no"
+                        android:padding="23dp"
+                        android:src="@drawable/ic_trash"
+                        app:bg="@color/danger_soft"
+                        app:oval="true"
+                        app:tint="@color/on_danger_soft" />
+                </FrameLayout>
+
+                <TextView
+                    style="@style/T.M800"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/set_un_confirm_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    style="@style/T.I400"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:lineHeight="23.25sp"
+                    android:text="@string/set_un_confirm_body"
+                    android:textColor="@color/text2"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="16dp"
+                app:gap="10dp">
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="4dp"
+                    app:bg="@color/surface"
+                    app:radius="22dp"
+                    app:shadow="@string/sh_card"
+                    app:stroke="@color/card_stroke">
+
+                    <include android:id="@+id/rowCallerId" layout="@layout/set_row" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="72dp"
+                        android:background="@color/line" />
+
+                    <include android:id="@+id/rowBlocked" layout="@layout/set_row" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="72dp"
+                        android:background="@color/line" />
+
+                    <include android:id="@+id/rowLookups" layout="@layout/set_row" />
+                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+                <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="12dp"
+                    app:bg="@color/soft"
+                    app:gap="10dp"
+                    app:radius="18dp">
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_shield_check"
+                        app:tint="@color/on_soft" />
+
+                    <TextView
+                        style="@style/T.I600"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/set_un_safe"
+                        android:textColor="@color/on_soft"
+                        android:textSize="13sp" />
+                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+            <!-- Reference app's uninstall native (UninstallNative), filled by AdSlots; GONE while there is no ad. -->
+            <FrameLayout
+                android:id="@+id/adSlot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="24dp"
+        android:orientation="vertical"
+        app:gap="10dp">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box
+            android:id="@+id/keep"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            app:gap="8dp"
+            app:gradient="@string/grad_brand"
+            app:pill="true"
+            app:press="true"
+            app:shadow="@string/sh_cta">
+
+            <ImageView
+                android:layout_width="19dp"
+                android:layout_height="19dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_heart"
+                app:tint="@color/white" />
+
+            <TextView
+                style="@style/T.I700"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/set_un_keep"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box
+            android:id="@+id/uninstall"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="22dp"
+            app:bg="@color/danger"
+            app:gap="8dp"
+            app:pill="true"
+            app:press="true">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_trash"
+                app:tint="@color/white" />
+
+            <TextView
+                style="@style/T.I600"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/set_un_uninstall"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+</FrameLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Block a number" quick tile: r20 card, 40dp soft icon disc, title + caption. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+    android:orientation="vertical" android:gravity="center_horizontal" android:paddingHorizontal="8dp" android:paddingVertical="12dp"
+    android:clickable="true" android:focusable="true"
+    app:bg="@color/surface" app:radius="20dp" app:shadow="@string/sh_card" app:stroke="@color/card_stroke" app:gap="8dp" app:press="true">
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame android:layout_width="40dp" android:layout_height="40dp" app:bg="@color/soft" app:oval="true">
+        <ImageView android:id="@+id/icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="center"
+            android:importantForAccessibility="no" app:tint="@color/on_soft" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+    <TextView android:id="@+id/title" style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textSize="13sp" android:lineHeight="15.6sp" android:gravity="center" android:textColor="@color/text" />
+    <TextView android:id="@+id/sub" style="@style/T.I400" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:textSize="11sp" android:gravity="center" android:textColor="@color/text2" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

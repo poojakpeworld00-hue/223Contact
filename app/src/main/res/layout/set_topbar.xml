@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Top bar: 40dp round back button (surface, 1px line border), padding 20 20 0, then (flex:1, margin-left 12)
+     the 13/600 text2 eyebrow over the Manrope 800 24 title (-.02em, line-height 1.15). Titles are set with
+     SetTopbarBinding.titles(). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="8dp">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+        android:id="@+id/back"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="@string/common_back"
+        android:padding="10dp"
+        android:src="@drawable/ic_arrow_left"
+        app:bg="@color/surface"
+        app:oval="true"
+        app:press="true"
+        app:stroke="@color/line"
+        app:tint="@color/text" />
+
+    <LinearLayout
+        android:id="@+id/titleBlock"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/eyebrow"
+            style="@style/T.I600"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text2"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/title"
+            style="@style/T.M800"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.02"
+            android:lineHeight="27.6sp"
+            android:textColor="@color/text"
+            android:textSize="24sp" />
+    </LinearLayout>
+</LinearLayout>

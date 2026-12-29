@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Special access page (AccessOverlay / AccessFsi) -->
+    <string name="acc_title">Special access</string>
+    <string name="acc_back">Back</string>
+    <string name="acc_chip_overlay">Right after the call</string>
+    <string name="acc_chip_fsi">On the lock screen</string>
+    <string name="acc_m_calling">Calling… 02:14</string>
+    <string name="acc_m_card_head">Contacts · Call ended</string>
+    <string name="acc_m_initials" translatable="false">RT</string>
+    <string name="acc_m_name" translatable="false">Ravi Traders</string>
+    <string name="acc_m_place">Mumbai · Jio</string>
+    <string name="acc_m_time" translatable="false">10:42</string>
+    <string name="acc_m_date">Wednesday, 16 December</string>
+    <string name="acc_m_ended">Call ended · 02:14</string>
+    <string name="acc_head_overlay">Show who called, right after the call</string>
+    <string name="acc_head_fsi">Never miss who’s calling</string>
+    <string name="acc_text_overlay">Contacts shows the caller’s name and quick actions over the dialer when a call ends.</string>
+    <string name="acc_text_fsi">Show the caller’s details on your lock screen the moment a call ends.</string>
+    <string name="acc_step1">1 · Turn it on</string>
+    <string name="acc_step1_sub">One switch in settings</string>
+    <string name="acc_step2">2 · See who called</string>
+    <string name="acc_step2_sub">Every call, instantly</string>
+    <string name="acc_bring_back">We’ll bring you back automatically</string>
+    <string name="acc_turn_on">Turn on</string>
+    <string name="acc_not_now">Not now</string>
+
+    <!-- How to turn it on (AccessGuide) -->
+    <string name="acc_guide_title">How to turn it on</string>
+    <string name="acc_guide_hint_fsi">Find Contacts in the list and turn on “Allow full screen notifications”</string>
+    <string name="acc_guide_hint_overlay">Find Contacts in the list and turn on “Allow display over other apps”</string>
+    <string name="acc_guide_android">Android settings</string>
+    <string name="acc_guide_switch_fsi">Allow full screen notifications</string>
+    <string name="acc_guide_switch_overlay">Display over other apps</string>
+    <string name="acc_guide_app_calculator">Calculator</string>
+    <string name="acc_guide_app_calendar">Calendar</string>
+    <string name="acc_guide_app_contacts">Contacts</string>
+    <string name="acc_guide_app_gallery">Gallery</string>
+    <string name="acc_guide_app_maps">Maps</string>
+    <string name="acc_guide_app_music">Music</string>
+    <string name="acc_guide_sheet_fsi">See who called on the lock screen</string>
+    <string name="acc_guide_sheet_overlay">See who called, right after the call</string>
+    <string name="acc_guide_body_fsi">When a call ends while your phone is locked, Contacts shows the caller’s name and quick actions full screen.</string>
+    <string name="acc_guide_body_overlay">When a call ends, Contacts shows the caller’s name and quick actions over the dialer.</string>
+    <string name="acc_enable_now">Enable now</string>
+
+    <!-- Short service notification while Settings is open -->
+    <string name="acc_watch_channel">Setup</string>
+
+    <!-- Recents · finish-setup banner (PermBanner) -->
+    <string name="acc_banner_text">Know every caller — finish setup</string>
+    <string name="acc_banner_enable">Enable</string>
+
+    <!-- AccessOverlay/Fsi: blurred glow circle (200px, blur 50px, rgba(10,132,255,.25)) in a 300dp box; same in dark. -->
+    <string name="acc_grad_glow" translatable="false">radial:0.5,0.5,0.5:#400A84FF@0,#3E0A84FF@0.33,#360A84FF@0.5,#200A84FF@0.667,#0A0A84FF@0.833,#000A84FF@1</string>
+    <!-- Lock-screen phone (AccessFsi), same in dark. -->
+    <string name="acc_grad_lock" translatable="false">linear:170:#0A6CDB@0,#0B2A55@0.7,#060A12@1</string>
+    <string name="acc_sh_phone" translatable="false">0 24 50 0 #59031432</string>
+    <string name="acc_sh_float" translatable="false">0 10 24 0 #4D031432</string>
+    <string name="acc_sh_float_fsi" translatable="false">0 10 24 0 #59000000</string>
+    <string name="acc_sh_sheet" translatable="false">0 -12 40 0 #40031432</string>
+    <string name="acc_sh_knob" translatable="false">0 1 3 0 #40000000</string>
+    <string name="acc_grad_app" translatable="false">linear:145:#5AB0FF@0,#0A84FF@0.45,#0A5BC0@1</string>
+</resources>

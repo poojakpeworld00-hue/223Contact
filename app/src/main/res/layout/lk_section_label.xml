@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Group label ("Today"): 13/700 text2 +.02em, padding 0 6, margin 2 0 -4 (on top of the column's 12dp gap). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/T.Section"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="14dp"
+    android:layout_marginBottom="-4dp"
+    android:paddingStart="6dp"
+    android:paddingEnd="6dp" />

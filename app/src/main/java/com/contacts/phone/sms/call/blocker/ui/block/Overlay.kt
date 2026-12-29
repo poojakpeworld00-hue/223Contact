@@ -1,0 +1,68 @@
+package com.contacts.phone.sms.call.blocker.ui.block
+
+import com.contacts.phone.sms.call.blocker.ui.common.hideNavigationBar
+import android.view.View
+import android.view.ViewGroup
+import androidx.activity.ComponentDialog
+import androidx.activity.addCallback
+import androidx.core.view.WindowCompat
+import androidx.core.view.doOnLayout
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import com.contacts.phone.sms.call.blocker.R
+import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
+import com.contacts.phone.sms.call.blocker.ui.widget.Ease
+
+/**
+ * Full-screen window for the design's dialog / bottom sheet: own scrim (fades 200 ms), dialog card scales .94→1 with a fade
+ * (240 ms, cubic-bezier .2,.8,.2,1), sheet slides up from below (320 ms, same curve). Scrim tap and Back close it in reverse.
+ * Dismissed with the fragment so it never leaks the window.
+ */
+internal class Overlay(f: Fragment, root: View, private val scrim: View, private val panel: View, private val sheet: Boolean) {
+    private val dialog = ComponentDialog(f.requireContext(), R.style.BlkOverlay)
+    private var closing = false
+    private val owner = f.viewLifecycleOwnerLiveData.value ?: f
+    private val watch = object : DefaultLifecycleObserver { override fun onDestroy(owner: LifecycleOwner) = dialog.dismiss() }
+
+    init {
+        dialog.setContentView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        dialog.window?.let {
+            it.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            WindowCompat.setDecorFitsSystemWindows(it, false)
+            // Without resize the keyboard's height never reaches the insets and the field sits under the keyboard.
+            @Suppress("DEPRECATION") it.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        }
+        // Sheet: nav bar (and keyboard) under its bottom padding; dialog: card placed below the status bar.
+        (if (sheet) panel else panel.parent as View).applySystemBars(top = !sheet, bottom = true)
+        scrim.setOnClickListener { close() }
+        dialog.onBackPressedDispatcher.addCallback { close() }
+        dialog.setOnDismissListener { owner.lifecycle.removeObserver(watch) }
+        owner.lifecycle.addObserver(watch)
+        scrim.alpha = 0f
+        panel.alpha = 0f
+        dialog.show()
+        dialog.window?.hideNavigationBar()
+        panel.doOnLayout {
+            scrim.animate().alpha(1f).setDuration(200).setInterpolator(Ease.easeOut).start()
+            if (sheet) {
+                panel.alpha = 1f
+                panel.translationY = panel.height.toFloat()
+                panel.animate().translationY(0f).setDuration(320).setInterpolator(Ease.out).start()
+            } else {
+                panel.scaleX = .94f; panel.scaleY = .94f
+                panel.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(240).setInterpolator(Ease.out).start()
+            }
+        }
+    }
+
+    /** Plays the exit, then dismisses and runs [after]. */
+    fun close(after: () -> Unit = {}) {
+        if (closing) return
+        closing = true
+        scrim.animate().alpha(0f).setDuration(200).setInterpolator(Ease.easeIn).start()
+        val a = if (sheet) panel.animate().translationY(panel.height.toFloat()).setDuration(220)
+        else panel.animate().alpha(0f).scaleX(.96f).scaleY(.96f).setDuration(160)
+        a.setInterpolator(Ease.easeIn).withEndAction { dialog.dismiss(); after() }.start()
+    }
+}

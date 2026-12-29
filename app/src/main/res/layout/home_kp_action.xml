@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keypad number card: one action (46dp tinted squircle + label), five across. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingVertical="2dp"
+    app:gap="6dp"
+    app:press="true"
+    app:radius="12dp">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+        android:id="@+id/actIcon"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:importantForAccessibility="no"
+        android:padding="13dp"
+        app:radius="16dp" />
+
+    <TextView
+        android:id="@+id/actText"
+        style="@style/T.I600"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textColor="@color/text"
+        android:textSize="11.5sp" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HomeFavorites: header, 2-column favourite cards, Frequently contacted. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ground"
+    android:clipChildren="false"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="8dp">
+
+        <include
+            android:id="@+id/favBack"
+            layout="@layout/home_round_btn" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/T.M800"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="true"
+                android:letterSpacing="-0.02"
+                android:text="@string/home_favourites"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/favSub"
+                style="@style/T.Meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="true" />
+        </LinearLayout>
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box
+            android:id="@+id/favReorder"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="22dp"
+            app:bg="@color/soft"
+            app:gap="8dp"
+            app:pill="true"
+            app:press="true">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_grip_w3"
+                app:tint="@color/on_soft" />
+
+            <TextView
+                android:id="@+id/favReorderText"
+                style="@style/T.I600"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/home_reorder"
+                android:textColor="@color/on_soft"
+                android:textSize="14sp" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+    </LinearLayout>
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.FadeList
+        android:id="@+id/favList"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingHorizontal="10dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="24dp" />
+</LinearLayout>

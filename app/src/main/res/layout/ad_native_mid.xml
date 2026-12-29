@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native ad card as the reference app draws it (AdSlots.buildNativeView), type mid. Not from the design board. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp"
+    app:bg="@color/surface" app:radius="18dp" app:stroke="@color/line" app:strokeW="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <FrameLayout android:id="@+id/adMedia" android:layout_width="150dp" android:layout_height="120dp"  android:background="@color/ad_icon_bg" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:id="@+id/adIcon" android:layout_width="40dp" android:layout_height="40dp" android:scaleType="centerCrop" app:bg="@color/ad_icon_bg" app:clip="true" app:radius="12dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" >
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <com.contacts.phone.sms.call.blocker.ui.widget.BoxText android:id="@+id/adBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="5dp" android:paddingVertical="1dp" android:text="@string/ad_badge" android:textColor="@color/ad_badge_fg" android:textSize="10sp" android:textStyle="bold" app:bg="@color/ad_badge_bg" app:radius="4dp" />
+                <TextView android:id="@+id/adHeadline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:ellipsize="end" android:maxLines="1" android:text="@string/ad_headline" android:textColor="@color/text" android:textSize="14sp" android:textStyle="bold" />
+            </LinearLayout>
+            <TextView android:id="@+id/adBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:ellipsize="end" android:maxLines="2" android:text="@string/ad_body" android:textColor="@color/text2" android:textSize="12sp" />
+        </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxText android:id="@+id/adCta" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="10dp" android:gravity="center" android:maxLines="1" android:paddingHorizontal="14dp" android:text="@string/ad_cta" android:textColor="@color/white" android:textSize="13sp" android:textStyle="bold" app:bg="@color/primary" app:press="true" app:radius="18dp" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

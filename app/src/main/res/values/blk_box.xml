@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blocked group gradients / shadows (Box attribute strings); values-night/blk_box.xml has the dark pairs. -->
+<resources>
+    <!-- BlockedOff card: 135deg #FF8A5B 0%, #E5484D 55%, #B4202C 100%. -->
+    <string name="blk_grad_off" translatable="false">linear:135:#FF8A5B@0,#E5484D@0.55,#B4202C@1</string>
+    <!-- 0 14 30 rgba(217,45,58,.28). -->
+    <string name="blk_sh_off" translatable="false">0 14 30 0 #47D92D3A</string>
+    <!-- BlockedEmpty shield: 0 14 30 rgba(10,108,219,.35). -->
+    <string name="blk_sh_shield" translatable="false">0 14 30 0 #590A6CDB</string>
+    <!-- Confirm dialog card: 0 2 6 rgba(11,27,46,.06), 0 20 48 rgba(11,27,46,.14). -->
+    <string name="blk_sh_dialog" translatable="false">0 2 6 0 #0F0B1B2E;0 20 48 0 #240B1B2E</string>
+</resources>

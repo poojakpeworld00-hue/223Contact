@@ -1,0 +1,135 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F4F7FB;color:#0B1B2E;font-family:Inter,system-ui,sans-serif;">
+  <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 0">
+    <button aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:1px solid #E2E8F1;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_arrow_left 20dp]
+    </button>
+    <div style="flex:1;min-width:0">
+      <div style="MANROPE;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+        Country code
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+    </div>
+  </div>
+  <div style="padding:16px 16px 0">
+    <div>
+      <div>
+        <label style="display:flex;align-items:center;gap:10px;height:48px;border-radius:999px;background:#FFFFFF;border:1px solid #E2E8F1;padding:0 18px;color:#5B6B7F">
+          [ICON @drawable/ic_search 19dp]
+          <input placeholder="Search country or code" aria-label="Search country or code" style="border:none;outline:none;background:transparent;font:500 15px Inter,sans-serif;color:#0B1B2E;flex:1;min-width:0">
+        </label>
+      </div>
+      <div style="margin-top:12px;font-size:12px;font-weight:700;color:#5B6B7F;letter-spacing:.04em;text-transform:uppercase">
+        Suggested
+      </div>
+      <div style="margin-top:8px;border-radius:20px;overflow:hidden;border:1px solid #E2E8F1;background:#FFFFFF">
+        <div style="display:flex;align-items:center;gap:14px;padding:11px 14px;background:#E6F0FD;">
+          <span role="img" style="position:relative;width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;background:linear-gradient(180deg,#FF9933 0.00% 33.33%,#FFFFFF 33.33% 66.67%,#138808 66.67% 100.00%);box-shadow:0 0 0 1px #E2E8F1">
+            <span style="position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;border:1.5px solid #000080">
+            </span>
+          </span>
+          <div style="flex:1;min-width:0;font-size:15px;font-weight:700;color:#0A5BC0">
+            India
+          </div>
+          <span style="font-size:14px;font-weight:700;color:#0A5BC0">
+            +91
+          </span>
+          <span style="color:#0A6CDB;display:flex">
+            [ICON @drawable/ic_check_w24 18dp]
+          </span>
+        </div>
+        <div style="height:1px;background:#E2E8F1;margin-left:62px">
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:11px 14px;">
+          <span role="img" style="position:relative;width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;background:linear-gradient(180deg,#00732F 0.00% 33.33%,#FFFFFF 33.33% 66.67%,#000000 66.67% 100.00%);box-shadow:0 0 0 1px #E2E8F1">
+          </span>
+          <div style="flex:1;min-width:0;font-size:15px;font-weight:500;color:#0B1B2E">
+            United Arab Emirates
+          </div>
+          <span style="font-size:14px;font-weight:700;color:#5B6B7F">
+            +971
+          </span>
+        </div>
+        <div style="height:1px;background:#E2E8F1;margin-left:62px">
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:11px 14px;">
+          <span role="img" aria-label="United Kingdom flag" style="width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;box-shadow:0 0 0 1px #E2E8F1,0 2px 6px rgba(0,0,0,.12)">
+            <svg viewBox="0 0 60 30" width="34" height="34" preserveAspectRatio="xMidYMid slice">
+              <rect width="60" height="30" fill="#012169">
+            </rect>
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6">
+          </path>
+          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2">
+        </path>
+        <path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10">
+      </path>
+      <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6">
+    </path>
+  </svg>
+</span>
+<div style="flex:1;min-width:0;font-size:15px;font-weight:500;color:#0B1B2E">
+  United Kingdom
+</div>
+<span style="font-size:14px;font-weight:700;color:#5B6B7F">
+  +44
+</span>
+</div>
+<div style="height:1px;background:#E2E8F1;margin-left:62px">
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:11px 14px;">
+  <span role="img" style="position:relative;width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;background:linear-gradient(180deg,#B22234 0.00% 14.29%,#FFFFFF 14.29% 28.57%,#B22234 28.57% 42.86%,#FFFFFF 42.86% 57.14%,#B22234 57.14% 71.43%,#FFFFFF 71.43% 85.71%,#B22234 85.71% 100.00%);box-shadow:0 0 0 1px #E2E8F1">
+  </span>
+  <div style="flex:1;min-width:0;font-size:15px;font-weight:500;color:#0B1B2E">
+    United States
+  </div>
+  <span style="font-size:14px;font-weight:700;color:#5B6B7F">
+    +1
+  </span>
+</div>
+<div style="height:1px;background:#E2E8F1;margin-left:62px">
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:11px 14px;">
+  <span role="img" style="position:relative;width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;background:linear-gradient(180deg,#CE1126 0.00% 50.00%,#FFFFFF 50.00% 100.00%);box-shadow:0 0 0 1px #E2E8F1">
+  </span>
+  <div style="flex:1;min-width:0;font-size:15px;font-weight:500;color:#0B1B2E">
+    Indonesia
+  </div>
+  <span style="font-size:14px;font-weight:700;color:#5B6B7F">
+    +62
+  </span>
+</div>
+<div style="height:1px;background:#E2E8F1;margin-left:62px">
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:11px 14px;">
+  <span role="img" style="position:relative;width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;background:linear-gradient(90deg,#008751 0.00% 33.33%,#FFFFFF 33.33% 66.67%,#008751 66.67% 100.00%);box-shadow:0 0 0 1px #E2E8F1">
+  </span>
+  <div style="flex:1;min-width:0;font-size:15px;font-weight:500;color:#0B1B2E">
+    Nigeria
+  </div>
+  <span style="font-size:14px;font-weight:700;color:#5B6B7F">
+    +234
+  </span>
+</div>
+<div style="height:1px;background:#E2E8F1;margin-left:62px">
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:11px 14px;">
+  <span role="img" style="position:relative;width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;background:linear-gradient(180deg,#000000 0.00% 33.33%,#DD0000 33.33% 66.67%,#FFCE00 66.67% 100.00%);box-shadow:0 0 0 1px #E2E8F1">
+  </span>
+  <div style="flex:1;min-width:0;font-size:15px;font-weight:500;color:#0B1B2E">
+    Germany
+  </div>
+  <span style="font-size:14px;font-weight:700;color:#5B6B7F">
+    +49
+  </span>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,135 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#080C13;color:#F3F6FA;font-family:Inter,system-ui,sans-serif;">
+  <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 0">
+    <button aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:1px solid #243042;background:#111823;color:#F3F6FA;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_arrow_left 20dp]
+    </button>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:12px;font-weight:600;color:#9AA7B8;line-height:1.2">
+        Special access
+      </div>
+      <div style="MANROPE;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+        How to turn it on
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+    </div>
+  </div>
+  <div style="margin:16px 16px 0;border-radius:22px;background:linear-gradient(135deg,#1C6FD6 0%,#0E4FA8 50%,#0B2F66 100%);color:#FFFFFF;padding:14px 16px;display:flex;gap:12px;align-items:center">
+    <span style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      [ICON @drawable/ic_hand 18dp]
+    </span>
+    <div style="font-size:14px;font-weight:700;line-height:1.4">
+      Find Contacts in the list and turn on “Allow full screen notifications”
+    </div>
+  </div>
+  <div style="margin:16px 16px 0;border-radius:26px;background:#111823;border:1px solid #243042;box-shadow:0 1px 2px rgba(0,0,0,.4);overflow:visible;position:relative">
+    <div style="padding:14px 16px 6px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#9AA7B8">
+      [ICON @drawable/ic_sliders 14dp]Android settings
+    </div>
+    <div style="padding:0 16px 10px;font:800 18px 'Manrope',Inter,system-ui,sans-serif">
+      Allow full screen notifications
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;">
+      <span style="width:36px;height:36px;border-radius:10px;background:#1A2331;flex-shrink:0">
+      </span>
+      <div style="flex:1;font-size:15px;font-weight:500;color:#F3F6FA">
+        Calculator
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Calculator" style="width:50px;height:30px;border-radius:999px;border:none;background:#243042;position:relative;padding:0;flex-shrink:0">
+        <span style="position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+        </span>
+      </button>
+    </div>
+    <div style="height:1px;background:#243042;margin-left:62px">
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;">
+      <span style="width:36px;height:36px;border-radius:10px;background:#1A2331;flex-shrink:0">
+      </span>
+      <div style="flex:1;font-size:15px;font-weight:500;color:#F3F6FA">
+        Calendar
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Calendar" style="width:50px;height:30px;border-radius:999px;border:none;background:#243042;position:relative;padding:0;flex-shrink:0">
+        <span style="position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+        </span>
+      </button>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#10294A;border-radius:16px;box-shadow:0 0 0 2px #0A84FF;position:relative;z-index:2">
+      <div aria-hidden="true" style="width:36px;height:36px;border-radius:10px;flex-shrink:0;background:linear-gradient(145deg,#5AB0FF 0%,#0A84FF 45%,#0A5BC0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:#FFFFFF">
+        [ICON @drawable/ic_phone_w2 18dp]
+      </div>
+      <div style="flex:1;font-size:15px;font-weight:700;color:#8EC5FF">
+        Contacts
+      </div>
+      <button role="switch" aria-checked="true" aria-label="Contacts" style="width:50px;height:30px;border-radius:999px;border:none;background:#0071E3;position:relative;padding:0;flex-shrink:0">
+        <span style="position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+        </span>
+      </button>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;">
+      <span style="width:36px;height:36px;border-radius:10px;background:#1A2331;flex-shrink:0">
+      </span>
+      <div style="flex:1;font-size:15px;font-weight:500;color:#F3F6FA">
+        Gallery
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Gallery" style="width:50px;height:30px;border-radius:999px;border:none;background:#243042;position:relative;padding:0;flex-shrink:0">
+        <span style="position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+        </span>
+      </button>
+    </div>
+    <div style="height:1px;background:#243042;margin-left:62px">
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;">
+      <span style="width:36px;height:36px;border-radius:10px;background:#1A2331;flex-shrink:0">
+      </span>
+      <div style="flex:1;font-size:15px;font-weight:500;color:#F3F6FA">
+        Maps
+      </div>
+      <button role="switch" aria-checked="true" aria-label="Maps" style="width:50px;height:30px;border-radius:999px;border:none;background:#0071E3;position:relative;padding:0;flex-shrink:0">
+        <span style="position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+        </span>
+      </button>
+    </div>
+    <div style="height:1px;background:#243042;margin-left:62px">
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;">
+      <span style="width:36px;height:36px;border-radius:10px;background:#1A2331;flex-shrink:0">
+      </span>
+      <div style="flex:1;font-size:15px;font-weight:500;color:#F3F6FA">
+        Music
+      </div>
+      <button role="switch" aria-checked="false" aria-label="Music" style="width:50px;height:30px;border-radius:999px;border:none;background:#243042;position:relative;padding:0;flex-shrink:0">
+        <span style="position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+        </span>
+      </button>
+    </div>
+    <img src="/_blob/fa63c8ccd2ab349e8ffb59186deec610" alt="" class="tapHand" style="position:absolute;right:6px;top:222px;width:54px;z-index:3">
+  </div>
+  <div role="dialog" style="position:absolute;left:0;right:0;bottom:0;background:#111823;border-radius:30px 30px 0 0;padding:10px 20px 24px;box-sizing:border-box;border:1px solid #243042;box-shadow:0 -12px 40px rgba(3,20,50,.25)">
+    <div aria-hidden="true" style="width:40px;height:5px;border-radius:3px;background:#243042;margin:0 auto 16px">
+    </div>
+    <div style="MANROPE;font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.2;color:#F3F6FA;">
+      See who called on the lock screen
+    </div>
+    <p style="margin:0;font-size:13px;line-height:1.5;color:#9AA7B8;margin-top:6px">
+      When a call ends while your phone is locked, Contacts shows the caller’s name and quick actions full screen.
+    </p>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button style="width:100%;flex:1 1 auto;min-width:0;height:48px;border-radius:999px;background:#10294A;color:#8EC5FF;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:15px;padding:0 22px;box-sizing:border-box;white-space:nowrap">
+        Not now
+      </button>
+      <button style="width:100%;flex:1 1 auto;min-width:0;height:48px;border-radius:999px;background:#0071E3;color:#FFFFFF;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:15px;padding:0 22px;box-sizing:border-box;white-space:nowrap">
+        Enable now
+      </button>
+    </div>
+    <div style="text-align:center;font-size:12px;color:#9AA7B8;margin-top:10px">
+      We’ll bring you back automatically
+    </div>
+  </div>
+</div>

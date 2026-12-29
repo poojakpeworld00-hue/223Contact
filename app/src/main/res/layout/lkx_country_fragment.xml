@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design "CountryPicker". -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ground"
+    android:orientation="vertical">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        app:gap="12dp">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+            android:id="@+id/back"
+            style="@style/Det.CircleBtn"
+            android:contentDescription="@string/lk_back"
+            android:src="@drawable/ic_arrow_left" />
+
+        <TextView
+            style="@style/Lkx.Title"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:text="@string/lkx_country_title" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        app:bg="@color/surface"
+        app:gap="10dp"
+        app:pill="true"
+        app:stroke="@color/line"
+        app:strokeW="1dp">
+
+        <ImageView
+            android:layout_width="19dp"
+            android:layout_height="19dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_search"
+            app:tint="@color/text2" />
+
+        <EditText
+            android:id="@+id/search"
+            style="@style/T.I500"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/lkx_country_search"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLength="30"
+            android:maxLines="1"
+            android:padding="0dp"
+            android:textColor="@color/text"
+            android:textColorHint="@color/text2"
+            android:textSize="15sp" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp" />
+</LinearLayout>

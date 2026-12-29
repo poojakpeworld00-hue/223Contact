@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spam summary: brand gradient card (SetHeroCard draws the two soft blobs), shield, counts and Review. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="14dp">
+
+    <com.contacts.phone.sms.call.blocker.ui.settings.SetHeroCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:gradient="@string/grad_brand"
+        app:radius="26dp"
+        app:shadow="@string/sh_hero">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp"
+            app:gap="12dp">
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:importantForAccessibility="no"
+                android:padding="10.5dp"
+                android:src="@drawable/ic_shield_check"
+                app:bg="@color/msg_white20"
+                app:oval="true"
+                app:tint="@color/white" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/banTitle"
+                    style="@style/T.M800"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/banSub"
+                    style="@style/T.I400"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.9"
+                    android:maxLines="1"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+                android:id="@+id/banReview"
+                style="@style/T.I700"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:text="@string/msg_review"
+                android:textColor="@color/msg_review_fg"
+                android:textSize="12sp"
+                app:bg="@color/white"
+                app:pill="true"
+                app:press="true" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+    </com.contacts.phone.sms.call.blocker.ui.settings.SetHeroCard>
+</FrameLayout>

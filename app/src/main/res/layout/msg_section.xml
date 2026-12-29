@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A day of conversations: overline and its grouped card. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="12dp">
+
+    <TextView
+        android:id="@+id/secLabel"
+        style="@style/T.Section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="6dp" />
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        app:bg="@color/surface"
+        app:radius="22dp"
+        app:shadow="@string/sh_card"
+        app:stroke="@color/card_stroke"
+        app:strokeW="1dp">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box
+            android:id="@+id/secCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingVertical="2dp"
+            app:clip="true"
+            app:radius="22dp" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+</LinearLayout>

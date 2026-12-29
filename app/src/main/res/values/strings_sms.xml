@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SmsThread / SmsThreadSpam -->
+    <string name="sms_back_cd">Back to messages</string>
+    <string name="sms_more_cd">More</string>
+    <string name="sms_business_verified">Business sender · Verified</string>
+    <string name="sms_likely_spam">Likely spam</string>
+    <string name="sms_today">Today</string>
+    <string name="sms_yesterday">Yesterday</string>
+    <string name="sms_copy">Copy</string>
+    <string name="sms_code_copied">Code copied</string>
+    <string name="sms_view_only">View only.</string>
+    <string name="sms_view_only_sub">Messages are shown here to help you spot spam. To reply, use your SMS app.</string>
+    <string name="sms_reply_in_app">Reply in your SMS app</string>
+    <string name="sms_spam_alert">Spam alert</string>
+    <string name="sms_spam_alert_sub">Don’t open links or share OTPs. This number was reported by many people.</string>
+    <string name="sms_block_number">Block number</string>
+    <string name="sms_not_spam">Not spam</string>
+    <string name="sms_read_only_footer">Read only · Reply in your SMS app</string>
+    <string name="sms_not_spam_done">Marked as not spam</string>
+    <string name="sms_blocked_done">Number blocked</string>
+    <string name="sms_cant_block">This number can\'t be blocked</string>
+    <string name="sms_lookup">Look up number</string>
+    <string name="sms_empty">No messages in this conversation</string>
+    <!-- SmsAlert / SmsAlertAd / SmsAlertSpam -->
+    <string name="sms_alert_new_now">New message · now</string>
+    <string name="sms_alert_spam_now">Spam alert · now</string>
+    <string name="sms_alert_close">Close</string>
+    <string name="sms_alert_not_in_contacts">%1$s · Not in contacts</string>
+    <string name="sms_alert_identified">Identified</string>
+    <string name="sms_alert_open">Open</string>
+    <string name="sms_alert_save">Save</string>
+    <string name="sms_alert_block_cd">Block</string>
+    <string name="sms_alert_spam_tip">Don’t open links or share OTPs</string>
+    <string name="sms_alert_not_saved">Not in contacts</string>
+    <string name="sms_alert_hidden">Unlock to see the message</string>
+</resources>

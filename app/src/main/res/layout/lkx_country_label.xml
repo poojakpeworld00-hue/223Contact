@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 12/700 text2, .04em, uppercase; margin-top 12, card 8 below. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/T.I700"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:accessibilityHeading="true"
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp"
+    android:letterSpacing="0.04"
+    android:textAllCaps="true"
+    android:textColor="@color/text2"
+    android:textSize="12sp" />

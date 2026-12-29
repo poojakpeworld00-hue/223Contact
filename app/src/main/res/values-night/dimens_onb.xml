@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="onb_perm_chip_top">382dp</dimen>
+    <dimen name="onb_card_bw">1dp</dimen>
+</resources>

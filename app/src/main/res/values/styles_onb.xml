@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding text styles (1 CSS px = 1 sp). Mock illustrations inside the heroes set their own sizes. -->
+<resources>
+    <style name="OnbKicker" parent="T.I700"><item name="android:textSize">13sp</item><item name="android:textColor">@color/on_soft</item><item name="android:letterSpacing">0.04</item><item name="android:textAllCaps">true</item></style>
+    <style name="OnbKickerNum" parent="T.M800"><item name="android:textSize">13sp</item><item name="android:textColor">@color/link</item><item name="android:letterSpacing">0.04</item></style>
+    <style name="OnbH1" parent="T.M800"><item name="android:textSize">25sp</item><item name="android:lineHeight">28.75sp</item><item name="android:letterSpacing">-0.025</item></style>
+    <style name="OnbH1.Big"><item name="android:textSize">28sp</item><item name="android:lineHeight">32.2sp</item></style>
+    <style name="OnbP" parent="T.I400"><item name="android:textSize">14.5sp</item><item name="android:lineHeight">21sp</item><item name="android:textColor">@color/text2</item></style>
+    <style name="OnbP.Big"><item name="android:textSize">15sp</item><item name="android:lineHeight">22.5sp</item></style>
+    <style name="OnbSkip" parent="T.I600"><item name="android:textSize">14sp</item><item name="android:textColor">@color/white</item><item name="android:gravity">center</item><item name="android:paddingStart">16dp</item><item name="android:paddingEnd">16dp</item></style>
+    <style name="OnbChip" parent="T.I600"><item name="android:textSize">13sp</item></style>
+    <style name="OnbCta" parent="T.I700"><item name="android:textSize">16sp</item><item name="android:textColor">@color/white</item></style>
+</resources>

@@ -1,0 +1,108 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F4F7FB;color:#0B1B2E;font-family:Inter,system-ui,sans-serif;">
+  <div style="position:absolute;inset:0;background:linear-gradient(170deg,#0A6CDB 0%,#0B2A55 60%,#060A12 100%)">
+  </div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px);background-size:20px 20px">
+  </div>
+  <div style="position:absolute;left:0;right:0;top:70px;text-align:center;color:#FFFFFF">
+    <div style="display:flex;justify-content:center;opacity:.85">
+      [ICON @drawable/ic_lock 18dp]
+    </div>
+    <div style="font:300 76px 'Manrope',Inter,system-ui,sans-serif;letter-spacing:-.03em;line-height:1;margin-top:8px">
+      10:42
+    </div>
+    <div style="font-size:15px;font-weight:600;opacity:.85;margin-top:4px">
+      Wednesday, 16 December
+    </div>
+  </div>
+  <div role="dialog" style="position:absolute;left:14px;right:14px;top:196px;background:#FFFFFF;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)">
+    <div style="background:#0A6CDB;color:#FFFFFF;padding:11px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700">
+      <div aria-hidden="true" style="width:20px;height:20px;border-radius:6px;flex-shrink:0;background:linear-gradient(145deg,#5AB0FF 0%,#0A84FF 45%,#0A5BC0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:#FFFFFF">
+        [ICON @drawable/ic_phone_w2 10dp]
+      </div>
+      <span style="flex:1">
+        New message · now
+      </span>
+      <span style="display:flex" aria-label="Close">
+        [ICON @drawable/ic_close 17dp]
+      </span>
+    </div>
+    <div style="padding:16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:48px;height:48px;border-radius:50%;background:#E3EEFF;color:#0A5BC0;display:flex;align-items:center;justify-content:center;MANROPE;font-weight:800;font-size:17px;flex-shrink:0;">
+          RT
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font:800 18px 'Manrope',Inter,system-ui,sans-serif;display:flex;align-items:center;gap:5px;color:#0B1B2E">
+            Ravi Traders
+            <span style="color:#0A84FF;display:flex">
+              [ICON @drawable/ic_shield_check 15dp]
+            </span>
+          </div>
+          <div style="font-size:12px;color:#5B6B7F">
+            +91 98200 12345 · Not in contacts
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;background:#E6F0FD;color:#0A5BC0;font-size:12px;font-weight:700;white-space:nowrap">
+          [ICON @drawable/ic_check_w22 13dp]Identified
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;background:#EEF2F8;color:#5B6B7F;font-size:12px;font-weight:700;white-space:nowrap">
+          [ICON @drawable/ic_building_w22 13dp]Business
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;background:#EEF2F8;color:#5B6B7F;font-size:12px;font-weight:700;white-space:nowrap">
+          [ICON @drawable/ic_map_pin_w22 13dp]Mumbai
+        </span>
+      </div>
+      <div style="margin-top:12px;padding:12px 14px;border-radius:16px;background:#EEF2F8;font-size:14px;line-height:1.45">
+        Your order #4471 is packed and ships today. Track: rvtr.in/4471
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button style="flex:1;height:44px;border-radius:999px;border:none;background:#0A6CDB;color:#FFFFFF;font:700 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px">
+          [ICON @drawable/ic_message 16dp]Open
+        </button>
+        <button style="flex:1;height:44px;border-radius:999px;border:none;background:#E6F0FD;color:#0A5BC0;font:700 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px">
+          [ICON @drawable/ic_user_plus 16dp]Save
+        </button>
+        <button style="width:44px;height:44px;border-radius:50%;border:none;background:#FDECEC;color:#B4202C;display:flex;align-items:center;justify-content:center" aria-label="Block">
+          [ICON @drawable/ic_block 17dp]
+        </button>
+      </div>
+      <div style="margin-top:12px">
+        <div role="complementary" aria-label="Advertisement" style="background:#FFFFFF;border-radius:18px;border:1px solid #E2E8F1;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07)">
+          <div style="width:46px;height:46px;border-radius:12px;background:#EEF2F8;flex-shrink:0">
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                [Advertiser name]
+              </span>
+              <span style="height:18px;padding:0 6px;border-radius:5px;background:#FFF3D6;color:#7A4A00;font-size:10px;font-weight:800;display:inline-flex;align-items:center;flex-shrink:0">
+                Ad
+              </span>
+            </div>
+            <div style="font-size:12px;color:#5B6B7F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">
+              [Ad headline goes here]
+            </div>
+            <div style="font-size:11px;color:#7A889A;margin-top:1px">
+              Sponsored
+            </div>
+          </div>
+          <button style="height:34px;border-radius:999px;border:none;background:#0A6CDB;color:#FFFFFF;font:700 13px Inter,sans-serif;padding:0 14px;flex-shrink:0">
+            [Install]
+          </button>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:11px;color:#5B6B7F;margin-top:12px">
+        Read only · Reply in your SMS app
+      </div>
+    </div>
+  </div>
+</div>

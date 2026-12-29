@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Caller row of the phone mocks: RT avatar, name, sub line. Overlay: padding 10; Fsi: none (card has padding). -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/accCaller"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="10dp"
+    app:gap="8dp">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+        style="@style/T.M800"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="@string/acc_m_initials"
+        android:textColor="@color/av_blue_fg"
+        android:textSize="12sp"
+        app:bg="@color/av_blue_bg"
+        app:oval="true" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/T.I700"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="@string/acc_m_name"
+            android:textColor="@color/text"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/accCallerSub"
+            style="@style/T.I400"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="@string/acc_m_place"
+            android:textColor="@color/text2"
+            android:textSize="10sp" />
+    </LinearLayout>
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

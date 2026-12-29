@@ -1,0 +1,159 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#080C13;color:#F3F6FA;font-family:Inter,system-ui,sans-serif;">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0">
+    <button aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:1px solid #243042;background:#111823;color:#F3F6FA;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_arrow_left 20dp]
+    </button>
+    <div style="flex:1;min-width:0;margin-left:12px">
+      <div style="font-size:13px;font-weight:600;color:#9AA7B8">
+        Settings
+      </div>
+      <div style="MANROPE;font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.15">
+        Caller ID
+      </div>
+    </div>
+  </div>
+  <div style="border-radius:26px;background:linear-gradient(135deg,#1C6FD6 0%,#0E4FA8 50%,#0B2F66 100%);color:#FFFFFF;padding:18px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(10,108,219,.28);margin:14px 16px 0">
+    <div aria-hidden="true" style="position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1)">
+    </div>
+    <div aria-hidden="true" style="position:absolute;left:-30px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.06)">
+    </div>
+    <div style="position:relative">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center">
+          [ICON @drawable/ic_id_card 23dp]
+        </span>
+        <div style="flex:1">
+          <div style="font:800 20px 'Manrope',Inter,system-ui,sans-serif">
+            Caller ID is on
+          </div>
+          <div style="font-size:13px">
+            Identifying unknown callers
+          </div>
+        </div>
+        <button role="switch" aria-checked="true" aria-label="Caller ID" style="width:50px;height:30px;border-radius:999px;border:none;background:#FFFFFF;position:relative;padding:0">
+          <span style="position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#0A84FF">
+          </span>
+        </button>
+      </div>
+      <div style="margin-top:16px;background:#FFFFFF;border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;color:#0B1B2E">
+        <div style="width:36px;height:36px;border-radius:50%;background:#E3EEFF;color:#0A5BC0;display:flex;align-items:center;justify-content:center;MANROPE;font-weight:800;font-size:13px;flex-shrink:0;">
+          RT
+        </div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:800">
+            Ravi Traders
+          </div>
+          <div style="font-size:11px;color:#5B6B7F">
+            Business · Mumbai · Safe
+          </div>
+        </div>
+        <span style="font-size:11px;font-weight:700;color:#0A5BC0">
+          Preview
+        </span>
+      </div>
+    </div>
+  </div>
+  <div style="padding:16px 16px 0;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px;margin:2px 0 -4px">
+      <div style="font-size:13px;font-weight:700;color:#9AA7B8;letter-spacing:.02em">
+        Options
+      </div>
+    </div>
+    <div style="background:#111823;border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.4);border:1px solid #243042;padding:0px;padding:4px 0">
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+        <div style="width:40px;height:40px;border-radius:50%;background:#3A1619;color:#FF9A9A;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          [ICON @drawable/ic_alert 20dp]
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;color:#F3F6FA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            Warn about spam
+          </div>
+          <div style="font-size:13px;color:#9AA7B8;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+            Red card for reported numbers
+          </div>
+        </div>
+        <button role="switch" aria-checked="true" aria-label="Warn about spam" style="width:50px;height:30px;border-radius:999px;border:none;background:#0071E3;position:relative;padding:0;flex-shrink:0">
+          <span style="position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+          </span>
+        </button>
+      </div>
+      <div style="height:1px;background:#243042;margin-left:72px">
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+        <div style="width:40px;height:40px;border-radius:50%;background:#3A1619;color:#FF9A9A;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          [ICON @drawable/ic_block 20dp]
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;color:#F3F6FA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            Block likely spam
+          </div>
+          <div style="font-size:13px;color:#9AA7B8;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+            Declines reported numbers
+          </div>
+        </div>
+        <button role="switch" aria-checked="false" aria-label="Block likely spam" style="width:50px;height:30px;border-radius:999px;border:none;background:#243042;position:relative;padding:0;flex-shrink:0">
+          <span style="position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+          </span>
+        </button>
+      </div>
+      <div style="height:1px;background:#243042;margin-left:72px">
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+        <div style="width:40px;height:40px;border-radius:50%;background:#10294A;color:#8EC5FF;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          [ICON @drawable/ic_layers 20dp]
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;color:#F3F6FA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            Caller card on calls
+          </div>
+          <div style="font-size:13px;color:#9AA7B8;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+            Name, place and spam risk
+          </div>
+        </div>
+        <button role="switch" aria-checked="true" aria-label="Caller card on calls" style="width:50px;height:30px;border-radius:999px;border:none;background:#0071E3;position:relative;padding:0;flex-shrink:0">
+          <span style="position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+          </span>
+        </button>
+      </div>
+      <div style="height:1px;background:#243042;margin-left:72px">
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+        <div style="width:40px;height:40px;border-radius:50%;background:#10294A;color:#8EC5FF;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          [ICON @drawable/ic_phone 20dp]
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;color:#F3F6FA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            After-call screen
+          </div>
+          <div style="font-size:13px;color:#9AA7B8;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+            Quick actions after a call
+          </div>
+        </div>
+        <button role="switch" aria-checked="true" aria-label="After-call screen" style="width:50px;height:30px;border-radius:999px;border:none;background:#0071E3;position:relative;padding:0;flex-shrink:0">
+          <span style="position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+          </span>
+        </button>
+      </div>
+    </div>
+    <button style="width:100%;flex:1 1 auto;min-width:0;height:52px;border-radius:999px;background:#10294A;color:#8EC5FF;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;padding:0 22px;box-sizing:border-box;white-space:nowrap">
+      [ICON @drawable/ic_eye 18dp]Preview caller card
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+  class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

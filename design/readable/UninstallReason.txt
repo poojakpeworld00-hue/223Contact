@@ -1,0 +1,125 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F4F7FB;color:#0B1B2E;font-family:Inter,system-ui,sans-serif;">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0">
+    <button aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:1px solid #E2E8F1;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_arrow_left 20dp]
+    </button>
+    <div style="flex:1;min-width:0;margin-left:12px">
+      <div style="font-size:13px;font-weight:600;color:#5B6B7F">
+        Step 2 of 3 · optional
+      </div>
+      <div style="MANROPE;font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.15">
+        Why are you leaving?
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;padding:14px 20px 0">
+    <span style="flex:1;height:6px;border-radius:3px;background:#0A84FF">
+    </span>
+    <span style="flex:1;height:6px;border-radius:3px;background:#0A84FF">
+    </span>
+    <span style="flex:1;height:6px;border-radius:3px;background:#E2E8F1">
+    </span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 16px 0">
+    <label style="border-radius:20px;border:2px solid #0A84FF;background:#E6F0FD;padding:14px;display:flex;flex-direction:column;gap:12px;position:relative;box-sizing:border-box;min-height:104px">
+      <span style="width:38px;height:38px;border-radius:12px;background:#FFFFFF;color:#0A5BC0;display:flex;align-items:center;justify-content:center">
+        [ICON @drawable/ic_zap 18dp]
+      </span>
+      <span style="font-size:14px;font-weight:700;color:#0A5BC0;line-height:1.3">
+        Too many ads
+      </span>
+      <span style="position:absolute;top:12px;right:12px">
+        <span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;border:2px solid #0A6CDB;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box">
+          <span style="width:11px;height:11px;border-radius:50%;background:#0A6CDB">
+          </span>
+        </span>
+      </span>
+    </label>
+    <label style="border-radius:20px;border:1px solid #E2E8F1;background:#FFFFFF;padding:14px;display:flex;flex-direction:column;gap:12px;position:relative;box-sizing:border-box;min-height:104px">
+      <span style="width:38px;height:38px;border-radius:12px;background:#EEF2F8;color:#0B1B2E;display:flex;align-items:center;justify-content:center">
+        [ICON @drawable/ic_id_card 18dp]
+      </span>
+      <span style="font-size:14px;font-weight:700;color:#0B1B2E;line-height:1.3">
+        Didn’t identify callers
+      </span>
+      <span style="position:absolute;top:12px;right:12px">
+        <span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #7A889A;flex-shrink:0;box-sizing:border-box">
+        </span>
+      </span>
+    </label>
+    <label style="border-radius:20px;border:1px solid #E2E8F1;background:#FFFFFF;padding:14px;display:flex;flex-direction:column;gap:12px;position:relative;box-sizing:border-box;min-height:104px">
+      <span style="width:38px;height:38px;border-radius:12px;background:#EEF2F8;color:#0B1B2E;display:flex;align-items:center;justify-content:center">
+        [ICON @drawable/ic_alert 18dp]
+      </span>
+      <span style="font-size:14px;font-weight:700;color:#0B1B2E;line-height:1.3">
+        Battery or speed
+      </span>
+      <span style="position:absolute;top:12px;right:12px">
+        <span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #7A889A;flex-shrink:0;box-sizing:border-box">
+        </span>
+      </span>
+    </label>
+    <label style="border-radius:20px;border:1px solid #E2E8F1;background:#FFFFFF;padding:14px;display:flex;flex-direction:column;gap:12px;position:relative;box-sizing:border-box;min-height:104px">
+      <span style="width:38px;height:38px;border-radius:12px;background:#EEF2F8;color:#0B1B2E;display:flex;align-items:center;justify-content:center">
+        [ICON @drawable/ic_refresh 18dp]
+      </span>
+      <span style="font-size:14px;font-weight:700;color:#0B1B2E;line-height:1.3">
+        Switching apps
+      </span>
+      <span style="position:absolute;top:12px;right:12px">
+        <span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #7A889A;flex-shrink:0;box-sizing:border-box">
+        </span>
+      </span>
+    </label>
+    <label style="border-radius:20px;border:1px solid #E2E8F1;background:#FFFFFF;padding:14px;display:flex;flex-direction:column;gap:12px;position:relative;box-sizing:border-box;min-height:104px">
+      <span style="width:38px;height:38px;border-radius:12px;background:#EEF2F8;color:#0B1B2E;display:flex;align-items:center;justify-content:center">
+        [ICON @drawable/ic_check 18dp]
+      </span>
+      <span style="font-size:14px;font-weight:700;color:#0B1B2E;line-height:1.3">
+        Only needed it once
+      </span>
+      <span style="position:absolute;top:12px;right:12px">
+        <span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #7A889A;flex-shrink:0;box-sizing:border-box">
+        </span>
+      </span>
+    </label>
+    <label style="border-radius:20px;border:1px solid #E2E8F1;background:#FFFFFF;padding:14px;display:flex;flex-direction:column;gap:12px;position:relative;box-sizing:border-box;min-height:104px">
+      <span style="width:38px;height:38px;border-radius:12px;background:#EEF2F8;color:#0B1B2E;display:flex;align-items:center;justify-content:center">
+        [ICON @drawable/ic_more_vert_w3 18dp]
+      </span>
+      <span style="font-size:14px;font-weight:700;color:#0B1B2E;line-height:1.3">
+        Something else
+      </span>
+      <span style="position:absolute;top:12px;right:12px">
+        <span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #7A889A;flex-shrink:0;box-sizing:border-box">
+        </span>
+      </span>
+    </label>
+  </div>
+  <div style="padding:12px 16px 0">
+    <textarea aria-label="Tell us more" placeholder="Tell us more (optional)" style="height:84px;border-radius:20px;border:1px solid #E2E8F1;background:#FFFFFF;color:#0B1B2E;font:500 15px Inter,sans-serif;padding:14px 16px;resize:none;box-sizing:border-box;width:100%">
+    </textarea>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:24px">
+    <button style="width:100%;height:56px;border-radius:999px;border:none;background:linear-gradient(135deg,#3AA0FF 0%,#0A84FF 42%,#0A5BC0 100%);color:#FFFFFF;font:700 16px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 24px rgba(10,132,255,.35)">
+      Continue
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+  class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

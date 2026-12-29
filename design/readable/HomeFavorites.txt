@@ -1,0 +1,192 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F4F7FB;color:#0B1B2E;font-family:Inter,system-ui,sans-serif;">
+  <div style="display:flex;align-items:center;gap:12px;padding:20px 20px 0">
+    <button aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:1px solid #E2E8F1;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_arrow_left 20dp]
+    </button>
+    <div style="flex:1">
+      <div style="MANROPE;font-weight:800;font-size:24px;letter-spacing:-.02em">
+        Favourites
+      </div>
+      <div style="font-size:13px;color:#5B6B7F">
+        6 people · tap to call
+      </div>
+    </div>
+    <button style="flex-shrink:0;height:40px;border-radius:999px;background:#E6F0FD;color:#0A5BC0;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;padding:0 22px;box-sizing:border-box;white-space:nowrap">
+      [ICON @drawable/ic_grip_w3 18dp]Reorder
+    </button>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 16px 0">
+    <div style="border-radius:24px;background:#E3EEFF;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden">
+      <div aria-hidden="true" style="position:absolute;right:-24px;top:-24px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,0.35)">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative">
+        <div style="width:52px;height:52px;border-radius:50%;background:#E3EEFF;color:#0A5BC0;display:flex;align-items:center;justify-content:center;MANROPE;font-weight:800;font-size:19px;flex-shrink:0;box-shadow:0 0 0 3px #FFFFFF;">
+          MA
+        </div>
+        <span style="color:#E8A100;display:flex">
+          [ICON @drawable/ic_star 18dp]
+        </span>
+      </div>
+      <div style="position:relative">
+        <div style="font:800 17px 'Manrope',Inter,system-ui,sans-serif;color:#0A5BC0">
+          Maa
+        </div>
+        <div style="font-size:12px;font-weight:600;color:#0A5BC0;opacity:.85">
+          Home
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;position:relative">
+        <button aria-label="Call Maa" style="flex:1;height:36px;border-radius:999px;border:none;background:#0A6CDB;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:5px;font:700 13px Inter,sans-serif">
+          [ICON @drawable/ic_phone 14dp]Call
+        </button>
+        <button aria-label="Message Maa" style="width:36px;height:36px;border-radius:50%;border:none;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0">
+          [ICON @drawable/ic_message 15dp]
+        </button>
+      </div>
+    </div>
+    <div style="border-radius:24px;background:#FFF1D6;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden">
+      <div aria-hidden="true" style="position:absolute;right:-24px;top:-24px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,0.35)">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative">
+        <div style="width:52px;height:52px;border-radius:50%;background:#FFF1D6;color:#8A5300;display:flex;align-items:center;justify-content:center;MANROPE;font-weight:800;font-size:19px;flex-shrink:0;box-shadow:0 0 0 3px #FFFFFF;">
+          PA
+        </div>
+        <span style="color:#E8A100;display:flex">
+          [ICON @drawable/ic_star 18dp]
+        </span>
+      </div>
+      <div style="position:relative">
+        <div style="font:800 17px 'Manrope',Inter,system-ui,sans-serif;color:#8A5300">
+          Papa
+        </div>
+        <div style="font-size:12px;font-weight:600;color:#8A5300;opacity:.85">
+          Mobile
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;position:relative">
+        <button aria-label="Call Papa" style="flex:1;height:36px;border-radius:999px;border:none;background:#0A6CDB;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:5px;font:700 13px Inter,sans-serif">
+          [ICON @drawable/ic_phone 14dp]Call
+        </button>
+        <button aria-label="Message Papa" style="width:36px;height:36px;border-radius:50%;border:none;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0">
+          [ICON @drawable/ic_message 15dp]
+        </button>
+      </div>
+    </div>
+    <div style="border-radius:24px;background:#EEE8FF;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden">
+      <div aria-hidden="true" style="position:absolute;right:-24px;top:-24px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,0.35)">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative">
+        <div style="width:52px;height:52px;border-radius:50%;background:#EEE8FF;color:#5B3CC4;display:flex;align-items:center;justify-content:center;MANROPE;font-weight:800;font-size:19px;flex-shrink:0;box-shadow:0 0 0 3px #FFFFFF;">
+          AS
+        </div>
+        <span style="color:#E8A100;display:flex">
+          [ICON @drawable/ic_star 18dp]
+        </span>
+      </div>
+      <div style="position:relative">
+        <div style="font:800 17px 'Manrope',Inter,system-ui,sans-serif;color:#5B3CC4">
+          Ananya
+        </div>
+        <div style="font-size:12px;font-weight:600;color:#5B3CC4;opacity:.85">
+          Mobile
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;position:relative">
+        <button aria-label="Call Ananya" style="flex:1;height:36px;border-radius:999px;border:none;background:#0A6CDB;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:5px;font:700 13px Inter,sans-serif">
+          [ICON @drawable/ic_phone 14dp]Call
+        </button>
+        <button aria-label="Message Ananya" style="width:36px;height:36px;border-radius:50%;border:none;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0">
+          [ICON @drawable/ic_message 15dp]
+        </button>
+      </div>
+    </div>
+    <div style="border-radius:24px;background:#FFE6EC;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden">
+      <div aria-hidden="true" style="position:absolute;right:-24px;top:-24px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,0.35)">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative">
+        <div style="width:52px;height:52px;border-radius:50%;background:#FFE6EC;color:#B0234A;display:flex;align-items:center;justify-content:center;MANROPE;font-weight:800;font-size:19px;flex-shrink:0;box-shadow:0 0 0 3px #FFFFFF;">
+          RM
+        </div>
+        <span style="color:#E8A100;display:flex">
+          [ICON @drawable/ic_star 18dp]
+        </span>
+      </div>
+      <div style="position:relative">
+        <div style="font:800 17px 'Manrope',Inter,system-ui,sans-serif;color:#B0234A">
+          Rahul
+        </div>
+        <div style="font-size:12px;font-weight:600;color:#B0234A;opacity:.85">
+          Work
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;position:relative">
+        <button aria-label="Call Rahul" style="flex:1;height:36px;border-radius:999px;border:none;background:#0A6CDB;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:5px;font:700 13px Inter,sans-serif">
+          [ICON @drawable/ic_phone 14dp]Call
+        </button>
+        <button aria-label="Message Rahul" style="width:36px;height:36px;border-radius:50%;border:none;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0">
+          [ICON @drawable/ic_message 15dp]
+        </button>
+      </div>
+    </div>
+  </div>
+  <div style="padding:18px 16px 0;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px;margin:2px 0 -4px">
+      <div style="font-size:13px;font-weight:700;color:#5B6B7F;letter-spacing:.02em">
+        Frequently contacted
+      </div>
+    </div>
+    <div style="background:#FFFFFF;border-radius:22px;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07);padding:0px;padding:4px 0">
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+        <div style="width:44px;height:44px;border-radius:50%;background:#DDF4FA;color:#0B6A80;display:flex;align-items:center;justify-content:center;MANROPE;font-weight:800;font-size:16px;flex-shrink:0;">
+          DM
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;color:#0B1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            Dev Malhotra
+          </div>
+          <div style="font-size:13px;color:#5B6B7F;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+            14 calls this month
+          </div>
+        </div>
+        <button aria-label="Add Dev to favourites" style="width:38px;height:38px;border-radius:50%;border:1px solid #E2E8F1;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+          [ICON @drawable/ic_star 17dp]
+        </button>
+      </div>
+      <div style="height:1px;background:#E2E8F1;margin-left:72px">
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+        <div style="width:44px;height:44px;border-radius:50%;background:#FFF1D6;color:#8A5300;display:flex;align-items:center;justify-content:center;MANROPE;font-weight:800;font-size:16px;flex-shrink:0;">
+          BJ
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;color:#0B1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            Bhavna Joshi
+          </div>
+          <div style="font-size:13px;color:#5B6B7F;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+            9 calls this month
+          </div>
+        </div>
+        <button aria-label="Add Bhavna to favourites" style="width:38px;height:38px;border-radius:50%;border:1px solid #E2E8F1;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+          [ICON @drawable/ic_star 17dp]
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+  class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

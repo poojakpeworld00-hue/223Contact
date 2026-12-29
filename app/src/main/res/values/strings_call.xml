@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Caller card (over the incoming-call screen) -->
+    <string name="call_close">Close</string>
+    <string name="call_safe_title">Safe to answer</string>
+    <string name="call_safe_sub">No spam reports for this number</string>
+    <string name="call_spam_title">Likely spam</string>
+    <string name="call_spam_sub">Reported as spam by the community</string>
+    <string name="call_dismiss">Dismiss</string>
+    <string name="call_save_contact">Save contact</string>
+    <!-- After-call screen -->
+    <string name="call_missed">Missed call</string>
+    <string name="call_ended">Call ended</string>
+    <string name="call_ended_with_duration">Call ended · %1$s</string>
+    <string name="call_number_place">%1$s · %2$s</string>
+    <string name="call_not_in_contacts">Not in your contacts</string>
+    <string name="call_back">Call back</string>
+    <string name="call_message">Message</string>
+    <string name="call_save">Save</string>
+    <string name="call_block">Block</string>
+    <string name="call_unblock">Unblock</string>
+    <string name="call_no_spam">No spam reports</string>
+    <string name="call_spam_reports">Reported as spam</string>
+    <string name="call_from_community">From community reports</string>
+    <string name="call_report">Report</string>
+    <string name="call_reported">Reported and blocked</string>
+    <string name="call_blocked_toast">Number blocked</string>
+    <string name="call_unblocked_toast">Number unblocked</string>
+    <string name="call_cant_block">This number can\'t be blocked</string>
+</resources>

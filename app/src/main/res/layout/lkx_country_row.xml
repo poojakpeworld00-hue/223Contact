@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One country: 32dp round flag, name, dial code, check when selected; divider inset 62. The card is drawn by the list. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="17dp"
+    android:layout_marginEnd="17dp"
+    android:orientation="vertical">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:id="@+id/row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="11dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="11dp"
+        app:gap="14dp">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            app:bg="@color/raised"
+            app:clip="true"
+            app:oval="true">
+
+            <!-- Emoji flag larger than the circle so the clip shows a round flag. -->
+            <TextView
+                android:id="@+id/flag"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:includeFontPadding="false"
+                android:textSize="34sp" />
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:oval="true"
+                app:stroke="@color/line"
+                app:strokeW="1dp" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+
+        <TextView
+            android:id="@+id/name"
+            style="@style/T.I500"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/code"
+            style="@style/T.I700"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text2"
+            android:textSize="14sp" />
+
+        <ImageView
+            android:id="@+id/check"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_check_w24"
+            app:tint="@color/link" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+    <View
+        android:id="@+id/divider"
+        style="@style/Det.Divider"
+        android:layout_marginStart="62dp" />
+</LinearLayout>

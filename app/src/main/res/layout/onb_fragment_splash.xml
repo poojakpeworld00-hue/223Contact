@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/onb_splash_bg">
+
+    <!-- 390px artboard, centred. -->
+    <FrameLayout
+        android:id="@+id/stage"
+        android:alpha="0.1"
+        android:layout_width="390dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_horizontal">
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="42dp" android:layout_height="42dp" android:layout_marginStart="44dp" android:layout_marginTop="118dp" android:padding="10dp" android:src="@drawable/ic_phone" android:tag="floatyS -0" android:importantForAccessibility="no" app:bg="@color/onb_splash_bubble" app:oval="true" app:tint="@color/onb_splash_bubble_icon" />
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="40dp" android:layout_height="40dp" android:layout_marginStart="300dp" android:layout_marginTop="96dp" android:padding="10dp" android:src="@drawable/ic_message" android:tag="floatyS -1.2" android:importantForAccessibility="no" app:bg="@color/onb_splash_bubble" app:oval="true" app:tint="@color/onb_splash_bubble_icon" />
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="318dp" android:layout_marginTop="236dp" android:padding="10dp" android:src="@drawable/ic_whatsapp" android:tag="floatyS -2.4" android:importantForAccessibility="no" app:bg="@color/onb_splash_bubble" app:oval="true" app:tint="@color/onb_splash_bubble_icon" />
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="40dp" android:layout_height="40dp" android:layout_marginStart="36dp" android:layout_marginTop="560dp" android:padding="10dp" android:src="@drawable/ic_phone" android:tag="floatyS -3.1" android:importantForAccessibility="no" app:bg="@color/onb_splash_bubble" app:oval="true" app:tint="@color/onb_splash_bubble_icon" />
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="38dp" android:layout_height="38dp" android:layout_marginStart="64dp" android:layout_marginTop="300dp" android:padding="10dp" android:src="@drawable/ic_whatsapp" android:tag="floatyS -1.8" android:importantForAccessibility="no" app:bg="@color/onb_splash_bubble" app:oval="true" app:tint="@color/onb_splash_bubble_icon" />
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="42dp" android:layout_height="42dp" android:layout_marginStart="296dp" android:layout_marginTop="600dp" android:padding="10dp" android:src="@drawable/ic_message" android:tag="floatyS -0.6" android:importantForAccessibility="no" app:bg="@color/onb_splash_bubble" app:oval="true" app:tint="@color/onb_splash_bubble_icon" />
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="190dp" android:layout_marginTop="66dp" android:padding="10dp" android:src="@drawable/ic_phone" android:tag="floatyS -2.0" android:importantForAccessibility="no" app:bg="@color/onb_splash_bubble" app:oval="true" app:tint="@color/onb_splash_bubble_icon" />
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="38dp" android:layout_height="38dp" android:layout_marginStart="170dp" android:layout_marginTop="640dp" android:padding="10dp" android:src="@drawable/ic_whatsapp" android:tag="floatyS -3.6" android:importantForAccessibility="no" app:bg="@color/onb_splash_bubble" app:oval="true" app:tint="@color/onb_splash_bubble_icon" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="270dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+            android:layout_width="124dp"
+            android:layout_height="124dp"
+            android:contentDescription="@string/onb_app_icon"
+            android:src="@drawable/app_icon"
+            app:radius="27dp"
+            app:shadow="@string/onb_sh_icon" />
+
+        <TextView
+            style="@style/T.M800"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:gravity="center"
+            android:letterSpacing="-0.03"
+            android:maxLines="1"
+            android:paddingHorizontal="24dp"
+            android:text="@string/onb_app_name"
+            app:autoSizeMaxTextSize="38sp"
+            app:autoSizeMinTextSize="22sp"
+            app:autoSizeStepGranularity="1sp"
+            app:autoSizeTextType="uniform"
+            android:textColor="@color/white"
+            android:textSize="38sp" />
+
+        <TextView
+            style="@style/T.I500"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/onb_splash_tag"
+            android:textColor="@color/onb_splash_text2"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:id="@+id/bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="54dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:gap="18dp">
+
+        <!-- progressbar: 160x6 pill track; SplashFragment fills it with the real start-up progress, full before it moves on. -->
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+            android:layout_width="160dp"
+            android:layout_height="6dp"
+            android:contentDescription="@string/onb_loading"
+            app:bg="@color/onb_splash_track"
+            app:clip="true"
+            app:pill="true">
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+                android:id="@+id/fill"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                app:bg="@color/onb_splash_dot"
+                app:pill="true" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:gap="6dp">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_lock"
+                app:tint="@color/onb_splash_text2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/onb_private"
+                android:textColor="@color/onb_splash_text2"
+                android:textSize="13sp" />
+        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+</FrameLayout>

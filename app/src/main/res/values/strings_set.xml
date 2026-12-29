@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Box strings (gradients / shadows) for the settings group. -->
+    <string name="set_grad_app_icon" translatable="false">linear:145:#5AB0FF@0,#0A84FF@0.45,#0A5BC0@1</string>
+    <string name="set_grad_auto" translatable="false">linear:90:#FFFFFF@0,#FFFFFF@0.5,#111823@0.5,#111823@1</string>
+    <string name="set_sh_app_icon" translatable="false">0 8 20 0 #40000000</string>
+    <string name="set_sh_flag" translatable="false">0 0 0 1 #FFE2E8F1;0 2 6 0 #1F000000</string>
+    <!-- Privacy policy page; empty = "Not available yet". -->
+    <string name="set_privacy_url" translatable="false"></string>
+
+    <string name="set_not_available">Not available yet</string>
+
+    <!-- Settings -->
+    <string name="set_eyebrow">Contacts</string>
+    <string name="set_title">Settings</string>
+    <string name="set_app_name">Contacts</string>
+    <string name="set_app_tagline">Caller ID, lookup &amp; blocking</string>
+    <string name="set_version">v%1$s</string>
+    <string name="set_stat_on">On</string>
+    <string name="set_stat_off">Off</string>
+    <string name="set_stat_caller_id">Caller ID</string>
+    <string name="set_stat_blocked">Blocked</string>
+    <string name="set_stat_lookups">Lookups</string>
+    <string name="set_tile_lookup">Number Lookup</string>
+    <string name="set_tile_lookup_sub">Find any caller</string>
+    <string name="set_tile_blocked">Blocked</string>
+    <plurals name="set_tile_blocked_sub">
+        <item quantity="one">%d number</item>
+        <item quantity="other">%d numbers</item>
+    </plurals>
+    <string name="set_tile_import">Import &amp; export</string>
+    <string name="set_tile_import_sub">SIM or .vcf file</string>
+    <string name="set_tile_adfree">Ad-free time</string>
+    <string name="set_tile_adfree_sub">Take a break</string>
+    <string name="set_sec_calls">Calls &amp; caller ID</string>
+    <string name="set_caller_id">Caller ID</string>
+    <string name="set_caller_id_sub">Names for unknown callers</string>
+    <string name="set_caller_card">Caller card</string>
+    <string name="set_caller_card_sub">Shows while your phone rings</string>
+    <string name="set_after_call">After-call screen</string>
+    <string name="set_after_call_sub">Quick actions after a call</string>
+    <string name="set_sec_appearance">Appearance</string>
+    <string name="set_theme_light">Light</string>
+    <string name="set_theme_dark">Dark</string>
+    <string name="set_theme_auto">Auto</string>
+    <string name="set_sec_general">General</string>
+    <string name="set_language">Language</string>
+    <string name="set_notifications">Notifications</string>
+    <string name="set_notifications_sub">Blocked-call alerts</string>
+    <string name="set_sec_support">Support</string>
+    <string name="set_rate">Rate the app</string>
+    <string name="set_share">Share with friends</string>
+    <string name="set_share_text">Try %1$s: %2$s</string>
+    <string name="set_privacy">Privacy policy</string>
+    <string name="set_uninstall_link">Uninstall Contacts</string>
+    <string name="set_perm_denied">Caller ID needs the phone permissions</string>
+
+    <!-- Caller ID -->
+    <string name="set_cid_eyebrow">Settings</string>
+    <string name="set_cid_title">Caller ID</string>
+    <string name="set_cid_on">Caller ID is on</string>
+    <string name="set_cid_on_sub">Identifying unknown callers</string>
+    <string name="set_cid_off">Caller ID is off</string>
+    <string name="set_cid_off_sub">Turn on to name unknown callers</string>
+    <string name="set_cid_sample_initials" translatable="false">RT</string>
+    <string name="set_cid_sample_name">Ravi Traders</string>
+    <string name="set_cid_sample_meta">Business · Mumbai · Safe</string>
+    <string name="set_cid_preview_chip">Preview</string>
+    <string name="set_cid_options">Options</string>
+    <string name="set_cid_warn">Warn about spam</string>
+    <string name="set_cid_warn_sub">Red card for reported numbers</string>
+    <string name="set_cid_block">Block likely spam</string>
+    <string name="set_cid_block_sub">Declines reported numbers</string>
+    <string name="set_cid_card">Caller card on calls</string>
+    <string name="set_cid_card_sub">Name, place and spam risk</string>
+    <string name="set_cid_preview">Preview caller card</string>
+
+    <!-- Import & export -->
+    <string name="set_imp_eyebrow">Your contacts</string>
+    <string name="set_imp_title">Import &amp; export</string>
+    <string name="set_imp_tab_import">Import</string>
+    <string name="set_imp_tab_export">Export</string>
+    <string name="set_imp_sim">SIM card</string>
+    <string name="set_imp_contacts">Contacts</string>
+    <string name="set_imp_file_short">.vcf file</string>
+    <string name="set_imp_ready">%1$d contacts ready to import</string>
+    <string name="set_imp_ready_sub">Duplicates are skipped automatically</string>
+    <string name="set_exp_ready">%1$d contacts ready to export</string>
+    <string name="set_exp_ready_sub">Saved as one .vcf file</string>
+    <string name="set_imp_from">Import from</string>
+    <string name="set_exp_to">Export to</string>
+    <string name="set_imp_sim_found">%1$d contacts found</string>
+    <string name="set_imp_sim_none">No contacts on the SIM</string>
+    <string name="set_imp_file">Backup file (.vcf)</string>
+    <string name="set_imp_file_sub">Choose a file from your phone</string>
+    <string name="set_exp_save">Backup file (.vcf)</string>
+    <string name="set_exp_save_sub">Save it on your phone</string>
+    <string name="set_exp_share">Share contacts</string>
+    <string name="set_exp_share_sub">Send the .vcf to another app</string>
+    <string name="set_imp_private">Everything stays on this phone. Nothing is uploaded.</string>
+    <string name="set_imp_cta_sim">Import %1$d contacts</string>
+    <string name="set_imp_cta_file">Choose a .vcf file</string>
+    <string name="set_exp_cta">Export %1$d contacts</string>
+    <string name="set_imp_working">Importing…</string>
+    <string name="set_imp_done">%1$d added · %2$d already saved</string>
+    <string name="set_exp_saved">Contacts saved</string>
+    <string name="set_exp_failed">Couldn’t save the file</string>
+    <string name="set_imp_need_perm">Allow contacts access to continue</string>
+
+    <!-- Ad-free -->
+    <string name="set_ad_eyebrow">Take a break</string>
+    <string name="set_ad_title">Ad-free time</string>
+    <string name="set_ad_count" translatable="false">%1$d/%2$d</string>
+    <string name="set_ad_ring_desc">%1$d of %2$d videos watched</string>
+    <string name="set_ad_videos">videos today</string>
+    <string name="set_ad_status">Ads are off for %1$d more min</string>
+    <string name="set_ad_status_sub">Watch more videos to add time</string>
+    <string name="set_ad_used_up">No more ad-free time today</string>
+    <string name="set_ad_intro">Watch short videos to turn ads off for a while</string>
+    <plurals name="set_ad_minutes"><item quantity="one">%d minute without ads</item><item quantity="other">%d minutes without ads</item></plurals>
+    <plurals name="set_ad_watch_n"><item quantity="one">Watch %d video</item><item quantity="other">Watch %d videos</item></plurals>
+    <plurals name="set_ad_pause"><item quantity="one">Ads pause for %d minute</item><item quantity="other">Ads pause for %d minutes</item></plurals>
+    <plurals name="set_ad_left"><item quantity="one">%d session left today</item><item quantity="other">%d sessions left today</item></plurals>
+    <string name="set_ad_privacy_options">Privacy options</string>
+    <string name="set_ad_privacy_options_sub">Manage your ad consent choices</string>
+    <string name="set_ad_watch">Watch a video</string>
+    <string name="set_ad_how">How it works</string>
+    <string name="set_ad_step1">Watch a short video</string>
+    <string name="set_ad_step1_sub">About 30 seconds each</string>
+    <string name="set_ad_step2">Ads pause for an hour</string>
+    <string name="set_ad_step2_sub">Banners and pop-ups stop</string>
+    <string name="set_ad_step3">Three videos, a full day</string>
+    <string name="set_ad_step3_sub">Resets every midnight</string>
+
+    <!-- Uninstall -->
+    <string name="set_un_eyebrow">Uninstall · Step 1 of 3</string>
+    <string name="set_un_title">Before you go</string>
+    <string name="set_un_hero">Fix what bothers you, keep what helps</string>
+    <string name="set_un_hero_sub">Most people only wanted one thing to stop.</string>
+    <string name="set_un_try">Try one of these first</string>
+    <string name="set_un_hide_card">Hide the caller card</string>
+    <string name="set_un_hide_card_sub">Keep blocking, skip the pop-up</string>
+    <string name="set_un_after_call">Turn off after-call screen</string>
+    <string name="set_un_after_call_sub">No screen when a call ends</string>
+    <string name="set_un_adfree">Get ad-free time</string>
+    <string name="set_un_adfree_sub">Short videos for an ad break</string>
+    <string name="set_un_keep">Keep Contacts</string>
+    <string name="set_un_continue">Continue to uninstall</string>
+    <string name="set_un_confirm_eyebrow">Uninstall · Step 3 of 3</string>
+    <string name="set_un_confirm_bar_title">Confirm uninstall</string>
+    <string name="set_un_reason_eyebrow">Step 2 of 3 · optional</string>
+    <string name="set_un_reason_title">Why are you leaving?</string>
+    <string name="set_un_more">Tell us more (optional)</string>
+    <string name="set_un_next">Continue</string>
+    <string name="set_un_confirm_title">Uninstall Contacts?</string>
+    <string name="set_un_confirm_body">These stop working on this phone:</string>
+    <string name="set_un_lose_caller_id">Caller ID for unknown numbers</string>
+    <string name="set_un_lose_blocked">Your blocked list · %1$d numbers</string>
+    <string name="set_un_lose_lookups">Lookup history · %1$d numbers</string>
+    <plurals name="set_un_lose_blocked_n">
+        <item quantity="one">Your blocked list · %1$d number</item>
+        <item quantity="other">Your blocked list · %1$d numbers</item>
+    </plurals>
+    <plurals name="set_un_lose_lookups_n">
+        <item quantity="one">Lookup history · %1$d number</item>
+        <item quantity="other">Lookup history · %1$d numbers</item>
+    </plurals>
+    <string name="set_un_safe">Your phone contacts stay safe</string>
+    <string name="set_un_uninstall">Uninstall</string>
+    <string name="set_un_progress_done">All done</string>
+    <string name="set_un_progress_sub">You can uninstall anytime from your phone\'s Settings.</string>
+    <string name="set_un_step_feedback">Saving your feedback</string>
+    <string name="set_un_step_wrap">Wrapping up</string>
+    <string name="set_un_step_close">Closing the app</string>
+    <string name="set_un_splash">Uninstalling…</string>
+</resources>

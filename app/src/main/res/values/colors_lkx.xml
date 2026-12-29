@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reveal dialogs: rgba(11,27,46,.48) scrim (dark rgba(0,0,0,.62)). -->
+    <color name="lkx_scrim">#7A0B1B2E</color>
+    <!-- "Name revealed" toast: #0B1B2E / white (dark #E8EEF6 / #0B1B2E). -->
+    <color name="lkx_toast_bg">#0B1B2E</color>
+    <color name="lkx_toast_fg">#FFFFFF</color>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hero backdrop shared by the onboarding artboards: dot grid, slow dashed orbit (spin), faint ring, glow. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.contacts.phone.sms.call.blocker.ui.onboarding.OnbDotGrid
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+        android:layout_width="520dp"
+        android:layout_height="520dp"
+        android:tag="spin"
+        android:translationX="-150dp"
+        android:translationY="-170dp"
+        app:dash="3dp"
+        app:oval="true"
+        app:stroke="@color/onb_white18"
+        app:strokeW="1dp" />
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+        android:layout_width="420dp"
+        android:layout_height="420dp"
+        android:translationX="150dp"
+        android:translationY="150dp"
+        app:oval="true"
+        app:stroke="@color/onb_white10"
+        app:strokeW="1dp" />
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxView
+        android:layout_width="510dp"
+        android:layout_height="510dp"
+        android:tag="glow"
+        android:translationX="-60dp"
+        android:translationY="-10dp"
+        app:gradient="@string/onb_grad_glow" />
+</merge>

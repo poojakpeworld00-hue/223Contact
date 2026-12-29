@@ -1,0 +1,105 @@
+package com.contacts.phone.sms.call.blocker
+
+import com.contacts.phone.sms.call.blocker.ui.common.hideNavigationBar
+import android.content.Intent
+import com.contacts.phone.sms.call.blocker.data.local.syncUserSource
+import io.lighthouse.push.LightHouse
+import io.lighthouse.push.extended.LightHouseRichPush
+import com.contacts.phone.sms.call.blocker.ads.Ads
+import android.os.Bundle
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import androidx.navigation.fragment.NavHostFragment
+import com.contacts.phone.sms.call.blocker.databinding.ActivityMainBinding
+import com.contacts.phone.sms.call.blocker.di.container
+import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
+
+/** One activity; every screen is a fragment in res/navigation/nav_graph.xml. */
+class MainActivity : AppCompatActivity() {
+    /** Launcher shortcut / after-call link waiting for Home ([Nav.runAction]). */
+    var action: String? = null
+    /** Sender whose conversation [action] SmsAlertActivity.ACTION_OPEN_THREAD opens. */
+    var smsAddress: String? = null
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) window.hideNavigationBar()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        val dark = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
+        val bars = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+        enableEdgeToEdge(bars, bars)
+        window.hideNavigationBar()
+        super.onCreate(savedInstanceState)
+        if (LightHouseRichPush.handleFromSplash(this, findViewById(android.R.id.content))) {
+            LightHouse.resolveAttribution { syncUserSource(this, it) }
+            return
+        }
+        // Installs that picked a language before it was always pinned: pin it now so dates and labels follow it.
+        if (container.settings.onboarded && androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().isEmpty)
+            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(androidx.core.os.LocaleListCompat.forLanguageTags(container.settings.language))
+        window.decorView.importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+        val b = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(b.root)
+        // Screens draw edge to edge; each pads its own content by the system bars (Insets.applySystemBars).
+        if (savedInstanceState == null) { action = intent.action; smsAddress = intent.getStringExtra(com.contacts.phone.sms.call.blocker.sms.SmsAlertActivity.EXTRA_THREAD_ADDRESS) }
+        if (savedInstanceState == null) { Ads.onColdStart(this); logNotifOpen(intent) }
+        val host = supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment
+        // Set on every create: after a recreate (language change, theme, process death) setGraph restores the saved back stack;
+        // without it the restored screens' next navigate() crashes with "You must call setGraph()".
+        val graph = host.navController.navInflater.inflate(R.navigation.nav_graph)
+        // After onboarding the splash is skipped.
+        // The Uninstall shortcut's cold start keeps the splash (its uninstall look), like the reference.
+        val uninstallStart = savedInstanceState == null && intent.action == UNINSTALL
+        if (container.settings.onboarded && !uninstallStart) graph.setStartDestination(R.id.home)
+        host.navController.setGraph(graph, null)
+        if (savedInstanceState == null) {
+            // Splash skipped: its start-up work (Remote Config, consent, MobileAds) runs behind Home, like the reference quietStart.
+            if (container.settings.onboarded && !uninstallStart) {
+                Analytics.log(this, "app_start", "cold" to true, "splash" to false, "ms" to (android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()))
+                Ads.prefetch(this)
+                LightHouse.resolveAttribution {
+                    syncUserSource(this, it)
+                    if (!isFinishing && !isDestroyed) { Ads.start(this); Ads.whenReadyOnce { com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallFlow.syncShortcut(this) } }
+                }
+            }
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        com.contacts.phone.sms.call.blocker.ui.common.Intents.onPermissionResult(this, requestCode)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        action = intent.action
+        smsAddress = intent.getStringExtra(com.contacts.phone.sms.call.blocker.sms.SmsAlertActivity.EXTRA_THREAD_ADDRESS)
+        logNotifOpen(intent)
+        Nav.runAction(this)
+    }
+
+    private fun logNotifOpen(i: Intent) {
+        i.getStringExtra(EXTRA_NOTIF)?.let { Analytics.log(this, "notification_open", "type" to it, "channel" to "comeback") }
+        i.removeExtra(EXTRA_NOTIF)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Nav.runAction(this)
+    }
+
+    companion object {
+        const val EXTRA_NOTIF = "notif_type"
+        const val LOOKUP = "com.contacts.phone.sms.call.blocker.LOOKUP"
+        const val NEW_CONTACT = "com.contacts.phone.sms.call.blocker.NEW_CONTACT"
+        const val MISSED = "com.contacts.phone.sms.call.blocker.MISSED"
+        const val UNINSTALL = "com.contacts.phone.sms.call.blocker.UNINSTALL"
+        const val CALLER_ID = "com.contacts.phone.sms.call.blocker.CALLER_ID"
+    }
+}

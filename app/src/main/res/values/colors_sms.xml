@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spam header / Block buttons stay #D92D3A in dark too (danger turns #FF6B6B). -->
+    <color name="sms_red">#D92D3A</color>
+    <color name="sms_toast_bg">#0B1B2E</color>
+    <color name="sms_toast_fg">#FFFFFF</color>
+    <color name="sms_app_ring">#59FFFFFF</color>
+    <string name="sms_sh_toast" translatable="false">0 10 24 0 #40031432</string>
+    <string name="sms_sh_alert" translatable="false">0 30 60 0 #66000000</string>
+    <string name="sms_grad_app" translatable="false">linear:145:#5AB0FF@0,#0A84FF@0.45,#0A5BC0@1</string>
+</resources>

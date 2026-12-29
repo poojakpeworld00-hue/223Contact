@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="msg_white20">#33FFFFFF</color>
+    <color name="msg_white18">#2EFFFFFF</color>
+    <!-- The Review pill keeps its fixed blue on white in both themes. -->
+    <color name="msg_review_fg">#0A5BC0</color>
+</resources>

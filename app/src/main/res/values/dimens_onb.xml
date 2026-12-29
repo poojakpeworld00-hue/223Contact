@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Permission: "Call ended" chip sits 10px higher in the dark artboard. -->
+    <dimen name="onb_perm_chip_top">392dp</dimen>
+    <!-- Mock cards: 1px border only in dark (border-box, so content moves in by it). -->
+    <dimen name="onb_card_bw">0dp</dimen>
+</resources>

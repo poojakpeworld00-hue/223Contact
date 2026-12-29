@@ -1,0 +1,355 @@
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    (shared keyframes: see README)
+  </style>
+</helmet>
+<div style="width:390px;height:1460px;position:relative;overflow:hidden;box-sizing:border-box;background:#F4F7FB;color:#0B1B2E;font-family:Inter,system-ui,sans-serif;">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0">
+    <button aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:1px solid #E2E8F1;background:#FFFFFF;color:#0B1B2E;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0">
+      [ICON @drawable/ic_arrow_left 20dp]
+    </button>
+    <div style="flex:1;min-width:0;margin-left:12px">
+      <div style="font-size:13px;font-weight:600;color:#5B6B7F">
+        Contacts
+      </div>
+      <div style="MANROPE;font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.15">
+        Settings
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+    </div>
+  </div>
+  <div style="border-radius:26px;background:linear-gradient(135deg,#3AA0FF 0%,#0A84FF 42%,#0A5BC0 100%);color:#FFFFFF;padding:18px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(10,108,219,.28);margin:14px 16px 0">
+    <div aria-hidden="true" style="position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1)">
+    </div>
+    <div aria-hidden="true" style="position:absolute;left:-30px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.06)">
+    </div>
+    <div style="position:relative">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div role="img" aria-label="Contacts app icon" style="width:58px;height:58px;border-radius:18px;flex-shrink:0;background:linear-gradient(145deg,#5AB0FF 0%,#0A84FF 45%,#0A5BC0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#FFFFFF">
+          [ICON @drawable/ic_phone_w2 29dp]
+        </div>
+        <div style="flex:1">
+          <div style="font:800 20px 'Manrope',Inter,system-ui,sans-serif">
+            Contacts
+          </div>
+          <div style="font-size:13px">
+            Caller ID, lookup &amp; blocking
+          </div>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#FFFFFF;font-size:12px;font-weight:700;white-space:nowrap">
+          v1.0.0
+        </span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <div style="flex:1;background:rgba(255,255,255,.14);border-radius:16px;padding:10px 12px">
+          <div style="font:800 18px 'Manrope',Inter,system-ui,sans-serif">
+            On
+          </div>
+          <div style="font-size:11px;font-weight:600">
+            Caller ID
+          </div>
+        </div>
+        <div style="flex:1;background:rgba(255,255,255,.14);border-radius:16px;padding:10px 12px">
+          <div style="font:800 18px 'Manrope',Inter,system-ui,sans-serif">
+            3
+          </div>
+          <div style="font-size:11px;font-weight:600">
+            Blocked
+          </div>
+        </div>
+        <div style="flex:1;background:rgba(255,255,255,.14);border-radius:16px;padding:10px 12px">
+          <div style="font:800 18px 'Manrope',Inter,system-ui,sans-serif">
+            6
+          </div>
+          <div style="font-size:11px;font-weight:600">
+            Lookups
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:16px 16px 0;display:flex;flex-direction:column;gap:12px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="border-radius:22px;background:#FFFFFF;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07);padding:14px;display:flex;flex-direction:column;gap:10px">
+        <span style="width:40px;height:40px;border-radius:14px;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center">
+          [ICON @drawable/ic_search 20dp]
+        </span>
+        <div>
+          <div style="font-size:15px;font-weight:700">
+            Number Lookup
+          </div>
+          <div style="font-size:12px;color:#5B6B7F">
+            Find any caller
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:22px;background:#FFFFFF;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07);padding:14px;display:flex;flex-direction:column;gap:10px">
+        <span style="width:40px;height:40px;border-radius:14px;background:#FDECEC;color:#B4202C;display:flex;align-items:center;justify-content:center">
+          [ICON @drawable/ic_block 20dp]
+        </span>
+        <div>
+          <div style="font-size:15px;font-weight:700">
+            Blocked
+          </div>
+          <div style="font-size:12px;color:#5B6B7F">
+            3 numbers
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:22px;background:#FFFFFF;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07);padding:14px;display:flex;flex-direction:column;gap:10px">
+        <span style="width:40px;height:40px;border-radius:14px;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center">
+          [ICON @drawable/ic_download 20dp]
+        </span>
+        <div>
+          <div style="font-size:15px;font-weight:700">
+            Import & export
+          </div>
+          <div style="font-size:12px;color:#5B6B7F">
+            SIM or .vcf file
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:22px;background:#FFFFFF;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07);padding:14px;display:flex;flex-direction:column;gap:10px">
+        <span style="width:40px;height:40px;border-radius:14px;background:#FFF3D6;color:#7A4A00;display:flex;align-items:center;justify-content:center">
+          [ICON @drawable/ic_zap 20dp]
+        </span>
+        <div>
+          <div style="font-size:15px;font-weight:700">
+            Ad-free time
+          </div>
+          <div style="font-size:12px;color:#5B6B7F">
+            Take a break
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px;margin:2px 0 -4px">
+      <div style="font-size:13px;font-weight:700;color:#5B6B7F;letter-spacing:.02em">
+        Calls & caller ID
+      </div>
+    </div>
+    <div style="background:#FFFFFF;border-radius:22px;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07);padding:0px;padding:4px 0">
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+        <div style="width:40px;height:40px;border-radius:50%;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          [ICON @drawable/ic_id_card 20dp]
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;color:#0B1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            Caller ID
+          </div>
+          <div style="font-size:13px;color:#5B6B7F;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+            Names for unknown callers
+          </div>
+        </div>
+        <button role="switch" aria-checked="true" aria-label="Caller ID" style="width:50px;height:30px;border-radius:999px;border:none;background:#0A6CDB;position:relative;padding:0;flex-shrink:0">
+          <span style="position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+          </span>
+        </button>
+      </div>
+      <div style="height:1px;background:#E2E8F1;margin-left:72px">
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+        <div style="width:40px;height:40px;border-radius:50%;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          [ICON @drawable/ic_layers 20dp]
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;color:#0B1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            Caller card
+          </div>
+          <div style="font-size:13px;color:#5B6B7F;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+            Shows while your phone rings
+          </div>
+        </div>
+        <button role="switch" aria-checked="true" aria-label="Caller card" style="width:50px;height:30px;border-radius:999px;border:none;background:#0A6CDB;position:relative;padding:0;flex-shrink:0">
+          <span style="position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+          </span>
+        </button>
+      </div>
+      <div style="height:1px;background:#E2E8F1;margin-left:72px">
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+        <div style="width:40px;height:40px;border-radius:50%;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          [ICON @drawable/ic_phone 20dp]
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;color:#0B1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+            After-call screen
+          </div>
+          <div style="font-size:13px;color:#5B6B7F;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+            Quick actions after a call
+          </div>
+        </div>
+        <button role="switch" aria-checked="true" aria-label="After-call screen" style="width:50px;height:30px;border-radius:999px;border:none;background:#0A6CDB;position:relative;padding:0;flex-shrink:0">
+          <span style="position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25)">
+          </span>
+        </button>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px;margin:2px 0 -4px">
+      <div style="font-size:13px;font-weight:700;color:#5B6B7F;letter-spacing:.02em">
+        Appearance
+      </div>
+    </div>
+    <div style="background:#FFFFFF;border-radius:22px;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07);padding:14px;">
+      <div style="display:flex;gap:10px">
+        <label style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+          <span style="width:100%;height:96px;border-radius:16px;background:#FFFFFF;border:2px solid #0A84FF;box-sizing:border-box;padding:10px;display:flex;flex-direction:column;gap:6px">
+            <span style="height:8px;width:60%;border-radius:4px;background:#E6ECF4">
+            </span>
+            <span style="height:8px;width:80%;border-radius:4px;background:#E6ECF4">
+            </span>
+            <span style="margin-top:auto;height:14px;border-radius:7px;background:#0A84FF">
+            </span>
+          </span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700">
+            <span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;border:2px solid #0A6CDB;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box">
+              <span style="width:11px;height:11px;border-radius:50%;background:#0A6CDB">
+              </span>
+            </span>
+            Light
+          </span>
+        </label>
+        <label style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+          <span style="width:100%;height:96px;border-radius:16px;background:#111823;border:2px solid #E2E8F1;box-sizing:border-box;padding:10px;display:flex;flex-direction:column;gap:6px">
+            <span style="height:8px;width:60%;border-radius:4px;background:#243042">
+            </span>
+            <span style="height:8px;width:80%;border-radius:4px;background:#243042">
+            </span>
+            <span style="margin-top:auto;height:14px;border-radius:7px;background:#0A84FF">
+            </span>
+          </span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500">
+            <span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #7A889A;flex-shrink:0;box-sizing:border-box">
+            </span>
+            Dark
+          </span>
+        </label>
+        <label style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+          <span style="width:100%;height:96px;border-radius:16px;background:linear-gradient(90deg,#FFFFFF 50%,#111823 50%);border:2px solid #E2E8F1;box-sizing:border-box;padding:10px;display:flex;flex-direction:column;gap:6px">
+            <span style="height:8px;width:60%;border-radius:4px;background:#9AA7B8">
+            </span>
+            <span style="height:8px;width:80%;border-radius:4px;background:#9AA7B8">
+            </span>
+            <span style="margin-top:auto;height:14px;border-radius:7px;background:#0A84FF">
+            </span>
+          </span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500">
+            <span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #7A889A;flex-shrink:0;box-sizing:border-box">
+            </span>
+            Auto
+          </span>
+        </label>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px;margin:2px 0 -4px">
+      <div style="font-size:13px;font-weight:700;color:#5B6B7F;letter-spacing:.02em">
+        General
+      </div>
+    </div>
+    <div style="background:#FFFFFF;border-radius:22px;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07);padding:0px;padding:4px 0">
+      <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+        <span role="img" aria-label="United Kingdom flag" style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;display:block;box-shadow:0 0 0 1px #E2E8F1,0 2px 6px rgba(0,0,0,.12)">
+          <svg viewBox="0 0 60 30" width="34" height="34" preserveAspectRatio="xMidYMid slice">
+            <rect width="60" height="30" fill="#012169">
+          </rect>
+          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6">
+        </path>
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2">
+      </path>
+      <path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10">
+    </path>
+    <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6">
+  </path>
+</svg>
+</span>
+<div style="flex:1;min-width:0">
+  <div style="font-size:16px;font-weight:600;color:#0B1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+    Language
+  </div>
+  <div style="font-size:13px;color:#5B6B7F;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+    English
+  </div>
+</div>
+[ICON @drawable/ic_chevron_right 18dp]
+</div>
+<div style="height:1px;background:#E2E8F1;margin-left:72px">
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+  <div style="width:40px;height:40px;border-radius:50%;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+    [ICON @drawable/ic_bell 20dp]
+  </div>
+  <div style="flex:1;min-width:0">
+    <div style="font-size:16px;font-weight:600;color:#0B1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+      Notifications
+    </div>
+    <div style="font-size:13px;color:#5B6B7F;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden">
+      Blocked-call alerts
+    </div>
+  </div>
+  [ICON @drawable/ic_chevron_right 18dp]
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:0 6px;margin:2px 0 -4px">
+  <div style="font-size:13px;font-weight:700;color:#5B6B7F;letter-spacing:.02em">
+    Support
+  </div>
+</div>
+<div style="background:#FFFFFF;border-radius:22px;box-shadow:0 1px 2px rgba(11,27,46,.05),0 8px 24px rgba(11,27,46,.07);padding:0px;padding:4px 0">
+  <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+    <div style="width:40px;height:40px;border-radius:50%;background:#FFF3D6;color:#7A4A00;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      [ICON @drawable/ic_star 20dp]
+    </div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:16px;font-weight:600;color:#0B1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+        Rate the app
+      </div>
+    </div>
+    [ICON @drawable/ic_chevron_right 18dp]
+  </div>
+  <div style="height:1px;background:#E2E8F1;margin-left:72px">
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+    <div style="width:40px;height:40px;border-radius:50%;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      [ICON @drawable/ic_share 20dp]
+    </div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:16px;font-weight:600;color:#0B1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+        Share with friends
+      </div>
+    </div>
+    [ICON @drawable/ic_chevron_right 18dp]
+  </div>
+  <div style="height:1px;background:#E2E8F1;margin-left:72px">
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;padding:12px 16px">
+    <div style="width:40px;height:40px;border-radius:50%;background:#E6F0FD;color:#0A5BC0;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      [ICON @drawable/ic_lock 20dp]
+    </div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:16px;font-weight:600;color:#0B1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+        Privacy policy
+      </div>
+    </div>
+    [ICON @drawable/ic_chevron_right 18dp]
+  </div>
+</div>
+<div style="text-align:center;padding:4px 0 0">
+  <a href="#" style="font-size:14px;font-weight:600;color:#D92D3A;text-decoration:none">
+    Uninstall Contacts
+  </a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1460}}'>
+  class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

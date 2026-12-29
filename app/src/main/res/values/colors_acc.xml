@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone mock frame border (AccessOverlay/Fsi). -->
+    <color name="acc_frame">#0B1B2E</color>
+    <!-- AccessGuide: rgba(255,255,255,.2) icon disc, .35 inset ring of the app icon (same in dark). -->
+    <color name="acc_white20">#33FFFFFF</color>
+    <color name="acc_white35">#59FFFFFF</color>
+    <!-- PermBanner shine peak: white .75 (light) / #8EC5FF .22 (dark). -->
+    <color name="acc_shine">#BFFFFFFF</color>
+</resources>

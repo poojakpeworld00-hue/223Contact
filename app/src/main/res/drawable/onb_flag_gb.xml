@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design SVG (60x30, xMidYMid slice into a square): centre 30x30 crop. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="34dp" android:height="34dp" android:viewportWidth="30" android:viewportHeight="30">
+    <group android:translateX="-15">
+        <path android:pathData="M0,0h60v30h-60z" android:fillColor="#012169"/>
+        <path android:pathData="M0,0 L60,30 M60,0 L0,30" android:strokeColor="#FFFFFF" android:strokeWidth="6"/>
+        <path android:pathData="M0,0 L60,30 M60,0 L0,30" android:strokeColor="#C8102E" android:strokeWidth="2"/>
+        <path android:pathData="M30,0 V30 M0,15 H60" android:strokeColor="#FFFFFF" android:strokeWidth="10"/>
+        <path android:pathData="M30,0 V30 M0,15 H60" android:strokeColor="#C8102E" android:strokeWidth="6"/>
+    </group>
+</vector>

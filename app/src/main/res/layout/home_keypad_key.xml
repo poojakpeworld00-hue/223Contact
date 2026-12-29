@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One key, in its own box: the digit over its letters. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="70dp"
+    android:layout_weight="1"
+    android:background="@drawable/home_key_ripple"
+    android:gravity="center"
+    android:orientation="vertical"
+    app:bg="@color/surface"
+    app:press="true"
+    app:radius="18dp"
+    app:stroke="@color/line">
+
+    <TextView
+        android:id="@+id/keyDigit"
+        style="@style/T.I600"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:textSize="28sp" />
+
+    <TextView
+        android:id="@+id/keyLetters"
+        style="@style/T.I500"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:paddingHorizontal="4dp"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.1"
+        android:maxLines="1"
+        android:textColor="@color/text2"
+        android:textSize="10sp" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

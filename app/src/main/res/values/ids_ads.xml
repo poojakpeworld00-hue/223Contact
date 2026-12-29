@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AdSlots: what to destroy when a slot container is refilled. -->
+    <item name="ad_slot_cleanup" type="id" />
+</resources>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AccessFsi phone mock: lock screen 10:42 with the floating caller card (floaty). 200x250 + 6dp border. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="212dp"
+    android:layout_height="262dp"
+    app:bg="@color/acc_frame"
+    app:radius="30dp"
+    app:shadow="@string/acc_sh_phone">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="6dp"
+        app:clip="true"
+        app:gradient="@string/acc_grad_lock"
+        app:radius="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <!-- Manrope 300 is not bundled: the light system face stands in. -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:fontFamily="sans-serif-light"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="@string/acc_m_time"
+                android:textColor="@color/white"
+                android:textSize="40sp" />
+
+            <TextView
+                style="@style/T.I400"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:text="@string/acc_m_date"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="96dp"
+            android:orientation="vertical"
+            android:padding="10dp"
+            android:tag="floaty"
+            app:bg="@color/surface"
+            app:radius="18dp"
+            app:shadow="@string/acc_sh_float_fsi">
+
+            <include
+                android:id="@+id/accFsiCaller"
+                layout="@layout/acc_phone_caller" />
+
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                app:gap="6dp">
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame android:layout_width="0dp" android:layout_height="26dp" android:layout_weight="1" app:bg="@color/primary" app:pill="true">
+                <ImageView android:layout_width="13dp" android:layout_height="13dp" android:layout_gravity="center" android:src="@drawable/ic_phone" app:tint="@color/white" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame android:layout_width="0dp" android:layout_height="26dp" android:layout_weight="1" app:bg="@color/soft" app:pill="true">
+                <ImageView android:layout_width="13dp" android:layout_height="13dp" android:layout_gravity="center" android:src="@drawable/ic_message" app:tint="@color/on_soft" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame android:layout_width="0dp" android:layout_height="26dp" android:layout_weight="1" app:bg="@color/danger_soft" app:pill="true">
+                <ImageView android:layout_width="13dp" android:layout_height="13dp" android:layout_gravity="center" android:src="@drawable/ic_block" app:tint="@color/on_danger_soft" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+    </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+</com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>

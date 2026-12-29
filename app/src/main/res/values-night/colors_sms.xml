@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sms_red">#D92D3A</color>
+    <color name="sms_toast_bg">#E8EEF6</color>
+    <color name="sms_toast_fg">#0B1B2E</color>
+    <color name="sms_app_ring">#59FFFFFF</color>
+    <string name="sms_sh_toast" translatable="false">0 10 24 0 #40000000</string>
+</resources>

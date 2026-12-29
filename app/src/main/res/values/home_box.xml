@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home group gradients / shadows (Box attribute strings); values-night has the dark pairs. -->
+<resources>
+    <!-- Keypad Call button: 0 12 26 rgba(10,132,255,.4). -->
+    <!-- Permission mock dialog: 0 20 44 rgba(3,20,50,.18) (dark .35). -->
+    <string name="home_sh_dialog" translatable="false">0 20 44 0 #2E031432</string>
+    <!-- Permission mock skeleton list card (= sh_card light; dark 0 8 24 rgba(0,0,0,.3)). -->
+    <string name="home_sh_skel" translatable="false">0 1 2 0 #0D0B1B2E;0 8 24 0 #120B1B2E</string>
+    <!-- Missed unknown caller ring. -->
+    <string name="home_grad_missed" translatable="false">linear:135:#FF8A8A@0,#E5484D@1</string>
+    <!-- Favourites strip ring. -->
+    <string name="home_grad_fav" translatable="false">linear:135:#7CC0FF@0,#0A84FF@0.6,#0A5BC0@1</string>
+</resources>

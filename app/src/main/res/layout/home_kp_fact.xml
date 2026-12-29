@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keypad number card: a location / carrier chip. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="6dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="9dp"
+    android:paddingVertical="4dp"
+    app:bg="@color/raised"
+    app:gap="5dp"
+    app:pill="true"
+    app:stroke="@color/line"
+    app:strokeW="1dp">
+
+    <ImageView
+        android:id="@+id/factIcon"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:importantForAccessibility="no"
+        app:tint="@color/text2" />
+
+    <TextView
+        android:id="@+id/factText"
+        style="@style/T.I600"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textColor="@color/text2"
+        android:textSize="11.5sp" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

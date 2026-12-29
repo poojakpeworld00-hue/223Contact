@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings group: colour pairs with no shared token (values-night/colors_set.xml has the dark ones). -->
+<resources>
+    <!-- Hero stat boxes rgba(255,255,255,.14), hero icon circles .18, app icon ring .35. -->
+    <color name="set_white14">#24FFFFFF</color>
+    <color name="set_white18">#2EFFFFFF</color>
+    <color name="set_white35">#59FFFFFF</color>
+    <!-- Version chip: rgba(255,255,255,.16) light / .12 dark. -->
+    <color name="set_chip">#29FFFFFF</color>
+    <!-- Caller ID hero switch when off (not drawn in the design). -->
+    <color name="set_white30">#4DFFFFFF</color>
+    <!-- Theme previews and the caller-card preview chip keep their own colours in both themes. -->
+    <color name="set_prev_light_bar">#E6ECF4</color>
+    <color name="set_prev_dark">#111823</color>
+    <color name="set_prev_dark_bar">#243042</color>
+    <color name="set_prev_auto_bar">#9AA7B8</color>
+    <color name="set_fixed_text">#0B1B2E</color>
+    <color name="set_fixed_text2">#5B6B7F</color>
+    <color name="set_fixed_av_bg">#E3EEFF</color>
+    <color name="set_fixed_ink">#0A5BC0</color>
+    <!-- Import hero flow bars: white .3 / .5 / .7 / .9. AdFree ring track: white .22. -->
+    <color name="set_white50">#80FFFFFF</color>
+    <color name="set_white70">#B3FFFFFF</color>
+    <color name="set_white90">#E6FFFFFF</color>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native ad card text, as in the reference app; the ad network fills headline, body and button. -->
+<resources>
+    <string name="ad_badge">Ad</string>
+    <string name="ad_headline">[Ad headline]</string>
+    <string name="ad_body">[Ad body text]</string>
+    <string name="ad_cta">Open</string>
+</resources>

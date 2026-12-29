@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One bottom bar tab: icon (filled when selected), its missed-calls badge, and the label. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/selectableItemBackgroundBorderless"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="56dp"
+        android:layout_height="28dp">
+
+        <ImageView
+            android:id="@+id/tabIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no" />
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
+            android:id="@+id/tabBadge"
+            style="@style/T.I700"
+            android:layout_width="wrap_content"
+            android:layout_height="18dp"
+            android:layout_gravity="top"
+            android:layout_marginStart="30dp"
+            android:gravity="center"
+            android:minWidth="18dp"
+            android:paddingHorizontal="5dp"
+            android:textColor="@color/white"
+            android:textSize="11dp"
+            android:visibility="gone"
+            app:bg="@color/badge"
+            app:radius="9dp"
+            app:stroke="@color/surface"
+            app:strokeW="2dp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tabLabel"
+        style="@style/T.I500"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:textSize="12sp" />
+</LinearLayout>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Call history row: 34dp raised tile, "Incoming · 4 min" 14/600, time 13 text2. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp"
+    app:gap="14dp">
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+        android:id="@+id/icon"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:importantForAccessibility="no"
+        android:padding="9.5dp"
+        android:scaleType="fitCenter"
+        app:bg="@color/raised"
+        app:oval="true"
+        app:tint="@color/text" />
+
+    <TextView
+        android:id="@+id/title"
+        style="@style/T.Name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/time"
+        style="@style/T.Meta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

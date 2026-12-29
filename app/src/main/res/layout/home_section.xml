@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A day of calls: overline (with Clear on the first) and its grouped card. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="6dp">
+
+        <TextView
+            android:id="@+id/secLabel"
+            style="@style/T.Section"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:includeFontPadding="true" />
+
+        <TextView
+            android:id="@+id/secAction"
+            style="@style/T.I600"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:includeFontPadding="true"
+            android:textColor="@color/link"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        app:bg="@color/surface"
+        app:radius="22dp"
+        app:shadow="@string/sh_card"
+        app:stroke="@color/card_stroke"
+        app:strokeW="1dp">
+
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box
+            android:id="@+id/secCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:clip="true"
+            app:radius="22dp" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
+</LinearLayout>

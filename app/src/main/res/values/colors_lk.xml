@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The number field inside the blue hero keeps its light colours in dark mode too (DkLookup), so no night pairs. -->
+<resources>
+    <color name="lk_field_bg">#FFFFFF</color>
+    <color name="lk_cc_bg">#EEF2F8</color>
+    <color name="lk_field_text">#0B1B2E</color>
+    <color name="lk_field_hint">#7A889A</color>
+    <color name="lk_paste">#0A6CDB</color>
+    <color name="lk_cta_text">#0A5BC0</color>
+    <!-- rgba(255,255,255,.18 / .10 / .06 / .22) on the hero. -->
+    <color name="lk_white18">#2EFFFFFF</color>
+    <color name="lk_white10">#1AFFFFFF</color>
+    <color name="lk_white06">#0FFFFFFF</color>
+    <color name="lk_white22">#38FFFFFF</color>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home group colours with no shared token (light; values-night has the dark pairs). -->
+<resources>
+    <!-- Missed unknown-call tray row (#FDECEC; dark #1E1216). -->
+    <color name="home_missed_bg">#FDECEC</color>
+    <!-- Translucent white chips/buttons on the blue hero and state bands (.16; dark .12). -->
+    <color name="home_on_hero">#29FFFFFF</color>
+    <color name="home_hero_blob">#1AFFFFFF</color>
+    <color name="home_bar">#59FFFFFF</color>
+    <color name="home_bar_now">#E6FFFFFF</color>
+    <!-- Favourite card corner blob (.35; dark .05). -->
+    <color name="home_fav_blob">#59FFFFFF</color>
+    <!-- States: blue header band (#0A6CDB; dark #0B2A55). -->
+    <color name="home_band">#0A6CDB</color>
+    <color name="home_fixed_blue">#0A5BC0</color>
+    <color name="home_band_field">#FFFFFF</color>
+    <color name="home_band_field_icon">#5B6B7F</color>
+    <color name="home_band_field_text">#0B1B2E</color>
+    <!-- Skeleton rows (#E6ECF4; dark #1C2533). -->
+    <color name="home_skel">#E6ECF4</color>
+    <!-- Permission mock "… on" chip (soft light / white dark), shimmer highlight (.shim v2). -->
+    <color name="home_perm_chip">#E6F0FD</color>
+    <color name="home_shim_hi">#D5DEEA</color>
+</resources>
