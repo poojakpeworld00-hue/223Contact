@@ -9,17 +9,23 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
+import android.widget.FrameLayout
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnAttach
+import androidx.core.view.doOnDetach
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.databinding.CallChipBinding
 import com.contacts.phone.sms.call.blocker.databinding.CallOverlayCardBinding
 import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.domain.model.LookupResult
 import com.contacts.phone.sms.call.blocker.domain.model.NumberInfo
+import com.contacts.phone.sms.call.blocker.domain.model.RemoteCaller
 import com.contacts.phone.sms.call.blocker.domain.model.ThemeMode
 import com.contacts.phone.sms.call.blocker.domain.model.spamWarning
+import com.contacts.phone.sms.call.blocker.ui.block.Overlay
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.initials
 import com.contacts.phone.sms.call.blocker.ui.common.photo
@@ -67,6 +73,20 @@ object CallerOverlay {
         job = present(ctx, c, b, number, close = { hide(ctx) }, alive = { view === b.root })
     }
 
+    /** The sample card on the Caller ID page: a dialog on a dimmed page, so no overlay permission and no directory request. */
+    internal fun preview(f: Fragment, number: String) {
+        val c = f.requireContext()
+        val b = CallOverlayCardBinding.inflate(LayoutInflater.from(c))
+        b.card.isClickable = true // a tap on the card stays on it; anywhere else closes
+        val scrim = View(c).apply { setBackgroundColor(ContextCompat.getColor(c, R.color.blk_scrim)) }
+        val page = FrameLayout(c).apply { addView(b.root, FrameLayout.LayoutParams(-1, -2, Gravity.CENTER)) }
+        val root = FrameLayout(c).apply { addView(scrim, -1, -1); addView(page, -1, -1) }
+        val o = Overlay(f, root, scrim, b.root, sheet = false)
+        val job = present(c, c, b, number, close = { o.close() }, alive = { b.root.isAttachedToWindow }, sample = c.getString(R.string.set_cid_sample_name))
+        // Not doOnDetach: the dialog attaches its views a moment later, and that would cancel at once.
+        b.root.doOnAttach { it.doOnDetach { job.cancel() } }
+    }
+
     /** Full-screen notification first (a screen-off phone refuses a background start), else the overlay start. */
     private fun lockedCard(ctx: Context, number: String) {
         if (!LockedCallerActivity.alert(ctx, number)) OverlayStart.start(ctx, LockedCallerActivity.intent(ctx, number))
@@ -87,12 +107,14 @@ object CallerOverlay {
     /**
      * Wires a card (window or lock-screen activity): buttons, the pcCard entrance (up from 110% of its height, a 4dp
      * overshoot, then rest), then offline number info and the caller-ID lookup. [alive] is false once the card is gone.
+     * [sample]: a preview under this name, with no lookup and nothing saved.
      */
-    internal fun present(ctx: Context, c: Context, b: CallOverlayCardBinding, number: String, close: () -> Unit, alive: () -> Boolean): Job {
-        bind(c, b, number, null, null)
+    internal fun present(ctx: Context, c: Context, b: CallOverlayCardBinding, number: String, close: () -> Unit, alive: () -> Boolean, sample: String? = null): Job {
+        fun preview(i: NumberInfo) = LookupResult(i, null, RemoteCaller(sample, false, null, null))
+        bind(c, b, number, null, sample?.let { preview(NumberInfo(number, number, "", "", "")) })
         b.close.setOnClickListener { close() }
         b.dismiss.setOnClickListener { close() }
-        b.save.setOnClickListener { close(); Intents.save(ctx, number) }
+        b.save.setOnClickListener { close(); if (sample == null) Intents.save(ctx, number) }
         b.card.alpha = 0f
         b.card.doOnLayout { card ->
             val h = card.height * 1.1f / card.resources.displayMetrics.density
@@ -102,7 +124,8 @@ object CallerOverlay {
         return CoroutineScope(Dispatchers.Main).launch {
             val info = runCatching { app.numberInfo(number) }.getOrNull()
             if (!alive()) return@launch
-            bind(c, b, number, info, null)
+            bind(c, b, number, info, info?.takeIf { sample != null }?.let(::preview))
+            if (sample != null) return@launch
             val r = runCatching { app.lookupNumber(number)?.spamWarning(app.settings.callerId.warnSpam) }.getOrNull() ?: return@launch
             if (alive()) bind(c, b, number, r.info, r)
         }

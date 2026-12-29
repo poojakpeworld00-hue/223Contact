@@ -50,6 +50,7 @@
                     android:id="@+id/hero"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:clipChildren="false"
                     android:clipToPadding="false"
                     android:padding="18dp"
                     app:gradient="@string/grad_brand">

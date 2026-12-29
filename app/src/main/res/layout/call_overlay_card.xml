@@ -33,6 +33,7 @@
             <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clipChildren="false"
                 android:clipToPadding="false"
                 android:paddingStart="18dp"
                 android:paddingTop="16dp"
