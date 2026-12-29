@@ -38,13 +38,21 @@ import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.contacts.phone.sms.call.blocker.ui.widget.up
+import com.contacts.phone.sms.call.blocker.databinding.LkFullRowBinding
+import com.contacts.phone.sms.call.blocker.ui.widget.Ease
+import com.contacts.phone.sms.call.blocker.ui.widget.kf
+import androidx.core.graphics.ColorUtils
+import android.os.SystemClock
+import android.widget.TextView
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Design "LookupResult" (arg number, already E.164 from Lookup); "Lookup · error" when the directory can't be reached;
- * "Offline" with no connection; "HiddenName" → RevealDialog / RevealLimit → "NameUnlocked" for a caller-ID name behind a reveal.
+ * Design "LookupResult" (arg number, already E.164 from Lookup), after the radar; "Lookup · error" when the directory can't be
+ * reached; "Offline" with no connection. The caller-ID name, the full details and each "Also known as" name are hidden on it, each
+ * behind its own RevealDialog / RevealLimit and rewarded ad.
  */
 class LookupResultFragment : Fragment() {
     private var _b: LkResultFragmentBinding? = null
@@ -55,7 +63,12 @@ class LookupResultFragment : Fragment() {
     private var started = false
     private var revealing = false
     private var toastJob: Job? = null
-    private var unblur: ValueAnimator? = null
+    private var radar: List<ValueAnimator> = emptyList()
+    private var radarAt = 0L
+    /** The page comes up piece by piece after the radar. */
+    private var enter = false
+    /** What the ad just paid for: its lock opens on the next render. */
+    private var opened: List<String> = emptyList()
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) = LkResultFragmentBinding.inflate(i, c, false).also { _b = it }.root
 
@@ -65,7 +78,7 @@ class LookupResultFragment : Fragment() {
         b.errorBack.setOnClickListener { Nav.back(this) }
         b.goBack.setOnClickListener { Nav.back(this) }
         b.retry.setOnClickListener { vm.search() }
-        b.details.back.setOnClickListener { Nav.back(this) }
+        b.loading.loadingBack.setOnClickListener { Nav.back(this) }
         b.offline.offlineBack.setOnClickListener { Nav.back(this) }
         offline(b.offline, this) { vm.search() }
         // A new look at the number blurs its names again (not a return from Detail).
@@ -76,11 +89,34 @@ class LookupResultFragment : Fragment() {
         fact(b.factLine, R.drawable.ic_phone, R.string.lk_line_type)
         fact(b.factContacts, R.drawable.ic_users, R.string.lk_in_contacts)
         viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { vm.state.collect { render(it) } }
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                vm.state.collectLatest { s ->
+                    if (s.loading) { if (radarAt == 0L) startRadar() } else if (radarAt != 0L) finishRadar()
+                    render(s)
+                }
+            }
         }
     }
 
-    override fun onDestroyView() { super.onDestroyView(); _b = null }
+    override fun onDestroyView() { super.onDestroyView(); radar = emptyList(); radarAt = 0L; _b = null }
+
+    private fun startRadar() {
+        radarAt = SystemClock.uptimeMillis()
+        b.loading.loadingNumber.text = pretty(arguments?.getString("number").orEmpty())
+        radar = radar(b.loading)
+    }
+
+    /** A quick answer still lets the radar be seen for a moment; the last step ticks when the answer is really here. */
+    private suspend fun finishRadar() {
+        if (ValueAnimator.areAnimatorsEnabled()) {
+            delay((radarAt + RADAR_MS - SystemClock.uptimeMillis()).coerceAtLeast(0))
+            tick(b.loading.tick3)
+            delay(300)
+        }
+        radar.forEach { it.cancel() }
+        radarAt = 0L
+        enter = true
+    }
 
     private fun fact(f: LkFactBinding, icon: Int, label: Int) { f.icon.setImageResource(icon); f.label.setText(label) }
 
@@ -89,90 +125,41 @@ class LookupResultFragment : Fragment() {
         val ctx = requireContext()
         val offline = !s.loading && !Ads.online(ctx)
         val error = !s.loading && !offline && (s.error || r == null)
-        b.loading.isVisible = s.loading
+        b.loading.root.isVisible = s.loading
         b.offline.root.isVisible = offline
         if (!offline) b.offline.still.isVisible = false
         b.error.isVisible = error
-        val gated = r != null && LookupReveal.gated(ctx, r)
-        b.content.isVisible = !s.loading && !error && !offline && !gated
-        b.details.root.isVisible = !s.loading && !error && !offline && gated
+        b.content.isVisible = !s.loading && !error && !offline
         if (s.loading || error || offline || r == null) return
         if (kept !== r) {
             kept = r
             LookupStore.seen(ctx, r.raw)
-            LookupStore.keep(ctx, r.raw, r.name, r.spam)
         }
-        val shown = r.spamWarning(ctx.container.settings.callerId.warnSpam)
-        if (gated) details(shown) else show(shown)
+        // Recent lookups and the history show kept names openly, so a hidden one is kept only once it is revealed.
+        LookupStore.keep(ctx, r.raw, r.name.takeUnless { LookupReveal.hidden(ctx, r) }, r.spam)
+        show(r.spamWarning(ctx.container.settings.callerId.warnSpam))
+        if (enter) { enter = false; enterResult() }
     }
 
-    /** "HiddenName" (blurred name, Reveal this name, Free reveals) or, once revealed, "NameUnlocked" (Call / Save / Block). */
-    private fun details(r: LookupResult) {
-        val ctx = requireContext()
-        val d = b.details
-        fun col(id: Int) = ContextCompat.getColor(ctx, id)
-        val name = r.remote?.name.orEmpty()
-        val locked = LookupReveal.hidden(ctx, r)
-        val wasLocked = d.lockDisc.isVisible
-        d.lockDisc.isVisible = locked
-        d.avatar.isVisible = !locked
-        val (bg, fg) = Avatar.tint(ctx, name)
-        d.avatar.painter()?.fill = bg
-        d.avatar.setTextColor(fg)
-        d.avatar.text = initials(name)
-        // Design: blur(7px) until revealed, easing out over 450 ms; Android 11 and older can't blur a view, so they mask the letters.
-        d.name.text = if (locked && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) LookupReveal.masked(name) else name
-        d.name.contentDescription = if (locked) getString(R.string.lkx_hidden_name) else null
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val px = 7 * resources.displayMetrics.density
-            fun blur(v: Float) = d.name.setRenderEffect(if (v > 0f) RenderEffect.createBlurEffect(v, v, Shader.TileMode.DECAL) else null)
-            unblur?.cancel()
-            if (locked) blur(px)
-            else if (wasLocked && ValueAnimator.areAnimatorsEnabled()) unblur = ValueAnimator.ofFloat(px, 0f).apply {
-                duration = 450; interpolator = com.contacts.phone.sms.call.blocker.ui.widget.Ease.ease
-                addUpdateListener { blur(it.animatedValue as Float) }
-                start()
-            } else blur(0f)
-        }
-        val notFound = !locked && name.isBlank()
-        d.mainCard.isVisible = !notFound
-        d.notFound.isVisible = notFound
-        if (notFound) {
-            d.notFoundNumber.text = r.info.formatted.ifBlank { pretty(r.raw) }
-            com.contacts.phone.sms.call.blocker.Analytics.action(ctx, "lookup_not_found_shown")
-        }
-        d.verified.isVisible = !locked
-        d.number.text = r.info.formatted.ifBlank { pretty(r.raw) }
-        val (chipBg, chipFg) = if (locked) R.color.amber_soft to R.color.on_amber else R.color.soft to R.color.on_soft
-        d.stateChip.painter()?.fill = col(chipBg)
-        d.stateChipIcon.setImageResource(if (locked) R.drawable.ic_lock_w22 else R.drawable.ic_check_w22)
-        d.stateChipIcon.imageTintList = ColorStateList.valueOf(col(chipFg))
-        d.stateChipText.setText(if (locked) R.string.lkx_hidden_name else R.string.lkx_name_unlocked)
-        d.stateChipText.setTextColor(col(chipFg))
-        val unknown = getString(R.string.info_unknown)
-        val meta = listOf(r.location, r.carrier).filter { it.isNotBlank() && it != unknown }.joinToString(" · ")
-        d.metaChip.isVisible = meta.isNotEmpty()
-        d.metaText.text = meta
-        d.reveal.isVisible = locked
-        d.free.isVisible = locked
-        d.actions.isVisible = !locked
-        d.tryAnother.setOnClickListener { com.contacts.phone.sms.call.blocker.Analytics.action(ctx, "lookup_try_another"); Nav.back(this) }
-        val left = LookupReveal.left(ctx)
-        d.leftChip.isVisible = left != null
-        if (left != null) d.leftChip.text = getString(R.string.lkx_left_of, left, LookupReveal.limit(ctx))
-        d.reveal.setOnClickListener { ask(r, listOf(name)) }
-        d.watch.setOnClickListener { ask(r, listOf(name)) }
-        d.call.setOnClickListener { Intents.call(ctx, r.raw) }
-        d.save.setOnClickListener { Intents.save(ctx, r.raw) }
-        val blocked = { ctx.container.blocks.isBlocked(r.raw) }
-        d.blockText.setText(if (blocked()) R.string.lkx_unblock else R.string.lkx_block)
-        d.block.setOnClickListener {
-            if (blocked()) {
-                ctx.container.blocks.unblock(r.raw)
-                Toast.makeText(ctx, getString(R.string.lk_unblocked, name), Toast.LENGTH_SHORT).show()
-                d.blockText.setText(R.string.lkx_block)
-            } else BlockUi.confirmBlock(this, name, r.raw) { _b?.details?.blockText?.setText(R.string.lkx_unblock) }
-        }
+    /** Design "Lookup animation 2": the verdict, its shield and bar, then card after card. */
+    private fun enterResult() {
+        (listOf(b.hero) + listOf(b.mainCard, b.fullCard, b.adNative, b.akaCard).filter { it.isVisible }).forEachIndexed { i, v -> v.up(i * 90L, 28f) }
+        b.verdictIcon.kf(620) { repeat = false; ease = Ease.pop; scale(0f to 0f, .35f to 0f, 1f to 1f); rot(0f to -30f, .35f to -30f, 1f to 0f) }
+        b.risk.pivotX = 0f
+        b.risk.kf(900) { repeat = false; ease = Ease.out; sx(0f to 0f, .35f to 0f, 1f to 1f) }
+    }
+
+    /**
+     * Shows [value], or while [hidden] only that there is something: a blur, or masked letters where a view can't be blurred
+     * (Android 11 and older). [clear] = it was just paid for, so the blur eases away.
+     */
+    private fun TextView.secret(value: String, hidden: Boolean, clear: Boolean, blurDp: Float, hiddenLabel: Int) {
+        text = if (hidden && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) LookupReveal.masked(value) else value
+        contentDescription = if (hidden) getString(hiddenLabel) else null
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        val px = blurDp * resources.displayMetrics.density
+        fun blur(v: Float) = setRenderEffect(if (v > .1f) RenderEffect.createBlurEffect(v, v, Shader.TileMode.DECAL) else null)
+        if (clear) kf(900) { repeat = false; custom(0f to px, .5f to px, 1f to 0f) { blur(it) } } else blur(if (hidden) px else 0f)
     }
 
     private fun show(r: LookupResult) {
@@ -186,19 +173,26 @@ class LookupResultFragment : Fragment() {
         (b.risk.layoutParams as LinearLayout.LayoutParams).weight = if (r.spam) 88f else 12f
         b.risk.requestLayout()
 
-        val name = r.name
+        val hidden = LookupReveal.hidden(ctx, r)
+        val name = r.name.takeUnless { hidden }
         val title = name ?: getString(if (r.spam) R.string.lk_likely_spam else R.string.lk_unknown)
+        val clear = r.remote?.name.orEmpty() in opened
         val (bg, fg) = Avatar.tint(ctx, title)
-        b.avatar.painter()?.fill = bg
+        b.avatar.painter()?.fill = if (hidden) col(R.color.raised) else bg
         b.avatar.photo(r.contact?.photo)
         b.avatar.setTextColor(fg)
-        b.avatar.text = initials(name.orEmpty())
-        b.name.text = title
+        b.avatar.text = if (hidden) "" else initials(name.orEmpty())
+        b.nameLock.isVisible = hidden || clear
+        if (clear) b.nameLock.kf(900) { repeat = false; rot(0f to 0f, .1f to -16f, .2f to 14f, .3f to -10f, .4f to 0f); scale(0f to 1f, .4f to 1.15f, .55f to 0f); alpha(.4f to 1f, .55f to 0f) }
+        b.name.secret(if (hidden) r.remote?.name.orEmpty() else title, hidden, clear, 7f, R.string.lkx_hidden_name)
         b.verified.isVisible = name != null && !r.spam
+        b.nameReveal.isVisible = hidden
+        b.nameReveal.setOnClickListener { ask(r, r.remote?.name.orEmpty()) }
         b.number.text = r.info.formatted.ifBlank { pretty(r.raw) }
         val chip = when {
             r.contact != null -> Triple(R.drawable.ic_check_w22, R.string.lk_saved_contact, R.color.soft to R.color.on_soft)
             r.spam -> Triple(R.drawable.ic_alert_w22, R.string.lk_reported_spam, R.color.danger_soft to R.color.on_danger_soft)
+            hidden -> Triple(R.drawable.ic_lock_w22, R.string.lkx_hidden_name, R.color.amber_soft to R.color.on_amber)
             name != null -> Triple(R.drawable.ic_shield_check_w22, R.string.lk_identified, R.color.soft to R.color.on_soft)
             else -> null
         }
@@ -213,9 +207,11 @@ class LookupResultFragment : Fragment() {
 
         val facts = numberFacts(r.raw)
         b.factLocation.value.text = r.location.takeUnless { it.isBlank() || it == getString(R.string.info_unknown) } ?: facts.country
+        b.factContacts.value.setText(if (r.contact != null) R.string.lk_yes else R.string.lk_no)
+        b.factsMore.isVisible = r.contact != null
         b.factCarrier.value.text = r.carrier.ifBlank { "—" }
         b.factLine.value.text = r.info.lineType.ifBlank { "—" }
-        b.factContacts.value.setText(if (r.contact != null) R.string.lk_yes else R.string.lk_no)
+        full(r, facts)
 
         b.call.setOnClickListener { Intents.call(ctx, r.raw) }
         val saved = r.contact
@@ -227,54 +223,98 @@ class LookupResultFragment : Fragment() {
         b.report.setOnClickListener { if (!ctx.container.blocks.isBlocked(r.raw)) toggleBlock(r, title) }
         b.share.setOnClickListener { Intents.shareText(ctx, if (name != null) "$name\n${b.number.text}" else b.number.text.toString()) }
 
-        val aka = r.remote?.aka.orEmpty()
+        // The name at the top has its own reveal, so the list holds the other ones.
+        val aka = r.remote?.aka.orEmpty().filter { r.contact != null || !it.first.equals(r.remote?.name, ignoreCase = true) }
         val locked = aka.map { it.first }.filter { LookupReveal.hidden(ctx, r, it, other = true) }
         b.akaCard.isVisible = aka.isNotEmpty()
-        b.akaReveal.isVisible = locked.isNotEmpty()
-        b.akaReveal.setOnClickListener { ask(r, locked) }
+        b.akaLeft.text = if (locked.isEmpty()) getString(R.string.lk_aka_all) else getString(R.string.lk_aka_hidden, locked.size)
         b.akaList.removeAllViews()
-        aka.forEach { (n, count) ->
-            val hidden = n in locked
-            if (b.akaList.childCount > 0) b.akaList.addView(divider(ctx, 16))
+        aka.forEachIndexed { i, (n, count) ->
+            val shut = n in locked
+            val open = n in opened
+            if (i > 0) b.akaList.addView(divider(ctx, 64))
             LkItemAkaBinding.inflate(layoutInflater, b.akaList, true).apply {
-                // Design: blur(5px) until revealed; Android 11 and older can't blur a view, so they mask the letters.
-                this.name.text = if (hidden && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) LookupReveal.masked(n) else n
-                this.name.contentDescription = if (hidden) getString(R.string.lk_reveal_hidden) else null
-                if (hidden && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    val px = 5 * resources.displayMetrics.density
-                    this.name.setRenderEffect(RenderEffect.createBlurEffect(px, px, Shader.TileMode.DECAL))
-                }
+                this.name.secret(n, shut, open, 5f, R.string.lk_reveal_hidden)
                 meta.text = resources.getQuantityString(R.plurals.lk_saved_by, count, count)
+                lock.isVisible = shut || open
+                tick.isVisible = !shut
+                reveal.isVisible = shut
+                if (shut) {
+                    lock.kf(4800) { delay = i * 500L; rot(0f to 0f, .72f to 0f, .76f to -14f, .8f to 12f, .84f to -8f, .88f to 5f, .92f to 0f) }
+                    reveal.setOnClickListener { ask(r, n, other = true) }
+                    root.setOnClickListener { ask(r, n, other = true) }
+                }
+                if (open) {
+                    lock.kf(900) { repeat = false; rot(0f to 0f, .1f to -16f, .2f to 14f, .3f to -10f, .4f to 0f); scale(0f to 1f, .4f to 1.15f, .55f to 0f); alpha(.4f to 1f, .55f to 0f) }
+                    tick.kf(900) { repeat = false; ease = Ease.pop2; scale(0f to 0f, .5f to 0f, .8f to 1f) }
+                    val soft = ContextCompat.getColor(ctx, R.color.soft)
+                    root.kf(1500) { repeat = false; custom(0f to 0f, .35f to 1f, 1f to 0f) { root.setBackgroundColor(ColorUtils.setAlphaComponent(soft, (it * 255).toInt())) } }
+                }
             }
         }
+    }
+
+    /** "Full details" of a number that isn't a saved contact: only the rows we have something for, behind one reveal. */
+    private fun full(r: LookupResult, facts: NumberFacts) {
+        val ctx = requireContext()
+        val rows = listOf(
+            Triple(R.drawable.ic_signal, R.string.lk_carrier, r.carrier),
+            Triple(R.drawable.ic_phone, R.string.lk_line_type, r.info.lineType),
+            Triple(R.drawable.ic_map_pin, R.string.lk_country, facts.country),
+            Triple(R.drawable.ic_clock, R.string.lk_local_time, facts.localTime),
+        ).filter { it.third.isNotBlank() && it.third != "—" && it.third != getString(R.string.info_unknown) }
+        b.fullCard.isVisible = r.contact == null && rows.isNotEmpty()
+        if (!b.fullCard.isVisible) return
+        val hidden = LookupReveal.fullHidden(ctx, r)
+        val (bg, fg) = if (hidden) R.color.amber_soft to R.color.on_amber else R.color.soft to R.color.on_soft
+        b.fullChip.painter()?.fill = ContextCompat.getColor(ctx, bg)
+        b.fullChipIcon.setImageResource(if (hidden) R.drawable.ic_lock_w22 else R.drawable.ic_check_w22)
+        b.fullChipIcon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, fg))
+        b.fullChipText.setText(if (hidden) R.string.lk_full_locked else R.string.lk_full_unlocked)
+        b.fullChipText.setTextColor(ContextCompat.getColor(ctx, fg))
+        b.fullList.removeAllViews()
+        rows.forEachIndexed { i, (icon, label, value) ->
+            if (i > 0) b.fullList.addView(divider(ctx, 62))
+            LkFullRowBinding.inflate(layoutInflater, b.fullList, true).apply {
+                this.icon.setImageResource(icon)
+                this.label.setText(label)
+                this.value.secret(value, hidden, LookupReveal.FULL in opened, 5f, R.string.lk_full_locked)
+            }
+        }
+        b.fullLocked.isVisible = hidden
+        b.fullShow.setOnClickListener { ask(r, LookupReveal.FULL) }
     }
 
     /**
-     * Reference RevealState.ask: the daily limit first (RevealLimit), then RevealDialog → rewarded ad → [names] unlocked.
-     * With no rewarded ad configured the names show straight away.
+     * Reference RevealState.ask: the daily limit first (RevealLimit), then RevealDialog → rewarded ad → [name] unlocked,
+     * where [name] may be [LookupReveal.FULL]. Only a watched ad reveals: with no ad to show, it stays hidden.
      */
-    private fun ask(r: LookupResult, names: List<String>) {
+    private fun ask(r: LookupResult, name: String, other: Boolean = false) {
         val ctx = requireContext()
-        if (revealing || names.isEmpty()) return
+        if (revealing) return
         if (!LookupReveal.canReveal(ctx)) return limitDialog(this)
-        if (!Rewarded.on(ctx)) return earned(r, names)
-        revealDialog(this) {
+        revealDialog(this, full = name == LookupReveal.FULL, other = other) {
             val a = activity ?: return@revealDialog
             revealing = true
-            // Rewarded shows its own wait spinner; offline or no fill in "free" mode it answers EARNED, "wait" mode toasts.
-            Rewarded.show(a, placement = "reveal") { res ->
+            // Rewarded shows its own wait spinner.
+            Rewarded.show(a, placement = "reveal", adOnly = true) { res ->
                 revealing = false
-                if (res == Rewarded.Result.EARNED && _b != null) earned(r, names)
+                if (res == Rewarded.Result.UNAVAILABLE) Toast.makeText(a, R.string.lk_reveal_no_ad, Toast.LENGTH_SHORT).show()
+                if (res == Rewarded.Result.EARNED && _b != null) earned(r, name)
             }
         }
     }
 
-    private fun earned(r: LookupResult, names: List<String>) {
+    private fun earned(r: LookupResult, name: String) {
         val ctx = requireContext()
-        LookupReveal.reveal(ctx, r.raw, names)
+        val full = name == LookupReveal.FULL
+        LookupReveal.reveal(ctx, r.raw, name)
+        opened = listOf(name)
         render(vm.state.value)
+        opened = emptyList()
         val left = LookupReveal.left(ctx)
-        b.toast.toastText.text = if (left != null) resources.getQuantityString(R.plurals.lkx_revealed_left, left, left) else getString(R.string.lkx_revealed)
+        b.toast.toastText.text = if (left != null) resources.getQuantityString(if (full) R.plurals.lkx_full_left else R.plurals.lkx_revealed_left, left, left)
+            else getString(if (full) R.string.lkx_full_done else R.string.lkx_revealed)
         b.toast.root.isVisible = true
         b.toast.root.up()
         toastJob?.cancel()
@@ -294,10 +334,12 @@ class LookupResultFragment : Fragment() {
             blocks.unblock(r.raw)
             Toast.makeText(requireContext(), getString(R.string.lk_unblocked, title), Toast.LENGTH_SHORT).show()
             renderBlock(r, title)
-        } else BlockUi.confirmBlock(this, r.name, r.raw) {
+        } else BlockUi.confirmBlock(this, r.name.takeUnless { LookupReveal.hidden(requireContext(), r) }, r.raw) {
             // BlockUi may already store it; block() is only called when it did not.
             if (!blocks.isBlocked(r.raw)) blocks.block(r.raw)
             if (_b != null) renderBlock(r, title)
         }
     }
+
+    private companion object { const val RADAR_MS = 1200L }
 }

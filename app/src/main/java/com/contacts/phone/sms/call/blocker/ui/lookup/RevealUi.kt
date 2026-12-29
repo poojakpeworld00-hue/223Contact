@@ -1,5 +1,6 @@
 package com.contacts.phone.sms.call.blocker.ui.lookup
 
+import android.animation.ValueAnimator
 import android.content.Intent
 import android.provider.Settings
 import android.view.LayoutInflater
@@ -10,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import com.contacts.phone.sms.call.blocker.Analytics
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.ads.Ads
+import com.contacts.phone.sms.call.blocker.databinding.LkLoadingBinding
 import com.contacts.phone.sms.call.blocker.databinding.LkxOfflineBinding
 import com.contacts.phone.sms.call.blocker.databinding.LkxRevealDialogBinding
 import com.contacts.phone.sms.call.blocker.ui.block.Overlay
@@ -26,14 +28,33 @@ internal fun pulses(a: View, b: View) = listOf(a to 0L, b to 1200L).forEach { (v
     v.kf(2400) { ease = Ease.easeOut; delay = wait; scale(0f to .9f, 1f to 2f); alpha(0f to .55f, 1f to 0f) }
 }
 
-/** Design "RevealDialog": Ad length, You'll unlock 1 name, Free reveals left today; Not now / Watch ad. */
-internal fun revealDialog(f: Fragment, onWatch: () -> Unit) {
+/** Design "Lookup animation 1": rings, three facts circling the lens, and the first two steps ticking off. Stop with cancel. */
+internal fun radar(v: LkLoadingBinding): List<ValueAnimator> {
+    val ticks = listOf(v.tick1, v.tick2, v.tick3)
+    ticks.forEach { it.animate().cancel(); it.scaleX = 0f; it.scaleY = 0f }
+    tick(v.tick1, 250); tick(v.tick2, 650)
+    return listOf(v.ring1, v.ring2, v.ring3).mapIndexed { i, r ->
+        r.kf(2700) { ease = Ease.easeOut; delay = i * 900L; scale(0f to .5f, 1f to 1.9f); alpha(0f to .4f, 1f to 0f) }
+    } + v.orbit.kf(9000) { ease = Ease.linear; rot(0f to 0f, 1f to 360f) } +
+        listOf(v.orb1, v.orb2, v.orb3).map { o -> o.kf(9000) { ease = Ease.linear; rot(0f to 0f, 1f to -360f) } } +
+        v.lens.kf(2400) {
+            ease = Ease.easeInOut
+            tx(0f to -5f, .25f to 5f, .5f to 6f, .75f to -4f, 1f to -5f); ty(0f to -4f, .25f to -5f, .5f to 4f, .75f to 6f, 1f to -4f)
+        }
+}
+
+internal fun tick(v: View, after: Long = 0) = v.animate().scaleX(1f).scaleY(1f).setStartDelay(after).setDuration(260).setInterpolator(Ease.pop2).start()
+
+/** Design "RevealDialog": Ad length, You'll unlock 1 name (or the [full] details), Free reveals left today; Not now / Watch ad. */
+internal fun revealDialog(f: Fragment, full: Boolean, other: Boolean, onWatch: () -> Unit) {
     val ctx = f.requireContext()
     val d = LkxRevealDialogBinding.inflate(LayoutInflater.from(ctx))
     Analytics.action(ctx, "reveal_dialog_show", "type" to "watch_ad")
     pulses(d.pulseA, d.pulseB)
     d.key1.setText(R.string.lkx_ad_length); d.value1.setText(R.string.lkx_ad_length_value)
-    d.key2.setText(R.string.lkx_unlock); d.value2.setText(R.string.lkx_unlock_value)
+    d.key2.setText(R.string.lkx_unlock); d.value2.setText(if (full) R.string.lk_full_title else R.string.lkx_unlock_value)
+    if (full) d.title.setText(R.string.lkx_full_title)
+    if (full || other) d.body.setText(if (full) R.string.lkx_full_body else R.string.lkx_one_body)
     val limit = LookupReveal.limit(ctx)
     d.row3.isVisible = limit > 0
     d.key3.setText(R.string.lkx_free_left); d.value3.text = ctx.getString(R.string.lkx_of, LookupReveal.left(ctx) ?: 0, limit)

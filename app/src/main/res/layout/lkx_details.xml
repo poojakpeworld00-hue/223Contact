@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Designs "HiddenName" (locked) and "NameUnlocked" (after the rewarded ad): the Number details page of LookupResult. -->
+<!-- Design "HiddenName" (before the rewarded ad) and "Data not found": the Number details page of LookupResult. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -64,7 +64,6 @@
             android:padding="18dp">
 
             <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
-                android:id="@+id/lockDisc"
                 android:layout_width="72dp"
                 android:layout_height="72dp"
                 android:importantForAccessibility="no"
@@ -75,44 +74,16 @@
                 app:oval="true"
                 app:tint="@color/text2" />
 
-            <com.contacts.phone.sms.call.blocker.ui.widget.BoxText
-                android:id="@+id/avatar"
+            <TextView
+                android:id="@+id/name"
                 style="@style/T.M800"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:gravity="center"
-                android:importantForAccessibility="no"
-                android:textSize="26sp"
-                android:visibility="gone"
-                app:oval="true" />
-
-            <com.contacts.phone.sms.call.blocker.ui.widget.Box
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                app:gap="6dp">
-
-                <TextView
-                    android:id="@+id/name"
-                    style="@style/T.M800"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textColor="@color/text"
-                    android:textSize="24sp" />
-
-                <ImageView
-                    android:id="@+id/verified"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_shield_check"
-                    android:visibility="gone"
-                    app:tint="@color/azure" />
-            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/text"
+                android:textSize="24sp" />
 
             <TextView
                 android:id="@+id/number"
@@ -131,12 +102,10 @@
                 app:gap="6dp">
 
                 <com.contacts.phone.sms.call.blocker.ui.widget.Box
-                    android:id="@+id/stateChip"
                     style="@style/Det.Chip"
                     app:bg="@color/amber_soft">
 
                     <ImageView
-                        android:id="@+id/stateChipIcon"
                         android:layout_width="13dp"
                         android:layout_height="13dp"
                         android:importantForAccessibility="no"
@@ -144,7 +113,6 @@
                         app:tint="@color/on_amber" />
 
                     <TextView
-                        android:id="@+id/stateChipText"
                         style="@style/Det.ChipText"
                         android:text="@string/lkx_hidden_name"
                         android:textColor="@color/on_amber" />
@@ -158,6 +126,7 @@
                     <TextView
                         android:id="@+id/metaText"
                         style="@style/Det.ChipText"
+                        android:ellipsize="end"
                         android:textColor="@color/text2" />
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
@@ -179,67 +148,6 @@
                     style="@style/Lkx.BtnText"
                     android:text="@string/lkx_reveal_name"
                     android:textColor="@color/white" />
-            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-
-            <com.contacts.phone.sms.call.blocker.ui.widget.Box
-                android:id="@+id/actions"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:orientation="horizontal"
-                android:visibility="gone"
-                app:gap="8dp">
-
-                <com.contacts.phone.sms.call.blocker.ui.widget.Box
-                    android:id="@+id/call"
-                    style="@style/Lkx.Btn"
-                    app:bg="@color/primary">
-
-                    <ImageView
-                        style="@style/Lkx.BtnIcon"
-                        android:src="@drawable/ic_phone"
-                        app:tint="@color/white" />
-
-                    <TextView
-                        style="@style/Lkx.BtnText"
-                        android:text="@string/lkx_call"
-                        android:textColor="@color/white" />
-                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-
-                <com.contacts.phone.sms.call.blocker.ui.widget.Box
-                    android:id="@+id/save"
-                    style="@style/Lkx.Btn"
-                    app:bg="@color/soft">
-
-                    <ImageView
-                        android:id="@+id/saveIcon"
-                        style="@style/Lkx.BtnIcon"
-                        android:src="@drawable/ic_user_plus"
-                        app:tint="@color/on_soft" />
-
-                    <TextView
-                        android:id="@+id/saveText"
-                        style="@style/Lkx.BtnText"
-                        android:text="@string/lkx_save"
-                        android:textColor="@color/on_soft" />
-                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-
-                <com.contacts.phone.sms.call.blocker.ui.widget.Box
-                    android:id="@+id/block"
-                    style="@style/Lkx.Btn"
-                    app:bg="@color/danger_soft">
-
-                    <ImageView
-                        style="@style/Lkx.BtnIcon"
-                        android:src="@drawable/ic_block"
-                        app:tint="@color/on_danger_soft" />
-
-                    <TextView
-                        android:id="@+id/blockText"
-                        style="@style/Lkx.BtnText"
-                        android:text="@string/lkx_block"
-                        android:textColor="@color/on_danger_soft" />
-                </com.contacts.phone.sms.call.blocker.ui.widget.Box>
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
@@ -391,7 +299,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:maxLines="1"
+                        android:maxLines="2"
                         android:ellipsize="end"
                         android:text="@string/lookup_reveal_kept_sub" />
                 </LinearLayout>
@@ -457,7 +365,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
-                            android:maxLines="1"
+                            android:maxLines="2"
                             android:text="@string/lkx_watch_to_reveal"
                             android:textColor="@color/text"
                             android:textSize="16sp" />
@@ -467,7 +375,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:maxLines="1"
+                            android:maxLines="2"
                             android:text="@string/lkx_watch_sub"
                             android:textColor="@color/text2"
                             android:textSize="13sp" />

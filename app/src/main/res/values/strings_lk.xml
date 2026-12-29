@@ -69,8 +69,6 @@
     <string name="lk_go_back">Go back</string>
     <string name="lk_blocked">%1$s blocked</string>
     <string name="lk_unblocked">%1$s unblocked</string>
-    <string name="lk_reveal">Watch ad to reveal</string>
-    <string name="lk_reveal_desc">Watch an ad to reveal names</string>
     <string name="lk_reveal_loading">Loading ad…</string>
     <string name="lk_reveal_hidden">Hidden name</string>
     <string name="lk_reveal_no_ad">No ad is ready right now. Try again in a minute.</string>
@@ -79,4 +77,20 @@
         <item quantity="other">You can reveal %d names a day. More tomorrow.</item>
     </plurals>
     <string name="lk_history_empty">No lookups yet. Numbers you check show up here.</string>
+    <!-- While checking -->
+    <string name="lk_checking">Checking this number</string>
+    <string name="lk_step_name">Name</string>
+    <string name="lk_step_place">Place and carrier</string>
+    <string name="lk_step_spam">Spam reports</string>
+    <!-- Full details, and one reveal per name -->
+    <string name="lk_full_title">Full details</string>
+    <string name="lk_full_show">Show full details</string>
+    <string name="lk_full_note">Watch 1 short ad · Free</string>
+    <string name="lk_full_locked">Locked</string>
+    <string name="lk_full_unlocked">Unlocked</string>
+    <string name="lk_country">Country</string>
+    <string name="lk_local_time">Local time there</string>
+    <string name="lk_reveal_one">Reveal</string>
+    <string name="lk_aka_hidden">%1$d hidden</string>
+    <string name="lk_aka_all">All shown</string>
 </resources>

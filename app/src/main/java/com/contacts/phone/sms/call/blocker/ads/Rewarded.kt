@@ -16,7 +16,8 @@ import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
  * Rewarded ads (`googleRewarded`, `RewardedAds`, `rewarded {nofill_mode, nofill_cooldown_sec, nofill_backoff,
  * nofill_cooldown_max_sec, max_retries}`), as in GPSFinder: the user is never stuck behind an ad that cannot come.
  * Ads off, offline, or no fill in "free" mode → [Result.EARNED] without an ad; "wait" mode → [Result.UNAVAILABLE] until
- * the cooldown ends. Ad-free sessions do not block rewarded ads (they are how the user earns them).
+ * the cooldown ends. With `adOnly` (Number Lookup's names and details) the reward is given for a watched ad and nothing else:
+ * no ad → [Result.UNAVAILABLE]. Ad-free sessions do not block rewarded ads (they are how the user earns them).
  */
 object Rewarded {
     enum class Result { EARNED, CANCELLED, UNAVAILABLE }
@@ -67,8 +68,9 @@ object Rewarded {
         cooldownUntil = SystemClock.elapsedRealtime() + cooldownSec * 1000L
     }
 
-    /** What the user gets when no ad can come: the reward ("free", default) or a "try again" ("wait"). */
-    private fun noAd(activity: Activity): Result {
+    /** What the user gets when no ad can come: the reward ("free", default) or a "try again" ("wait"); never the reward with [adOnly]. */
+    private fun noAd(activity: Activity, adOnly: Boolean): Result {
+        if (adOnly) return Result.UNAVAILABLE
         if (cfg(activity)?.optString("nofill_mode")?.trim().equals("wait", true) && inCooldown()) {
             val left = ((cooldownUntil - SystemClock.elapsedRealtime()) / 1000).coerceAtLeast(1)
             Toast.makeText(activity, activity.getString(R.string.ads_no_video, left), Toast.LENGTH_SHORT).show()
@@ -78,12 +80,13 @@ object Rewarded {
     }
 
     /** Shows a rewarded ad (waiting up to 8 s for one, `max_retries` loads); [done] says whether the user earned the reward. */
-    fun show(activity: Activity, id: String = "", placement: String = "reward", done: (Result) -> Unit) {
-        if (!on(activity)) return done(Result.EARNED)
-        val missed = { reason: String -> Ads.ev(activity, "ad_missed", "rewarded", placement, "reason" to reason); noAd(activity) }
-        if (!Ads.online(activity)) return done(Result.EARNED).also { Ads.ev(activity, "ad_missed", "rewarded", placement, "reason" to "offline") }
+    fun show(activity: Activity, id: String = "", placement: String = "reward", adOnly: Boolean = false, done: (Result) -> Unit) {
+        val without = if (adOnly) Result.UNAVAILABLE else Result.EARNED
+        if (!on(activity)) return done(without)
+        val missed = { reason: String -> Ads.ev(activity, "ad_missed", "rewarded", placement, "reason" to reason); noAd(activity, adOnly) }
+        if (!Ads.online(activity)) return done(without).also { Ads.ev(activity, "ad_missed", "rewarded", placement, "reason" to "offline") }
         val ready = ad
-        if (ready != null) return play(activity, ready, placement, done)
+        if (ready != null) return play(activity, ready, placement, adOnly, done)
         if (inCooldown()) return done(missed("cooldown"))
         val wait = Ads.spinner(activity)
         var answered = false
@@ -93,7 +96,7 @@ object Rewarded {
                 answered = true
                 runCatching { wait?.dismiss() }
                 val loaded = ad
-                if (r == null && loaded != null && !activity.isFinishing) play(activity, loaded, placement, done) else done(r ?: missed("not_ready"))
+                if (r == null && loaded != null && !activity.isFinishing) play(activity, loaded, placement, adOnly, done) else done(r ?: missed("not_ready"))
             }
         }
         android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ answer(null) }, LOAD_CAP_MS)
@@ -105,7 +108,7 @@ object Rewarded {
         attempt(retries)
     }
 
-    private fun play(activity: Activity, loaded: RewardedAd, placement: String, done: (Result) -> Unit) {
+    private fun play(activity: Activity, loaded: RewardedAd, placement: String, adOnly: Boolean, done: (Result) -> Unit) {
         ad = null
         loaded.setOnPaidEventListener { Revenue.paid(activity, it, "rewarded", loaded.adUnitId, loaded.responseInfo, placement) }
         var earned = false
@@ -124,7 +127,7 @@ object Rewarded {
             }
             override fun onAdFailedToShowFullScreenContent(e: AdError) {
                 Ads.showing = false; Ads.ev(activity, "ad_show_failed", "rewarded", placement, "error_code" to e.code)
-                answer(noAd(activity)); preload(activity)
+                answer(noAd(activity, adOnly)); preload(activity)
             }
         }
         loaded.show(activity) { earned = true }

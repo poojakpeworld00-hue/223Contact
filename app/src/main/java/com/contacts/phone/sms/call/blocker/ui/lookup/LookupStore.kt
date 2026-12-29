@@ -17,8 +17,8 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * Name reveal (reference LookupReveal): each caller-ID name (not a saved contact, not spam) stays hidden until the user
- * watches a rewarded ad for it: the main name ("HiddenName" → "NameUnlocked") and the "Also known as" names. A reveal lasts
+ * Name reveal (reference LookupReveal): each caller-ID name (not a saved contact) stays hidden until the user
+ * watches a rewarded ad for it: the main name, each "Also known as" name and the number's "Full details". A reveal lasts
  * for that look only: a new lookup of the number blurs them again. At most `lookup_reveal.daily_limit` reveals a day
  * (default 5, 0 = no cap). `lookup_reveal.enabled: false` shows every name openly.
  */
@@ -40,15 +40,15 @@ object LookupReveal {
     fun forget(number: String) = synchronized(revealed) { revealed.removeAll { it.startsWith(LookupStore.key(number) + "|") } }
 
     /**
-     * True when [name] (default: [r]'s caller-ID name) is behind a reveal at all, revealed yet or not. A saved number's main
-     * name is the user's own, so it never is; [other] names (what other people saved it as) are, even for a saved number.
+     * True while [name] (default: [r]'s caller-ID name) still needs a reveal. A saved number's main name is the user's own, so
+     * it never does; [other] names (what other people saved it as) do, even for a saved number.
      */
-    fun gated(c: Context, r: LookupResult, name: String? = r.remote?.name, other: Boolean = false) =
-        enabled(c) && (r.contact == null || other) && !r.spam && (!other || !name.isNullOrBlank())
-
-    /** True while [name] still needs a reveal. A number not in our data is gated too: reward first, then "Data not found". */
     fun hidden(c: Context, r: LookupResult, name: String? = r.remote?.name, other: Boolean = false) =
-        gated(c, r, name, other) && !isRevealed(r.raw, name.orEmpty())
+        enabled(c) && (r.contact == null || other) && !name.isNullOrBlank() && !isRevealed(r.raw, name)
+
+    /** The "Full details" of a number: one more thing to reveal, under a name nobody can have. A saved contact's are free. */
+    const val FULL = "\u0001full"
+    fun fullHidden(c: Context, r: LookupResult) = enabled(c) && r.contact == null && !isRevealed(r.raw, FULL)
 
     private fun quota(c: Context) = c.getSharedPreferences(QUOTA, Context.MODE_PRIVATE)
     fun used(c: Context): Int = quota(c).let { if (it.getString("day", null) == LocalDate.now().toString()) it.getInt("count", 0) else 0 }
@@ -59,12 +59,11 @@ object LookupReveal {
     /** False once today's reveals are used up. */
     fun canReveal(c: Context) = limit(c).let { it == 0 || used(c) < it }
 
-    /** The reveal was earned: counts once against today's limit and shows [names] of [number] until its next lookup. */
-    fun reveal(c: Context, number: String, names: Collection<String>) {
+    /** The reveal was earned: counts once against today's limit and shows [name] of [number] until its next lookup. */
+    fun reveal(c: Context, number: String, name: String) {
         com.contacts.phone.sms.call.blocker.Analytics.action(c, "lookup_reveal")
-        // Design "LookupNotFound": a reveal only counts when a name is found.
-        if (names.any { it.isNotBlank() }) quota(c).edit { putString("day", LocalDate.now().toString()); putInt("count", used(c) + 1) }
-        synchronized(revealed) { names.forEach { revealed += id(number, it) } }
+        quota(c).edit { putString("day", LocalDate.now().toString()); putInt("count", used(c) + 1) }
+        synchronized(revealed) { revealed += id(number, name) }
     }
 
     /** Milliseconds until local midnight, when the daily limit resets. */

@@ -11,18 +11,12 @@
     <string name="lkx_eyebrow">Lookup</string>
     <string name="lkx_details_title">Number details</string>
     <string name="lkx_hidden_name">Hidden name</string>
-    <string name="lkx_name_unlocked">Name unlocked</string>
     <string name="lkx_reveal_name">Reveal this name</string>
     <string name="lkx_free_reveals">Free reveals</string>
     <string name="lkx_watch_to_reveal">Watch an ad to reveal</string>
     <string name="lkx_watch_sub">~15 sec · Free, no sign-up</string>
     <string name="lkx_left_of">%1$d of %2$d left</string>
     <string name="lkx_unlimited">Unlimited</string>
-    <string name="lkx_call">Call</string>
-    <string name="lkx_save">Save</string>
-    <string name="lkx_open">Open</string>
-    <string name="lkx_block">Block</string>
-    <string name="lkx_unblock">Unblock</string>
     <plurals name="lkx_revealed_left">
         <item quantity="one">Name revealed · %d free reveal left today</item>
         <item quantity="other">Name revealed · %d free reveals left today</item>
@@ -30,6 +24,14 @@
     <string name="lkx_revealed">Name revealed</string>
     <!-- RevealDialog -->
     <string name="lkx_dialog_body">Watch a short video ad to see this saved name. Free, no sign-up.</string>
+    <string name="lkx_one_body">Watch a short video ad to see this one name. The other names stay hidden.</string>
+    <string name="lkx_full_title">Show full details</string>
+    <string name="lkx_full_body">Watch a short video ad to see this number’s full details. Free, no sign-up.</string>
+    <plurals name="lkx_full_left">
+        <item quantity="one">Details unlocked · %d free reveal left today</item>
+        <item quantity="other">Details unlocked · %d free reveals left today</item>
+    </plurals>
+    <string name="lkx_full_done">Details unlocked</string>
     <string name="lkx_ad_length">Ad length</string>
     <string name="lkx_ad_length_value">About 15 seconds</string>
     <string name="lkx_unlock">You’ll unlock</string>
