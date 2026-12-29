@@ -64,5 +64,19 @@
             app:stroke="@color/line"
             app:strokeW="1dp"
             app:tint="@color/text" />
+
+        <!-- Dialer lists: the call button of the Contacts and Recents rows, in place of the star. -->
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+            android:id="@+id/frCall"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="14dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_phone"
+            android:visibility="gone"
+            app:bg="@color/soft"
+            app:oval="true"
+            app:press="true"
+            app:tint="@color/on_soft" />
     </LinearLayout>
 </LinearLayout>

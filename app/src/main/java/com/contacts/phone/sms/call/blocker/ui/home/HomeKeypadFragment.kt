@@ -280,9 +280,10 @@ class HomeKeypadFragment : Fragment() {
         frMeta.text = meta
         frRow.setOnClickListener(saved?.let { c -> View.OnClickListener { Nav.open(home, "Home", R.id.detail, Nav.detail(c.id)) } })
         frRow.isClickable = saved != null
-        frStar.setImageResource(R.drawable.ic_phone)
-        frStar.contentDescription = getString(R.string.home_call_person, name)
-        frStar.setOnClickListener { Intents.call(requireContext(), number) }
+        frStar.isVisible = false
+        frCall.isVisible = true
+        frCall.contentDescription = getString(R.string.home_call_person, name)
+        frCall.setOnClickListener { Intents.call(requireContext(), number) }
     }
 
     private class Action(val icon: Int, val label: Int, val bg: Int, val fg: Int, val danger: Boolean = false, val go: (View) -> Unit)
