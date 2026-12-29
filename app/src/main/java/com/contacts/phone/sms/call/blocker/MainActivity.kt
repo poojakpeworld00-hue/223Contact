@@ -67,15 +67,14 @@ class MainActivity : AppCompatActivity() {
         // `<label>_open` for every screen of the graph; Home has no label, its tabs log their own. A recreate replays the current one: skipped.
         var replay = savedInstanceState != null
         host.navController.addOnDestinationChangedListener { _, to, _ -> if (!replay) to.label?.let { Analytics.log(this, "${it}_open") }; replay = false }
-        if (savedInstanceState == null) {
-            // Splash skipped: its start-up work (Remote Config, consent, MobileAds) runs behind Home, like the reference quietStart.
-            if (container.settings.onboarded && !uninstallStart) {
-                Analytics.log(this, "app_start", "cold" to true, "splash" to false, "ms" to (android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()))
-                Ads.prefetch(this)
-                LightHouse.resolveAttribution {
-                    syncUserSource(this, it)
-                    if (!isFinishing && !isDestroyed) { Ads.start(this); Ads.whenReadyOnce { com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallFlow.syncShortcut(this) } }
-                }
+        // Splash skipped: its start-up work (Remote Config, consent, MobileAds) runs behind Home, like the reference quietStart.
+        // On a recreate too: one that lands before the install source is known would leave the whole session without ads (each call runs once).
+        if (container.settings.onboarded && !uninstallStart) {
+            if (savedInstanceState == null) Analytics.log(this, "app_start", "cold" to true, "splash" to false, "ms" to (android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()))
+            Ads.prefetch(this)
+            LightHouse.resolveAttribution {
+                syncUserSource(this, it)
+                if (!isFinishing && !isDestroyed) { Ads.start(this); Ads.whenReadyOnce { com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallFlow.syncShortcut(this) } }
             }
         }
     }
