@@ -30,6 +30,8 @@ internal class Overlay(ctx: Context, private val owner: LifecycleOwner, root: Vi
         override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean { taps.on(e); return super.dispatchTouchEvent(e) }
     }
     private var closing = false
+    /** Runs when the user leaves it by the scrim or Back, not by one of its buttons. */
+    var onCancel: () -> Unit = {}
     private val watch = object : DefaultLifecycleObserver { override fun onDestroy(owner: LifecycleOwner) = dialog.dismiss() }
 
     init {
@@ -42,13 +44,13 @@ internal class Overlay(ctx: Context, private val owner: LifecycleOwner, root: Vi
         }
         // Sheet: nav bar (and keyboard) under its bottom padding; dialog: card placed below the status bar.
         (if (sheet) panel else panel.parent as View).applySystemBars(top = !sheet, bottom = true)
-        scrim.setOnClickListener { close() }
+        scrim.setOnClickListener { cancel() }
         if (!sheet) (panel.parent as View).apply { // inside the dialog's scroller, which covers the scrim
-            setOnClickListener { close() }
+            setOnClickListener { cancel() }
             // Typing on a small screen: the field and the buttons come up above the keyboard.
             addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> if (dialog.currentFocus is EditText) v.post { (v.parent as? ScrollView)?.scrollTo(0, v.height) } }
         }
-        dialog.onBackPressedDispatcher.addCallback { close() }
+        dialog.onBackPressedDispatcher.addCallback { cancel() }
         dialog.setOnDismissListener { owner.lifecycle.removeObserver(watch) }
         owner.lifecycle.addObserver(watch)
         scrim.alpha = 0f
@@ -67,6 +69,8 @@ internal class Overlay(ctx: Context, private val owner: LifecycleOwner, root: Vi
             }
         }
     }
+
+    private fun cancel() { if (!closing) { close(); onCancel() } }
 
     /** Plays the exit, then dismisses and runs [after]. [holdMs]: the empty window stays that much longer, for something still drawn on it. */
     fun close(holdMs: Long = 0, after: () -> Unit = {}) {

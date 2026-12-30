@@ -6,11 +6,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.ui.access.SpecialAccess
+import com.contacts.phone.sms.call.blocker.ui.block.BlockUi
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.Perms
 
 /**
- * Turning Caller ID on needs the phone permissions first; the caller card and the after-call screen also need
+ * Turning Caller ID on asks for the "Caller ID & spam app" role first (sheet, then the system popup), as the reference, then the phone permissions; the caller card and the after-call screen also need
  * "display over other apps", which only the system settings page grants (the access page, via perm_placement `callerid`).
  * Create as a fragment property.
  */
@@ -40,12 +41,16 @@ class CallerIdGate(private val f: Fragment, private val vm: () -> CallerIdViewMo
         !enable -> { event("callerid_toggle", "option" to "caller_id", "on" to false); vm().setEnabled(false) }
         else -> {
             event("callerid_activate_click")
-            val c = f.requireContext()
-            when {
-                Perms.granted(c, Perms.PHONE) -> on()
-                Perms.blocked(c, "caller_id", *NEEDS) -> Unit
-                else -> { asked = NEEDS.filter { !Perms.granted(c, it) }; ask.launch(Perms.PHONE) }
-            }
+            BlockUi.callerIdGate(f, { why -> if (f.context != null) event("CBS_Deactivated", "reason" to why) }) { if (f.context != null) phone() }
+        }
+    }
+
+    private fun phone() {
+        val c = f.requireContext()
+        when {
+            Perms.granted(c, Perms.PHONE) -> on()
+            Perms.blocked(c, "caller_id", *NEEDS) -> Unit
+            else -> { asked = NEEDS.filter { !Perms.granted(c, it) }; ask.launch(Perms.PHONE) }
         }
     }
 

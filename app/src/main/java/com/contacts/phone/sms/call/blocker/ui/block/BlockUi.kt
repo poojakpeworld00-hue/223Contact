@@ -108,14 +108,17 @@ object BlockUi {
         b.ok.setOnClickListener { o.close(); unblock(f, name, number) }
     }
 
-    internal fun gate(f: Fragment, action: () -> Unit) = gate(f.requireActivity(), f.viewLifecycleOwnerLiveData.value ?: f, action)
+    internal fun gate(f: Fragment, action: () -> Unit) = gate(f.requireActivity(), f.viewLifecycleOwnerLiveData.value ?: f, action = action)
+
+    /** The same sheet worded for Caller ID. [onCancel] gets why [action] did not run: `sheet_closed` or `role_denied`. */
+    internal fun callerIdGate(f: Fragment, onCancel: (String) -> Unit, action: () -> Unit) = gate(f.requireActivity(), f.viewLifecycleOwnerLiveData.value ?: f, true, onCancel, action)
 
     /**
      * Everything that blocks goes through here. While Contacts is not the "Caller ID & spam app", a sheet explains the system popup first;
      * [action] runs once the role is held. "Not now" or a refused popup drops it, so nothing looks blocked that would still ring.
      * Phones without the role (Android 8 and 9) run it at once.
      */
-    internal fun gate(a: ComponentActivity, owner: LifecycleOwner, action: () -> Unit) {
+    internal fun gate(a: ComponentActivity, owner: LifecycleOwner, callerId: Boolean = false, onCancel: (String) -> Unit = {}, action: () -> Unit) {
         if (!CallBlocking.supported(a) || CallBlocking.active(a)) return action()
         val b = BlkGateSheetBinding.inflate(LayoutInflater.from(a))
         fun row(s: BlkGateStepBinding, icon: Int, title: String, sub: String) {
@@ -123,22 +126,26 @@ object BlockUi {
             s.title.text = title
             s.sub.text = sub
         }
-        row(b.why, R.drawable.ic_bell_off, a.getString(R.string.blk_gate_silent), a.getString(R.string.blk_gate_silent_sub))
+        if (callerId) {
+            b.title.setText(R.string.blk_off_cta)
+            row(b.why, R.drawable.ic_id_card, a.getString(R.string.set_caller_id), a.getString(R.string.set_caller_id_sub))
+        } else row(b.why, R.drawable.ic_bell_off, a.getString(R.string.blk_gate_silent), a.getString(R.string.blk_gate_silent_sub))
         // The name as the popup lists it, which often has the phone's own "Contacts" too.
         row(b.how, R.drawable.ic_radio_on, a.getString(R.string.blk_gate_next, bidi(a.getString(R.string.system_label))), a.getString(R.string.blk_gate_then, a.getString(R.string.onb_m_set_default)))
         b.why.root.tag = "rise d3"
         b.how.root.tag = "rise d5"
         val o = Overlay(a, owner, b.root, b.scrim, b.sheet, sheet = true)
+        o.onCancel = { onCancel("sheet_closed") }
         OnbAnim.hide(b.root)
         OnbAnim.entrances(b.root)
         OnbAnim.loops(b.root)
         pickLoop(b)
         val go = View.OnClickListener {
             o.close {
-                unlocked(a) { askForRole(a) { if (owner.lifecycle.currentState != Lifecycle.State.DESTROYED) action() } }
+                unlocked(a) { askForRole(a, { onCancel("role_denied") }) { if (owner.lifecycle.currentState != Lifecycle.State.DESTROYED) action() } }
             }
         }
-        b.notNow.setOnClickListener { o.close() }
+        b.notNow.setOnClickListener { o.close(); onCancel("sheet_closed") }
         b.cta.setOnClickListener(go)
         b.pick.setOnClickListener(go)
     }
@@ -169,7 +176,7 @@ object BlockUi {
         km.requestDismissKeyguard(a, object : KeyguardManager.KeyguardDismissCallback() { override fun onDismissSucceeded() = then() })
     }
 
-    private fun askForRole(a: ComponentActivity, granted: () -> Unit) {
+    private fun askForRole(a: ComponentActivity, denied: () -> Unit, granted: () -> Unit) {
         if (Build.VERSION.SDK_INT < 29) return
         val start = SystemClock.elapsedRealtime()
         launch(a, ActivityResultContracts.StartActivityForResult(), a.getSystemService(RoleManager::class.java).createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING)) {
@@ -178,8 +185,9 @@ object BlockUi {
                 // After "Don't ask again" Android answers at once without its popup: the Default apps page is the only way left.
                 SystemClock.elapsedRealtime() - start < 500 -> {
                     com.contacts.phone.sms.call.blocker.notify.OwnTrip.mark()
-                    launch(a, ActivityResultContracts.StartActivityForResult(), Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) { if (CallBlocking.active(a)) granted() }
+                    launch(a, ActivityResultContracts.StartActivityForResult(), Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) { if (CallBlocking.active(a)) granted() else denied() }
                 }
+                else -> denied()
             }
         }
     }
