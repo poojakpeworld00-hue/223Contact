@@ -41,6 +41,7 @@ import com.contacts.phone.sms.call.blocker.ui.access.SpecialAccess
 import com.contacts.phone.sms.call.blocker.ui.block.Overlay
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.Perms
+import com.contacts.phone.sms.call.blocker.ui.common.bidi
 import com.contacts.phone.sms.call.blocker.ui.common.callTime
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.CardPlace
@@ -267,7 +268,7 @@ class HomeRecentsFragment : Fragment() {
         fun go(act: () -> Unit) = View.OnClickListener { o.close { if (isAdded) act() } }
         s.csAvatar.bind(c.name ?: c.number, unknown = c.name == null, c.photo)
         s.csName.text = c.name ?: c.number
-        s.csSub.text = listOfNotNull(c.number.takeIf { c.name != null }, ctx.callMeta(c).takeIf { it.isNotBlank() }, callTime(c.date)).joinToString(getString(R.string.home_meta_sep))
+        s.csSub.text = listOfNotNull(bidi(c.number).takeIf { c.name != null }, ctx.callMeta(c).takeIf { it.isNotBlank() }, callTime(c.date)).joinToString(getString(R.string.home_meta_sep))
         class Quick(val icon: Int, val label: Int, val bg: Int, val fg: Int, val act: () -> Unit)
         val quick = listOf(
             Quick(R.drawable.ic_phone, R.string.home_menu_call, R.color.primary, R.color.white) { Intents.call(ctx, c.number) },

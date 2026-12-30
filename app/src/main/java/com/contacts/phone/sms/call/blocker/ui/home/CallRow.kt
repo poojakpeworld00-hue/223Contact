@@ -10,9 +10,8 @@ import com.contacts.phone.sms.call.blocker.databinding.HomeCallRowBinding
 import com.contacts.phone.sms.call.blocker.domain.model.CallEntry
 import com.contacts.phone.sms.call.blocker.domain.model.CallType
 import com.contacts.phone.sms.call.blocker.ui.common.callTime
-import java.text.SimpleDateFormat
+import com.contacts.phone.sms.call.blocker.ui.common.dateFormat
 import java.util.Date
-import java.util.Locale
 
 // A call as Recents and its search page draw it.
 
@@ -32,7 +31,7 @@ internal fun Context.callMeta(c: CallEntry): String {
 /** A row's second line: the time first (with the day when it isn't today), so a long line never cuts it. */
 internal fun Context.callTimeAndMeta(c: CallEntry): String {
     val old = System.currentTimeMillis() - c.date >= 6 * DateUtils.DAY_IN_MILLIS
-    val time = if (old) SimpleDateFormat("d MMM HH:mm", Locale.getDefault()).format(Date(c.date)) else callTime(c.date)
+    val time = if (old) dateFormat("dMMMHHmm").format(Date(c.date)) else callTime(c.date)
     return listOf(time, callMeta(c)).filter { it.isNotBlank() }.joinToString(getString(R.string.home_meta_sep))
 }
 
@@ -45,7 +44,7 @@ internal fun HomeCallRowBinding.bindCall(c: CallEntry, rule: Boolean) {
     rowName.text = c.name ?: c.number
     rowName.setTextColor(if (c.missed) red else ctx.col(R.color.text))
     rowCount.isVisible = c.count > 1
-    rowCount.text = " (${c.count})"
+    rowCount.text = "(${c.count})"
     // Design "HomeRecents": weight 500; grey on a normal row, the name's red at 75% on a missed one.
     rowCount.setTextColor(if (c.missed) ColorUtils.setAlphaComponent(red, 191) else ctx.col(R.color.text2))
     rowTypeIcon.setImageResource(if (c.outgoing) R.drawable.ic_call_out_w22 else R.drawable.ic_call_in_w22)

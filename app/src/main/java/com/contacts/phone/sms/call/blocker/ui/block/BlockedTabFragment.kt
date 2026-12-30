@@ -26,6 +26,8 @@ import com.contacts.phone.sms.call.blocker.databinding.BlkTabBinding
 import com.contacts.phone.sms.call.blocker.databinding.BlkTileBinding
 import com.contacts.phone.sms.call.blocker.ui.common.appViewModel
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
+import com.contacts.phone.sms.call.blocker.ui.common.bidi
+import com.contacts.phone.sms.call.blocker.ui.common.dateFormat
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 import com.contacts.phone.sms.call.blocker.ui.widget.kf
@@ -175,7 +177,7 @@ class BlockedTabFragment : Fragment(R.layout.blk_tab) {
         val card = b.listCard
         card.removeAllViews()
         val inf = LayoutInflater.from(card.context)
-        val since = SimpleDateFormat("d MMM", Locale.getDefault())
+        val since = dateFormat("dMMM")
         rows.forEachIndexed { i, r ->
             if (i > 0) card.addView(View(card.context).apply { setBackgroundColor(ContextCompat.getColor(context, R.color.line)) },
                 LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp.toInt().coerceAtLeast(1)).apply { marginStart = (68 * dp).toInt() })
@@ -198,7 +200,7 @@ class BlockedTabFragment : Fragment(R.layout.blk_tab) {
             row.unblock.contentDescription = "${getString(R.string.blk_unblock)} $title"
             row.unblock.setOnClickListener {
                 vm.unblock(r)
-                BlockUi.toast(this, getString(R.string.blk_toast_unblocked, title))
+                BlockUi.toast(this, getString(R.string.blk_toast_unblocked, bidi(title)))
             }
             card.addView(row.root)
         }

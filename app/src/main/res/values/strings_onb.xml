@@ -16,59 +16,66 @@
     <string name="onb_step_of">Step %1$d of %2$d</string>
     <!-- Ad placeholder -->
     <!-- Intro 1 -->
-    <string name="onb_i1_num">01</string>
+    <string name="onb_i1_num" translatable="false">01</string>
     <string name="onb_i1_kicker">Contacts &amp; favourites</string>
     <string name="onb_i1_title">All your people, one tap away</string>
     <string name="onb_i1_body">Find anyone in a blink, pin favourites to the top and dial with a keypad that matches names as you type.</string>
     <string name="onb_m_search">Search name or number</string>
     <string name="onb_m_favourites">Favourites</string>
     <string name="onb_m_see_all">See all</string>
-    <string name="onb_m_maa">Maa</string>
-    <string name="onb_m_ananya">Ananya</string>
-    <string name="onb_m_rahul">Rahul</string>
-    <string name="onb_m_priya">Priya</string>
-    <string name="onb_m_aarav_patel">Aarav Patel</string>
+    <string name="onb_m_maa" translatable="false">Maa</string>
+    <string name="onb_m_ananya" translatable="false">Ananya</string>
+    <string name="onb_m_rahul" translatable="false">Rahul</string>
+    <string name="onb_m_priya" translatable="false">Priya</string>
+    <string name="onb_m_aarav_patel" translatable="false">Aarav Patel</string>
     <string name="onb_m_mobile">Mobile</string>
-    <string name="onb_m_ananya_shah">Ananya Shah</string>
+    <string name="onb_m_ananya_shah" translatable="false">Ananya Shah</string>
     <string name="onb_m_mobile_work">Mobile · Work</string>
     <string name="onb_m_pinned">Pinned to favourites</string>
     <string name="onb_m_smart_keypad">Smart keypad</string>
-    <string name="onb_m_typed">98200 1</string>
-    <string name="onb_m_rahul_mehta">Rahul Mehta</string>
-    <string name="onb_m_rest">4523</string>
+    <string name="onb_m_typed" translatable="false">98200 1</string>
+    <string name="onb_m_rahul_mehta" translatable="false">Rahul Mehta</string>
+    <string name="onb_m_rest" translatable="false">4523</string>
     <string name="onb_m_saved">Contact saved</string>
     <!-- Intro 2 -->
-    <string name="onb_i2_num">02</string>
+    <string name="onb_i2_num" translatable="false">02</string>
     <string name="onb_i2_kicker">Caller ID</string>
     <string name="onb_i2_title">Know who’s calling before you answer</string>
     <string name="onb_i2_body">Unknown numbers show a name, location and a safety check the moment your phone rings.</string>
     <string name="onb_m_incoming">Incoming call</string>
-    <string name="onb_m_number">+91 98200 12345</string>
+    <string name="onb_m_number" translatable="false">+91 98200 12345</string>
     <string name="onb_m_mumbai_india">Mumbai, India</string>
-    <string name="onb_m_ravi">Ravi Traders</string>
+    <string name="onb_m_ravi" translatable="false">Ravi Traders</string>
     <string name="onb_m_mumbai">Mumbai</string>
-    <string name="onb_m_jio">Jio</string>
+    <string name="onb_m_jio" translatable="false">Jio</string>
     <string name="onb_m_business">Business</string>
     <string name="onb_m_safe">Safe to answer</string>
     <string name="onb_m_no_reports">No spam reports for this number</string>
     <!-- Intro 3 -->
-    <string name="onb_i3_num">03</string>
+    <string name="onb_i3_num" translatable="false">03</string>
     <string name="onb_i3_kicker">Spam blocking</string>
     <string name="onb_i3_title">Stop spam before it rings</string>
     <string name="onb_i3_body">Spam and loan-offer calls are turned away automatically, and you can see everything that was stopped this week.</string>
-    <string name="onb_m_spam1">+91 140 220 9981</string>
+    <string name="onb_m_spam1" translatable="false">+91 140 220 9981</string>
     <string name="onb_m_spam1_sub">Spam · 4 attempts</string>
     <string name="onb_m_loan">Loan offer</string>
-    <string name="onb_m_loan_sub">+91 80 6712 0000</string>
+    <string name="onb_m_loan_sub" translatable="false">+91 80 6712 0000</string>
     <string name="onb_m_unknown">Unknown caller</string>
     <string name="onb_m_likely">Likely spam</string>
     <string name="onb_m_blocked">Blocked</string>
     <string name="onb_m_week">This week</string>
-    <string name="onb_m_nine">9</string>
+    <string name="onb_m_day1">M</string>
+    <string name="onb_m_day2">T</string>
+    <string name="onb_m_day3">W</string>
+    <string name="onb_m_day4">T</string>
+    <string name="onb_m_day5">F</string>
+    <string name="onb_m_day6">S</string>
+    <string name="onb_m_day7">S</string>
+    <string name="onb_m_nine" translatable="false">9</string>
     <string name="onb_m_stopped">calls stopped</string>
     <string name="onb_m_autoblock">Auto-block spam</string>
     <!-- Intro 4 -->
-    <string name="onb_i4_num">04</string>
+    <string name="onb_i4_num" translatable="false">04</string>
     <string name="onb_i4_kicker">Number lookup</string>
     <string name="onb_i4_title">Look up any number in seconds</string>
     <string name="onb_i4_body">Check a missed call’s name and risk, then call back, save or block it right after the call.</string>
@@ -80,7 +87,7 @@
     <string name="onb_m_after_actions">After-call actions</string>
     <string name="onb_get_started">Get started</string>
     <!-- Permission -->
-    <string name="onb_p_num">05</string>
+    <string name="onb_p_num" translatable="false">05</string>
     <string name="onb_p_kicker">Caller card</string>
     <string name="onb_p_title">See who called, right after the call</string>
     <string name="onb_p_body">When a call ends, Contacts shows the caller’s name, spam risk and quick actions on top of your dialer.</string>
@@ -102,7 +109,7 @@
     <string name="onb_m_save">Save</string>
     <string name="onb_m_block">Block</string>
     <!-- Default caller ID -->
-    <string name="onb_d_num">06</string>
+    <string name="onb_d_num" translatable="false">06</string>
     <string name="onb_d_kicker">Spam blocking</string>
     <string name="onb_d_title">Spam calls stop before they ring</string>
     <string name="onb_d_body">Make Contacts your caller ID &amp; spam app. Blocked numbers are turned away silently, with a quiet note instead.</string>
@@ -120,8 +127,8 @@
     <string name="onb_m_named_sub">Ravi Traders · Mumbai</string>
     <string name="onb_loading">Loading</string>
     <string name="onb_m_your_people">Your people</string>
-    <string name="onb_m_count">248</string>
-    <string name="onb_m_letter_a">A</string>
+    <string name="onb_m_count" translatable="false">248</string>
+    <string name="onb_m_letter_a" translatable="false">A</string>
     <string name="onb_m_three_blocked">3 blocked</string>
     <string name="onb_m_high_risk">High risk</string>
     <string name="onb_m_verified_business">Verified business</string>

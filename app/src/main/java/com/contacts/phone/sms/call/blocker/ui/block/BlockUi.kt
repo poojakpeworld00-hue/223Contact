@@ -29,6 +29,7 @@ import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.domain.repository.NumberProblem
 import com.contacts.phone.sms.call.blocker.ui.common.Avatar
 import com.contacts.phone.sms.call.blocker.ui.common.Perms
+import com.contacts.phone.sms.call.blocker.ui.common.bidi
 import com.contacts.phone.sms.call.blocker.ui.common.callTime
 import com.contacts.phone.sms.call.blocker.ui.common.initials
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
@@ -51,13 +52,13 @@ object BlockUi {
         blocks.problem(number)?.let { toast(f, problemText(ctx, it)); return }
         val who = name?.takeIf { it.isNotBlank() } ?: number
         val b = BlkDialogBinding.inflate(LayoutInflater.from(ctx))
-        b.title.text = ctx.getString(R.string.blk_confirm_title, who)
+        b.title.text = ctx.getString(R.string.blk_confirm_title, bidi(who))
         val o = Overlay(f, b.root, b.scrim, b.card, sheet = false)
         b.cancel.setOnClickListener { o.close() }
         b.ok.setOnClickListener {
             o.close()
             onConfirm()
-            if (blocks.isBlocked(number) || blocks.block(number)) toast(f, ctx.getString(R.string.blk_toast_blocked, who))
+            if (blocks.isBlocked(number) || blocks.block(number)) toast(f, ctx.getString(R.string.blk_toast_blocked, bidi(who)))
         }
     }
 
@@ -146,7 +147,7 @@ object BlockUi {
             }
             if (err != null) { b.error.text = err; b.error.isVisible = true; return@submit }
             o.close()
-            toast(f, ctx.getString(R.string.blk_toast_blocked, if (series) ctx.getString(R.string.blk_series_title, text) else text))
+            toast(f, ctx.getString(R.string.blk_toast_blocked, bidi(if (series) ctx.getString(R.string.blk_series_title, text) else text)))
         }
         b.ok.setOnClickListener { submit() }
         b.input.setOnEditorActionListener { _, id, _ -> if (id == EditorInfo.IME_ACTION_DONE) { submit(); true } else false }

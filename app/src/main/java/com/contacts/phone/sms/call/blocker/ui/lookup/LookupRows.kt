@@ -8,6 +8,8 @@ import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.databinding.LkItemRecentBinding
+import com.contacts.phone.sms.call.blocker.ui.common.bidi
+import com.contacts.phone.sms.call.blocker.ui.common.dateFormat
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.google.i18n.phonenumbers.geocoding.PhoneNumberOfflineGeocoder
@@ -73,18 +75,18 @@ internal fun LkItemRecentBinding.bind(e: LkEntry, history: Boolean) {
     tag.setTextColor(col(fg))
     val at = e.at
     if (history) {
-        meta.text = place(e.number).let { if (it.isEmpty()) pretty(e.number) else c.getString(R.string.lk_dot, pretty(e.number), it) }
+        meta.text = place(e.number).let { if (it.isEmpty()) pretty(e.number) else c.getString(R.string.lk_dot, bidi(pretty(e.number)), it) }
         time.visibility = if (at == null) View.GONE else View.VISIBLE
-        if (at != null) time.text = java.text.SimpleDateFormat(if (dayBucket(at) < 2) "HH:mm" else "d MMM", Locale.getDefault()).format(java.util.Date(at))
+        if (at != null) time.text = dateFormat(if (dayBucket(at) < 2) "HHmm" else "dMMM").format(java.util.Date(at))
     } else {
         val day = when {
             at == null -> null
             dayBucket(at) == 0 -> c.getString(R.string.lk_today)
             dayBucket(at) == 1 -> c.getString(R.string.lk_yesterday)
             System.currentTimeMillis() - at < 6 * 86_400_000L -> java.text.SimpleDateFormat("EEE", Locale.getDefault()).format(java.util.Date(at))
-            else -> java.text.SimpleDateFormat("d MMM", Locale.getDefault()).format(java.util.Date(at))
+            else -> dateFormat("dMMM").format(java.util.Date(at))
         }
-        meta.text = if (day == null) pretty(e.number) else c.getString(R.string.lk_dot, pretty(e.number), day)
+        meta.text = if (day == null) pretty(e.number) else c.getString(R.string.lk_dot, bidi(pretty(e.number)), day)
     }
 }
 

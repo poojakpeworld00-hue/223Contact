@@ -15,7 +15,7 @@
     <string name="set_title">Settings</string>
     <string name="set_app_name">Contacts</string>
     <string name="set_app_tagline">Caller ID, lookup &amp; blocking</string>
-    <string name="set_version">v%1$s</string>
+    <string name="set_version" translatable="false">v%1$s</string>
     <string name="set_stat_on">On</string>
     <string name="set_stat_off">Off</string>
     <string name="set_stat_calls">Calls</string>
@@ -56,7 +56,7 @@
     <string name="set_cid_off">Caller ID is off</string>
     <string name="set_cid_off_sub">Turn on to name unknown callers</string>
     <string name="set_cid_sample_initials" translatable="false">RT</string>
-    <string name="set_cid_sample_name">Ravi Traders</string>
+    <string name="set_cid_sample_name" translatable="false">Ravi Traders</string>
     <string name="set_cid_sample_meta">Business · Mumbai · Safe</string>
     <string name="set_cid_preview_chip">Preview</string>
     <string name="set_cid_options">Options</string>

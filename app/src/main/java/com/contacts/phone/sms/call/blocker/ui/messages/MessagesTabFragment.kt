@@ -6,7 +6,6 @@ import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.os.Bundle
-import android.text.format.DateFormat
 import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
@@ -37,6 +36,7 @@ import com.contacts.phone.sms.call.blocker.databinding.MsgSkelRowBinding
 import com.contacts.phone.sms.call.blocker.databinding.MsgTabBinding
 import com.contacts.phone.sms.call.blocker.ui.common.Avatar
 import com.contacts.phone.sms.call.blocker.ui.common.appViewModel
+import com.contacts.phone.sms.call.blocker.ui.common.dateFormat
 import com.contacts.phone.sms.call.blocker.ui.common.initials
 import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.home.col
@@ -250,8 +250,6 @@ class MessagesTabFragment : Fragment() {
     private val clock by lazy { SimpleDateFormat("HH:mm", Locale.getDefault()) }
     private val day by lazy { dateFormat("dMMM") }
     private val dayAndYear by lazy { dateFormat("dMMMyyyy") }
-
-    private fun dateFormat(skeleton: String) = Locale.getDefault().let { SimpleDateFormat(DateFormat.getBestDateTimePattern(it, skeleton), it) }
 
     /** Today: the time; then "Yesterday", the day, and the year once it is another one. */
     private fun whenText(at: Long): String = when {

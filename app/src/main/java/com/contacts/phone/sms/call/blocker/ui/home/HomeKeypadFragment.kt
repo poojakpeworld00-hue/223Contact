@@ -35,6 +35,7 @@ import com.contacts.phone.sms.call.blocker.domain.model.QuickDial
 import com.contacts.phone.sms.call.blocker.domain.model.QuickSlot
 import com.contacts.phone.sms.call.blocker.ui.block.BlockPickFragment
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
+import com.contacts.phone.sms.call.blocker.ui.common.bidi
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.Box
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
@@ -232,7 +233,7 @@ class HomeKeypadFragment : Fragment() {
         b.kpFreq.secCard.rows(freq.size, { i, p -> HomeFrequentRowBinding.inflate(i, p, false) }) { r, i ->
             val f = freq[i]
             val saved = people[i]
-            r.bindPerson(f.name, f.number, listOfNotNull(saved?.types?.takeIf { it.isNotBlank() }, dialFormat(f.number)).joinToString(" · "), saved, f.photo, i)
+            r.bindPerson(f.name, f.number, listOfNotNull(saved?.types?.takeIf { it.isNotBlank() }, bidi(dialFormat(f.number))).joinToString(" · "), saved, f.photo, i)
         }
 
         // Typing, no saved full number: matching contacts (number digits or keypad letters), the typed digits highlighted.
@@ -243,7 +244,7 @@ class HomeKeypadFragment : Fragment() {
             val c = matches[i]
             val meta = SpannableStringBuilder()
             if (c.types.isNotBlank()) meta.append(c.types).append(" · ")
-            meta.append(highlight(c.number, num, ctx.col(R.color.link)))
+            meta.append(bidi(highlight(c.number, num, ctx.col(R.color.link))))
             r.bindPerson(c.name, c.number, meta, c, c.photo, i)
         }
 

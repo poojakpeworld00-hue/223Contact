@@ -1,5 +1,6 @@
 package com.contacts.phone.sms.call.blocker.call
 
+import com.contacts.phone.sms.call.blocker.ui.common.bidi
 import com.contacts.phone.sms.call.blocker.ui.common.showOverLock
 import com.contacts.phone.sms.call.blocker.ui.common.hideNavigationBar
 import android.content.Context
@@ -131,7 +132,7 @@ class AfterCallActivity : AppCompatActivity() {
         b.avatar.text = initials(name ?: "")
         b.avatar.photo(r?.contact?.photo)
         b.sub.text = when {
-            name != null && place != null -> getString(R.string.call_number_place, formatted, place)
+            name != null && place != null -> getString(R.string.call_number_place, bidi(formatted), place)
             name != null -> formatted
             else -> place.orEmpty()
         }

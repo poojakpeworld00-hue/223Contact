@@ -71,8 +71,8 @@
                     <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="210dp" android:layout_height="wrap_content" android:layout_marginStart="150dp" android:layout_marginTop="338dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="12dp" android:paddingTop="9dp" android:paddingEnd="12dp" android:paddingBottom="9dp" android:tag="floaty -2.4" app:bg="@color/surface" app:gap="8dp" app:radius="22dp" app:shadow="@string/sh_dialog" app:stroke="@color/card_stroke" app:strokeW="1dp">
                         <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:layout_width="30dp" android:layout_height="30dp" android:padding="8dp" android:src="@drawable/ic_alert" app:bg="@color/danger_soft" app:oval="true" app:tint="@color/on_danger_soft" />
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
-                            <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/msg_p_spam_flagged" android:textSize="12sp" />
-                            <TextView style="@style/T.I400" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/msg_p_spam_sub" android:textColor="@color/text2" android:textSize="10sp" />
+                            <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" android:text="@string/msg_p_spam_flagged" android:textSize="12sp" />
+                            <TextView style="@style/T.I400" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" android:text="@string/msg_p_spam_sub" android:textColor="@color/text2" android:textSize="10sp" />
                         </LinearLayout>
                     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 

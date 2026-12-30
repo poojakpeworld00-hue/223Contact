@@ -20,7 +20,7 @@
     <string name="lk_step3_sub">Call, save or block</string>
     <string name="lk_recent">Recent lookups</string>
     <string name="lk_clear">Clear</string>
-    <string name="lk_dot">%1$s · %2$s</string>
+    <string name="lk_dot" translatable="false">%1$s · %2$s</string>
     <string name="lk_safe">Safe</string>
     <string name="lk_spam">Spam</string>
     <string name="lk_business">Business</string>

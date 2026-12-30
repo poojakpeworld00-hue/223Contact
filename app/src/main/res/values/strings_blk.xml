@@ -32,8 +32,8 @@
         <item quantity="other">%d attempts</item>
     </plurals>
     <string name="blk_will_ring">will ring</string>
-    <string name="blk_sub">%1$s · %2$s</string>
-    <string name="blk_series_title">%s…</string>
+    <string name="blk_sub" translatable="false">%1$s · %2$s</string>
+    <string name="blk_series_title" translatable="false">%s…</string>
     <string name="blk_empty_title">No blocked numbers yet</string>
     <string name="blk_empty_body">Block a caller once and they never ring again. Choose how you want to add a number.</string>
     <string name="blk_off_title">Blocking is paused</string>

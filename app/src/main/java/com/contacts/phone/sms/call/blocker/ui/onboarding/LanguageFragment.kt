@@ -23,6 +23,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.contacts.phone.sms.call.blocker.AppLocale
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.ads.AdSlots
 import com.contacts.phone.sms.call.blocker.ads.Ads
@@ -69,6 +70,7 @@ class LanguageFragment : Fragment(R.layout.onb_fragment_language) {
         b.cont.setOnClickListener {
             val go = {
                 val tag = vm.confirm()
+                AppLocale.update(requireContext(), tag)
                 if (onboarding) Nav.firstRunNext(this, R.id.language) else Nav.back(this)
                 // Pins the app to the picked language even when it matches the default (else dates follow the phone's language). Recreates the activity in the new locale; the back stack (next step or Settings) is restored.
                 if (AppCompatDelegate.getApplicationLocales().toLanguageTags() != tag) AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))

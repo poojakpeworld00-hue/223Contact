@@ -22,7 +22,7 @@
     </plurals>
     <string name="msg_review">Review</string>
     <string name="msg_likely_spam">Likely spam</string>
-    <string name="msg_badge_more">99+</string>
+    <string name="msg_badge_more" translatable="false">99+</string>
     <string name="msg_loading">Loading your messages</string>
     <string name="msg_empty_title">No messages yet</string>
     <string name="msg_empty_text">SMS you receive will show up here.</string>
@@ -35,10 +35,10 @@
     <string name="msg_off_badge">SMS access off</string>
     <string name="msg_off_title">See who’s texting you</string>
     <string name="msg_off_text">Turn on SMS access to show names for unsaved numbers and warn you about spam.</string>
-    <string name="msg_demo_number">+91 98200 12345</string>
+    <string name="msg_demo_number" translatable="false">+91 98200 12345</string>
     <string name="msg_demo_unknown">Unknown · No name</string>
     <string name="msg_demo_initials" translatable="false">RT</string>
-    <string name="msg_demo_name">Ravi Traders</string>
+    <string name="msg_demo_name" translatable="false">Ravi Traders</string>
     <string name="msg_demo_identified">Identified</string>
     <string name="msg_name_found">Found</string>
     <string name="msg_off_f1">Names for unknown senders</string>

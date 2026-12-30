@@ -1,5 +1,6 @@
 package com.contacts.phone.sms.call.blocker.ui.detail
 
+import com.contacts.phone.sms.call.blocker.ui.common.bidi
 import com.contacts.phone.sms.call.blocker.ui.widget.TOSS_MS
 import com.contacts.phone.sms.call.blocker.ui.widget.toss
 import com.contacts.phone.sms.call.blocker.ui.widget.kf
@@ -207,7 +208,7 @@ class ContactDetailFragment : Fragment() {
         val c = contact() ?: return
         val n = number() ?: return
         val d = DetKeySheetBinding.inflate(layoutInflater)
-        d.sub.text = getString(R.string.det_key_for, c.name)
+        d.sub.text = getString(R.string.det_key_for, bidi(c.name))
         val o = Overlay(this, d.root, d.scrim, d.sheet, sheet = true)
         QuickDial.KEYS.forEachIndexed { i, key ->
             val slot = quick.firstOrNull { it.key == key }
@@ -231,7 +232,7 @@ class ContactDetailFragment : Fragment() {
     private fun choosePhoto() {
         val c = contact() ?: return
         val d = DetPhotoSheetBinding.inflate(layoutInflater)
-        d.title.text = getString(R.string.det_photo_title, c.name)
+        d.title.text = getString(R.string.det_photo_title, bidi(c.name))
         val o = Overlay(this, d.root, d.scrim, d.sheet, sheet = true)
         // The camera or the photo picker can be missing, or refuse to open.
         fun open(go: () -> Unit) = try { go(); o.close() } catch (_: RuntimeException) { Toast.makeText(requireContext(), R.string.common_no_app, Toast.LENGTH_SHORT).show() }
@@ -368,7 +369,7 @@ class ContactDetailFragment : Fragment() {
     private fun confirmDelete(c: ContactDetail) {
         val d = BlkDialogBinding.inflate(layoutInflater)
         d.icon.setImageResource(R.drawable.ic_trash_alt)
-        d.title.text = getString(R.string.det_delete_title, c.name)
+        d.title.text = getString(R.string.det_delete_title, bidi(c.name))
         d.body.setText(R.string.det_delete_body)
         d.ok.setText(R.string.det_delete_ok)
         val o = Overlay(this, d.root, d.scrim, d.card, sheet = false)
@@ -390,7 +391,7 @@ class ContactDetailFragment : Fragment() {
         val blocks = requireContext().container.blocks
         if (blocks.isBlocked(n)) {
             blocks.unblock(n)
-            Toast.makeText(requireContext(), getString(R.string.det_unblocked, c.name), Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(R.string.det_unblocked, bidi(c.name)), Toast.LENGTH_SHORT).show()
             render(vm.state.value)
         } else BlockUi.confirmBlock(this, c.name, n) {
             // BlockUi may already store it; block() is only called when it did not.

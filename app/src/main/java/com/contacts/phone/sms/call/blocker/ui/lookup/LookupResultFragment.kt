@@ -33,8 +33,10 @@ import com.contacts.phone.sms.call.blocker.ui.common.Avatar
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.appViewModel
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
+import com.contacts.phone.sms.call.blocker.ui.common.bidi
 import com.contacts.phone.sms.call.blocker.ui.common.initials
 import com.contacts.phone.sms.call.blocker.ui.common.photo
+import com.contacts.phone.sms.call.blocker.ui.common.shrinkToFit
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.contacts.phone.sms.call.blocker.ui.widget.up
@@ -102,6 +104,7 @@ class LookupResultFragment : Fragment() {
 
     private fun startRadar() {
         radarAt = SystemClock.uptimeMillis()
+        listOf(b.callLabel, b.saveLabel, b.blockLabel).forEach { it.shrinkToFit() }
         b.loading.loadingNumber.text = pretty(arguments?.getString("number").orEmpty())
         radar = radar(b.loading)
     }
@@ -332,7 +335,7 @@ class LookupResultFragment : Fragment() {
         val blocks = requireContext().container.blocks
         if (blocks.isBlocked(r.raw)) {
             blocks.unblock(r.raw)
-            Toast.makeText(requireContext(), getString(R.string.lk_unblocked, title), Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(R.string.lk_unblocked, bidi(title)), Toast.LENGTH_SHORT).show()
             renderBlock(r, title)
         } else BlockUi.confirmBlock(this, r.name.takeUnless { LookupReveal.hidden(requireContext(), r) }, r.raw) {
             // BlockUi may already store it; block() is only called when it did not.

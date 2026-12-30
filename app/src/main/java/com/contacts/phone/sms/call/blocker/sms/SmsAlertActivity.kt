@@ -1,5 +1,6 @@
 package com.contacts.phone.sms.call.blocker.sms
 
+import com.contacts.phone.sms.call.blocker.ui.common.bidi
 import com.contacts.phone.sms.call.blocker.ui.common.showOverLock
 import com.contacts.phone.sms.call.blocker.ui.common.lockPortrait
 import android.app.KeyguardManager
@@ -114,7 +115,7 @@ class SmsAlertActivity : AppCompatActivity() {
             spam -> getString(R.string.sms_likely_spam)
             saved != null -> formatted
             business -> getString(R.string.msg_p_business)
-            name != null -> getString(R.string.sms_alert_not_in_contacts, formatted)
+            name != null -> getString(R.string.sms_alert_not_in_contacts, bidi(formatted))
             else -> getString(R.string.sms_alert_not_saved)
         }
         chip(b.chipVerdict, if (spam) R.drawable.ic_alert_w22 else R.drawable.ic_check_w22,

@@ -6,7 +6,7 @@
     <string name="home_tab_contacts">Contacts</string>
     <string name="home_tab_blocked">Blocked</string>
     <string name="home_tab_messages">Messages</string>
-    <string name="home_badge_more">99+</string>
+    <string name="home_badge_more" translatable="false">99+</string>
 
     <!-- Keypad -->
     <string name="home_settings">Settings</string>
@@ -38,7 +38,7 @@
     <string name="home_look_up">Look up</string>
     <string name="home_block">Block</string>
     <string name="home_call_person">Call %1$s</string>
-    <string name="home_meta_sep">" · "</string>
+    <string name="home_meta_sep" translatable="false">" · "</string>
     <string name="home_min">%1$d min</string>
     <string name="home_sec">%1$d sec</string>
     <string name="home_no_contacts_yet">No contacts yet</string>
@@ -84,7 +84,7 @@
     <string name="home_account_cd">Showing %1$s, %2$s. Choose an account</string>
     <string name="home_account_all">All contacts</string>
     <string name="home_account_all_sub">Every account on this phone</string>
-    <string name="home_account_google">Google</string>
+    <string name="home_account_google" translatable="false">Google</string>
     <string name="home_account_phone">Phone</string>
     <string name="home_account_phone_sub">Saved on this phone</string>
     <string name="home_account_sim">SIM %1$d</string>
@@ -122,7 +122,7 @@
     <string name="home_menu_call">Call</string>
     <string name="home_menu_fav">Add to favourites</string>
     <string name="home_menu_message">Message</string>
-    <string name="home_menu_whatsapp">WhatsApp</string>
+    <string name="home_menu_whatsapp" translatable="false">WhatsApp</string>
     <string name="home_menu_lookup">Look up number</string>
     <string name="home_menu_history">Call history</string>
     <!-- Keypad: frequent contacts, matches and the typed number's card (behaviour from the reference dialer). -->
@@ -132,7 +132,7 @@
     <string name="home_no_matching_contacts">No matching contacts</string>
     <string name="home_not_in_contacts">Not in your contacts</string>
     <string name="home_kp_message">Message</string>
-    <string name="home_kp_whatsapp">WhatsApp</string>
+    <string name="home_kp_whatsapp" translatable="false">WhatsApp</string>
     <string name="home_kp_favorite">Favorite</string>
     <string name="home_kp_favorited">Favorited</string>
     <string name="home_kp_identify">Identify</string>

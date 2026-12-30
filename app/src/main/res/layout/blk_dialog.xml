@@ -27,10 +27,10 @@
                 android:layout_marginTop="8dp" android:textSize="13sp" android:textColor="@color/danger" android:visibility="gone" android:accessibilityLiveRegion="polite" />
             <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="horizontal" app:gap="8dp">
                 <com.contacts.phone.sms.call.blocker.ui.widget.BoxText android:id="@+id/cancel" style="@style/T.I600" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
-                    android:gravity="center" android:paddingHorizontal="22dp" android:text="@string/blk_cancel" android:textSize="15sp" android:textColor="@color/text"
+                    android:gravity="center" android:paddingHorizontal="12dp" app:autoSizeMaxTextSize="15sp" app:autoSizeMinTextSize="10sp" app:autoSizeTextType="uniform" android:text="@string/blk_cancel" android:textSize="15sp" android:textColor="@color/text"
                     android:maxLines="1" app:pill="true" app:stroke="@color/line" app:strokeW="1.5dp" app:press="true" />
                 <com.contacts.phone.sms.call.blocker.ui.widget.BoxText android:id="@+id/ok" style="@style/T.I600" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
-                    android:gravity="center" android:paddingHorizontal="22dp" android:text="@string/blk_block" android:textSize="15sp" android:textColor="@color/white"
+                    android:gravity="center" android:paddingHorizontal="12dp" app:autoSizeMaxTextSize="15sp" app:autoSizeMinTextSize="10sp" app:autoSizeTextType="uniform" android:text="@string/blk_block" android:textSize="15sp" android:textColor="@color/white"
                     android:maxLines="1" app:bg="@color/blk_danger_btn" app:pill="true" app:press="true" />
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>

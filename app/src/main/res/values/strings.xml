@@ -58,7 +58,7 @@
     <string name="sms_alert_spam">Possible spam message</string>
     <string name="call_thought_of_day">Thought of the day</string>
     <string name="call_quote_display">“%1$s”</string>
-    <string name="call_quote_author">— %1$s</string>
+    <string name="call_quote_author" translatable="false">— %1$s</string>
     <string name="call_share_quote">“%1$s” — %2$s</string>
     <string name="call_share">Share</string>
     <string name="call_another">Another</string>

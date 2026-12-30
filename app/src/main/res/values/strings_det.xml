@@ -6,7 +6,7 @@
     <string name="det_more_cd">More options</string>
     <string name="det_message_cd">Message</string>
     <string name="det_video_cd">Video call</string>
-    <string name="det_whatsapp_cd">WhatsApp</string>
+    <string name="det_whatsapp_cd" translatable="false">WhatsApp</string>
     <string name="det_copy_number_cd">Copy number</string>
     <string name="det_copy_email_cd">Copy email</string>
     <string name="det_favourite">Favourite</string>
@@ -14,7 +14,7 @@
     <string name="det_call">Call</string>
     <string name="det_default">Default</string>
     <string name="det_personal">Personal</string>
-    <string name="det_dot">%1$s · %2$s</string>
+    <string name="det_dot" translatable="false">%1$s · %2$s</string>
     <string name="det_history_title">Call history</string>
     <plurals name="det_history_meta">
         <item quantity="one">%1$d call · %2$s this month</item>

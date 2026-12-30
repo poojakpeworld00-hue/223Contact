@@ -16,4 +16,12 @@ object AppLocale {
         val config = Configuration(base.resources.configuration).apply { setLocales(LocaleList.forLanguageTags(tag)) }
         return base.createConfigurationContext(config)
     }
+
+    /** After a pick in the app: the running app context follows at once, not only after a restart. */
+    @Suppress("DEPRECATION")
+    fun update(c: Context, tag: String) {
+        if (Build.VERSION.SDK_INT >= 33) return
+        val res = c.applicationContext.resources
+        res.updateConfiguration(Configuration(res.configuration).apply { setLocales(LocaleList.forLanguageTags(tag)) }, res.displayMetrics)
+    }
 }
