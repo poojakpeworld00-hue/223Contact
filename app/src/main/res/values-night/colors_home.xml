@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="home_missed_bg">#1E1216</color>
+    <color name="home_missed_bg">#2C2024</color>
     <color name="home_on_hero">#1FFFFFFF</color>
     <color name="home_bar">#59FFFFFF</color>
     <color name="home_bar_now">#E6FFFFFF</color>
@@ -10,8 +10,8 @@
     <color name="home_band_field">#1AFFFFFF</color>
     <color name="home_band_field_icon">#C9D6E6</color>
     <color name="home_band_field_text">#FFFFFF</color>
-    <color name="home_skel">#1C2533</color>
+    <color name="home_skel">#2C3037</color>
     <!-- Permission mock "… on" chip (soft light / white dark), shimmer highlight (.shim v2). -->
     <color name="home_perm_chip">#FFFFFF</color>
-    <color name="home_shim_hi">#3B4C66</color>
+    <color name="home_shim_hi">#4A505B</color>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <!-- Box strings (gradients / shadows) for the settings group. -->
     <string name="set_grad_app_icon" translatable="false">linear:145:#5AB0FF@0,#0A84FF@0.45,#0A5BC0@1</string>
-    <string name="set_grad_auto" translatable="false">linear:90:#FFFFFF@0,#FFFFFF@0.5,#111823@0.5,#111823@1</string>
+    <string name="set_grad_auto" translatable="false">linear:90:#FFFFFF@0,#FFFFFF@0.5,#212429@0.5,#212429@1</string>
     <string name="set_sh_app_icon" translatable="false">0 8 20 0 #40000000</string>
     <string name="set_sh_flag" translatable="false">0 0 0 1 #FFE2E8F1;0 2 6 0 #1F000000</string>
     <!-- Privacy policy page; empty = "Not available yet". -->

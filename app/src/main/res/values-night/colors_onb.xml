@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="onb_splash_bg">#080C13</color>
-    <color name="onb_splash_track">#243042</color>
-    <color name="onb_caller_stroke">#2E3B50</color>
+    <color name="onb_splash_bg">#17191E</color>
+    <color name="onb_splash_track">#3A3F48</color>
+    <color name="onb_caller_stroke">#444A54</color>
     <color name="onb_knob">#1C6FD6</color>
-    <color name="onb_ring_gap">#111823</color>
+    <color name="onb_ring_gap">#212429</color>
     <color name="onb_verify">#4DA3FF</color>
 </resources>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Azure Flow dark pairs (from the design's Dk* artboards). -->
 <resources>
-    <color name="ground">#080C13</color>
-    <color name="surface">#111823</color>
-    <color name="raised">#1A2331</color>
+    <color name="ground">#17191E</color>
+    <color name="surface">#212429</color>
+    <color name="raised">#2C3037</color>
     <color name="text">#F3F6FA</color>
-    <color name="text2">#9AA7B8</color>
-    <color name="text3">#8592A4</color>
-    <color name="line">#243042</color>
+    <color name="text2">#ACB2BC</color>
+    <color name="text3">#9BA2AD</color>
+    <color name="line">#3A3F48</color>
     <color name="primary">#0071E3</color>
     <color name="link">#4DA3FF</color>
     <color name="hero">#0B3E86</color>
@@ -22,7 +22,7 @@
     <color name="on_amber">#F2C35B</color>
     <color name="badge">#E5484D</color>
     <color name="soft_line">#2C4A75</color>
-    <color name="card_stroke">#243042</color>
+    <color name="card_stroke">#3A3F48</color>
     <color name="av_blue_bg">#13294A</color>
     <color name="av_blue_fg">#8EC5FF</color>
     <color name="av_purple_bg">#241B44</color>

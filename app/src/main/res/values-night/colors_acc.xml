@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="acc_frame">#1E2A3B</color>
+    <color name="acc_frame">#33373F</color>
     <color name="acc_shine">#388EC5FF</color>
 </resources>

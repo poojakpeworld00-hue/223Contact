@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Caller card ring: none in light, #2E3B50 in dark. -->
+    <!-- Caller card ring: none in light, #444A54 in dark. -->
     <color name="call_card_stroke">#00000000</color>
     <color name="call_white18">#2EFFFFFF</color>
     <color name="call_white10">#1AFFFFFF</color>

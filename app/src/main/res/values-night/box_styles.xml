@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="grad_brand" translatable="false">linear:135:#1C6FD6@0,#0E4FA8@0.5,#0B2F66@1</string>
-    <string name="grad_onb_hero" translatable="false">linear:170:#0B3E86@0,#0B2A55@0.55,#080C13@1</string>
+    <string name="grad_onb_hero" translatable="false">linear:170:#0B3E86@0,#0B2A55@0.55,#17191E@1</string>
     <string name="sh_card" translatable="false">0 1 2 0 #66000000</string>
     <!-- Coloured shadows glow on a dark ground: none here, nor in the other night files. Neutral ones are black. -->
     <string name="sh_pill" translatable="false"></string>

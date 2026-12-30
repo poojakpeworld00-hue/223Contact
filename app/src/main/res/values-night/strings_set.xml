@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_sh_flag" translatable="false">0 0 0 1 #FF243042;0 2 6 0 #1F000000</string>
+    <string name="set_sh_flag" translatable="false">0 0 0 1 #FF3A3F48;0 2 6 0 #1F000000</string>
 </resources>
