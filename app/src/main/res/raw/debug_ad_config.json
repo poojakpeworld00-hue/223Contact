@@ -577,13 +577,6 @@
           "id": ""
         }
       },
-      "CallerCard": {
-        "native": {
-          "show": true,
-          "type": "nb",
-          "id": ""
-        }
-      },
       "CallerId": {
         "native": {
           "show": false,
@@ -1071,7 +1064,12 @@
       "sms": "sms,contacts,call_log,overlay"
     },
     "caller_popup": {
-      "after_hours": 0
+      "after_hours": 0,
+      "native": {
+        "show": true,
+        "type": "nb",
+        "id": ""
+      }
     },
     "sms_alert": {
       "show": true,
@@ -1671,13 +1669,6 @@
           "id": ""
         }
       },
-      "CallerCard": {
-        "native": {
-          "show": true,
-          "type": "nb",
-          "id": ""
-        }
-      },
       "CallerId": {
         "native": {
           "show": true,
@@ -2165,7 +2156,12 @@
       "sms": "sms,contacts,call_log,overlay"
     },
     "caller_popup": {
-      "after_hours": 0
+      "after_hours": 0,
+      "native": {
+        "show": true,
+        "type": "nb",
+        "id": ""
+      }
     },
     "sms_alert": {
       "show": true,

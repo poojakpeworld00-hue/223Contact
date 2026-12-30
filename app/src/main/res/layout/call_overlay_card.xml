@@ -181,7 +181,7 @@
                 app:press="true" />
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
-        <!-- Native ad (RC inapp_flow.CallerCard.native); gone while off or empty. -->
+        <!-- Native ad (RC caller_popup.native); gone while off or empty. -->
         <FrameLayout
             android:id="@+id/ad"
             android:layout_width="match_parent"

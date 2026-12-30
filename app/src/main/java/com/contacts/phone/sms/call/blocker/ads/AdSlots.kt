@@ -175,13 +175,12 @@ object AdSlots {
     }
 
     /**
-     * The incoming caller popup's native: RC `inapp_flow.CallerCard.native` only (`show`, `type`, `id`). No entry = no ad, never
+     * The incoming caller popup's native: RC `caller_popup.native` (`show`, `type`, `id`), next to the popup's own `after_hours`. No entry = no ad, never
      * `default`'s. The popup is a bare window, so the ad lives as long as [container] is attached.
      */
     fun callerCard(container: ViewGroup) {
         val c = container.context
-        val flow = AdConfig.obj(c, "inapp_flow")?.takeIf { it.optBoolean("enabled", true) } ?: return
-        val n = flow.optJSONObject("CallerCard")?.optJSONObject("native")?.takeIf { it.optBoolean("show", false) } ?: return
+        val n = AdConfig.obj(c, "caller_popup", "native")?.takeIf { it.optBoolean("show", false) } ?: return
         // Consent first: [AdConfig.allows] says no without it, and a process that a call started has not read it yet.
         if (!Ads.useStoredConsent(c) || !AdConfig.allows(c, "native") || !AdConfig.bool(c, "NativeAd")) return
         val type = callerType(n.optString("type"))
