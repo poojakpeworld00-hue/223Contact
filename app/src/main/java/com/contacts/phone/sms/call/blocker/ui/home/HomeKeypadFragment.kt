@@ -120,7 +120,7 @@ class HomeKeypadFragment : Fragment() {
         when {
             key == 1 -> Intents.voicemail(requireContext())
             slot != null -> Intents.call(requireContext(), slot.number)
-            else -> withContacts { Nav.open(home, R.id.blockPick, BlockPickFragment.quickDial(key)) }
+            else -> withContacts { QuickLock.ask(home, key, used = false) { Nav.open(home, R.id.blockPick, BlockPickFragment.quickDial(key)) } }
         }
         return true
     }
@@ -137,12 +137,17 @@ class HomeKeypadFragment : Fragment() {
             val slot = quick.getOrNull(i)
             val name = slot?.let { it.name ?: it.number }
             r.quAvatar.bind(slot?.name.orEmpty(), unknown = slot?.name == null, slot?.photo)
-            r.quAvatar.avIcon.setImageResource(if (slot == null) R.drawable.ic_plus else R.drawable.ic_user)
+            val locked = slot == null && QuickLock.locked(ctx, free!!, used = false)
+            r.quAvatar.avIcon.setImageResource(if (locked) R.drawable.ic_lock else if (slot == null) R.drawable.ic_plus else R.drawable.ic_user)
             r.quKey.text = (slot?.key ?: free).toString()
             r.quName.text = slot?.short ?: getString(R.string.home_add)
             r.root.contentDescription = if (slot == null) getString(R.string.home_quick_add) else getString(R.string.home_call_person, name)
             r.root.setOnClickListener {
-                if (slot != null) Intents.call(ctx, slot.number) else withContacts { Nav.open(home, "Home", R.id.blockPick, BlockPickFragment.quickDial(free!!)) }
+                if (slot != null) Intents.call(ctx, slot.number) else withContacts {
+                    // One ad is enough: the way in after a watched one has no interstitial.
+                    if (locked) QuickLock.ask(home, free!!, used = false) { Nav.open(home, R.id.blockPick, BlockPickFragment.quickDial(free)) }
+                    else Nav.open(home, "Home", R.id.blockPick, BlockPickFragment.quickDial(free!!))
+                }
             }
         }
         keys.forEach { k ->

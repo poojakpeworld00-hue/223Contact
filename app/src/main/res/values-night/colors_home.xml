@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="home_missed_bg">#2C2024</color>
     <color name="home_on_hero">#1FFFFFFF</color>
     <color name="home_bar">#59FFFFFF</color>
     <color name="home_bar_now">#E6FFFFFF</color>

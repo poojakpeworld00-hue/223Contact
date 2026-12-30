@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quick dial: the dialog of a key that opens with a rewarded ad. -->
+<resources>
+    <string name="home_quick_locked">短い動画広告を見ると、このキーを使えるようになります。広告1回でキー1つを解除でき、解除後はずっと使えます。</string>
+</resources>

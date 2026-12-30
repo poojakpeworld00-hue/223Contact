@@ -8,7 +8,6 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
 import androidx.core.animation.doOnEnd
-import androidx.core.view.children
 import androidx.recyclerview.widget.RecyclerView
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.databinding.HomeSwipeHintBinding
@@ -79,12 +78,12 @@ internal class SwipeLeft<T>(private val rowAt: (x: Float, y: Float) -> Pair<View
 
 /**
  * The "More" tile that slides in over the right end of a [row], where its call button fades out; name and time stay readable.
- * An unknown missed call has more buttons there, so that row moves aside instead. Drawn over the row, which clips it to its card.
+ * Drawn over the row, which clips it to its card.
  */
 internal class SwipeBox(view: View) {
     private val row = view as ViewGroup
     private val tile = HomeSwipeHintBinding.inflate(LayoutInflater.from(row.context)).root
-    private val call: View? = row.findViewById(R.id.rowCall)
+    private val call: View = row.findViewById(R.id.rowCall)
     val width = (85 * row.resources.displayMetrics.density).toInt()
 
     var pulled = 0f
@@ -101,7 +100,7 @@ internal class SwipeBox(view: View) {
         val x = px.coerceIn(0f, width.toFloat())
         val open = x / width
         pulled = x
-        if (call != null) call.alpha = 1f - open else row.children.forEach { it.translationX = -x }
+        call.alpha = 1f - open
         tile.translationX = -x
         tile.alpha = (open * 2).coerceAtMost(1f)
         tile.scaleX = .8f + .2f * open

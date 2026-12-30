@@ -13,7 +13,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.core.text.buildSpannedString
 import androidx.core.text.color
+import androidx.core.view.children
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -49,6 +51,7 @@ import com.contacts.phone.sms.call.blocker.ui.widget.CardRows
 import com.contacts.phone.sms.call.blocker.ui.widget.clipToCard
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 import com.contacts.phone.sms.call.blocker.ui.widget.kf
+import com.contacts.phone.sms.call.blocker.ui.widget.up
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -143,12 +146,12 @@ class HomeRecentsFragment : Fragment() {
         else {
             // Reference: the native slot right after the 3rd call, splitting the card around it.
             val cut = if (AdSlots.nativeSlotOn(ctx, "HomeRecents") && s.calls.size >= 3) 3 else 0
-            fun tray(c: CallEntry) = c.missed && c.name == null
+            fun tray(c: CallEntry) = c.name == null && c.number.any(Char::isDigit)
             s.calls.forEachIndexed { i, c ->
                 if (cut > 0 && i == cut) items += Item.Ad
                 val first = i == 0 || i == cut
                 val place = CardPlace(first, last = i == s.calls.lastIndex || i == cut - 1, top = if (i == 0) 12 else 0)
-                items += Item.Row(c, place, tray(c), rule = !first && !tray(s.calls[i - 1]))
+                items += Item.Row(c, place, tray(c), rule = !first)
             }
             if (cut == s.calls.size) items += Item.Ad
         }
@@ -293,28 +296,72 @@ class HomeRecentsFragment : Fragment() {
         s.csBlock.setOnClickListener(go { if (blocked) blocks.unblock(c.number) else confirmBlock(c.name, c.number) })
     }
 
-    private fun bindTray(t: HomeCallTrayBinding, c: CallEntry) {
+    private fun bindTray(t: HomeCallTrayBinding, c: CallEntry, rule: Boolean, key: String) {
         val ctx = requireContext()
-        t.trayNumber.text = c.number
-        t.trayMeta.text = ctx.callTimeAndMeta(c)
-        t.trayRow.setOnClickListener { open(c) }
-        t.trayRow.setOnLongClickListener { confirmBlock(null, c.number); true }
-        swipeAction(t.trayRow, c)
-        with(t.trayCall) {
-            root.tintPair(R.color.primary, R.color.white, tbIcon, tbText)
-            tbIcon.setImageResource(R.drawable.ic_phone); tbText.setText(R.string.home_call_back)
-            root.setOnClickListener { Intents.call(ctx, c.number) }
+        val lookup = View.OnClickListener { Nav.open(home, "Home", R.id.lookup, Nav.lookup(c.number)) }
+        with(t.trayRow) {
+            bindCall(c, rule)
+            rowMore.isVisible = true
+            rowCall.setImageResource(R.drawable.ic_search)
+            rowCall.contentDescription = getString(R.string.home_look_up)
+            rowCall.setOnClickListener(lookup)
+            row.setOnClickListener { toggle(t, key) }
+            row.setOnLongClickListener { confirmBlock(null, c.number); true }
+            swipeAction(row, c)
         }
-        with(t.trayLookup) {
-            root.tintPair(R.color.soft, R.color.on_soft, tbIcon, tbText)
-            tbIcon.setImageResource(R.drawable.ic_search); tbText.setText(R.string.home_look_up)
-            root.setOnClickListener { Nav.open(home, "Home", R.id.lookup, Nav.lookup(c.number)) }
+        t.trayLookup.setOnClickListener(lookup)
+        t.trayCall.setOnClickListener { Intents.call(ctx, c.number) }
+        t.trayBlock.setOnClickListener { confirmBlock(null, c.number) }
+        drop(t, open = key == openKey, animate = false)
+    }
+
+    /** The row whose options are open; one at a time. */
+    private var openKey: String? = null
+
+    private fun toggle(t: HomeCallTrayBinding, key: String) {
+        val open = key != openKey
+        openKey = key.takeIf { open }
+        for (v in b.recList.children) {
+            val other = (b.recList.getChildViewHolder(v) as? VH)?.vb as? HomeCallTrayBinding ?: continue
+            if (other !== t && other.trayDrop.isVisible) drop(other, open = false, animate = true)
         }
-        with(t.trayBlock) {
-            root.tintPair(R.color.danger_soft, R.color.on_danger_soft, tbIcon, tbText)
-            tbIcon.setImageResource(R.drawable.ic_block); tbText.setText(R.string.home_block)
-            root.setOnClickListener { confirmBlock(null, c.number) }
+        drop(t, open, animate = true)
+    }
+
+    private fun drop(t: HomeCallTrayBinding, open: Boolean, animate: Boolean) {
+        val box = t.trayDrop
+        val buttons = listOf(t.trayLookup, t.trayCall, t.trayBlock)
+        val to = if (open) (60 * resources.displayMetrics.density).toInt() else 0
+        fun height(h: Int) { box.isVisible = h > 0; box.updateLayoutParams { height = h } }
+        (box.tag as? ValueAnimator)?.cancel()
+        val arrow = t.trayRow.rowMore
+        arrow.animate().cancel()
+        if (animate && ValueAnimator.areAnimatorsEnabled()) {
+            arrow.animate().rotation(if (open) 180f else 0f).setDuration(260).start()
+            box.tag = ValueAnimator.ofInt(if (box.isVisible) box.layoutParams.height else 0, to).apply {
+                duration = 260
+                interpolator = Ease.out
+                addUpdateListener { height(it.animatedValue as Int) }
+                doOnEnd { if (open && openKey != null) _b?.recList?.showWhole(t.root) }
+                start()
+            }
+            if (open) buttons.forEachIndexed { i, v -> v.up(40L * i, -10f, 260) }
+        } else {
+            arrow.rotation = if (open) 180f else 0f
+            height(to)
+            buttons.forEach { it.animate().cancel(); it.alpha = 1f; it.translationY = 0f }
         }
+        // TalkBack says whether the row is open.
+        val (now, not) = if (open) AccessibilityActionCompat.ACTION_COLLAPSE to AccessibilityActionCompat.ACTION_EXPAND
+        else AccessibilityActionCompat.ACTION_EXPAND to AccessibilityActionCompat.ACTION_COLLAPSE
+        ViewCompat.replaceAccessibilityAction(t.trayRow.row, not, null, null)
+        ViewCompat.replaceAccessibilityAction(t.trayRow.row, now, null) { v, _ -> v.performClick() }
+    }
+
+    /** Options opened at the very bottom: brings them above the tab bar. */
+    private fun RecyclerView.showWhole(item: View) {
+        val hidden = item.bottom - (height - paddingBottom)
+        if (item.parent === this && hidden > 0) smoothScrollBy(0, hidden)
     }
 
     override fun onDestroyView() {
@@ -371,7 +418,7 @@ class HomeRecentsFragment : Fragment() {
                 is Item.Chips -> chips((h.vb as HomeRecChipsBinding).chipRow, it.filter, it.missed, onBand = false)
                 is Item.Row -> {
                     h.itemView.clipToCard(it.place)
-                    if (it.tray) bindTray(h.vb as HomeCallTrayBinding, it.call) else bindRow(h.vb as HomeCallRowBinding, it.call, it.rule)
+                    if (it.tray) bindTray(h.vb as HomeCallTrayBinding, it.call, it.rule, it.key) else bindRow(h.vb as HomeCallRowBinding, it.call, it.rule)
                 }
                 Item.Empty, Item.Ad, Item.Loading -> Unit
             }

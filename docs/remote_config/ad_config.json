@@ -1064,6 +1064,17 @@
       "contacts": "contacts,call_log,sms,overlay",
       "sms": "sms,contacts,call_log,overlay"
     },
+    "quick_dial_lock": {
+      "enabled": true,
+      "id": "",
+      "keys": {
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "",
+        "9": ""
+      }
+    },
     "caller_popup": {
       "after_hours": 0,
       "native": {
@@ -2156,6 +2167,17 @@
       "recents": "call_log,contacts,sms,overlay",
       "contacts": "contacts,call_log,sms,overlay",
       "sms": "sms,contacts,call_log,overlay"
+    },
+    "quick_dial_lock": {
+      "enabled": true,
+      "id": "",
+      "keys": {
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "",
+        "9": ""
+      }
     },
     "caller_popup": {
       "after_hours": 0,

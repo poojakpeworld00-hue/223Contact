@@ -7,7 +7,6 @@
     <!-- Permission mock skeleton list card (= sh_card light; dark 0 8 24 rgba(0,0,0,.3)). -->
     <string name="home_sh_skel" translatable="false">0 1 2 0 #0D0B1B2E;0 8 24 0 #120B1B2E</string>
     <!-- Missed unknown caller ring. -->
-    <string name="home_grad_missed" translatable="false">linear:135:#FF8A8A@0,#E5484D@1</string>
     <!-- Favourites strip ring. -->
     <string name="home_grad_fav" translatable="false">linear:135:#7CC0FF@0,#0A84FF@0.6,#0A5BC0@1</string>
 </resources>

@@ -214,14 +214,6 @@ class HomeShimView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? 
     }
 }
 
-/** A tinted round icon button colour pair (tray buttons). */
-internal fun View.tintPair(bg: Int, fg: Int, icon: android.widget.ImageView, text: android.widget.TextView) {
-    val c = context
-    painter()?.fill = c.col(bg)
-    icon.imageTintList = ColorStateList.valueOf(c.col(fg))
-    text.setTextColor(c.col(fg))
-}
-
 /**
  * A list row holding [screen]'s native (reference ScreenNative), filled once. The slot sits inside a bare frame because a
  * RecyclerView measures even GONE rows: the frame measures 0 while the slot (with its margins) is gone.

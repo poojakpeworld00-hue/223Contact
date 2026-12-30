@@ -42,15 +42,16 @@ class QuickDialFragment : Fragment() {
         val key = i + 1
         val slot = slots.firstOrNull { it.key == key }
         val name = slot?.let { it.name ?: it.number }
+        val locked = QuickLock.locked(requireContext(), key, used = slot != null)
         r.qrRule.isVisible = i > 0
         r.qrKey.text = key.toString()
         r.qrAvatar.root.isVisible = key != 1
         r.qrAvatar.bind(slot?.name.orEmpty(), unknown = slot?.name == null, slot?.photo)
-        r.qrAvatar.avIcon.setImageResource(if (slot == null) R.drawable.ic_plus else R.drawable.ic_user)
-        r.qrName.text = name ?: getString(if (key == 1) R.string.home_quick_voicemail else R.string.home_quick_add)
+        r.qrAvatar.avIcon.setImageResource(if (locked) R.drawable.ic_lock else if (slot == null) R.drawable.ic_plus else R.drawable.ic_user)
+        r.qrName.text = name ?: getString(if (key == 1) R.string.home_quick_voicemail else if (locked) R.string.lk_full_locked else R.string.home_quick_add)
         r.qrName.setTextColor(requireContext().col(if (slot == null && key != 1) R.color.link else R.color.text))
-        r.qrNum.text = if (key == 1) getString(R.string.home_quick_fixed) else slot?.number
-        r.qrNum.isVisible = key == 1 || slot?.name != null
+        r.qrNum.text = if (key == 1) getString(R.string.home_quick_fixed) else if (locked) getString(R.string.lkx_watch_ad) else slot?.number
+        r.qrNum.isVisible = key == 1 || locked || slot?.name != null
         r.qrRemove.isInvisible = slot == null
         r.qrRemove.contentDescription = getString(R.string.home_quick_remove, name, key)
         r.qrRemove.setOnClickListener {
@@ -58,7 +59,7 @@ class QuickDialFragment : Fragment() {
             settings.quickDial = settings.quickDial - key
             load()
         }
-        r.qrRow.setOnClickListener { Nav.open(this, R.id.blockPick, BlockPickFragment.quickDial(key)) }
+        r.qrRow.setOnClickListener { QuickLock.ask(this, key, used = slot != null) { Nav.open(this, R.id.blockPick, BlockPickFragment.quickDial(key)) } }
         r.qrRow.isClickable = key in QuickDial.KEYS
     }
 }

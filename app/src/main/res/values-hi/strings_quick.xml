@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quick dial: the dialog of a key that opens with a rewarded ad. -->
+<resources>
+    <string name="home_quick_locked">यह बटन खोलने के लिए एक छोटा वीडियो विज्ञापन देखें। एक विज्ञापन से एक बटन खुलता है और खुला ही रहता है।</string>
+</resources>

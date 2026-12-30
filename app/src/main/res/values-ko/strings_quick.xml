@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quick dial: the dialog of a key that opens with a rewarded ad. -->
+<resources>
+    <string name="home_quick_locked">짧은 동영상 광고를 보면 이 키가 잠금 해제됩니다. 광고 1개로 키 1개가 해제되며 계속 유지됩니다.</string>
+</resources>

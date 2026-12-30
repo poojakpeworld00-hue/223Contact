@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quick dial: the dialog of a key that opens with a rewarded ad. -->
+<resources>
+    <string name="home_quick_locked">ਇਹ ਕੀ ਖੋਲ੍ਹਣ ਲਈ ਇੱਕ ਛੋਟਾ ਵੀਡੀਓ ਵਿਗਿਆਪਨ ਦੇਖੋ। ਇੱਕ ਵਿਗਿਆਪਨ ਨਾਲ ਇੱਕ ਕੀ ਖੁੱਲ੍ਹਦੀ ਹੈ ਅਤੇ ਖੁੱਲ੍ਹੀ ਹੀ ਰਹਿੰਦੀ ਹੈ।</string>
+</resources>

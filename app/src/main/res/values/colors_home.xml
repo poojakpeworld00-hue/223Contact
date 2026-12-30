@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Home group colours with no shared token (light; values-night has the dark pairs). -->
 <resources>
-    <!-- Missed unknown-call tray row (#FDECEC; dark #1E1216). -->
-    <color name="home_missed_bg">#FDECEC</color>
     <!-- Translucent white chips/buttons on the blue hero and state bands (.16; dark .12). -->
     <color name="home_on_hero">#29FFFFFF</color>
     <color name="home_bar">#59FFFFFF</color>

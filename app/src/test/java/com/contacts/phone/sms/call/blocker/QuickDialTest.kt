@@ -2,6 +2,7 @@ package com.contacts.phone.sms.call.blocker
 
 import com.contacts.phone.sms.call.blocker.domain.model.QuickDial
 import com.contacts.phone.sms.call.blocker.domain.model.QuickSlot
+import com.contacts.phone.sms.call.blocker.ui.home.QuickLock
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -22,5 +23,11 @@ class QuickDialTest {
         assertEquals("AP", QuickSlot(2, "1", "❤️❤️ AP ❤️❤️").short)
         assertEquals("❤️", QuickSlot(2, "1", "❤️").short)
         assertEquals("1", QuickSlot(2, "1", null).short)
+    }
+
+    @Test fun aLockedKeyOpensAloneAndAUsedOneIsNeverLocked() {
+        val keys = (5..9).toSet()
+        assertEquals(listOf(5, 7, 8, 9), (2..9).filter { QuickLock.shut(it, used = false, keys, open = setOf("6")) })
+        assertEquals(false, QuickLock.shut(5, used = true, keys, open = emptySet()))
     }
 }

@@ -57,6 +57,18 @@
                     android:layout_marginStart="4dp"
                     android:includeFontPadding="true"
                     android:visibility="gone" />
+
+                <!-- A number that isn't saved: its options open under the row. -->
+                <ImageView
+                    android:id="@+id/rowMore"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="5dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_down"
+                    android:visibility="gone"
+                    app:tint="@color/text2" />
             </LinearLayout>
 
             <LinearLayout

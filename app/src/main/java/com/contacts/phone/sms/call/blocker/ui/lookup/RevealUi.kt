@@ -65,6 +65,29 @@ internal fun revealDialog(f: Fragment, full: Boolean, other: Boolean, onWatch: (
     d.watch.setOnClickListener { Analytics.action(ctx, "reveal_watch_click"); o.close(after = onWatch) }
 }
 
+/** The same dialog for a locked quick-dial [key]: Ad length, You'll unlock that key; Not now / Watch ad. */
+internal fun unlockDialog(f: Fragment, key: Int, onWatch: () -> Unit) {
+    val ctx = f.requireContext()
+    val d = LkxRevealDialogBinding.inflate(LayoutInflater.from(ctx))
+    Analytics.action(ctx, "quick_dial_lock_show", "key" to key)
+    pulses(d.pulseA, d.pulseB)
+    d.disc.setImageResource(R.drawable.ic_lock)
+    d.title.text = ctx.getString(R.string.home_quick_key, key)
+    d.body.setText(R.string.home_quick_locked)
+    d.key1.setText(R.string.lkx_ad_length); d.value1.setText(R.string.lkx_ad_length_value)
+    d.key2.setText(R.string.lkx_unlock); d.value2.text = ctx.getString(R.string.home_quick_key, key)
+    d.hideRow3()
+    val o = Overlay(f, d.root, d.scrim, d.card, sheet = false)
+    d.notNow.setOnClickListener { o.close() }
+    d.watch.setOnClickListener { Analytics.action(ctx, "quick_dial_watch_click", "key" to key); o.close(after = onWatch) }
+}
+
+/** The 3rd row goes with its divider, the View just before it. */
+private fun LkxRevealDialogBinding.hideRow3() {
+    (row3.parent as android.view.ViewGroup).let { p -> p.getChildAt(p.indexOfChild(row3) - 1).isVisible = false }
+    row3.isVisible = false
+}
+
 /** Design "RevealLimit": Daily limit reached, N of N used, Resets in (until local midnight, kept current), Got it. */
 internal fun limitDialog(f: Fragment) {
     val ctx = f.requireContext()
@@ -81,8 +104,7 @@ internal fun limitDialog(f: Fragment) {
     d.key2.setText(R.string.lkx_resets_in)
     fun resets() { val m = LookupReveal.msToReset() / 60_000; d.value2.text = ctx.getString(R.string.lkx_hm, (m / 60).toInt(), (m % 60).toInt()) }
     resets()
-    (d.row3.parent as android.view.ViewGroup).let { p -> p.getChildAt(p.indexOfChild(d.row3) - 1).isVisible = false }
-    d.row3.isVisible = false
+    d.hideRow3()
     d.buttons.isVisible = false
     d.gotIt.isVisible = true
     val o = Overlay(f, d.root, d.scrim, d.card, sheet = false)

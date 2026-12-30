@@ -59,6 +59,7 @@ import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.callTime
 import com.contacts.phone.sms.call.blocker.ui.common.initials
 import com.contacts.phone.sms.call.blocker.ui.common.photo
+import com.contacts.phone.sms.call.blocker.ui.home.QuickLock
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
@@ -96,6 +97,7 @@ class ContactDetailFragment : Fragment() {
         // Before menuBack, so an open menu still closes first.
         Nav.backAd(this, "Detail", b.back)
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, menuBack)
+        DetHeader(b)
         AdSlots.screenNative(viewLifecycleOwner, b.adNative, "Detail")
         b.fav.setOnClickListener { vm.toggleStar() }
         b.photoEdit.setOnClickListener { perms.allow("detail_photo", listOf(Perms.P.CONTACTS), {}) { if (_b != null && Perms.granted(requireContext(), Perms.P.CONTACTS)) choosePhoto() } }
@@ -214,16 +216,21 @@ class ContactDetailFragment : Fragment() {
             val slot = quick.firstOrNull { it.key == key }
             DetKeyCellBinding.inflate(layoutInflater, if (i < 4) d.row1 else d.row2, true).apply {
                 this.key.text = key.toString()
-                who.text = slot?.short ?: getString(R.string.det_key_empty)
+                val locked = QuickLock.locked(requireContext(), key, used = slot != null)
+                who.text = slot?.short ?: getString(if (locked) R.string.lk_full_locked else R.string.det_key_empty)
                 if (slot != null && mine(c, slot.number)) root.painter()?.apply {
                     fill = ContextCompat.getColor(requireContext(), R.color.soft)
                     stroke = ContextCompat.getColor(requireContext(), R.color.primary)
                 }
                 root.setOnClickListener {
-                    val settings = requireContext().container.settings
-                    settings.quickDial = QuickDial.put(settings.quickDial, key, n) { mine(c, it) }
-                    o.close()
-                    viewLifecycleOwner.lifecycleScope.launch { loadQuick() }
+                    val save = {
+                        val settings = requireContext().container.settings
+                        settings.quickDial = QuickDial.put(settings.quickDial, key, n) { mine(c, it) }
+                        viewLifecycleOwner.lifecycleScope.launch { loadQuick() }
+                        Unit
+                    }
+                    if (locked) o.close { if (view != null) QuickLock.ask(this@ContactDetailFragment, key, used = false, save) }
+                    else { o.close(); save() }
                 }
             }
         }
@@ -231,6 +238,7 @@ class ContactDetailFragment : Fragment() {
 
     private fun choosePhoto() {
         val c = contact() ?: return
+        b.scroll.smoothScrollTo(0, 0) // a chosen avatar lands on the full-size circle
         val d = DetPhotoSheetBinding.inflate(layoutInflater)
         d.title.text = getString(R.string.det_photo_title, bidi(c.name))
         val o = Overlay(this, d.root, d.scrim, d.sheet, sheet = true)
@@ -436,7 +444,7 @@ class ContactDetailFragment : Fragment() {
         b.scrim.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = -b.root.paddingTop; bottomMargin = -b.root.paddingBottom }
         menu.updateLayoutParams<ViewGroup.MarginLayoutParams> {
             width = menu.measuredWidth.coerceAtMost(b.root.width - dp(32))
-            topMargin = (header.parent as View).top + header.top + b.more.bottom + dp(6) - b.scroll.scrollY
+            topMargin = b.headBar.top + header.top + b.more.bottom + dp(6) + b.head.translationY.toInt() - b.scroll.scrollY
         }
         b.menuLayer.isVisible = true
         menuBack.isEnabled = true
