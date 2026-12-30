@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Uninstall step 3 artboard (UninstallConfirm / DkUninstallConfirm). -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ground">
+    android:background="@color/ground"
+    android:orientation="vertical">
 
     <ScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingBottom="170dp">
+        android:paddingBottom="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -170,54 +173,17 @@
                         android:textSize="13sp" />
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-            <!-- Reference app's uninstall native (UninstallNative), filled by AdSlots; GONE while there is no ad. -->
-            <FrameLayout
-                android:id="@+id/adSlot"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="16dp"
-                android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
 
     <com.contacts.phone.sms.call.blocker.ui.widget.Box
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="24dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp"
         android:orientation="vertical"
-        app:gap="10dp">
-
-        <com.contacts.phone.sms.call.blocker.ui.widget.Box
-            android:id="@+id/keep"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:gravity="center"
-            android:orientation="horizontal"
-            app:gap="8dp"
-            app:gradient="@string/grad_brand"
-            app:pill="true"
-            app:press="true"
-            app:shadow="@string/sh_cta">
-
-            <ImageView
-                android:layout_width="19dp"
-                android:layout_height="19dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_heart"
-                app:tint="@color/white" />
-
-            <TextView
-                style="@style/T.I700"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:text="@string/set_un_keep"
-                android:textColor="@color/white"
-                android:textSize="16sp" />
-        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+        app:gap="2dp">
 
         <com.contacts.phone.sms.call.blocker.ui.widget.Box
             android:id="@+id/uninstall"
@@ -247,5 +213,26 @@
                 android:textColor="@color/white"
                 android:textSize="16sp" />
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+        <TextView
+            android:id="@+id/keep"
+            style="@style/T.I500"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:minHeight="44dp"
+            android:paddingHorizontal="20dp"
+            android:text="@string/set_un_keep"
+            android:textColor="@color/text2"
+            android:textSize="13sp" />
     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-</FrameLayout>
+
+    <!-- The page's native, fixed at the bottom, filled by AdSlots; GONE while there is no ad. -->
+    <FrameLayout
+        android:id="@+id/adSlot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+</LinearLayout>

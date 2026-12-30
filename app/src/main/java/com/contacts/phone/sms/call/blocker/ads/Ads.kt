@@ -437,8 +437,13 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         }
     }
 
+    /** Scope of the ad on the Uninstall shortcut's splash. */
+    const val UNINSTALL_SPLASH = "uninstall_splash"
+
     /** The loader while a tap waits for an ad: the whole screen, a round loader, "Loading, please wait…". No timer, no ad wording. RC `ad_loader` (default on) turns it off. */
-    internal fun spinner(activity: Activity): Dialog? = runCatching {
+    internal fun spinner(activity: Activity, scope: String = ""): Dialog? = runCatching {
+        // The uninstall splash already shows its own "Uninstalling…" ring.
+        if (scope == UNINSTALL_SPLASH) return@runCatching null
         if (!AdConfig.root(activity).optBoolean("ad_loader", true)) return@runCatching null.also { dbg("loader: off by ad_loader") }
         dbg("loader: shown")
         // The app's own full-screen theme: with the system's "Fullscreen" one the camera strip at the top still showed the page behind.
@@ -510,7 +515,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         }
         // Already on its way: wait for that one instead of asking for a second.
         if (if (back) backLoading else interLoading) {
-            val wait = spinner(activity)
+            val wait = spinner(activity, scope)
             waiting++
             var answered = false
             val answer = {
@@ -531,7 +536,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         }
         val unit = step.id.ifBlank { AdConfig.str(activity, if (back) "googleBackInter" else "googleInter").ifBlank { AdConfig.str(activity, "googleInter") } }
         if (!online(activity) || unit.isBlank()) return house()
-        val wait = spinner(activity)
+        val wait = spinner(activity, scope)
         loadNow(activity, "inter", unit, waitMs(activity)) { ad ->
             runCatching { wait?.dismiss() }
             if (ad == null) house() else showFull(activity, ad, unit, scope, done)
@@ -547,7 +552,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         }
         val unit = step.id.ifBlank { AdConfig.str(activity, "googleAppopen") }
         if (!online(activity) || unit.isBlank()) return done(false)
-        val wait = spinner(activity)
+        val wait = spinner(activity, scope)
         loadNow(activity, "app_open", unit, waitMs(activity)) { loaded ->
             runCatching { wait?.dismiss() }
             if (loaded == null) done(false) else showFull(activity, loaded, unit, scope, done)

@@ -6,6 +6,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
@@ -52,6 +55,11 @@ class UninstallReasonFragment : Fragment() {
             UninstallFlow.afterReason(this)
         }
         AdSlots.uninstallNative(viewLifecycleOwner, b.adSlot, "reason")
+        // The keyboard leaves no room for the fixed ad.
+        ViewCompat.setOnApplyWindowInsetsListener(b.scroll) { _, insets ->
+            _b?.adBox?.isVisible = !insets.isVisible(WindowInsetsCompat.Type.ime())
+            insets
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

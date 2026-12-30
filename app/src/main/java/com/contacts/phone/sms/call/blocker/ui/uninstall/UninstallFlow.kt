@@ -60,7 +60,7 @@ object UninstallFlow {
         val o = cfg(activity)?.optJSONObject("splash_ad")
         if (o == null || !o.optBoolean("show", true)) return then()
         val type = o.optString("type").trim().lowercase().takeIf { it == "inter" } ?: "app_open"
-        Ads.flow(activity, AdFlow(listOf(Step(type, o.optString("id").trim())), false, 1), "uninstall_splash", "uninstall", then)
+        Ads.flow(activity, AdFlow(listOf(Step(type, o.optString("id").trim())), false, 1), Ads.UNINSTALL_SPLASH, "uninstall", then)
     }
 
     /** Adds or removes the launcher shortcut to match `uninstall_flow.enabled` (on by default). */
