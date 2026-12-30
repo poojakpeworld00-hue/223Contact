@@ -136,8 +136,7 @@
                         layout="@layout/acc_phone_fsi"
                         android:layout_width="212dp"
                         android:layout_height="262dp"
-                        android:layout_marginTop="12dp"
-                        android:visibility="gone" />
+                        android:layout_marginTop="12dp" />
                 </LinearLayout>
             </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
 
