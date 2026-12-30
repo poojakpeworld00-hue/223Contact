@@ -572,6 +572,15 @@
         }
       },
       "Detail": {
+        "bottom_ad": "off",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": false,
           "type": "mid2",
@@ -579,6 +588,15 @@
         }
       },
       "CallerId": {
+        "bottom_ad": "off",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": false,
           "type": "big",
@@ -586,6 +604,15 @@
         }
       },
       "Import": {
+        "bottom_ad": "off",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": false,
           "type": "mid2",
@@ -600,6 +627,15 @@
         }
       },
       "Lookup": {
+        "bottom_ad": "off",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": false,
           "type": "mid2",
@@ -772,6 +808,15 @@
         }
       },
       "CountryActivity": {
+        "bottom_ad": "off",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": false,
           "type": "mid",
@@ -838,6 +883,15 @@
         }
       },
       "HomeFavorites": {
+        "bottom_ad": "off",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": false,
           "type": "mid",
@@ -848,6 +902,38 @@
         "native": {
           "show": false,
           "type": "mid",
+          "id": ""
+        }
+      },
+      "LookupHistory": {
+        "bottom_ad": "off",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
+        "native": {
+          "show": false,
+          "type": "mid2",
+          "id": ""
+        }
+      },
+      "LookupResult": {
+        "bottom_ad": "off",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
+        "native": {
+          "show": false,
+          "type": "mid2",
           "id": ""
         }
       }
@@ -1693,6 +1779,15 @@
         }
       },
       "Detail": {
+        "bottom_ad": "banner",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": true,
           "type": "mid2",
@@ -1700,6 +1795,15 @@
         }
       },
       "CallerId": {
+        "bottom_ad": "banner",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": true,
           "type": "big",
@@ -1707,6 +1811,15 @@
         }
       },
       "Import": {
+        "bottom_ad": "banner",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": true,
           "type": "mid2",
@@ -1721,6 +1834,15 @@
         }
       },
       "Lookup": {
+        "bottom_ad": "banner",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": true,
           "type": "mid2",
@@ -1893,6 +2015,15 @@
         }
       },
       "CountryActivity": {
+        "bottom_ad": "banner",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
           "show": true,
           "type": "mid",
@@ -1959,8 +2090,17 @@
         }
       },
       "HomeFavorites": {
+        "bottom_ad": "banner",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
         "native": {
-          "show": false,
+          "show": true,
           "type": "mid",
           "id": ""
         }
@@ -1969,6 +2109,38 @@
         "native": {
           "show": false,
           "type": "mid",
+          "id": ""
+        }
+      },
+      "LookupHistory": {
+        "bottom_ad": "banner",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
+        "native": {
+          "show": true,
+          "type": "mid2",
+          "id": ""
+        }
+      },
+      "LookupResult": {
+        "bottom_ad": "banner",
+        "banner": {
+          "type": "adaptive",
+          "id": ""
+        },
+        "bottom_native": {
+          "type": "nb",
+          "id": ""
+        },
+        "native": {
+          "show": true,
+          "type": "mid2",
           "id": ""
         }
       }

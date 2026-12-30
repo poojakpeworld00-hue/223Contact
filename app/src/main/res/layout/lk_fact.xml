@@ -7,17 +7,17 @@
     android:layout_weight="1"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="12dp"
+    android:padding="9dp"
     app:bg="@color/raised"
-    app:gap="10dp"
-    app:radius="18dp">
+    app:gap="8dp"
+    app:radius="15dp">
 
     <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
         android:id="@+id/icon"
-        android:layout_width="34dp"
-        android:layout_height="34dp"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
         android:importantForAccessibility="no"
-        android:padding="9dp"
+        android:padding="7dp"
         android:scaleType="fitCenter"
         app:bg="@color/soft"
         app:oval="true"
@@ -45,6 +45,6 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textSize="15sp" />
+            android:textSize="13.5sp" />
     </LinearLayout>
 </com.contacts.phone.sms.call.blocker.ui.widget.Box>

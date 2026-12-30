@@ -84,8 +84,15 @@ object AdConfig {
         return listOfNotNull(screen, parent(screen), legacy, "default").firstNotNullOfOrNull { flow.optJSONObject(it)?.optJSONObject(piece) }
     }
 
-    /** Home's tabs (HomeKeypad, HomeRecents, …) fall back to "Home". */
-    private fun parent(screen: String) = if (screen.startsWith("Home") && screen != "Home") "Home" else null
+    /** What [screen] pins at its bottom: `inapp_flow.<screen>.bottom_ad` "banner" or "native"; null = nothing. */
+    fun bottomAd(c: Context, screen: String): String? {
+        val flow = obj(c, "inapp_flow")?.takeIf { it.optBoolean("enabled", true) } ?: return null
+        return listOfNotNull(screen, parent(screen)).map { flow.optJSONObject(it)?.optString("bottom_ad").orEmpty().trim().lowercase() }
+            .firstOrNull { it.isNotEmpty() }?.takeIf { it == "banner" || it == "native" }
+    }
+
+    /** Home's tabs (HomeKeypad, HomeRecents, …) fall back to "Home", a lookup's result to "Lookup". */
+    private fun parent(screen: String) = if (screen.startsWith("Home") && screen != "Home") "Home" else if (screen == "LookupResult") "Lookup" else null
 }
 
 /** One step of a flow. `link` steps carry [links]: one per run in turn, or all ([linkAll]); [inBrowser] skips the Custom Tab. */

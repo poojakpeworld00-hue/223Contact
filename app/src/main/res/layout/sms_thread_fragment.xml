@@ -41,6 +41,9 @@
             </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
+        <!-- The same banner while a reply can be written: fixed here, the messages scroll under it. -->
+        <FrameLayout android:id="@+id/adTop" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:visibility="gone" />
+
         <!-- A contact's SMS history: All · Received · Sent -->
         <HorizontalScrollView android:id="@+id/filterScroll" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
             android:clipToPadding="false" android:paddingHorizontal="16dp" android:scrollbars="none" android:visibility="gone">

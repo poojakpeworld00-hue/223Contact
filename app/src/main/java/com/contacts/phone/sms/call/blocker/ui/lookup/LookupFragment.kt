@@ -70,6 +70,8 @@ class LookupFragment : Fragment() {
         // Reference: opening Number Lookup with no connection shows "You're offline" instead of the form.
         if (savedInstanceState == null && !Ads.online(requireContext())) b.offline.root.isVisible = true
         AdSlots.screenNative(viewLifecycleOwner, b.adNative, "Lookup", defaultType = "mid2")
+        AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "Lookup")
+        AdSlots.hideWithKeyboard(b.adBottom)
         b.history.setOnClickListener { Nav.open(this, R.id.lookupHistory) }
         b.search.setOnClickListener { search() }
         b.country.setOnClickListener { Ads.click(requireActivity(), "Lookup") { if (view != null) pickCountry() } }

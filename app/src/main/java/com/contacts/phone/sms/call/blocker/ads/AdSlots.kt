@@ -64,16 +64,32 @@ object AdSlots {
     // ---------------- Public slots ----------------
 
     /** The banner of `inapp_flow.<screen>.banner` (shown unless it says `show: false`); nothing while ads are off. */
-    fun screenBanner(owner: LifecycleOwner, container: ViewGroup, screen: String) = slot(owner, container, refresh = true) { c ->
+    fun screenBanner(owner: LifecycleOwner, container: ViewGroup, screen: String, top: Boolean = false) = slot(owner, container, refresh = true) { c ->
         if (!AdConfig.allows(c, "banner") || !AdConfig.bool(c, "BannerAds")) return@slot
         val b = AdConfig.screenPiece(c, screen, "banner")
         if (b?.optBoolean("show", true) == false) return@slot
-        bannerAd(owner, container, b?.optString("id").orEmpty().ifBlank { AdConfig.str(c, "googleBanner") }, b?.optString("type").orEmpty(), screen)
+        bannerAd(owner, container, b?.optString("id").orEmpty().ifBlank { AdConfig.str(c, "googleBanner") }, b?.optString("type").orEmpty(), screen, top = top)
     }
 
     /** The native of `inapp_flow.<screen>.native` (type big / mid / mid2 / nb, else [defaultType]; [type] when the screen fixes it). */
     fun screenNative(owner: LifecycleOwner, container: ViewGroup, screen: String, type: String? = null, defaultType: String = "mid") =
         slot(owner, container, refresh = true) { c -> fillScreenNative(owner, container, c, screen, type, defaultType) }
+
+    /**
+     * The ad pinned at [screen]'s bottom: `inapp_flow.<screen>.bottom_ad` picks its `banner` or its `bottom_native` {type, id}
+     * (nb by default), each with its own id. The native inside the page stays [screenNative]'s.
+     */
+    fun screenBottom(owner: LifecycleOwner, container: ViewGroup, screen: String) = slot(owner, container, refresh = true) { c ->
+        val kind = AdConfig.bottomAd(c, screen) ?: return@slot
+        val native = kind == "native"
+        if (!AdConfig.allows(c, kind) || !AdConfig.bool(c, if (native) "NativeAd" else "BannerAds")) return@slot
+        val o = AdConfig.screenPiece(c, screen, if (native) "bottom_native" else "banner")
+        val unit = o?.optString("id").orEmpty().ifBlank { AdConfig.str(c, if (native) "googleNative" else "googleBanner") }
+        val type = o?.optString("type").orEmpty()
+        val side = if (native) c.dp(16) else 0 // a banner spans the screen
+        container.layoutParams = (container.layoutParams as ViewGroup.MarginLayoutParams).apply { setMargins(side, side / 2, side, side / 2) }
+        if (native) nativeAd(owner, container, unit, type.ifBlank { "nb" }, screen) else bannerAd(owner, container, unit, type, screen)
+    }
 
     private fun fillScreenNative(owner: LifecycleOwner, container: ViewGroup, c: Context, screen: String, type: String? = null, defaultType: String = "mid") {
         if (!nativeSlotOn(c, screen)) return
@@ -300,7 +316,7 @@ object AdSlots {
         list += block
     }
 
-    private fun clear(container: ViewGroup) {
+    internal fun clear(container: ViewGroup) {
         @Suppress("UNCHECKED_CAST")
         (container.getTag(R.id.ad_slot_cleanup) as? MutableList<() -> Unit>)?.let { l -> l.toList().also { l.clear() }.forEach { it() } }
         container.removeAllViews()
@@ -330,8 +346,8 @@ object AdSlots {
 
     // ---------------- Banner ----------------
 
-    /** Banner sized by [type]: adaptive (default), inline, normal (320×50) or collapsible (adaptive, collapses to the bottom). */
-    internal fun bannerAd(owner: LifecycleOwner, container: ViewGroup, unit: String, type: String, placement: String, maxHeightDp: Int? = null, fallback: String = "nb") {
+    /** Banner sized by [type]: adaptive (default), inline, normal (320×50) or collapsible (adaptive, collapses to the edge it sits at: [top] or bottom). */
+    internal fun bannerAd(owner: LifecycleOwner, container: ViewGroup, unit: String, type: String, placement: String, maxHeightDp: Int? = null, fallback: String = "nb", top: Boolean = false) {
         val ctx = container.context
         if (unit.isBlank()) return bannerFailed(owner, container, placement, fallback)
         val t = type.trim().lowercase()
@@ -366,7 +382,7 @@ object AdSlots {
                 Ads.ev(ctx, "ad_request", "banner", placement)
                 setOnPaidEventListener { Revenue.paid(ctx, it, "banner", unit, responseInfo, placement) }
                 val request = AdRequest.Builder()
-                if (t == "collapsible") request.addNetworkExtrasBundle(AdMobAdapter::class.java, Bundle().apply { putString("collapsible", "bottom") })
+                if (t == "collapsible") request.addNetworkExtrasBundle(AdMobAdapter::class.java, Bundle().apply { putString("collapsible", if (top) "top" else "bottom") })
                 loadAd(request.build())
             }
             frame.addView(view, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.CENTER))

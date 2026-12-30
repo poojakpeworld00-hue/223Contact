@@ -495,6 +495,13 @@
                         android:orientation="vertical" />
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
+                <!-- AdSlots.screenNative("Detail"): scrolls with the page. -->
+                <FrameLayout
+                    android:id="@+id/adNative"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
                 <com.contacts.phone.sms.call.blocker.ui.widget.Box
                     android:id="@+id/block"
                     android:layout_width="match_parent"
@@ -555,13 +562,11 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Reference ScreenNative("Detail"), pinned under the page. -->
+    <!-- AdSlots.screenBottom: banner or native, gone while there is none. -->
     <FrameLayout
-        android:id="@+id/adNative"
+        android:id="@+id/adBottom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="12dp"
         android:visibility="gone" />
     </LinearLayout>
 

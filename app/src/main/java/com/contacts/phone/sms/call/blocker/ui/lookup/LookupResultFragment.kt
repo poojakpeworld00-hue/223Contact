@@ -38,9 +38,9 @@ import com.contacts.phone.sms.call.blocker.ui.common.initials
 import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.common.shrinkToFit
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
+import com.contacts.phone.sms.call.blocker.ui.widget.Box
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.contacts.phone.sms.call.blocker.ui.widget.up
-import com.contacts.phone.sms.call.blocker.databinding.LkFullRowBinding
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 import com.contacts.phone.sms.call.blocker.ui.widget.kf
 import androidx.core.graphics.ColorUtils
@@ -85,7 +85,8 @@ class LookupResultFragment : Fragment() {
         offline(b.offline, this) { vm.search() }
         // A new look at the number blurs its names again (not a return from Detail).
         if (!started) { started = true; arguments?.getString("number")?.let(LookupReveal::forget) }
-        AdSlots.screenNative(viewLifecycleOwner, b.adNative, "Lookup", defaultType = "mid2")
+        AdSlots.screenNative(viewLifecycleOwner, b.adNative, "LookupResult", defaultType = "mid2")
+        AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "LookupResult")
         fact(b.factLocation, R.drawable.ic_map_pin, R.string.lk_location)
         fact(b.factCarrier, R.drawable.ic_signal, R.string.lk_carrier)
         fact(b.factLine, R.drawable.ic_phone, R.string.lk_line_type)
@@ -190,7 +191,8 @@ class LookupResultFragment : Fragment() {
         b.name.secret(if (hidden) r.remote?.name.orEmpty() else title, hidden, clear, 7f, R.string.lkx_hidden_name)
         b.verified.isVisible = name != null && !r.spam
         b.nameReveal.isVisible = hidden
-        b.nameReveal.setOnClickListener { ask(r, r.remote?.name.orEmpty()) }
+        listOf(b.nameReveal, b.name).forEach { v -> v.setOnClickListener { ask(r, r.remote?.name.orEmpty()) } }
+        b.name.isClickable = hidden
         b.number.text = r.info.formatted.ifBlank { pretty(r.raw) }
         val chip = when {
             r.contact != null -> Triple(R.drawable.ic_check_w22, R.string.lk_saved_contact, R.color.soft to R.color.on_soft)
@@ -235,7 +237,7 @@ class LookupResultFragment : Fragment() {
         aka.forEachIndexed { i, (n, count) ->
             val shut = n in locked
             val open = n in opened
-            if (i > 0) b.akaList.addView(divider(ctx, 64))
+            if (i > 0) b.akaList.addView(divider(ctx, 54))
             LkItemAkaBinding.inflate(layoutInflater, b.akaList, true).apply {
                 this.name.secret(n, shut, open, 5f, R.string.lk_reveal_hidden)
                 meta.text = resources.getQuantityString(R.plurals.lk_saved_by, count, count)
@@ -276,12 +278,14 @@ class LookupResultFragment : Fragment() {
         b.fullChipText.setText(if (hidden) R.string.lk_full_locked else R.string.lk_full_unlocked)
         b.fullChipText.setTextColor(ContextCompat.getColor(ctx, fg))
         b.fullList.removeAllViews()
-        rows.forEachIndexed { i, (icon, label, value) ->
-            if (i > 0) b.fullList.addView(divider(ctx, 62))
-            LkFullRowBinding.inflate(layoutInflater, b.fullList, true).apply {
-                this.icon.setImageResource(icon)
-                this.label.setText(label)
-                this.value.secret(value, hidden, LookupReveal.FULL in opened, 5f, R.string.lk_full_locked)
+        rows.chunked(2).forEach { pair ->
+            val line = Box(ctx).apply { gap = (8 * resources.displayMetrics.density).toInt() }
+            b.fullList.addView(line, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+            pair.forEach { (icon, label, value) ->
+                LkFactBinding.inflate(layoutInflater, line, true).apply {
+                    fact(this, icon, label)
+                    this.value.secret(value, hidden, LookupReveal.FULL in opened, 5f, R.string.lk_full_locked)
+                }
             }
         }
         b.fullLocked.isVisible = hidden

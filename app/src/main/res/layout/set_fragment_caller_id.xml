@@ -205,6 +205,13 @@
                 <include android:id="@+id/rowCard" layout="@layout/set_row" />
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
+            <!-- AdSlots.screenNative("CallerId"): scrolls with the page. -->
+            <FrameLayout
+                android:id="@+id/adNative"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
             <com.contacts.phone.sms.call.blocker.ui.widget.Box
                 android:id="@+id/preview"
                 android:layout_width="match_parent"
@@ -237,7 +244,7 @@
     </LinearLayout>
 </ScrollView>
 
-    <!-- Reference ScreenNative("CallerId"), pinned under the page above the navigation bar. -->
+    <!-- AdSlots.screenBottom: banner or native, pinned under the page above the navigation bar. -->
     <LinearLayout
         android:id="@+id/adBar"
         android:layout_width="match_parent"
@@ -245,11 +252,9 @@
         android:orientation="vertical">
 
         <FrameLayout
-            android:id="@+id/adNative"
+            android:id="@+id/adBottom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="12dp"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

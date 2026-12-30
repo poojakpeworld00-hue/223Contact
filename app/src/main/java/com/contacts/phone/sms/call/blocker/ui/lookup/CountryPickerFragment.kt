@@ -26,10 +26,12 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.contacts.phone.sms.call.blocker.Analytics
 import com.contacts.phone.sms.call.blocker.R
+import com.contacts.phone.sms.call.blocker.ads.AdSlots
 import com.contacts.phone.sms.call.blocker.databinding.LkxCountryFragmentBinding
 import com.contacts.phone.sms.call.blocker.databinding.LkxCountryRowBinding
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.flag
+import com.contacts.phone.sms.call.blocker.ui.home.adRow
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.google.i18n.phonenumbers.PhoneNumberUtil
@@ -78,10 +80,12 @@ class CountryPickerFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         b.root.applySystemBars()
+        AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "CountryActivity")
+        AdSlots.hideWithKeyboard(b.adBottom)
         val ctx = requireContext()
         selected = arguments?.getString(REGION).orEmpty().ifBlank { regionFor(arguments?.getString(CODE).orEmpty(), simRegion(ctx)) }
         b.back.setOnClickListener { Nav.back(this) }
-        val adapter = Adapter(::pick)
+        val adapter = Adapter(::pick) { adRow(it, viewLifecycleOwner, "CountryActivity", "mid", 16, 6) }
         b.list.layoutManager = LinearLayoutManager(ctx)
         b.list.adapter = adapter
         b.list.addItemDecoration(CardDecoration(ctx, adapter))
@@ -104,7 +108,7 @@ class CountryPickerFragment : Fragment() {
         val sim = requireContext().getSystemService(TelephonyManager::class.java)
         val suggested = (listOf(selected, sim?.simCountryIso.orEmpty(), sim?.networkCountryIso.orEmpty(), Locale.getDefault().country) + POPULAR)
             .map { it.uppercase() }.distinct().mapNotNull(byRegion::get).take(7)
-        return listOf(Item.Label(R.string.lkx_suggested)) + rows(suggested, 1) + Item.Label(R.string.lkx_all_countries) + rows(all, 2)
+        return listOf(Item.Label(R.string.lkx_suggested)) + rows(suggested, 1) + Item.Ad + Item.Label(R.string.lkx_all_countries) + rows(all, 2)
     }
 
     private fun rows(list: List<Country>, group: Int) = list.mapIndexed { i, c -> Item.Row(c, group, i == 0, i == list.lastIndex, c.region == selected) }
@@ -120,18 +124,21 @@ class CountryPickerFragment : Fragment() {
         abstract val id: String
         data class Label(val text: Int) : Item() { override val id get() = "l$text" }
         data class Row(val c: Country, val group: Int, val first: Boolean, val last: Boolean, val on: Boolean) : Item() { override val id get() = "$group${c.region}" }
+        /** The native between the suggested and all countries; no height while there is none. */
+        object Ad : Item() { override val id get() = "ad" }
         data class Empty(val q: String) : Item() { override val id get() = "e" }
     }
 
     private class Holder(v: View) : RecyclerView.ViewHolder(v)
 
-    private class Adapter(val onPick: (Country) -> Unit) : ListAdapter<Item, Holder>(object : DiffUtil.ItemCallback<Item>() {
+    private class Adapter(val onPick: (Country) -> Unit, val ad: (ViewGroup) -> View) : ListAdapter<Item, Holder>(object : DiffUtil.ItemCallback<Item>() {
         override fun areItemsTheSame(a: Item, b: Item) = a.id == b.id
         override fun areContentsTheSame(a: Item, b: Item) = a == b
     }) {
-        override fun getItemViewType(position: Int) = when (getItem(position)) { is Item.Row -> 0; is Item.Label -> 1; is Item.Empty -> 2 }
+        override fun getItemViewType(position: Int) = when (getItem(position)) { is Item.Row -> 0; is Item.Label -> 1; is Item.Empty -> 2; is Item.Ad -> 3 }
 
         override fun onCreateViewHolder(parent: ViewGroup, type: Int): Holder {
+            if (type == 3) return Holder(ad(parent))
             val inf = LayoutInflater.from(parent.context)
             return if (type == 0) Holder(LkxCountryRowBinding.inflate(inf, parent, false).root.also { it.tag = LkxCountryRowBinding.bind(it) })
             else Holder(inf.inflate(R.layout.lkx_country_label, parent, false))
@@ -147,6 +154,7 @@ class CountryPickerFragment : Fragment() {
                     textAlignment = View.TEXT_ALIGNMENT_CENTER
                     setPadding(paddingLeft, (24 * resources.displayMetrics.density).toInt(), paddingRight, paddingBottom)
                 }
+                is Item.Ad -> Unit
                 is Item.Row -> (h.itemView.tag as LkxCountryRowBinding).bind(it)
             }
         }

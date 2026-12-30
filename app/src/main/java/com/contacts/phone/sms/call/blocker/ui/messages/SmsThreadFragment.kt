@@ -133,6 +133,7 @@ class SmsThreadFragment : Fragment() {
     private val adapter = Rows()
     private var handedAt = 0L // when the draft went to the SMS app
     private var atEnd: List<SmsMessage>? = null // the messages last scrolled to
+    private var adOnTop: Boolean? = null // where the banner is; null: not asked for yet
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) = SmsThreadFragmentBinding.inflate(i, c, false).also { _b = it }.root
 
@@ -141,7 +142,6 @@ class SmsThreadFragment : Fragment() {
         b.footer.applySystemBars(top = false)
         b.toastLayer.applySystemBars(top = false)
         Nav.backAd(this, "SmsThread", b.back)
-        com.contacts.phone.sms.call.blocker.ads.AdSlots.screenBanner(viewLifecycleOwner, b.adBottom, "SmsThread")
         // "SmsThreadAd": with the banner the reply bar's bottom padding is 16 (else 22) and the copied pill sits at 230 (else 178).
         b.adBottom.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
             val dp = v.resources.displayMetrics.density
@@ -175,7 +175,7 @@ class SmsThreadFragment : Fragment() {
 
     override fun onDestroyView() {
         ViewCompat.getWindowInsetsController(b.draft)?.hide(WindowInsetsCompat.Type.ime())
-        super.onDestroyView(); _b = null; atEnd = null
+        super.onDestroyView(); _b = null; atEnd = null; adOnTop = null
     }
 
     override fun onViewStateRestored(s: Bundle?) { super.onViewStateRestored(s); sendable() }
@@ -237,6 +237,7 @@ class SmsThreadFragment : Fragment() {
         // Sent from the SMS app: the draft is done. Not sent: it stays.
         if (handedAt > 0 && s.messages.any { it.mine && it.date >= handedAt && it.body.trim() == b.draft.text.toString().trim() }) { handedAt = 0; b.draft.text = null }
         b.footSpam.isVisible = s.spam
+        if (s.loaded) banner(b.footWrite.isVisible)
         b.filterScroll.isVisible = s.numbers.isNotEmpty() && s.messages.isNotEmpty()
         val options = listOf(null to R.string.home_all, false to R.string.det_sms_received, true to R.string.det_sms_sent)
         b.filters.rows(options.size, { i, p -> HomeChipBinding.inflate(i, p, false) }) { chip, i ->
@@ -252,6 +253,14 @@ class SmsThreadFragment : Fragment() {
         // Only for new messages: a late caller name must not pull a reader down.
         if (shown.isNotEmpty() && shown != atEnd) b.list.scrollToPosition(adapter.itemCount - 1)
         atEnd = shown
+    }
+
+    /** With the reply box the banner stays fixed under the name, away from Send and the keyboard; without it, at the bottom. */
+    private fun banner(top: Boolean) {
+        if (adOnTop == top) return
+        adOnTop = top
+        com.contacts.phone.sms.call.blocker.ads.AdSlots.clear(if (top) b.adBottom else b.adTop)
+        com.contacts.phone.sms.call.blocker.ads.AdSlots.screenBanner(viewLifecycleOwner, if (top) b.adTop else b.adBottom, "SmsThread", top)
     }
 
     private fun copied(code: String) {

@@ -99,6 +99,7 @@ class ContactDetailFragment : Fragment() {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, menuBack)
         DetHeader(b)
         AdSlots.screenNative(viewLifecycleOwner, b.adNative, "Detail")
+        AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "Detail")
         b.fav.setOnClickListener { vm.toggleStar() }
         b.photoEdit.setOnClickListener { perms.allow("detail_photo", listOf(Perms.P.CONTACTS), {}) { if (_b != null && Perms.granted(requireContext(), Perms.P.CONTACTS)) choosePhoto() } }
         b.edit.setOnClickListener { contact()?.let { Intents.edit(requireContext(), it.id) } }

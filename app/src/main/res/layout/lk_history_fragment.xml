@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Design "LookupHistory". -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ground">
+    android:background="@color/ground"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -134,7 +140,22 @@
                         android:orientation="horizontal"
                         app:gap="8dp" />
                 </HorizontalScrollView>
+
+                <!-- AdSlots.screenNative("LookupHistory"): scrolls with the page. -->
+                <FrameLayout
+                    android:id="@+id/adNative"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-</FrameLayout>
+    </FrameLayout>
+
+    <!-- AdSlots.screenBottom: banner or native, gone while there is none. -->
+    <FrameLayout
+        android:id="@+id/adBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+</LinearLayout>

@@ -50,6 +50,7 @@ class ImportFragment : Fragment() {
         b.root.applySystemBars()
         b.top.back.setOnClickListener { Nav.back(this) }
         AdSlots.screenNative(viewLifecycleOwner, b.adNative, "Import")
+        AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "Import")
         b.top.titles(R.string.set_imp_eyebrow, R.string.set_imp_title)
         b.tabImport.setOnClickListener { vm.setTab(false) }
         b.tabExport.setOnClickListener { vm.setTab(true) }

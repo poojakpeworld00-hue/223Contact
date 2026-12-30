@@ -81,4 +81,11 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingBottom="24dp" />
+
+    <!-- AdSlots.screenBottom: banner or native, gone while there is none. -->
+    <FrameLayout
+        android:id="@+id/adBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
 </LinearLayout>

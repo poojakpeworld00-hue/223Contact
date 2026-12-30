@@ -41,6 +41,7 @@ class CallerIdFragment : Fragment() {
         b.adBar.applySystemBars(top = false)
         Nav.backAd(this, "CallerId", b.top.back)
         AdSlots.screenNative(viewLifecycleOwner, b.adNative, "CallerId")
+        AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "CallerId")
         b.top.titles(R.string.set_cid_eyebrow, R.string.set_cid_title)
         b.heroSwitch.setOnClickListener { gate.setEnabled(!vm.state.value.settings.enabled) }
 

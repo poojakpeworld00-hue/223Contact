@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 import com.contacts.phone.sms.call.blocker.R
+import com.contacts.phone.sms.call.blocker.ads.AdSlots
 import com.contacts.phone.sms.call.blocker.databinding.HomeFavCardBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeFavFrequentBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeFavoritesBinding
@@ -89,6 +90,7 @@ class FavoritesFragment : Fragment() {
 
     override fun onViewCreated(view: View, s: Bundle?) {
         b.root.applySystemBars()
+        AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "HomeFavorites")
         b.favBack.root.setImageResource(R.drawable.ic_arrow_left)
         b.favBack.root.contentDescription = getString(R.string.common_back)
         b.favBack.root.setOnClickListener { Nav.back(this) }

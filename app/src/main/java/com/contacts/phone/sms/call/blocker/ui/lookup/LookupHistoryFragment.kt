@@ -13,6 +13,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.contacts.phone.sms.call.blocker.R
+import com.contacts.phone.sms.call.blocker.ads.AdSlots
 import com.contacts.phone.sms.call.blocker.databinding.LkFilterChipBinding
 import com.contacts.phone.sms.call.blocker.databinding.LkHistoryFragmentBinding
 import com.contacts.phone.sms.call.blocker.databinding.LkItemRecentBinding
@@ -36,6 +37,9 @@ class LookupHistoryFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         b.root.applySystemBars()
+        AdSlots.screenNative(viewLifecycleOwner, b.adNative, "LookupHistory")
+        AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "LookupHistory")
+        AdSlots.hideWithKeyboard(b.adBottom)
         b.back.setOnClickListener { Nav.back(this) }
         b.clearAll.setOnClickListener { vm.clearRecent() }
         b.query.doAfterTextChanged { query = it?.toString().orEmpty().trim(); render(vm.state.value) }
@@ -72,9 +76,9 @@ class LookupHistoryFragment : Fragment() {
             }
         }
 
-        // Keep the search field and the filters (children 0 and 1); groups follow.
+        // Keep the search field, the filters and the ad (children 0 to 2); groups follow.
         val col = b.column
-        while (col.childCount > 2) col.removeViewAt(2)
+        while (col.childCount > 3) col.removeViewAt(3)
         val q = query.lowercase()
         val qDigits = query.filter(Char::isDigit)
         val shown = all.filter { e ->
