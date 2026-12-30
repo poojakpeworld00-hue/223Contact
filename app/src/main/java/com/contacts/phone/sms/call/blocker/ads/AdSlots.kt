@@ -175,24 +175,41 @@ object AdSlots {
     }
 
     /**
-     * The incoming caller popup's native: RC `caller_popup.native` (`show`, `type`, `id`), next to the popup's own `after_hours`. No entry = no ad, never
-     * `default`'s. The popup is a bare window, so the ad lives as long as [container] is attached.
+     * The incoming caller popup's one ad: RC `caller_popup.ad` picks "native" or "banner" (anything else: none), set up in the
+     * object of that name (`type`, `id`). Without `ad` (older RC) `native.show` decides. The popup is a bare window, so the ad
+     * lives as long as [container] is attached.
      */
     fun callerCard(container: ViewGroup) {
         val c = container.context
-        val n = AdConfig.obj(c, "caller_popup", "native")?.takeIf { it.optBoolean("show", false) } ?: return
+        val rc = AdConfig.obj(c, "caller_popup") ?: return
+        val kind = if (rc.has("ad")) rc.optString("ad").trim().lowercase() else if (rc.optJSONObject("native")?.optBoolean("show") == true) "native" else ""
+        val banner = kind == "banner"
+        if (!banner && kind != "native") return
         // Consent first: [AdConfig.allows] says no without it, and a process that a call started has not read it yet.
-        if (!Ads.useStoredConsent(c) || !AdConfig.allows(c, "native") || !AdConfig.bool(c, "NativeAd")) return
-        val type = callerType(n.optString("type"))
+        if (!Ads.useStoredConsent(c) || !AdConfig.allows(c, kind) || !AdConfig.bool(c, if (banner) "BannerAds" else "NativeAd")) return
+        val o = rc.optJSONObject(kind)
+        val type = o?.optString("type").orEmpty()
+        val inline = banner && type.trim().equals("inline", true)
+        val unit = o?.optString("id").orEmpty().trim().ifBlank { AdConfig.str(c, if (banner) "googleBanner" else "googleNative") }
         val owner = object : LifecycleOwner { override val lifecycle = LifecycleRegistry(this) }
         owner.lifecycle.currentState = Lifecycle.State.RESUMED
         container.doOnAttach { it.doOnDetach { owner.lifecycle.currentState = Lifecycle.State.DESTROYED } }
+        if (banner) callerEdge(container, true)
         // The outline from the first frame: the card is centred, so an ad arriving later would push it up.
-        if (Ads.online(c)) show(container, nativeShimmer(c, type))
+        if (Ads.online(c)) show(container, if (banner) FrameLayout(c).apply { addView(SkeletonBlock(c, 0f), FrameLayout.LayoutParams(MATCH_PARENT, c.dp(if (inline) CALLER_INLINE_DP else BANNER_DP))) } else nativeShimmer(c, callerType(type)))
         Ads.startBackground(c) {
-            if (owner.lifecycle.currentState != Lifecycle.State.DESTROYED)
-                nativeAd(owner, container, n.optString("id").trim().ifBlank { AdConfig.str(c, "googleNative") }, type, "CallerCard")
+            if (owner.lifecycle.currentState == Lifecycle.State.DESTROYED) return@startBackground
+            if (!banner) return@startBackground nativeAd(owner, container, unit, callerType(type), "CallerCard")
+            bannerAd(owner, container, unit, type, "CallerCard", if (inline) CALLER_INLINE_DP else null, fallback = "caller_nb")
         }
+    }
+
+    /** The popup's ad slot: a banner runs to the card's edges with no curve ([CallerOverlay] squares the corners there), a native card keeps 8dp around it. */
+    private fun callerEdge(container: ViewGroup, banner: Boolean) {
+        val c = container.context
+        val m = if (banner) 0 else c.dp(8)
+        container.layoutParams = (container.layoutParams as ViewGroup.MarginLayoutParams).apply { marginStart = m; marginEnd = m; bottomMargin = m }
+        if (banner) container.setBackgroundColor(ContextCompat.getColor(c, R.color.surface)) else container.background = null
     }
 
     /** The popup has its own ad looks (ad_caller_*): RC `type` nb / big, anything else mid. */
@@ -314,13 +331,13 @@ object AdSlots {
     // ---------------- Banner ----------------
 
     /** Banner sized by [type]: adaptive (default), inline, normal (320×50) or collapsible (adaptive, collapses to the bottom). */
-    internal fun bannerAd(owner: LifecycleOwner, container: ViewGroup, unit: String, type: String, placement: String, maxHeightDp: Int? = null) {
+    internal fun bannerAd(owner: LifecycleOwner, container: ViewGroup, unit: String, type: String, placement: String, maxHeightDp: Int? = null, fallback: String = "nb") {
         val ctx = container.context
-        if (unit.isBlank()) return bannerFailed(owner, container, placement)
+        if (unit.isBlank()) return bannerFailed(owner, container, placement, fallback)
         val t = type.trim().lowercase()
         val frame = FrameLayout(ctx)
-        val skeleton = if (Ads.online(ctx)) SkeletonBlock(ctx).also {
-            frame.addView(it, FrameLayout.LayoutParams(MATCH_PARENT, ctx.dp(if (t == "inline") maxHeightDp ?: 250 else 56), Gravity.CENTER))
+        val skeleton = if (Ads.online(ctx)) SkeletonBlock(ctx, if (fallback.startsWith("caller_")) 0f else ctx.dp(8).toFloat()).also {
+            frame.addView(it, FrameLayout.LayoutParams(MATCH_PARENT, ctx.dp(if (t == "inline") maxHeightDp ?: 250 else BANNER_DP), Gravity.CENTER))
         } else null
         show(container, frame)
         var view: AdView? = null
@@ -341,7 +358,7 @@ object AdSlots {
                     override fun onAdLoaded() { skeleton?.let(frame::removeView); Ads.ev(ctx, "ad_load_success", "banner", placement) }
                     override fun onAdFailedToLoad(e: LoadAdError) {
                         Ads.ev(ctx, "ad_load_failed", "banner", placement, "error_code" to e.code)
-                        if (alive) bannerFailed(owner, container, placement)
+                        if (alive) bannerFailed(owner, container, placement, fallback)
                     }
                     override fun onAdClicked() { Ads.skipNextAppOpen = true; Ads.ev(ctx, "ad_click", "banner", placement) }
                     override fun onAdImpression() { Ads.ev(ctx, "ad_show", "banner", placement); Ads.ev(ctx, "ad_imp", "banner", placement) }
@@ -356,11 +373,12 @@ object AdSlots {
         }
     }
 
-    /** Banner failed: a native banner ("nb") in its place (RC `banner_fallback_native`, default on); its own failure shows the custom ad. */
-    private fun bannerFailed(owner: LifecycleOwner, container: ViewGroup, placement: String) {
+    /** Banner failed: a native banner ([type]) in its place (RC `banner_fallback_native`, default on); its own failure shows the custom ad. */
+    private fun bannerFailed(owner: LifecycleOwner, container: ViewGroup, placement: String, type: String) {
         val c = container.context
+        if (type.startsWith("caller_")) callerEdge(container, false)
         if (AdConfig.root(c).optBoolean("banner_fallback_native", true) && AdConfig.allows(c, "native") && AdConfig.bool(c, "NativeAd"))
-            nativeAd(owner, container, AdConfig.str(c, "googleNative"), "nb", placement)
+            nativeAd(owner, container, AdConfig.str(c, "googleNative"), type, placement)
         else houseOrHide(container, big = false, placement)
     }
 
@@ -523,6 +541,11 @@ object AdSlots {
         swap(R.id.adIcon, 8); swap(R.id.adHeadline, 5, .6f); swap(R.id.adBody, 5, .85f); swap(R.id.adMedia, 8); swap(R.id.adCta, 8)
         return card
     }
+
+    /** A banner's outline while it loads. */
+    private const val BANNER_DP = 56
+    /** The tallest inline banner in the caller popup; a shorter ad makes the popup shorter. */
+    private const val CALLER_INLINE_DP = 300
 
     private class SkeletonBlock(c: Context, private val radius: Float = c.dp(8).toFloat(), private val fraction: Float = 1f) : View(c) {
         private val base = ContextCompat.getColor(c, R.color.line)

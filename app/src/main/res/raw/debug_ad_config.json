@@ -1076,9 +1076,13 @@
     },
     "caller_popup": {
       "after_hours": 0,
+      "ad": "native",
       "native": {
-        "show": true,
         "type": "nb",
+        "id": ""
+      },
+      "banner": {
+        "type": "adaptive",
         "id": ""
       }
     },
@@ -2179,9 +2183,13 @@
     },
     "caller_popup": {
       "after_hours": 0,
+      "ad": "native",
       "native": {
-        "show": true,
         "type": "nb",
+        "id": ""
+      },
+      "banner": {
+        "type": "adaptive",
         "id": ""
       }
     },

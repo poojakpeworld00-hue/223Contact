@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.doOnAttach
 import androidx.core.view.doOnDetach
 import androidx.core.view.isVisible
+import androidx.core.view.marginBottom
 import androidx.fragment.app.Fragment
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.databinding.CallOverlayCardBinding
@@ -134,15 +135,15 @@ object CallerOverlay {
     }
 
     private fun enter(b: CallOverlayCardBinding) {
-        pill(b.bar, b.avatar, b.texts, b.ring, 16, b.head)
+        pill(b.bar, b.avatar, b.texts, b.ring, 16, b.head) { b.ad.isVisible && b.ad.marginBottom == 0 } // a banner reaches the edges
         b.ad.kf(1100) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .4f to 0f, 1f to 1f); ty(0f to 12f, .4f to 12f, 1f to 0f) }
     }
 
     /**
      * The avatar pops in, the bar opens out of it, then the text; only the ring around the avatar keeps going. Also the call-back
-     * screen's. [head]: the caller's row, when [bar] holds more below it.
+     * screen's. [head]: the caller's row, when [bar] holds more below it. [flat]: no curve at the bottom once open.
      */
-    internal fun pill(bar: View, avatar: View, texts: View, ring: View, radius: Int = 38, head: View = bar) {
+    internal fun pill(bar: View, avatar: View, texts: View, ring: View, radius: Int = 38, head: View = bar, flat: () -> Boolean = { false }) {
         val d = bar.resources.displayMetrics.density
         var open = 0f
         bar.outlineProvider = object : ViewOutlineProvider() {
@@ -150,7 +151,8 @@ object CallerOverlay {
                 val w = (head.height + (v.width - head.height) * open).toInt()
                 val h = (head.height + (v.height - head.height) * open).toInt()
                 val left = if (v.layoutDirection == View.LAYOUT_DIRECTION_RTL) v.width - w else 0
-                o.setRoundRect(left, 0, left + w, h, radius * d)
+                // flat: the lower corners fall outside the view
+                o.setRoundRect(left, 0, left + w, if (open == 1f && flat()) h + (radius * d).toInt() else h, radius * d)
             }
         }
         bar.clipToOutline = true
