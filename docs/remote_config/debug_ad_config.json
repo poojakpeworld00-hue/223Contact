@@ -578,6 +578,13 @@
           "id": ""
         }
       },
+      "CallerCard": {
+        "native": {
+          "show": true,
+          "type": "nb",
+          "id": ""
+        }
+      },
       "CallerId": {
         "native": {
           "show": false,
@@ -1663,6 +1670,13 @@
         "native": {
           "show": true,
           "type": "mid2",
+          "id": ""
+        }
+      },
+      "CallerCard": {
+        "native": {
+          "show": true,
+          "type": "nb",
           "id": ""
         }
       },

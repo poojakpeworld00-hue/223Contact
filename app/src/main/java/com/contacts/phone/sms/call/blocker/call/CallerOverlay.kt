@@ -3,21 +3,22 @@ package com.contacts.phone.sms.call.blocker.call
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.Outline
 import android.graphics.PixelFormat
 import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewOutlineProvider
 import android.view.WindowManager
 import android.widget.FrameLayout
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.doOnAttach
 import androidx.core.view.doOnDetach
-import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.contacts.phone.sms.call.blocker.R
-import com.contacts.phone.sms.call.blocker.databinding.CallChipBinding
 import com.contacts.phone.sms.call.blocker.databinding.CallOverlayCardBinding
 import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.domain.model.LookupResult
@@ -26,7 +27,6 @@ import com.contacts.phone.sms.call.blocker.domain.model.RemoteCaller
 import com.contacts.phone.sms.call.blocker.domain.model.ThemeMode
 import com.contacts.phone.sms.call.blocker.domain.model.spamWarning
 import com.contacts.phone.sms.call.blocker.ui.block.Overlay
-import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.initials
 import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.widget.Ease
@@ -60,7 +60,7 @@ object CallerOverlay {
             @Suppress("DEPRECATION")
             (WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED),
             PixelFormat.TRANSLUCENT,
-        ).apply { gravity = Gravity.CENTER } // the design centres the card (top:50%; translateY(-50%))
+        ).apply { gravity = Gravity.CENTER }
         try {
             wm.addView(b.root, lp)
         } catch (_: RuntimeException) {
@@ -105,21 +105,21 @@ object CallerOverlay {
     }
 
     /**
-     * Wires a card (window or lock-screen activity): buttons, the pcCard entrance (up from 110% of its height, a 4dp
-     * overshoot, then rest), then offline number info and the caller-ID lookup. [alive] is false once the card is gone.
-     * [sample]: a preview under this name, with no lookup and nothing saved.
+     * Wires a card (window or lock-screen activity): buttons, the entrance, then offline number info and the caller-ID lookup.
+     * [alive] is false once the card is gone. [sample]: a preview under this name, with no lookup, no ad and nothing saved.
      */
     internal fun present(ctx: Context, c: Context, b: CallOverlayCardBinding, number: String, close: () -> Unit, alive: () -> Boolean, sample: String? = null): Job {
         fun preview(i: NumberInfo) = LookupResult(i, null, RemoteCaller(sample, false, null, null))
         bind(c, b, number, null, sample?.let { preview(NumberInfo(number, number, "", "", "")) })
         b.close.setOnClickListener { close() }
         b.dismiss.setOnClickListener { close() }
-        b.save.setOnClickListener { close(); if (sample == null) Intents.save(ctx, number) }
-        b.card.alpha = 0f
-        b.card.doOnLayout { card ->
-            val h = card.height * 1.1f / card.resources.displayMetrics.density
-            card.kf(1080) { ease = Ease.out; repeat = false; alpha(0f to 0f, .667f to 1f); ty(0f to h, .667f to -4f, 1f to 0f) }
+        b.block.setOnClickListener {
+            val done = ctx.container.blocks.block(number)
+            Toast.makeText(ctx, if (done) R.string.call_blocked_toast else R.string.call_cant_block, Toast.LENGTH_SHORT).show()
+            close()
         }
+        enter(b)
+        if (sample == null) com.contacts.phone.sms.call.blocker.ads.AdSlots.callerCard(b.ad)
         val app = ctx.container
         return CoroutineScope(Dispatchers.Main).launch {
             val info = runCatching { app.numberInfo(number) }.getOrNull()
@@ -131,34 +131,45 @@ object CallerOverlay {
         }
     }
 
+    /** The avatar pops in, the bar opens out of it, then the text and last the ad; only the ring around the avatar keeps going. */
+    private fun enter(b: CallOverlayCardBinding) {
+        val d = b.root.resources.displayMetrics.density
+        var open = 0f
+        b.bar.outlineProvider = object : ViewOutlineProvider() {
+            override fun getOutline(v: View, o: Outline) {
+                val w = (v.height + (v.width - v.height) * open).toInt()
+                val left = if (v.layoutDirection == View.LAYOUT_DIRECTION_RTL) v.width - w else 0
+                o.setRoundRect(left, 0, left + w, v.height, 38 * d)
+            }
+        }
+        b.bar.clipToOutline = true
+        b.bar.kf(700) { ease = Ease.out; repeat = false; custom(0f to 0f, .36f to 0f, 1f to 1f) { open = it; b.bar.invalidateOutline() } }
+        b.avatar.kf(450) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .67f to 1f); scale(0f to .2f, .67f to 1.12f, 1f to 1f) }
+        b.texts.kf(800) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .56f to 0f, 1f to 1f); tx(0f to -12f, .56f to -12f, 1f to 0f) }
+        b.ad.kf(1100) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .68f to 0f, 1f to 1f); ty(0f to 12f, .68f to 12f, 1f to 0f) }
+        b.ring.alpha = 0f
+        b.ring.kf(1250) { ease = Ease.easeOut; delay = 450; alpha(0f to .6f, .8f to 0f); scale(0f to 1f, .8f to 1.38f) }
+    }
+
     private fun bind(c: Context, b: CallOverlayCardBinding, number: String, info: NumberInfo?, r: LookupResult?) {
         val formatted = info?.formatted ?: number
         val name = r?.name
-        b.name.text = name ?: formatted
-        b.number.text = formatted
-        b.number.isVisible = name != null
-        b.avatar.text = initials(name ?: "")
-        b.avatar.photo(r?.contact?.photo)
-        b.verified.isVisible = name != null && r?.spam != true
-        val unknown = c.getString(R.string.info_unknown)
-        chip(b.chipPlace, R.drawable.ic_map_pin, (r?.location ?: info?.location)?.substringBefore(','), unknown)
-        chip(b.chipCarrier, R.drawable.ic_signal, r?.carrier ?: info?.carrier, unknown)
-        chip(b.chipType, R.drawable.ic_building, info?.lineType, unknown)
-        b.chips.isVisible = b.chipPlace.root.isVisible || b.chipCarrier.root.isVisible || b.chipType.root.isVisible
         val spam = r?.spam == true
-        b.verdictCircle.painter()?.fill = ContextCompat.getColor(c, if (spam) R.color.danger_soft else R.color.soft)
-        b.verdictIcon.setImageResource(if (spam) R.drawable.ic_alert else R.drawable.ic_shield_check)
-        b.verdictIcon.imageTintList = ContextCompat.getColorStateList(c, if (spam) R.color.on_danger_soft else R.color.on_soft)
-        b.verdictTitle.setText(if (spam) R.string.call_spam_title else R.string.call_safe_title)
-        b.verdictSub.setText(if (spam) R.string.call_spam_sub else R.string.call_safe_sub)
-        b.save.isVisible = r?.contact == null
-    }
-
-    private fun chip(ch: CallChipBinding, icon: Int, text: String?, unknown: String) {
-        val t = text?.trim()
-        ch.root.isVisible = !t.isNullOrEmpty() && t != unknown
-        ch.icon.setImageResource(icon)
-        ch.label.text = t
+        b.name.text = name ?: if (spam) c.getString(R.string.call_spam_title) else formatted
+        b.number.text = formatted
+        b.number.isVisible = name != null || spam
+        b.avatar.text = if (spam && name == null) "!" else initials(name ?: "")
+        b.avatar.photo(r?.contact?.photo)
+        b.avatar.setTextColor(ContextCompat.getColor(c, if (spam) R.color.call_av_spam else R.color.call_av_fg))
+        b.bar.painter()?.gradient = c.getString(if (spam) R.string.call_grad_spam else R.string.call_grad_bar)
+        b.spamActions.isVisible = spam
+        val unknown = c.getString(R.string.info_unknown)
+        val line = if (spam) c.getString(R.string.call_spam_reports)
+        else listOfNotNull((r?.location ?: info?.location)?.substringBefore(','), r?.carrier ?: info?.carrier)
+            .map { it.trim() }.filter { it.isNotEmpty() && it != unknown }.joinToString(" · ")
+        b.info.isVisible = line.isNotEmpty()
+        b.infoText.text = line
+        b.infoIcon.setImageResource(if (spam) R.drawable.ic_alert else R.drawable.ic_map_pin)
     }
 
     /** An app context ignores the in-app theme (AppCompat applies it per activity), so the card gets its night mode here. */

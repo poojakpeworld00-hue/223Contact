@@ -26,11 +26,14 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnAttach
+import androidx.core.view.doOnDetach
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.lifecycleScope
 import coil.load
 import com.contacts.phone.sms.call.blocker.R
@@ -171,6 +174,31 @@ object AdSlots {
         }
     }
 
+    /**
+     * The incoming caller popup's native: RC `inapp_flow.CallerCard.native` only (`show`, `type`, `id`). No entry = no ad, never
+     * `default`'s. The popup is a bare window, so the ad lives as long as [container] is attached.
+     */
+    fun callerCard(container: ViewGroup) {
+        val c = container.context
+        val flow = AdConfig.obj(c, "inapp_flow")?.takeIf { it.optBoolean("enabled", true) } ?: return
+        val n = flow.optJSONObject("CallerCard")?.optJSONObject("native")?.takeIf { it.optBoolean("show", false) } ?: return
+        // Consent first: [AdConfig.allows] says no without it, and a process that a call started has not read it yet.
+        if (!Ads.useStoredConsent(c) || !AdConfig.allows(c, "native") || !AdConfig.bool(c, "NativeAd")) return
+        val type = callerType(n.optString("type"))
+        val owner = object : LifecycleOwner { override val lifecycle = LifecycleRegistry(this) }
+        owner.lifecycle.currentState = Lifecycle.State.RESUMED
+        container.doOnAttach { it.doOnDetach { owner.lifecycle.currentState = Lifecycle.State.DESTROYED } }
+        // The outline from the first frame: the card is centred, so an ad arriving later would push it up.
+        if (Ads.online(c)) show(container, nativeShimmer(c, type))
+        Ads.startBackground(c) {
+            if (owner.lifecycle.currentState != Lifecycle.State.DESTROYED)
+                nativeAd(owner, container, n.optString("id").trim().ifBlank { AdConfig.str(c, "googleNative") }, type, "CallerCard")
+        }
+    }
+
+    /** The popup has its own ad looks (ad_caller_*): RC `type` nb / big, anything else mid. */
+    private fun callerType(rc: String) = when (val t = rc.trim().lowercase()) { "nb", "big" -> "caller_$t"; else -> "caller_mid" }
+
     /** Whether [screen]'s native slot is switched on (it may still find no ad). */
     fun nativeSlotOn(c: Context, screen: String): Boolean = Ads.ready.value && AdConfig.allows(c, "native") && AdConfig.bool(c, "NativeAd") &&
         AdConfig.screenPiece(c, screen, "native")?.optBoolean("show", true) != false
@@ -277,10 +305,10 @@ object AdSlots {
 
     private fun hide(container: ViewGroup) { container.removeAllViews(); container.isVisible = false }
 
-    /** A house card when house ads are on, else nothing. */
+    /** A house card when house ads are on, else nothing (a window with no activity cannot open one). */
     private fun houseOrHide(container: ViewGroup, big: Boolean, placement: String) {
         val c = container.context
-        val h = if (HouseAds.on(c)) HouseAds.pick(c, placement) else null
+        val h = if (c.activity() != null && HouseAds.on(c)) HouseAds.pick(c, placement) else null
         if (h == null) hide(container) else show(container, houseView(c, h, big) { c.activity()?.let { HouseAds.open(it, h, placement) } })
     }
 
@@ -379,6 +407,9 @@ object AdSlots {
         "big" -> R.layout.ad_native_big
         "mid" -> R.layout.ad_native_mid
         "nb" -> R.layout.ad_native_banner
+        "caller_nb" -> R.layout.ad_caller_nb
+        "caller_mid" -> R.layout.ad_caller_mid
+        "caller_big" -> R.layout.ad_caller_big
         else -> R.layout.ad_native_mid2
     }
 
@@ -393,7 +424,7 @@ object AdSlots {
         val icon = card.findViewById<ImageView>(R.id.adIcon)
         card.findViewById<ViewGroup?>(R.id.adMedia)?.let { slot ->
             // mid: FIT_CENTER, most creatives are ~1.91:1 and CENTER_CROP in the 150×120 box cut off their sides.
-            val media = MediaView(c).apply { if (type == "mid") setImageScaleType(ImageView.ScaleType.FIT_CENTER) }
+            val media = MediaView(c).apply { if (type == "mid" || type.startsWith("caller_")) setImageScaleType(ImageView.ScaleType.FIT_CENTER) }
             slot.addView(media, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
             view.mediaView = media
         }
@@ -446,6 +477,7 @@ object AdSlots {
 
     /** A native ad's outline in the card's own colours (media, icon, two text lines, button), sized like the real ad. */
     private fun nativeShimmer(c: Context, t: String): View {
+        if (t.startsWith("caller_")) return callerShimmer(c, t)
         fun block(w: Int, h: Int, r: Int = 8, weight: Float = 0f) = SkeletonBlock(c, c.dp(r).toFloat()) to
             LinearLayout.LayoutParams(if (w < 0) w else c.dp(w), c.dp(h), weight)
         fun LinearLayout.add(p: Pair<View, LinearLayout.LayoutParams>, top: Int = 0, start: Int = 0) =
@@ -474,6 +506,25 @@ object AdSlots {
     }
 
     /** One placeholder block with the sweep that runs over it while an ad loads (1.3 s, linear); [fraction] of the width is drawn. */
+    /** The popup ad's own layout of type [t] with its parts as shimmer blocks, so it is exactly as tall as the ad that replaces it. */
+    private fun callerShimmer(c: Context, t: String): View {
+        val card = LayoutInflater.from(c).inflate(layoutOf(t), FrameLayout(c), false)
+        style(c, card, card.findViewById(R.id.adHeadline), card.findViewById(R.id.adBody), card.findViewById(R.id.adCta)) // RC card colours from the first frame
+        fun swap(id: Int, radius: Int, fraction: Float = 1f) {
+            val v = card.findViewById<View?>(id) ?: return
+            val p = v.parent as ViewGroup
+            val at = p.indexOfChild(v)
+            v.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+            val lp = v.layoutParams as LinearLayout.LayoutParams
+            if (lp.height == WRAP_CONTENT) lp.height = v.measuredHeight
+            if (lp.width == WRAP_CONTENT) lp.width = if (id == R.id.adHeadline) MATCH_PARENT else v.measuredWidth
+            p.removeViewAt(at)
+            p.addView(SkeletonBlock(c, c.dp(radius).toFloat(), fraction), at, lp)
+        }
+        swap(R.id.adIcon, 8); swap(R.id.adHeadline, 5, .6f); swap(R.id.adBody, 5, .85f); swap(R.id.adMedia, 14); swap(R.id.adCta, 22)
+        return card
+    }
+
     private class SkeletonBlock(c: Context, private val radius: Float = c.dp(8).toFloat(), private val fraction: Float = 1f) : View(c) {
         private val base = ContextCompat.getColor(c, R.color.line)
         private val light = (base and 0x00FFFFFF) or (((base ushr 24) * 3 / 10) shl 24)

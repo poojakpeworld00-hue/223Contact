@@ -17,7 +17,7 @@ import java.lang.ref.WeakReference
 /**
  * The caller card on a locked phone: the same card as [CallerOverlay], in a window that shows over the lock screen.
  * The window is only as tall as the card and passes outside touches on, so the call screen's answer / decline keep working.
- * Closes on answer / hang-up ([CallerOverlay.hide]), Close, Dismiss or Save.
+ * Closes on answer / hang-up ([CallerOverlay.hide]), Close, Dismiss or Block.
  */
 class LockedCallerActivity : AppCompatActivity() {
     private var job: Job? = null
@@ -28,7 +28,7 @@ class LockedCallerActivity : AppCompatActivity() {
         showOverLock()
         current = WeakReference(this)
         window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-        window.setGravity(Gravity.CENTER) // the design centres the card
+        window.setGravity(Gravity.CENTER)
         window.addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL)
         window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
         show(intent.getStringExtra(EXTRA_NUMBER).orEmpty())

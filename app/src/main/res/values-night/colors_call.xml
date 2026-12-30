@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="call_card_stroke">#444A54</color>
     <dimen name="call_card_border">1dp</dimen>
     <string name="call_sh_toast" translatable="false">0 12 28 0 #4D000000</string>
 </resources>

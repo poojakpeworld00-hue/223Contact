@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Caller card ring: none in light, #444A54 in dark. -->
-    <color name="call_card_stroke">#00000000</color>
+    <!-- Caller pill: same in both themes, it sits on the phone's call screen. -->
+    <string name="call_grad_bar" translatable="false">linear:120:#0A6CDB@0,#084A9E@1</string>
+    <string name="call_grad_spam" translatable="false">linear:120:#C92A38@0,#96182A@1</string>
+    <color name="call_av_fg">#0A5BC0</color>
+    <color name="call_av_spam">#B4202C</color>
+    <color name="call_block">#D92C3A</color>
     <color name="call_white18">#2EFFFFFF</color>
     <color name="call_white10">#1AFFFFFF</color>
     <color name="call_white06">#0FFFFFFF</color>
-    <!-- Caller card shadow 0 24 60 rgba(0,0,0,.45); avatar ring 0 0 0 3 rgba(255,255,255,.4). -->
-    <string name="call_sh_card" translatable="false">0 24 60 0 #73000000</string>
+    <!-- Avatar ring 0 0 0 3 rgba(255,255,255,.4). -->
     <string name="call_sh_toast" translatable="false">0 12 28 0 #4D031432</string>
     <string name="call_sh_ring" translatable="false">0 0 0 3 #66FFFFFF</string>
     <dimen name="call_card_border">0dp</dimen>

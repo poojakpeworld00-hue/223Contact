@@ -79,6 +79,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
     private const val PREFS = "ad_counters"
+    private const val KEY_NOT_REQUIRED = "consent_not_required"
     
     private const val NATIVE_MAX_AGE_MS = 30 * 60_000L
     /** Longest a tap waits for an ad that was not preloaded: RC `ad_wait_sec` (default 5, 1..15). */
@@ -187,6 +188,24 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         markReady()
     }
 
+    /**
+     * For a card with no app screen behind it (the caller popup, often in a process that a call just started): MobileAds on the
+     * stored RC half, then [done]. No fetch and no consent form, so nothing runs unless the last check said consent is not
+     * required. Leaves [ready] alone: the app's own [start] still runs in full.
+     */
+    fun startBackground(c: Context, done: () -> Unit) {
+        if (_ready.value) return done()
+        if (!useStoredConsent(c)) return dbg("caller popup: no stored consent")
+        val app = c.applicationContext
+        Thread { runCatching { MobileAds.initialize(app) {} }; main.post(done) }.start()
+    }
+
+    /** UMP answers false until it is asked again in this process, which needs an Activity: its last "not required" counts instead. */
+    fun useStoredConsent(c: Context): Boolean {
+        if (!canRequestAds) canRequestAds = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_NOT_REQUIRED, false)
+        return canRequestAds
+    }
+
     private fun listenForConfig(app: Context) = runCatching {
         FirebaseRemoteConfig.getInstance().addOnConfigUpdateListener(object : ConfigUpdateListener {
             override fun onUpdate(update: ConfigUpdate) {
@@ -202,6 +221,9 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         val finish = {
             if (!finished) {
                 finished = true; canRequestAds = info.canRequestAds()
+                // An offline check ends UNKNOWN: the last real answer stays for [startBackground].
+                if (info.consentStatus != ConsentInformation.ConsentStatus.UNKNOWN) activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .edit { putBoolean(KEY_NOT_REQUIRED, info.consentStatus == ConsentInformation.ConsentStatus.NOT_REQUIRED) }
                 Analytics.log(activity, "consent_result", "status" to when {
                     info.canRequestAds() -> if (info.consentStatus == ConsentInformation.ConsentStatus.NOT_REQUIRED) "not_required" else "obtained"
                     else -> "denied"

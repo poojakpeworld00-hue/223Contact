@@ -2,12 +2,8 @@
 <resources>
     <!-- Caller card (over the incoming-call screen) -->
     <string name="call_close">Close</string>
-    <string name="call_safe_title">Safe to answer</string>
-    <string name="call_safe_sub">No spam reports for this number</string>
     <string name="call_spam_title">Likely spam</string>
-    <string name="call_spam_sub">Reported as spam by the community</string>
     <string name="call_dismiss">Dismiss</string>
-    <string name="call_save_contact">Save contact</string>
     <!-- After-call screen -->
     <string name="call_missed">Missed call</string>
     <string name="call_ended">Call ended</string>
