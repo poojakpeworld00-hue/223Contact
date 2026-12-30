@@ -8,7 +8,7 @@ import android.telephony.TelephonyManager
 /**
  * Debug only: replays a call through the real [CallReceiver] (the system's PHONE_STATE broadcast cannot be sent from adb).
  * adb shell am broadcast -n com.contacts.phone.sms.call.blocker/.call.DebugCallTrigger --es number +911234567890 --es type missed|incoming|outgoing [--ez direct true]
- * `--es type sms [--es body …] [--ez spam true]`: the message card. `direct` skips the gates and opens the screen itself.
+ * `--es type sms [--es body …] [--ez spam true] [--es name …]`: the message card (`name` = as a saved contact). `direct` skips the gates and opens the screen itself.
  * `--es type ring` only rings (the caller card stays up); `--es type hangup` ends it as missed.
  */
 class DebugCallTrigger : BroadcastReceiver() {
@@ -17,7 +17,7 @@ class DebugCallTrigger : BroadcastReceiver() {
         val type = intent.getStringExtra("type") ?: CallReceiver.TYPE_MISSED
         if (type == "sms") {
             val body = intent.getStringExtra("body") ?: "Reached the office. Call me when you are free"
-            ctx.startActivity(com.contacts.phone.sms.call.blocker.sms.SmsAlertActivity.intent(ctx, number, body, intent.getBooleanExtra("spam", false)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            ctx.startActivity(com.contacts.phone.sms.call.blocker.sms.SmsAlertActivity.intent(ctx, number, body, intent.getBooleanExtra("spam", false), intent.getStringExtra("name")?.let { com.contacts.phone.sms.call.blocker.domain.model.ContactRef(0, it) }).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             return
         }
         if (intent.getBooleanExtra("direct", false)) {

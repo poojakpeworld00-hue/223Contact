@@ -19,16 +19,19 @@ import com.contacts.phone.sms.call.blocker.ads.Ads
 import com.contacts.phone.sms.call.blocker.databinding.SmsAlertActivityBinding
 import com.contacts.phone.sms.call.blocker.databinding.SmsChipBinding
 import com.contacts.phone.sms.call.blocker.di.container
+import com.contacts.phone.sms.call.blocker.data.source.isBusiness
+import com.contacts.phone.sms.call.blocker.domain.model.ContactRef
 import com.contacts.phone.sms.call.blocker.domain.model.LookupResult
 import com.contacts.phone.sms.call.blocker.domain.model.spamWarning
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.initials
+import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * SmsAlert / SmsAlertAd / SmsAlertSpam: the card for a text from an unsaved number, over the lock screen or the app in use
+ * SmsAlert / SmsAlertAd / SmsAlertSpam: the card for a new text from anyone, over the lock screen or the app in use
  * (started by [SmsReceiver]), as a bottom sheet. Read only. Tapping the sheet opens the conversation, so on a locked phone it asks for the unlock first.
  * The card's native ad (placement "SmsAlert") follows RC `sms_alert.ad` / `ad_locked`; with no fill the slot stays gone (= SmsAlert).
  */
@@ -77,40 +80,45 @@ class SmsAlertActivity : AppCompatActivity() {
         val showBody = !km.isKeyguardLocked || Settings.Secure.getInt(contentResolver, "lock_screen_allow_private_notifications", 1) != 0
         b.body.text = if (showBody) intent.getStringExtra(EXTRA_BODY).orEmpty() else getString(R.string.sms_alert_hidden)
         val spam = intent.getBooleanExtra(EXTRA_SPAM, false)
-        bind(address, spam, null)
+        val saved = intent.getStringExtra(EXTRA_NAME)
+        bind(address, spam, null, saved)
 
         b.card.setOnClickListener { unlocked { open(address) } }
 
         job?.cancel()
-        if (!SmsAlertConfig.lookup(this)) return
+        // The caller-ID server is asked only about unsaved phone numbers.
+        if (saved != null || isBusiness(address) || !SmsAlertConfig.lookup(this)) return
         val c = container
         job = lifecycleScope.launch {
             val r = runCatching { c.lookupNumber(address)?.spamWarning(c.settings.callerId.warnSpam) }.getOrNull() ?: return@launch
-            if (r.contact != null) return@launch finish() // saved meanwhile: no alert for contacts
-            bind(address, spam || (r.spam && !SmsNotSpam.has(this@SmsAlertActivity, address)), r)
+            bind(address, spam || (r.spam && !SmsNotSpam.has(this@SmsAlertActivity, address)), r, r.contact?.name)
         }
     }
 
-    private fun bind(address: String, spam: Boolean, r: LookupResult?) {
+    private fun bind(address: String, spam: Boolean, r: LookupResult?, saved: String?) {
         val formatted = r?.info?.formatted ?: address
-        val name = r?.name?.takeIf { !spam }
+        val name = saved ?: r?.name?.takeIf { !spam }
+        val business = isBusiness(address)
         fun color(id: Int) = ContextCompat.getColor(this, id)
         b.header.painter()?.fill = color(if (spam) R.color.sms_red else R.color.primary)
         b.headerTitle.setText(if (spam) R.string.sms_alert_spam_now else R.string.sms_alert_new_now)
         b.avatar.painter()?.fill = color(if (spam) R.color.danger_soft else R.color.av_blue_bg)
         b.avatarIcon.isVisible = spam
         b.avatarText.isVisible = !spam
-        b.avatarText.text = initials(name ?: "").ifEmpty { "#" }
+        b.avatarText.text = initials(name ?: if (business) address else "").ifEmpty { "#" }
+        b.avatar.photo(intent.getStringExtra(EXTRA_PHOTO).takeIf { !spam })
         b.name.text = name ?: formatted
         b.name.setTextColor(color(if (spam) R.color.danger else R.color.text))
-        b.verified.isVisible = name != null
+        b.verified.isVisible = saved == null && name != null
         b.sub.text = when {
             spam -> getString(R.string.sms_likely_spam)
+            saved != null -> formatted
+            business -> getString(R.string.msg_p_business)
             name != null -> getString(R.string.sms_alert_not_in_contacts, formatted)
             else -> getString(R.string.sms_alert_not_saved)
         }
         chip(b.chipVerdict, if (spam) R.drawable.ic_alert_w22 else R.drawable.ic_check_w22,
-            if (spam) getString(R.string.sms_likely_spam) else if (name != null) getString(R.string.sms_alert_identified) else null,
+            if (spam) getString(R.string.sms_likely_spam) else if (saved == null && name != null) getString(R.string.sms_alert_identified) else null,
             if (spam) R.color.danger_soft else R.color.soft, if (spam) R.color.on_danger_soft else R.color.on_soft)
         val unknown = getString(R.string.info_unknown)
         chip(b.chipType, R.drawable.ic_building_w22, r?.info?.lineType?.takeIf { !spam && it != unknown }, R.color.raised, R.color.text2)
@@ -150,9 +158,13 @@ class SmsAlertActivity : AppCompatActivity() {
         private const val EXTRA_ADDRESS = "address"
         private const val EXTRA_BODY = "body"
         private const val EXTRA_SPAM = "spam"
+        private const val EXTRA_NAME = "name"
+        private const val EXTRA_PHOTO = "photo"
 
-        fun intent(c: Context, address: String, body: String, spam: Boolean) = Intent(c, SmsAlertActivity::class.java)
+        /** [saved]: the contact this sender is saved as, if any. */
+        fun intent(c: Context, address: String, body: String, spam: Boolean, saved: ContactRef? = null) = Intent(c, SmsAlertActivity::class.java)
             .putExtra(EXTRA_ADDRESS, address).putExtra(EXTRA_BODY, body).putExtra(EXTRA_SPAM, spam)
+            .putExtra(EXTRA_NAME, saved?.name).putExtra(EXTRA_PHOTO, saved?.photo)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
     }
 }

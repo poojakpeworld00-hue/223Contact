@@ -118,7 +118,7 @@
             android:exported="false"
             android:foregroundServiceType="shortService" />
 
-        <!-- New SMS from an unsaved number: sender name / spam alert card. -->
+        <!-- Every new SMS: sender name / spam alert card. -->
         <activity
             android:name=".sms.SmsAlertActivity"
             android:excludeFromRecents="true"
