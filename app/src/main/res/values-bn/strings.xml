@@ -192,7 +192,6 @@
     <string name="blk_search_recents">সাম্প্রতিক কল খুঁজুন</string>
     <string name="blk_label_contacts">পরিচিতি · %1$d</string>
     <string name="blk_label_recents">সাম্প্রতিক কল</string>
-    <string name="blk_blocked_chip">ব্লক করা</string>
     <string name="blk_enter_number">নম্বর লিখুন</string>
     <string name="blk_close">বন্ধ করুন</string>
     <string name="blk_pick_eyebrow">ব্লক করা</string>

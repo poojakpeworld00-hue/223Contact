@@ -87,6 +87,21 @@
                 app:oval="true"
                 app:press="true"
                 app:tint="@color/on_danger_soft" />
+
+            <!-- In place of Block while the number is blocked. -->
+            <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                android:id="@+id/trayUnblock"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="10dp"
+                android:contentDescription="@string/home_kp_unblock"
+                android:padding="13dp"
+                android:src="@drawable/ic_block"
+                android:visibility="gone"
+                app:bg="@color/av_green_bg"
+                app:oval="true"
+                app:press="true"
+                app:tint="@color/av_green_fg" />
         </LinearLayout>
     </FrameLayout>
 </LinearLayout>

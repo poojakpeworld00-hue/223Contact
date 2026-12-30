@@ -192,7 +192,6 @@
     <string name="blk_search_recents">搜索最近通话</string>
     <string name="blk_label_contacts">联系人 · %1$d</string>
     <string name="blk_label_recents">最近通话</string>
-    <string name="blk_blocked_chip">已屏蔽</string>
     <string name="blk_enter_number">输入号码</string>
     <string name="blk_close">关闭</string>
     <string name="blk_pick_eyebrow">屏蔽</string>

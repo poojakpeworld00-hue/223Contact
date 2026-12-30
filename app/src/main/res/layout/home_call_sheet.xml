@@ -147,6 +147,7 @@
             app:gap="16dp">
 
             <ImageView
+                android:id="@+id/csBlockIcon"
                 android:layout_width="21dp"
                 android:layout_height="21dp"
                 android:importantForAccessibility="no"

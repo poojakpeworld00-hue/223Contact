@@ -192,7 +192,6 @@
     <string name="blk_search_recents">Szukaj w ostatnich</string>
     <string name="blk_label_contacts">Kontakty · %1$d</string>
     <string name="blk_label_recents">Ostatnie połączenia</string>
-    <string name="blk_blocked_chip">Blokada</string>
     <string name="blk_enter_number">Wpisz numer</string>
     <string name="blk_close">Zamknij</string>
     <string name="blk_pick_eyebrow">Blokady</string>

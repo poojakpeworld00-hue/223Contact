@@ -71,7 +71,7 @@ data class SmsThreadUi(
     val thread: Long = 0, val address: String = "", val name: String? = null, val photo: String? = null, val formatted: String? = null,
     val spam: Boolean = false, val remoteSpam: Boolean = false, val messages: List<SmsMessage> = emptyList(), val loaded: Boolean = false,
     /** A contact's whole history ([Nav.smsWith]) rather than one conversation; [sent] filters it. */
-    val numbers: List<String> = emptyList(), val sent: Boolean? = null,
+    val numbers: List<String> = emptyList(), val sent: Boolean? = null, val blocked: Boolean = false,
 ) {
     val business get() = isBusiness(address)
 }
@@ -90,7 +90,7 @@ class SmsThreadViewModel(handle: SavedStateHandle, private val c: AppContainer, 
                     SmsSource.contactFor(app, s0.address) to SmsSource.messagesWith(app, s0.numbers)
                 }.getOrDefault(null to emptyList())
             }
-            _state.value = _state.value.copy(name = who?.name, photo = who?.photo, messages = texts, loaded = true)
+            _state.value = _state.value.copy(name = who?.name, photo = who?.photo, messages = texts, loaded = true, blocked = c.blocks.isBlocked(s0.address))
             return@launch
         }
         val blocked = { a: String -> c.blocks.isBlocked(a) }
@@ -105,7 +105,7 @@ class SmsThreadViewModel(handle: SavedStateHandle, private val c: AppContainer, 
         val address = t?.address ?: s0.address
         val notSpam = SmsNotSpam.has(app, address)
         val base = s0.copy(
-            thread = t?.id ?: s0.thread, address = address, name = t?.name ?: s0.name, photo = t?.photo, messages = msgs, loaded = true,
+            thread = t?.id ?: s0.thread, address = address, name = t?.name ?: s0.name, photo = t?.photo, messages = msgs, loaded = true, blocked = c.blocks.isBlocked(address),
             spam = !notSpam && (t?.cat == SmsCat.Spam || c.blocks.isBlocked(address) || s0.remoteSpam),
         )
         _state.value = base
@@ -121,7 +121,7 @@ class SmsThreadViewModel(handle: SavedStateHandle, private val c: AppContainer, 
         val a = _state.value.address
         SmsNotSpam.add(app, a)
         if (c.blocks.isBlocked(a)) c.blocks.unblock(a)
-        _state.value = _state.value.copy(spam = false, remoteSpam = false)
+        _state.value = _state.value.copy(spam = false, remoteSpam = false, blocked = false)
     }
 }
 
@@ -188,13 +188,13 @@ class SmsThreadFragment : Fragment() {
 
     private fun block() {
         val s = vm.state.value
-        BlockUi.confirmBlock(this, s.name, s.address) { vm.load() }
+        if (s.blocked) { BlockUi.unblock(this, s.name, s.address); vm.load() } else BlockUi.confirmBlock(this, s.name, s.address) { vm.load() }
     }
 
     private fun more(anchor: View) {
         val s = vm.state.value
         PopupMenu(requireContext(), anchor).apply {
-            menu.add(0, 1, 0, R.string.sms_block_number)
+            menu.add(0, 1, 0, if (s.blocked) R.string.det_menu_unblock else R.string.sms_block_number)
             if (!s.business) menu.add(0, 2, 1, R.string.sms_lookup)
             setOnMenuItemClickListener {
                 if (it.itemId == 1) block() else Nav.open(this@SmsThreadFragment, R.id.lookup, Nav.lookup(s.address))
@@ -238,6 +238,8 @@ class SmsThreadFragment : Fragment() {
         if (handedAt > 0 && s.messages.any { it.mine && it.date >= handedAt && it.body.trim() == b.draft.text.toString().trim() }) { handedAt = 0; b.draft.text = null }
         b.footSpam.isVisible = s.spam
         if (s.loaded) banner(b.footWrite.isVisible)
+        b.block.painter()?.fill = ContextCompat.getColor(c, if (s.blocked) R.color.call_green else R.color.sms_red)
+        b.blockText.setText(if (s.blocked) R.string.det_menu_unblock else R.string.sms_block_number)
         b.filterScroll.isVisible = s.numbers.isNotEmpty() && s.messages.isNotEmpty()
         val options = listOf(null to R.string.home_all, false to R.string.det_sms_received, true to R.string.det_sms_sent)
         b.filters.rows(options.size, { i, p -> HomeChipBinding.inflate(i, p, false) }) { chip, i ->

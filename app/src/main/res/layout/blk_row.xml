@@ -15,7 +15,7 @@
     </LinearLayout>
     <com.contacts.phone.sms.call.blocker.ui.widget.BoxText android:id="@+id/unblock" style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="34dp"
         android:gravity="center" android:paddingHorizontal="14dp" android:text="@string/blk_unblock" android:textSize="13sp"
-        android:textColor="@color/on_soft" app:bg="@color/soft" app:pill="true" app:press="true" />
+        android:textColor="@color/av_green_fg" app:bg="@color/av_green_bg" app:pill="true" app:press="true" />
     <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/paused" android:layout_width="wrap_content" android:layout_height="24dp" android:orientation="horizontal"
         android:gravity="center_vertical" android:paddingHorizontal="10dp" android:visibility="gone" app:bg="@color/raised" app:pill="true" app:gap="4dp">
         <ImageView android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/ic_lock_w22" android:importantForAccessibility="no" app:tint="@color/text2" />

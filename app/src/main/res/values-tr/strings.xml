@@ -192,7 +192,6 @@
     <string name="blk_search_recents">Son aramalarda ara</string>
     <string name="blk_label_contacts">Kişiler · %1$d</string>
     <string name="blk_label_recents">Son aramalar</string>
-    <string name="blk_blocked_chip">Engelli</string>
     <string name="blk_enter_number">Numara girin</string>
     <string name="blk_close">Kapat</string>
     <string name="blk_pick_eyebrow">Engellenen</string>

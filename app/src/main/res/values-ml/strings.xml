@@ -192,7 +192,6 @@
     <string name="blk_search_recents">സമീപകാല കോളുകൾ തിരയുക</string>
     <string name="blk_label_contacts">കോൺടാക്റ്റുകൾ · %1$d</string>
     <string name="blk_label_recents">സമീപകാല കോളുകൾ</string>
-    <string name="blk_blocked_chip">ബ്ലോക്ക് ചെയ്തു</string>
     <string name="blk_enter_number">നമ്പർ നൽകുക</string>
     <string name="blk_close">അടയ്ക്കുക</string>
     <string name="blk_pick_eyebrow">ബ്ലോക്ക് ചെയ്തവ</string>

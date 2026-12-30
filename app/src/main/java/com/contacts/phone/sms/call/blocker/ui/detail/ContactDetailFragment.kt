@@ -157,6 +157,8 @@ class ContactDetailFragment : Fragment() {
         renderTexts(s)
         renderCalls(s)
         b.blockLabel.setText(if (blocked()) R.string.det_unblock else R.string.det_block)
+        BlockUi.paint(blocked(), b.blockIcon, b.blockLabel, null, red = R.color.danger)
+        b.block.painter()?.stroke = ContextCompat.getColor(requireContext(), if (blocked()) R.color.av_green_bg else R.color.det_block_stroke)
     }
 
     private fun divider(marginStart: Int) = View(requireContext()).apply {
@@ -420,8 +422,8 @@ class ContactDetailFragment : Fragment() {
         val c = contact() ?: return
         val menu = b.menu
         menu.removeAllViews()
-        fun item(icon: Int, label: Int, danger: Boolean = false, action: () -> Unit) = DetMenuItemBinding.inflate(layoutInflater, menu, true).apply {
-            val color = ContextCompat.getColorStateList(requireContext(), if (danger) R.color.danger else R.color.text)
+        fun item(icon: Int, label: Int, tint: Int = R.color.text, action: () -> Unit) = DetMenuItemBinding.inflate(layoutInflater, menu, true).apply {
+            val color = ContextCompat.getColorStateList(requireContext(), tint)
             this.icon.setImageResource(icon)
             this.icon.imageTintList = color
             this.label.setText(label)
@@ -434,7 +436,8 @@ class ContactDetailFragment : Fragment() {
         if (number() != null) {
             item(R.drawable.ic_clipboard, R.string.det_menu_copy) { number()?.let(::copy) }
             menu.addView(divider(0).apply { (layoutParams as LinearLayout.LayoutParams).apply { topMargin = dp(4); bottomMargin = dp(4) } })
-            item(R.drawable.ic_block, if (blocked()) R.string.det_menu_unblock else R.string.det_menu_block, danger = true) { toggleBlock() }
+            if (blocked()) item(R.drawable.ic_block, R.string.det_menu_unblock, R.color.av_green_fg) { toggleBlock() }
+            else item(R.drawable.ic_block, R.string.det_menu_block, R.color.danger) { toggleBlock() }
         }
         val header = b.more.parent as View
         // As wide as its longest label: with wrap_content the divider would stretch it across the screen.

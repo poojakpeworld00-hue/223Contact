@@ -192,7 +192,6 @@
     <string name="blk_search_recents">通話履歴を検索</string>
     <string name="blk_label_contacts">連絡先 · %1$d</string>
     <string name="blk_label_recents">最近の通話</string>
-    <string name="blk_blocked_chip">ブロック中</string>
     <string name="blk_enter_number">番号を入力</string>
     <string name="blk_close">閉じる</string>
     <string name="blk_pick_eyebrow">ブロック</string>

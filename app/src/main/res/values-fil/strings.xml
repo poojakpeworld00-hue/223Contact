@@ -192,7 +192,6 @@
     <string name="blk_search_recents">Maghanap sa mga kamakailang tawag</string>
     <string name="blk_label_contacts">Mga contact · %1$d</string>
     <string name="blk_label_recents">Mga kamakailang tawag</string>
-    <string name="blk_blocked_chip">Naka-block</string>
     <string name="blk_enter_number">Maglagay ng numero</string>
     <string name="blk_close">Isara</string>
     <string name="blk_pick_eyebrow">Naka-block</string>

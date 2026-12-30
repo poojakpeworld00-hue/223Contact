@@ -40,6 +40,7 @@ import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.domain.model.CallEntry
 import com.contacts.phone.sms.call.blocker.domain.model.CallFilter
 import com.contacts.phone.sms.call.blocker.ui.access.SpecialAccess
+import com.contacts.phone.sms.call.blocker.ui.block.BlockUi
 import com.contacts.phone.sms.call.blocker.ui.block.Overlay
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.Perms
@@ -97,6 +98,12 @@ class HomeRecentsFragment : Fragment() {
         }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                // Block / Unblock in the open rows follows the block list.
+                launch {
+                    requireContext().container.blocks.blocked.collect {
+                        for (v in b.recList.children) ((b.recList.getChildViewHolder(v) as? VH)?.vb as? HomeCallTrayBinding)?.let(::bindBlock)
+                    }
+                }
                 vm.state.combine(Ads.ready) { st, _ -> st }.collect { render(it) }
             }
         }
@@ -292,8 +299,9 @@ class HomeRecentsFragment : Fragment() {
         s.csHistory.setOnClickListener(go { open(c) })
         val blocks = ctx.container.blocks
         val blocked = blocks.isBlocked(c.number)
+        BlockUi.paint(blocked, s.csBlockIcon, s.csBlockText, null)
         s.csBlockText.setText(if (blocked) R.string.home_kp_unblock else R.string.home_block)
-        s.csBlock.setOnClickListener(go { if (blocked) blocks.unblock(c.number) else confirmBlock(c.name, c.number) })
+        s.csBlock.setOnClickListener(go { if (blocked) BlockUi.unblock(this, c.name, c.number) else confirmBlock(c.name, c.number) })
     }
 
     private fun bindTray(t: HomeCallTrayBinding, c: CallEntry, rule: Boolean, key: String) {
@@ -311,8 +319,19 @@ class HomeRecentsFragment : Fragment() {
         }
         t.trayLookup.setOnClickListener(lookup)
         t.trayCall.setOnClickListener { Intents.call(ctx, c.number) }
-        t.trayBlock.setOnClickListener { confirmBlock(null, c.number) }
+        t.trayBlock.tag = c.number
+        bindBlock(t)
         drop(t, open = key == openKey, animate = false)
+    }
+
+    /** Block, or Unblock for a number on the block list. */
+    private fun bindBlock(t: HomeCallTrayBinding) {
+        val number = t.trayBlock.tag as String
+        val blocked = requireContext().container.blocks.isBlocked(number)
+        t.trayBlock.isVisible = !blocked
+        t.trayUnblock.isVisible = blocked
+        t.trayBlock.setOnClickListener { confirmBlock(null, number) }
+        t.trayUnblock.setOnClickListener { BlockUi.unblock(this, null, number) }
     }
 
     /** The row whose options are open; one at a time. */
@@ -330,7 +349,7 @@ class HomeRecentsFragment : Fragment() {
 
     private fun drop(t: HomeCallTrayBinding, open: Boolean, animate: Boolean) {
         val box = t.trayDrop
-        val buttons = listOf(t.trayLookup, t.trayCall, t.trayBlock)
+        val buttons = listOf(t.trayLookup, t.trayCall, t.trayBlock, t.trayUnblock)
         val to = if (open) (60 * resources.displayMetrics.density).toInt() else 0
         fun height(h: Int) { box.isVisible = h > 0; box.updateLayoutParams { height = h } }
         (box.tag as? ValueAnimator)?.cancel()

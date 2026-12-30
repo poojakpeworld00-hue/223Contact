@@ -192,7 +192,6 @@
     <string name="blk_search_recents">Поиск в недавних</string>
     <string name="blk_label_contacts">Контакты · %1$d</string>
     <string name="blk_label_recents">Недавние звонки</string>
-    <string name="blk_blocked_chip">В блоке</string>
     <string name="blk_enter_number">Ввести номер</string>
     <string name="blk_close">Закрыть</string>
     <string name="blk_pick_eyebrow">Блокировка</string>

@@ -137,10 +137,12 @@ class BlockPickFragment : Fragment() {
             ).joinToString(" · ")
             h.b.sub.isVisible = h.b.sub.text.isNotEmpty()
             h.b.block.isVisible = !blocked && onPick == null
-            h.b.blocked.isVisible = blocked && onPick == null
+            h.b.unblock.isVisible = blocked && onPick == null
             h.b.pickRow.setOnClickListener { onPick?.invoke(p.number) }
             h.b.pickRow.isClickable = onPick != null
             h.b.block.setOnClickListener { BlockUi.confirmBlock(f, p.name, p.number) { notifyItemChanged(h.bindingAdapterPosition) } }
+            h.b.unblock.contentDescription = "${ctx.getString(R.string.blk_unblock)} $title"
+            h.b.unblock.setOnClickListener { BlockUi.unblock(f, p.name, p.number); notifyItemChanged(h.bindingAdapterPosition) }
         }
     }
 

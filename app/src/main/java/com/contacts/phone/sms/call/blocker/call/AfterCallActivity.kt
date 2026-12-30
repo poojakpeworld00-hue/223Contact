@@ -191,6 +191,7 @@ class AfterCallActivity : AppCompatActivity() {
 
     private fun renderBlock() {
         val blocked = container.blocks.isBlocked(number)
+        BlockUi.paint(blocked, b.actBlock.icon, null, b.actBlock.circle)
         b.actBlock.label.setText(if (blocked) R.string.call_unblock else R.string.call_block)
     }
 

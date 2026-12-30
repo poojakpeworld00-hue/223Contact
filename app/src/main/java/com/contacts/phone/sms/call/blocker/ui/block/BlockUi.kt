@@ -13,6 +13,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
@@ -74,6 +76,36 @@ object BlockUi {
                 if (blocks.isBlocked(number) || blocks.block(number)) toast(f, ctx.getString(R.string.blk_toast_blocked, bidi(who)))
             }
         }
+    }
+
+    /** The same block sign on every screen: red for Block, green for Unblock. [red]: the shade that screen's Block uses. */
+    internal fun paint(blocked: Boolean, icon: ImageView, label: TextView?, box: View?, red: Int = R.color.on_danger_soft) {
+        val fg = ContextCompat.getColorStateList(icon.context, if (blocked) R.color.av_green_fg else red)
+        icon.setImageResource(R.drawable.ic_block)
+        icon.imageTintList = fg
+        label?.setTextColor(fg)
+        box?.painter()?.fill = ContextCompat.getColor(icon.context, if (blocked) R.color.av_green_bg else R.color.danger_soft)
+    }
+
+    /** Unblocks at once, with a toast: undoing a block needs no question. */
+    internal fun unblock(f: Fragment, name: String?, number: String) {
+        val ctx = f.requireContext()
+        ctx.container.blocks.unblock(number)
+        toast(f, ctx.getString(R.string.blk_toast_unblocked, bidi(name?.takeIf { it.isNotBlank() } ?: number)))
+    }
+
+    /** The confirm dialog the other way round, for a long press, which is easy to do by accident. */
+    internal fun confirmUnblock(f: Fragment, name: String?, number: String) {
+        val ctx = f.requireContext()
+        val b = BlkDialogBinding.inflate(LayoutInflater.from(ctx))
+        paint(blocked = true, b.icon, null, b.disc)
+        b.title.setText(R.string.det_menu_unblock)
+        b.body.text = bidi(name?.takeIf { it.isNotBlank() } ?: number)
+        b.ok.setText(R.string.blk_unblock)
+        b.ok.painter()?.fill = ContextCompat.getColor(ctx, R.color.call_green)
+        val o = Overlay(f, b.root, b.scrim, b.card, sheet = false)
+        b.cancel.setOnClickListener { o.close() }
+        b.ok.setOnClickListener { o.close(); unblock(f, name, number) }
     }
 
     internal fun gate(f: Fragment, action: () -> Unit) = gate(f.requireActivity(), f.viewLifecycleOwnerLiveData.value ?: f, action)

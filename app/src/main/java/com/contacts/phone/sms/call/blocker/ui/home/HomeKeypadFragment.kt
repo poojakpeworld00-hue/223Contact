@@ -34,6 +34,7 @@ import com.contacts.phone.sms.call.blocker.domain.model.Frequent
 import com.contacts.phone.sms.call.blocker.domain.model.QuickDial
 import com.contacts.phone.sms.call.blocker.domain.model.QuickSlot
 import com.contacts.phone.sms.call.blocker.ui.block.BlockPickFragment
+import com.contacts.phone.sms.call.blocker.ui.block.BlockUi
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.bidi
 import com.contacts.phone.sms.call.blocker.ui.navigation.Nav
@@ -292,7 +293,7 @@ class HomeKeypadFragment : Fragment() {
         frCall.setOnClickListener { Intents.call(requireContext(), number) }
     }
 
-    private class Action(val icon: Int, val label: Int, val bg: Int, val fg: Int, val danger: Boolean = false, val go: (View) -> Unit)
+    private class Action(val icon: Int, val label: Int, val bg: Int, val fg: Int, val text: Int = R.color.text, val go: (View) -> Unit)
 
     private fun bindCard(num: String, exact: Contact?, facts: List<String>, e164: String?) {
         val ctx = requireContext()
@@ -322,9 +323,8 @@ class HomeKeypadFragment : Fragment() {
         val message = Action(R.drawable.ic_message, R.string.home_kp_message, R.color.raised, R.color.text) { Intents.sms(ctx, num) }
         val whatsapp = Action(R.drawable.ic_whatsapp, R.string.home_kp_whatsapp, R.color.av_green_bg, R.color.whatsapp) { Intents.whatsapp(ctx, e164 ?: num) }
         val identify = Action(R.drawable.ic_search, R.string.home_kp_identify, R.color.soft, R.color.on_soft) { Nav.open(home, "Home", R.id.lookup, Nav.lookup(num)) }
-        val block = Action(R.drawable.ic_block, if (blocked) R.string.home_kp_unblock else R.string.home_block, R.color.danger_soft, R.color.danger, danger = true) {
-            if (blocked) ctx.container.blocks.unblock(num) else confirmBlock(exact?.name, num)
-        }
+        val block = if (blocked) Action(R.drawable.ic_block, R.string.home_kp_unblock, R.color.av_green_bg, R.color.av_green_fg, R.color.av_green_fg) { BlockUi.unblock(this, exact?.name, num) }
+        else Action(R.drawable.ic_block, R.string.home_block, R.color.danger_soft, R.color.danger, R.color.danger) { confirmBlock(exact?.name, num) }
         val actions = if (exact != null) listOf(
             message, whatsapp,
             Action(if (exact.starred) R.drawable.det_ic_heart_fill else R.drawable.ic_heart, if (exact.starred) R.string.home_kp_favorited else R.string.home_kp_favorite, R.color.danger_soft, R.color.danger) { vm.toggleFavorite(exact) },
@@ -339,7 +339,7 @@ class HomeKeypadFragment : Fragment() {
             r.actIcon.painter()?.fill = ctx.col(a.bg)
             r.actIcon.imageTintList = android.content.res.ColorStateList.valueOf(ctx.col(a.fg))
             r.actText.setText(a.label)
-            r.actText.setTextColor(ctx.col(if (a.danger) R.color.danger else R.color.text))
+            r.actText.setTextColor(ctx.col(a.text))
             r.root.setOnClickListener { v -> a.go(v) }
         }
     }

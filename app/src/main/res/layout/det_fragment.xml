@@ -515,6 +515,7 @@
                     app:strokeW="1.5dp">
 
                     <ImageView
+                        android:id="@+id/blockIcon"
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:importantForAccessibility="no"

@@ -333,7 +333,9 @@ class LookupResultFragment : Fragment() {
     }
 
     private fun renderBlock(r: LookupResult, title: String) {
-        b.blockLabel.setText(if (requireContext().container.blocks.isBlocked(r.raw)) R.string.lk_unblock else R.string.lk_block)
+        val blocked = requireContext().container.blocks.isBlocked(r.raw)
+        b.blockLabel.setText(if (blocked) R.string.lk_unblock else R.string.lk_block)
+        BlockUi.paint(blocked, b.blockIcon, b.blockLabel, b.block)
     }
 
     private fun toggleBlock(r: LookupResult, title: String) {

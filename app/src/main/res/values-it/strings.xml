@@ -192,7 +192,6 @@
     <string name="blk_search_recents">Cerca nelle chiamate recenti</string>
     <string name="blk_label_contacts">Contatti · %1$d</string>
     <string name="blk_label_recents">Chiamate recenti</string>
-    <string name="blk_blocked_chip">Bloccato</string>
     <string name="blk_enter_number">Inserisci numero</string>
     <string name="blk_close">Chiudi</string>
     <string name="blk_pick_eyebrow">Bloccati</string>

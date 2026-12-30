@@ -192,7 +192,6 @@
     <string name="blk_search_recents">최근 통화 검색</string>
     <string name="blk_label_contacts">연락처 · %1$d</string>
     <string name="blk_label_recents">최근 통화</string>
-    <string name="blk_blocked_chip">차단됨</string>
     <string name="blk_enter_number">번호 입력</string>
     <string name="blk_close">닫기</string>
     <string name="blk_pick_eyebrow">차단</string>

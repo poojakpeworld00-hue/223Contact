@@ -192,7 +192,6 @@
     <string name="blk_search_recents">சமீப அழைப்புகளில் தேடு</string>
     <string name="blk_label_contacts">தொடர்புகள் · %1$d</string>
     <string name="blk_label_recents">சமீப அழைப்புகள்</string>
-    <string name="blk_blocked_chip">தடுத்தது</string>
     <string name="blk_enter_number">எண் உள்ளிடு</string>
     <string name="blk_close">மூடு</string>
     <string name="blk_pick_eyebrow">தடுத்தவை</string>

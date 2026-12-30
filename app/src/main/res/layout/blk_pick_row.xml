@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A row of the BlockContacts / BlockRecents sheet: avatar 42, name, number or call line, Block pill or Blocked chip. -->
+<!-- A row of the BlockContacts / BlockRecents sheet: avatar 42, name, number or call line, Block pill or Unblock icon. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
     <View android:id="@+id/rule" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="70dp" android:background="@color/line" />
@@ -23,10 +23,7 @@
             <ImageView android:layout_width="14dp" android:layout_height="14dp" android:importantForAccessibility="no" android:src="@drawable/ic_block" app:tint="@color/on_danger_soft" />
             <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blk_block" android:textColor="@color/on_danger_soft" android:textSize="13sp" />
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-        <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/blocked" android:layout_width="wrap_content" android:layout_height="24dp" android:gravity="center"
-            android:orientation="horizontal" android:paddingHorizontal="10dp" android:visibility="gone" app:bg="@color/danger_soft" app:gap="4dp" app:pill="true">
-            <ImageView android:layout_width="13dp" android:layout_height="13dp" android:importantForAccessibility="no" android:src="@drawable/ic_block" app:tint="@color/on_danger_soft" />
-            <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blk_blocked_chip" android:textColor="@color/on_danger_soft" android:textSize="12sp" />
-        </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+        <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:id="@+id/unblock" android:layout_width="48dp" android:layout_height="34dp" android:contentDescription="@string/blk_unblock"
+            android:paddingVertical="8dp" android:src="@drawable/ic_block" android:visibility="gone" app:bg="@color/av_green_bg" app:pill="true" app:press="true" app:tint="@color/av_green_fg" />
     </LinearLayout>
 </LinearLayout>

@@ -78,7 +78,6 @@
     <string name="blk_search_recents">Search recent calls</string>
     <string name="blk_label_contacts">Contacts · %1$d</string>
     <string name="blk_label_recents">Recent calls</string>
-    <string name="blk_blocked_chip">Blocked</string>
     <string name="blk_enter_number">Enter number</string>
     <string name="blk_close">Close</string>
     <string name="blk_pick_eyebrow">Blocked</string>

@@ -126,7 +126,7 @@
                     <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/block" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center"
                         android:orientation="horizontal" app:bg="@color/sms_red" app:gap="8dp" app:pill="true" app:press="true">
                         <ImageView android:layout_width="18dp" android:layout_height="18dp" android:importantForAccessibility="no" android:src="@drawable/ic_block" app:tint="@color/white" />
-                        <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sms_block_number"
+                        <TextView android:id="@+id/blockText" style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sms_block_number"
                             android:textColor="@color/white" android:textSize="16sp" />
                     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
                     <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" app:gap="10dp">

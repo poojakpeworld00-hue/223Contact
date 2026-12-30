@@ -93,9 +93,10 @@ internal inline fun <reified B : ViewBinding> ViewGroup.rows(
     while (childCount > count) removeViewAt(childCount - 1)
 }
 
-/** Block a number through the shared confirm dialog; the list updates from the block store. */
+/** Block a number through the shared confirm dialog, or unblock it when it is blocked already; the list updates from the block store. */
 internal fun Fragment.confirmBlock(name: String?, number: String) {
     val f = parentFragment ?: this
+    if (requireContext().container.blocks.isBlocked(number)) return BlockUi.confirmUnblock(f, name, number)
     BlockUi.confirmBlock(f, name, number) { requireContext().container.blocks.block(number) }
 }
 
