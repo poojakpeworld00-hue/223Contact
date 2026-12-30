@@ -36,6 +36,8 @@ import android.widget.TextView
 import android.view.Gravity
 import android.graphics.drawable.GradientDrawable
 import com.contacts.phone.sms.call.blocker.R
+import androidx.core.view.WindowCompat
+import android.view.WindowManager
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.content.edit
 import androidx.core.net.toUri
@@ -418,30 +420,22 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         }
     }
 
-    /** The loader while a tap waits for an ad: plain screen, spinner, "Loading, please wait…". No timer, no ad wording. RC `ad_loader` (default on) turns it off. */
+    /** The loader while a tap waits for an ad: the whole screen, a round loader, "Loading, please wait…". No timer, no ad wording. RC `ad_loader` (default on) turns it off. */
     internal fun spinner(activity: Activity): Dialog? = runCatching {
         if (!AdConfig.root(activity).optBoolean("ad_loader", true)) return@runCatching null.also { dbg("loader: off by ad_loader") }
         dbg("loader: shown")
-        val dark = isDark(activity)
-        val d = activity.resources.displayMetrics.density
-        val content = LinearLayout(activity).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setBackgroundColor(if (dark) 0xFF0E1116.toInt() else 0xFFF4F5F8.toInt())
-            addView(android.widget.ProgressBar(activity).apply {
-                indeterminateTintList = android.content.res.ColorStateList.valueOf(if (dark) 0xFF8095FF.toInt() else 0xFF2F4BF0.toInt())
-            }, LinearLayout.LayoutParams((48 * d).toInt(), (48 * d).toInt()))
-            addView(TextView(activity).apply {
-                text = activity.getString(R.string.ads_loader_text)
-                setTextColor(if (dark) 0xFFE8EAF0.toInt() else 0xFF10131A.toInt())
-                textSize = 17f
-                gravity = Gravity.CENTER
-                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
-            }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = (20 * d).toInt() })
-        }
-        Dialog(activity, android.R.style.Theme_Black_NoTitleBar_Fullscreen).apply {
-            setContentView(content)
+        // The app's own full-screen theme: with the system's "Fullscreen" one the camera strip at the top still showed the page behind.
+        Dialog(activity, R.style.Theme_Contacts).apply {
+            setContentView(R.layout.ads_loader)
             setCancelable(false)
+            window?.let { w ->
+                WindowCompat.setDecorFitsSystemWindows(w, false)
+                w.setWindowAnimations(0)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) w.attributes = w.attributes.apply {
+                    layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                        else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                }
+            }
             show()
         }
     }.getOrNull()

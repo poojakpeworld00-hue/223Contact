@@ -73,7 +73,7 @@ class MessagesViewModel(private val app: Context, private val blocks: BlockListR
     companion object {
         private var cache: List<SmsThread>? = null
         private var readAt = 0L
-        /** A new SMS arrived: the next refresh reads the store. */
+        /** A contact's picture changed: the next refresh reads the store. A new SMS does not do this, it waits for `sms_refresh_min`. */
         fun invalidate() { cache = null }
     }
 

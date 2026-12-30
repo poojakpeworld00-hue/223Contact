@@ -27,7 +27,6 @@ import kotlinx.coroutines.withContext
  */
 class SmsReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
-        com.contacts.phone.sms.call.blocker.ui.messages.MessagesViewModel.invalidate()
         if (intent.action != Telephony.Sms.Intents.SMS_RECEIVED_ACTION) return
         val app = ctx.applicationContext
         val pending: PendingResult? = goAsync()

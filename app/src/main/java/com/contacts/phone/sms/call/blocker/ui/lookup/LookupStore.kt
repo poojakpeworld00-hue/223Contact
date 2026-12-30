@@ -41,8 +41,8 @@ object LookupReveal {
 
     fun isRevealed(number: String, name: String) = synchronized(revealed) { id(number, name) in revealed }
 
-    /** A new lookup of [number] starts: its names need a fresh reveal. */
-    fun forget(number: String) = synchronized(revealed) { revealed.removeAll { it.startsWith(LookupStore.key(number) + "|") } }
+    /** A new lookup starts: every name needs a fresh reveal (all of them, as one number can be typed in several ways). */
+    fun forget() = synchronized(revealed) { revealed.clear() }
 
     /**
      * True while [name] (default: [r]'s caller-ID name) still needs a reveal. A saved number's main name is the user's own, so
@@ -82,18 +82,18 @@ object LookupReveal {
         .joinToString(" ") { it.take(1) + "•".repeat((it.length - 1).coerceIn(2, 5)) }.ifBlank { "•••••" }
 }
 
-/** What Number Lookup remembers per number for its history: the caller-ID name, spam verdict and when it was looked up. */
+/** What Number Lookup remembers per number for its history: the saved contact's name, spam verdict and when it was looked up. */
 object LookupStore {
     private const val NAMES = "lookup_names"
 
     internal fun key(number: String) = number.filter { it.isDigit() }.takeLast(10)
 
-    fun keep(c: Context, number: String, name: String?, spam: Boolean) {
-        if (name.isNullOrBlank() && !spam) return
+    /** [contact] is the user's own name for the number. A caller-ID name is never kept: the history would show it without an ad. */
+    fun keep(c: Context, number: String, contact: String?, spam: Boolean) {
         val p = c.getSharedPreferences(NAMES, Context.MODE_PRIVATE)
         val all = runCatching { JSONObject(p.getString("map", "{}")!!) }.getOrDefault(JSONObject())
         all.remove(key(number))
-        all.put(key(number), JSONObject().put("n", name.orEmpty()).put("s", spam))
+        if (!contact.isNullOrBlank() || spam) all.put(key(number), JSONObject().put("c", contact.orEmpty()).put("s", spam))
         // Recent lookups keeps 20 numbers; JSONObject keeps insertion order, so the oldest go first.
         while (all.length() > 40) all.remove(all.keys().next())
         p.edit { putString("map", all.toString()) }
@@ -113,7 +113,8 @@ object LookupStore {
 
     fun kept(c: Context, number: String): Pair<String, Boolean>? = runCatching {
         JSONObject(c.getSharedPreferences(NAMES, Context.MODE_PRIVATE).getString("map", "{}")!!).optJSONObject(key(number))
-            ?.let { it.optString("n") to it.optBoolean("s") }
+            // "n", which older versions wrote, may hold a caller-ID name: not read.
+            ?.let { it.optString("c") to it.optBoolean("s") }
     }.getOrNull()
 
 }

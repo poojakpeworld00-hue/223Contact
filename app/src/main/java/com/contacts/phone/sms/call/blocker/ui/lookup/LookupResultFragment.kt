@@ -84,7 +84,7 @@ class LookupResultFragment : Fragment() {
         b.offline.offlineBack.setOnClickListener { Nav.back(this) }
         offline(b.offline, this) { vm.search() }
         // A new look at the number blurs its names again (not a return from Detail).
-        if (!started) { started = true; arguments?.getString("number")?.let(LookupReveal::forget) }
+        if (!started) { started = true; LookupReveal.forget() }
         AdSlots.screenNative(viewLifecycleOwner, b.adNative, "LookupResult", defaultType = "mid2")
         AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "LookupResult")
         fact(b.factLocation, R.drawable.ic_map_pin, R.string.lk_location)
@@ -139,8 +139,7 @@ class LookupResultFragment : Fragment() {
             kept = r
             LookupStore.seen(ctx, r.raw)
         }
-        // Recent lookups and the history show kept names openly, so a hidden one is kept only once it is revealed.
-        LookupStore.keep(ctx, r.raw, r.name.takeUnless { LookupReveal.hidden(ctx, r) }, r.spam)
+        LookupStore.keep(ctx, r.raw, r.contact?.name, r.spam)
         show(r.spamWarning(ctx.container.settings.callerId.warnSpam))
         if (enter) { enter = false; enterResult() }
     }
