@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
 /**
  * SmsAlert / SmsAlertAd / SmsAlertSpam: the card for a new text from anyone, over the lock screen or the app in use
  * (started by [SmsReceiver]), as a bottom sheet. Read only. Tapping the sheet opens the conversation, so on a locked phone it asks for the unlock first.
- * The card's native ad (placement "SmsAlert") follows RC `sms_alert.ad` / `ad_locked`; with no fill the slot stays gone (= SmsAlert).
+ * The card's ad, a native or an inline banner (placement "SmsAlert") follows RC `sms_alert.ad` / `ad_locked`; with no fill the slot stays gone (= SmsAlert).
  */
 class SmsAlertActivity : AppCompatActivity() {
     private lateinit var b: SmsAlertActivityBinding
@@ -53,7 +53,7 @@ class SmsAlertActivity : AppCompatActivity() {
         val locked = getSystemService(KeyguardManager::class.java).isKeyguardLocked
         if (SmsAlertConfig.ad(this, locked)) {
             io.lighthouse.push.LightHouse.resolveAttribution { com.contacts.phone.sms.call.blocker.data.local.syncUserSource(this, it); if (!isFinishing && !isDestroyed) Ads.start(this) }
-            AdSlots.screenNative(this, b.ad, SmsAlertConfig.SCREEN, defaultType = "nb")
+            AdSlots.smsAlertAd(this, b.ad)
         }
         if (savedInstanceState == null) com.contacts.phone.sms.call.blocker.Analytics.log(this, "sms_alert_show")
         render()

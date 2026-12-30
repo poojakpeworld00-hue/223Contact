@@ -301,6 +301,9 @@ class AfterCallActivity : AppCompatActivity() {
     override fun onResume() { super.onResume(); isActive = true; openedOther = false; if (sharedPending) { sharedPending = false; sharedNote() } }
     override fun onPause() { super.onPause(); isActive = false }
 
+    private val taps = com.contacts.phone.sms.call.blocker.ui.common.TapLog { window.decorView }
+    override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean { taps.on(e); return super.dispatchTouchEvent(e) }
+
     /** Every close also drops the task, so no Recents card is left behind. */
     override fun finish() = finishAndRemoveTask()
 
@@ -337,8 +340,11 @@ class AfterCallActivity : AppCompatActivity() {
         private const val EXTRA_TYPE = "type"
         private const val EXTRA_SECONDS = "seconds"
 
-        /** The screen is about to open. The reference app held App Open ads meanwhile; this app has none. */
-        fun expect() = Unit
+        @Volatile private var expectUntil = 0L
+
+        /** The screen is about to open (a call just ended): no App Open ad meanwhile, for a minute at most. */
+        fun expect() { expectUntil = android.os.SystemClock.elapsedRealtime() + 60_000L }
+        val coming get() = isActive || android.os.SystemClock.elapsedRealtime() < expectUntil
 
         fun intent(ctx: Context, number: String, type: String, seconds: Int): Intent =
             Intent(ctx, AfterCallActivity::class.java).putExtra(EXTRA_NUMBER, number).putExtra(EXTRA_TYPE, type).putExtra(EXTRA_SECONDS, seconds)

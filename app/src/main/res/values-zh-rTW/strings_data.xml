@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">無法刪除你分享的聯絡人。請檢查網路連線，然後再試一次。</string>
+    <string name="data_deletion">資料刪除</string>
+    <string name="data_deletion_dialog_title">要刪除您的資料嗎？</string>
+    <string name="data_deletion_dialog_body">這會移除本應用程式上傳到來電辨識服務的聯絡人，並停止後續上傳。手機上的聯絡人和通話記錄不受影響。此操作無法復原。</string>
+    <string name="data_deletion_confirm">刪除</string>
+    <string name="data_deletion_done">您的資料已刪除</string>
+</resources>

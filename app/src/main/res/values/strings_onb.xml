@@ -109,7 +109,6 @@
     <string name="onb_m_save">Save</string>
     <string name="onb_m_block">Block</string>
     <!-- Default caller ID -->
-    <string name="onb_d_num" translatable="false">06</string>
     <string name="onb_d_kicker">Spam blocking</string>
     <string name="onb_d_title">Spam calls stop before they ring</string>
     <string name="onb_d_body">Make Contacts your caller ID &amp; spam app. Blocked numbers are turned away silently, with a quiet note instead.</string>

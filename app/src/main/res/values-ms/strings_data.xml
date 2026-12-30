@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Tidak dapat memadamkan kenalan yang anda kongsi. Semak sambungan anda dan cuba lagi.</string>
+    <string name="data_deletion">Pemadaman Data</string>
+    <string name="data_deletion_dialog_title">Padam data anda?</string>
+    <string name="data_deletion_dialog_body">Ini mengalih keluar kenalan yang dimuat naik oleh apl ini ke perkhidmatan ID pemanggil dan menghentikan muat naik seterusnya. Kenalan dan sejarah panggilan pada telefon anda tidak terjejas. Tindakan ini tidak boleh dibuat asal.</string>
+    <string name="data_deletion_confirm">Padam</string>
+    <string name="data_deletion_done">Data anda telah dipadamkan</string>
+</resources>

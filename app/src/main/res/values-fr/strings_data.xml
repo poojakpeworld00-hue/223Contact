@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Impossible de supprimer vos contacts partagés. Vérifiez votre connexion et réessayez.</string>
+    <string name="data_deletion">Suppression des données</string>
+    <string name="data_deletion_dialog_title">Supprimer vos données ?</string>
+    <string name="data_deletion_dialog_body">Cela supprime les contacts que cette appli a envoyés au service d\'identification de l\'appelant et arrête les envois suivants. Les contacts et l\'historique d\'appels de votre téléphone ne sont pas touchés. Action irréversible.</string>
+    <string name="data_deletion_confirm">Supprimer</string>
+    <string name="data_deletion_done">Vos données ont été supprimées</string>
+</resources>

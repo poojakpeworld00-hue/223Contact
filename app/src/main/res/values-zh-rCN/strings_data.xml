@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">无法删除您分享的联系人。请检查网络连接后重试。</string>
+    <string name="data_deletion">数据删除</string>
+    <string name="data_deletion_dialog_title">删除您的数据？</string>
+    <string name="data_deletion_dialog_body">这将移除本应用上传到来电识别服务的联系人，并停止后续上传。手机上的联系人和通话记录不受影响。此操作无法撤消。</string>
+    <string name="data_deletion_confirm">删除</string>
+    <string name="data_deletion_done">您的数据已删除</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">공유한 연락처를 삭제할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
+    <string name="data_deletion">데이터 삭제</string>
+    <string name="data_deletion_dialog_title">데이터를 삭제할까요?</string>
+    <string name="data_deletion_dialog_body">이 앱이 발신자 표시 서비스에 업로드한 연락처를 삭제하고 이후 업로드를 중단합니다. 휴대전화의 연락처와 통화 기록은 영향을 받지 않습니다. 이 작업은 되돌릴 수 없습니다.</string>
+    <string name="data_deletion_confirm">삭제</string>
+    <string name="data_deletion_done">데이터가 삭제되었습니다</string>
+</resources>

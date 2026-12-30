@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">共有した連絡先を削除できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="data_deletion">データの削除</string>
+    <string name="data_deletion_dialog_title">データを削除しますか？</string>
+    <string name="data_deletion_dialog_body">このアプリが発信者番号サービスにアップロードした連絡先を削除し、今後のアップロードを停止します。端末の連絡先と通話履歴には影響しません。この操作は元に戻せません。</string>
+    <string name="data_deletion_confirm">削除</string>
+    <string name="data_deletion_done">データを削除しました</string>
+</resources>

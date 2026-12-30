@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Não foi possível apagar seus contatos compartilhados. Verifique sua conexão e tente de novo.</string>
+    <string name="data_deletion">Exclusão de dados</string>
+    <string name="data_deletion_dialog_title">Excluir seus dados?</string>
+    <string name="data_deletion_dialog_body">Isso remove os contatos que este app enviou ao serviço de identificação de chamadas e interrompe novos envios. Os contatos e o histórico de chamadas do seu celular não são afetados. Não é possível desfazer.</string>
+    <string name="data_deletion_confirm">Excluir</string>
+    <string name="data_deletion_done">Seus dados foram excluídos</string>
+</resources>

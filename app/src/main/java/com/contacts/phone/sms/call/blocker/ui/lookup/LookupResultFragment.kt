@@ -134,10 +134,12 @@ class LookupResultFragment : Fragment() {
         if (!offline) b.offline.still.isVisible = false
         b.error.isVisible = error
         b.content.isVisible = !s.loading && !error && !offline
+        if (error || offline) com.contacts.phone.sms.call.blocker.Analytics.action(ctx, "lookup_failed", "reason" to if (offline) "offline" else "error")
         if (s.loading || error || offline || r == null) return
         if (kept !== r) {
             kept = r
             LookupStore.seen(ctx, r.raw)
+            com.contacts.phone.sms.call.blocker.Analytics.action(ctx, "lookup_result", "found" to (r.remote?.name != null), "spam" to r.spam, "saved" to (r.contact != null))
         }
         LookupStore.keep(ctx, r.raw, r.contact?.name, r.spam)
         show(r.spamWarning(ctx.container.settings.callerId.warnSpam))

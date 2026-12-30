@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Không xóa được danh bạ bạn đã chia sẻ. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="data_deletion">Xóa dữ liệu</string>
+    <string name="data_deletion_dialog_title">Xóa dữ liệu của bạn?</string>
+    <string name="data_deletion_dialog_body">Thao tác này xóa các danh bạ mà ứng dụng đã tải lên dịch vụ nhận dạng người gọi và dừng các lần tải lên tiếp theo. Danh bạ và lịch sử cuộc gọi trên điện thoại của bạn không bị ảnh hưởng. Không thể hoàn tác.</string>
+    <string name="data_deletion_confirm">Xóa</string>
+    <string name="data_deletion_done">Đã xóa dữ liệu của bạn</string>
+</resources>

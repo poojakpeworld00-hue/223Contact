@@ -31,6 +31,7 @@ class LockedCallerActivity : AppCompatActivity() {
         window.setGravity(Gravity.CENTER)
         window.addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL)
         window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+        if (savedInstanceState == null) com.contacts.phone.sms.call.blocker.Analytics.log(this, "caller_locked_show")
         show(intent.getStringExtra(EXTRA_NUMBER).orEmpty())
     }
 

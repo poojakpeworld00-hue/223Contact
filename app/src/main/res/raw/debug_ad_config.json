@@ -1,6 +1,7 @@
 {
   "atlas_onic": {
     "IsAdsON": true,
+    "sms_refresh_min": 30,
     "IsAdType": "Google",
     "InterAds": true,
     "BannerAds": true,
@@ -1207,6 +1208,7 @@
   },
   "atlas_pid": {
     "IsAdsON": true,
+    "sms_refresh_min": 30,
     "IsAdType": "Google",
     "InterAds": true,
     "BannerAds": true,
@@ -1354,13 +1356,13 @@
           "top_slot": {
             "enabled": false,
             "type": "banner",
-            "ad_unit_id": "ca-app-pub-3940256099942544/6300978111",
+            "ad_unit_id": "",
             "banner_type": "adaptive"
           },
           "bottom_slot": {
-            "enabled": false,
-            "type": "mid2_native",
-            "ad_unit_id": "ca-app-pub-3940256099942544/2247696110",
+            "enabled": true,
+            "type": "mid_native",
+            "ad_unit_id": "",
             "cta": "bottom"
           },
           "on_continue": {
@@ -1407,13 +1409,13 @@
           "top_slot": {
             "enabled": false,
             "type": "banner",
-            "ad_unit_id": "ca-app-pub-3940256099942544/6300978111",
+            "ad_unit_id": "",
             "banner_type": "adaptive"
           },
           "bottom_slot": {
-            "enabled": false,
+            "enabled": true,
             "type": "mid_native",
-            "ad_unit_id": "ca-app-pub-3940256099942544/2247696110",
+            "ad_unit_id": "",
             "cta": "bottom"
           },
           "on_continue": {
@@ -1459,20 +1461,73 @@
         "onb_3": {
           "top_slot": {
             "enabled": false,
-            "type": "mid_native",
-            "ad_unit_id": "ca-app-pub-3940256099942544/2247696110",
-            "cta": "top"
+            "type": "banner",
+            "ad_unit_id": "",
+            "banner_type": "adaptive"
           },
           "bottom_slot": {
-            "enabled": false,
-            "type": "banner",
-            "ad_unit_id": "ca-app-pub-3940256099942544/6300978111",
-            "banner_type": "adaptive"
+            "enabled": true,
+            "type": "mid_native",
+            "ad_unit_id": "",
+            "cta": "bottom"
           },
           "on_continue": {
             "enabled": false,
             "mode": "show_one",
             "every": 2,
+            "steps": [
+              {
+                "type": "inter",
+                "enabled": true,
+                "id": "ca-app-pub-3940256099942544/1033173712"
+              },
+              {
+                "type": "fullscreen_native",
+                "enabled": false,
+                "id": "ca-app-pub-3940256099942544/2247696110"
+              },
+              {
+                "type": "rewarded",
+                "enabled": false,
+                "id": "ca-app-pub-3940256099942544/5224354917"
+              },
+              {
+                "type": "app_open",
+                "enabled": false,
+                "id": "ca-app-pub-3940256099942544/9257395921"
+              },
+              {
+                "type": "link",
+                "enabled": false,
+                "links": [
+                  "https://www.google.com"
+                ],
+                "link_mode": "one",
+                "open_in": "custom_tab"
+              }
+            ]
+          },
+          "mz_bypass": true,
+          "mz_tick": false,
+          "mz_tick_len": 10
+        },
+        "onb_4": {
+          "top_slot": {
+            "enabled": false,
+            "type": "banner",
+            "ad_unit_id": "",
+            "banner_type": "adaptive"
+          },
+          "bottom_slot": {
+            "enabled": true,
+            "type": "mid_native",
+            "ad_unit_id": "",
+            "cta": "bottom"
+          },
+          "on_continue": {
+            "enabled": true,
+            "mode": "show_one",
+            "every": 1,
             "steps": [
               {
                 "type": "inter",
@@ -1616,10 +1671,22 @@
           "mz_tick_len": 10
         },
         "default_caller": {
-          "on_continue": {
+          "top_slot": {
             "enabled": false,
+            "type": "banner",
+            "ad_unit_id": "",
+            "banner_type": "adaptive"
+          },
+          "bottom_slot": {
+            "enabled": true,
+            "type": "banner",
+            "ad_unit_id": "",
+            "banner_type": "adaptive"
+          },
+          "on_continue": {
+            "enabled": true,
             "mode": "show_one",
-            "every": 2,
+            "every": 1,
             "steps": [
               {
                 "type": "inter",
@@ -1749,6 +1816,11 @@
         }
       },
       "Settings": {
+        "banner": {
+          "show": true,
+          "type": "adaptive",
+          "id": ""
+        },
         "native": {
           "show": true,
           "type": "mid2",
@@ -1759,6 +1831,11 @@
         "banner": {
           "show": true,
           "type": "adaptive",
+          "id": ""
+        },
+        "native": {
+          "show": true,
+          "type": "mid2",
           "id": ""
         }
       },
@@ -2141,6 +2218,43 @@
           "type": "mid2",
           "id": ""
         }
+      },
+      "QuickDial": {
+        "banner": {
+          "show": true,
+          "type": "adaptive",
+          "id": ""
+        },
+        "native": {
+          "show": true,
+          "type": "mid2",
+          "id": ""
+        }
+      },
+      "CallSearch": {
+        "banner": {
+          "show": true,
+          "type": "adaptive",
+          "id": ""
+        },
+        "native": {
+          "show": true,
+          "type": "mid2",
+          "id": ""
+        }
+      },
+      "SmsAlert": {
+        "bottom_ad": "banner",
+        "banner": {
+          "type": "inline",
+          "id": "",
+          "max_height": 250
+        },
+        "native": {
+          "show": true,
+          "type": "nb",
+          "id": ""
+        }
       }
     },
     "googleRewarded": "ca-app-pub-3940256099942544/5224354917",
@@ -2258,12 +2372,12 @@
       "fsi": "callerid"
     },
     "onboarding_flow": {
-      "order": "language,fsi,default_caller",
+      "order": "language,fsi,intro,default_caller",
       "default_caller": {
         "show": true,
         "skip": true
       },
-      "intro_pages": "onb_1,onb_2,onb_3",
+      "intro_pages": "onb_1,onb_2,onb_3,onb_4",
       "language": {
         "show": true,
         "on_back": "exit",
@@ -2309,7 +2423,7 @@
     },
     "after_call": {
       "show": true,
-      "type": "nb",
+      "type": "b",
       "after_hours": 0,
       "locked": "unlock"
     },
@@ -2375,7 +2489,7 @@
       "after_hours": 0,
       "ad": "native",
       "native": {
-        "type": "nb",
+        "type": "mid",
         "id": ""
       },
       "banner": {

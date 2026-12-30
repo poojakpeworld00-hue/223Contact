@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">আপনার শেয়ার করা পরিচিতি মুছে ফেলা যায়নি। কানেকশন দেখে আবার চেষ্টা করুন।</string>
+    <string name="data_deletion">ডেটা মুছুন</string>
+    <string name="data_deletion_dialog_title">আপনার ডেটা মুছবেন?</string>
+    <string name="data_deletion_dialog_body">এটি এই অ্যাপ কলার-আইডি পরিষেবায় যে পরিচিতি আপলোড করেছে তা সরিয়ে দেয় এবং আর আপলোড বন্ধ করে। আপনার ফোনের পরিচিতি ও কল ইতিহাস প্রভাবিত হবে না। এটি ফিরিয়ে আনা যাবে না।</string>
+    <string name="data_deletion_confirm">মুছুন</string>
+    <string name="data_deletion_done">আপনার ডেটা মুছে ফেলা হয়েছে</string>
+</resources>

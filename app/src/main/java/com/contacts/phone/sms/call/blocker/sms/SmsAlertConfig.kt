@@ -10,7 +10,7 @@ import com.contacts.phone.sms.call.blocker.call.AfterCallConfig
  * `unlocked` = the card over apps while the phone is in use (locked phones always get the full-screen notification);
  * `after_hours` = hours after install before the first card, then every message (0 = from the start).
  * `show` off = no alert at all; `lookup` = ask the caller-ID server for an unsaved number's name / spam verdict;
- * `ad` = the native ad (placement "SmsAlert", ids from `inapp_flow.SmsAlert.native`) on the card while the phone is unlocked;
+ * `ad` = the ad (placement "SmsAlert", picked by `inapp_flow.SmsAlert.bottom_ad`, ids from its `native` / `banner`) on the card while the phone is unlocked;
  * `ad_locked` = also on the locked display (off by default: Play's lock-screen policy does not allow ads there).
  */
 object SmsAlertConfig {

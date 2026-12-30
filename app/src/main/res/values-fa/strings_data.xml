@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">مخاطبینی که به اشتراک گذاشته‌اید حذف نشدند. اتصال را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="data_deletion">حذف داده‌ها</string>
+    <string name="data_deletion_dialog_title">داده‌های شما حذف شود؟</string>
+    <string name="data_deletion_dialog_body">این کار مخاطبانی را که این برنامه در سرویس شناسایی تماس‌گیرنده بارگذاری کرده حذف می‌کند و بارگذاری‌های بعدی را متوقف می‌کند. مخاطبان و سابقه تماس روی گوشی شما تغییری نمی‌کنند. این کار برگشت‌پذیر نیست.</string>
+    <string name="data_deletion_confirm">حذف</string>
+    <string name="data_deletion_done">داده‌های شما حذف شد</string>
+</resources>

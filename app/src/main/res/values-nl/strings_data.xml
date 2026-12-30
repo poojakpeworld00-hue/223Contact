@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Je gedeelde contacten konden niet worden verwijderd. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="data_deletion">Gegevens verwijderen</string>
+    <string name="data_deletion_dialog_title">Je gegevens verwijderen?</string>
+    <string name="data_deletion_dialog_body">Hiermee worden de contacten verwijderd die deze app naar de nummerherkenningsdienst heeft geüpload en stoppen verdere uploads. Contacten en belgeschiedenis op je telefoon blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="data_deletion_confirm">Verwijderen</string>
+    <string name="data_deletion_done">Je gegevens zijn verwijderd</string>
+</resources>

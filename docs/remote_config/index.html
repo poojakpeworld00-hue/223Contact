@@ -4,7 +4,7 @@ h1{font-size:22px;margin:0 0 4px}p{color:#6B7280;margin:0 0 18px}section{backgro
 .h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #E5E7EB}.h b{font-family:ui-monospace,monospace;font-size:15px}.h span{color:#6B7280;margin-left:8px;font-size:12px}
 button{background:#087F5B;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}button.ok{background:#111827}
 pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;background:#FAFAFA}</style></head><body><main>
-<h1>Remote Config · Contacts: Lookup</h1><p>Firebase console → Remote Config → add each key as type JSON and paste its value. Package com.contacts.phone.sms.call.blocker.</p><section><div class="h"><div><b>ad_config</b><span>2 · JSON · 56,531 bytes</span></div><button onclick="cp('ad_config',this)">Copy value</button></div><pre id="ad_config">{
+<h1>Remote Config · Contacts: Lookup</h1><p>Firebase console → Remote Config → add each key as type JSON and paste its value. Package com.contacts.phone.sms.call.blocker.</p><section><div class="h"><div><b>ad_config</b><span>2 · JSON · 59,194 bytes</span></div><button onclick="cp('ad_config',this)">Copy value</button></div><pre id="ad_config">{
   &quot;atlas_onic&quot;: {
     &quot;IsAdsON&quot;: true,
     &quot;sms_refresh_min&quot;: 30,
@@ -1366,8 +1366,8 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: false,
-            &quot;type&quot;: &quot;mid2_native&quot;,
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid_native&quot;,
             &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
           },
@@ -1419,7 +1419,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: false,
+            &quot;enabled&quot;: true,
             &quot;type&quot;: &quot;mid_native&quot;,
             &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
@@ -1467,20 +1467,73 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;onb_3&quot;: {
           &quot;top_slot&quot;: {
             &quot;enabled&quot;: false,
-            &quot;type&quot;: &quot;mid_native&quot;,
-            &quot;ad_unit_id&quot;: &quot;&quot;,
-            &quot;cta&quot;: &quot;top&quot;
-          },
-          &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;banner&quot;,
             &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
           },
           &quot;on_continue&quot;: {
             &quot;enabled&quot;: false,
             &quot;mode&quot;: &quot;show_one&quot;,
             &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_4&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 1,
             &quot;steps&quot;: [
               {
                 &quot;type&quot;: &quot;inter&quot;,
@@ -1624,10 +1677,22 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
           &quot;mz_tick_len&quot;: 10
         },
         &quot;default_caller&quot;: {
-          &quot;on_continue&quot;: {
+          &quot;top_slot&quot;: {
             &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: true,
             &quot;mode&quot;: &quot;show_one&quot;,
-            &quot;every&quot;: 2,
+            &quot;every&quot;: 1,
             &quot;steps&quot;: [
               {
                 &quot;type&quot;: &quot;inter&quot;,
@@ -1757,6 +1822,11 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         }
       },
       &quot;Settings&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
         &quot;native&quot;: {
           &quot;show&quot;: true,
           &quot;type&quot;: &quot;mid2&quot;,
@@ -1767,6 +1837,11 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;banner&quot;: {
           &quot;show&quot;: true,
           &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
@@ -2149,6 +2224,43 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
           &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
+      },
+      &quot;QuickDial&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;CallSearch&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;SmsAlert&quot;: {
+        &quot;bottom_ad&quot;: &quot;banner&quot;,
+        &quot;banner&quot;: {
+          &quot;type&quot;: &quot;inline&quot;,
+          &quot;id&quot;: &quot;&quot;,
+          &quot;max_height&quot;: 250
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;nb&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
       }
     },
     &quot;googleRewarded&quot;: &quot;&quot;,
@@ -2266,12 +2378,12 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;fsi&quot;: &quot;callerid&quot;
     },
     &quot;onboarding_flow&quot;: {
-      &quot;order&quot;: &quot;language,fsi,default_caller&quot;,
+      &quot;order&quot;: &quot;language,fsi,intro,default_caller&quot;,
       &quot;default_caller&quot;: {
         &quot;show&quot;: true,
         &quot;skip&quot;: true
       },
-      &quot;intro_pages&quot;: &quot;onb_1,onb_2,onb_3&quot;,
+      &quot;intro_pages&quot;: &quot;onb_1,onb_2,onb_3,onb_4&quot;,
       &quot;language&quot;: {
         &quot;show&quot;: true,
         &quot;on_back&quot;: &quot;exit&quot;,
@@ -2317,7 +2429,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     },
     &quot;after_call&quot;: {
       &quot;show&quot;: true,
-      &quot;type&quot;: &quot;nb&quot;,
+      &quot;type&quot;: &quot;b&quot;,
       &quot;after_hours&quot;: 0,
       &quot;locked&quot;: &quot;unlock&quot;
     },
@@ -2381,9 +2493,9 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     },
     &quot;caller_popup&quot;: {
       &quot;after_hours&quot;: 0,
-      &quot;ad&quot;: &quot;off&quot;,
+      &quot;ad&quot;: &quot;native&quot;,
       &quot;native&quot;: {
-        &quot;type&quot;: &quot;nb&quot;,
+        &quot;type&quot;: &quot;mid&quot;,
         &quot;id&quot;: &quot;&quot;
       },
       &quot;banner&quot;: {
@@ -2419,7 +2531,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     },
     &quot;banner_fallback_native&quot;: true
   }
-}</pre></section><section><div class="h"><div><b>debug_ad_config</b><span>2 · JSON · 60,793 bytes</span></div><button onclick="cp('debug_ad_config',this)">Copy value</button></div><pre id="debug_ad_config">{
+}</pre></section><section><div class="h"><div><b>debug_ad_config</b><span>2 · JSON · 63,377 bytes</span></div><button onclick="cp('debug_ad_config',this)">Copy value</button></div><pre id="debug_ad_config">{
   &quot;atlas_onic&quot;: {
     &quot;IsAdsON&quot;: true,
     &quot;sms_refresh_min&quot;: 30,
@@ -3777,13 +3889,13 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
           &quot;top_slot&quot;: {
             &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;banner&quot;,
-            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: false,
-            &quot;type&quot;: &quot;mid2_native&quot;,
-            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
           },
           &quot;on_continue&quot;: {
@@ -3830,13 +3942,13 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
           &quot;top_slot&quot;: {
             &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;banner&quot;,
-            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: false,
+            &quot;enabled&quot;: true,
             &quot;type&quot;: &quot;mid_native&quot;,
-            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
           },
           &quot;on_continue&quot;: {
@@ -3882,20 +3994,73 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;onb_3&quot;: {
           &quot;top_slot&quot;: {
             &quot;enabled&quot;: false,
-            &quot;type&quot;: &quot;mid_native&quot;,
-            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
-            &quot;cta&quot;: &quot;top&quot;
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: false,
-            &quot;type&quot;: &quot;banner&quot;,
-            &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
-            &quot;banner_type&quot;: &quot;adaptive&quot;
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
           },
           &quot;on_continue&quot;: {
             &quot;enabled&quot;: false,
             &quot;mode&quot;: &quot;show_one&quot;,
             &quot;every&quot;: 2,
+            &quot;steps&quot;: [
+              {
+                &quot;type&quot;: &quot;inter&quot;,
+                &quot;enabled&quot;: true,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              },
+              {
+                &quot;type&quot;: &quot;fullscreen_native&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              },
+              {
+                &quot;type&quot;: &quot;rewarded&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              },
+              {
+                &quot;type&quot;: &quot;app_open&quot;,
+                &quot;enabled&quot;: false,
+                &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              },
+              {
+                &quot;type&quot;: &quot;link&quot;,
+                &quot;enabled&quot;: false,
+                &quot;links&quot;: [
+                  &quot;https://www.google.com&quot;
+                ],
+                &quot;link_mode&quot;: &quot;one&quot;,
+                &quot;open_in&quot;: &quot;custom_tab&quot;
+              }
+            ]
+          },
+          &quot;mz_bypass&quot;: true,
+          &quot;mz_tick&quot;: false,
+          &quot;mz_tick_len&quot;: 10
+        },
+        &quot;onb_4&quot;: {
+          &quot;top_slot&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;mid_native&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;cta&quot;: &quot;bottom&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;mode&quot;: &quot;show_one&quot;,
+            &quot;every&quot;: 1,
             &quot;steps&quot;: [
               {
                 &quot;type&quot;: &quot;inter&quot;,
@@ -4039,10 +4204,22 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
           &quot;mz_tick_len&quot;: 10
         },
         &quot;default_caller&quot;: {
-          &quot;on_continue&quot;: {
+          &quot;top_slot&quot;: {
             &quot;enabled&quot;: false,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;bottom_slot&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;type&quot;: &quot;banner&quot;,
+            &quot;ad_unit_id&quot;: &quot;&quot;,
+            &quot;banner_type&quot;: &quot;adaptive&quot;
+          },
+          &quot;on_continue&quot;: {
+            &quot;enabled&quot;: true,
             &quot;mode&quot;: &quot;show_one&quot;,
-            &quot;every&quot;: 2,
+            &quot;every&quot;: 1,
             &quot;steps&quot;: [
               {
                 &quot;type&quot;: &quot;inter&quot;,
@@ -4172,6 +4349,11 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         }
       },
       &quot;Settings&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
         &quot;native&quot;: {
           &quot;show&quot;: true,
           &quot;type&quot;: &quot;mid2&quot;,
@@ -4182,6 +4364,11 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;banner&quot;: {
           &quot;show&quot;: true,
           &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
@@ -4564,6 +4751,43 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
           &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
+      },
+      &quot;QuickDial&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;CallSearch&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;SmsAlert&quot;: {
+        &quot;bottom_ad&quot;: &quot;banner&quot;,
+        &quot;banner&quot;: {
+          &quot;type&quot;: &quot;inline&quot;,
+          &quot;id&quot;: &quot;&quot;,
+          &quot;max_height&quot;: 250
+        },
+        &quot;native&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;nb&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
       }
     },
     &quot;googleRewarded&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;,
@@ -4681,12 +4905,12 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;fsi&quot;: &quot;callerid&quot;
     },
     &quot;onboarding_flow&quot;: {
-      &quot;order&quot;: &quot;language,fsi,default_caller&quot;,
+      &quot;order&quot;: &quot;language,fsi,intro,default_caller&quot;,
       &quot;default_caller&quot;: {
         &quot;show&quot;: true,
         &quot;skip&quot;: true
       },
-      &quot;intro_pages&quot;: &quot;onb_1,onb_2,onb_3&quot;,
+      &quot;intro_pages&quot;: &quot;onb_1,onb_2,onb_3,onb_4&quot;,
       &quot;language&quot;: {
         &quot;show&quot;: true,
         &quot;on_back&quot;: &quot;exit&quot;,
@@ -4732,7 +4956,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     },
     &quot;after_call&quot;: {
       &quot;show&quot;: true,
-      &quot;type&quot;: &quot;nb&quot;,
+      &quot;type&quot;: &quot;b&quot;,
       &quot;after_hours&quot;: 0,
       &quot;locked&quot;: &quot;unlock&quot;
     },
@@ -4798,7 +5022,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;after_hours&quot;: 0,
       &quot;ad&quot;: &quot;native&quot;,
       &quot;native&quot;: {
-        &quot;type&quot;: &quot;nb&quot;,
+        &quot;type&quot;: &quot;mid&quot;,
         &quot;id&quot;: &quot;&quot;
       },
       &quot;banner&quot;: {

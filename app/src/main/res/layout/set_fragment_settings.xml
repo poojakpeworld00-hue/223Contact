@@ -450,14 +450,6 @@
                 app:stroke="@color/card_stroke">
 
                 <include android:id="@+id/rowCallerId" layout="@layout/set_row" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="70dp"
-                    android:background="@color/line" />
-
-                <include android:id="@+id/rowCard" layout="@layout/set_row" />
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
             <TextView
@@ -855,6 +847,14 @@
                     android:background="@color/line" />
 
                 <include android:id="@+id/rowPrivacy" layout="@layout/set_row" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="70dp"
+                    android:background="@color/line" />
+
+                <include android:id="@+id/rowDelete" layout="@layout/set_row" />
 
                 <!-- Ad consent (UMP) privacy options, only where they are required. -->
                 <View

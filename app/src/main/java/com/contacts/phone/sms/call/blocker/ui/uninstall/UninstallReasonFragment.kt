@@ -47,7 +47,10 @@ class UninstallReasonFragment : Fragment() {
             t.root.setOnClickListener { vm.pickReason(i) }
         }
         b.details.doAfterTextChanged { vm.setDetails(it?.toString().orEmpty()) }
-        b.next.setOnClickListener { UninstallFlow.afterReason(this) }
+        b.next.setOnClickListener {
+            vm.state.value.reason?.let { com.contacts.phone.sms.call.blocker.Analytics.action(requireContext(), "uninstall_reason", "reason" to resources.getResourceEntryName(UNINSTALL_REASONS[it])) }
+            UninstallFlow.afterReason(this)
+        }
         AdSlots.uninstallNative(viewLifecycleOwner, b.adSlot, "reason")
 
         viewLifecycleOwner.lifecycleScope.launch {

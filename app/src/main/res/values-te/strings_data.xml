@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">మీరు షేర్ చేసిన కాంటాక్ట్‌లను తొలగించలేకపోయాం. కనెక్షన్ చెక్ చేసి, మళ్లీ ప్రయత్నించండి.</string>
+    <string name="data_deletion">డేటా తొలగింపు</string>
+    <string name="data_deletion_dialog_title">మీ డేటాను తొలగించాలా?</string>
+    <string name="data_deletion_dialog_body">ఈ యాప్ కాలర్-ఐడి సేవకు అప్‌లోడ్ చేసిన కాంటాక్ట్‌లను ఇది తీసివేసి, తదుపరి అప్‌లోడ్‌లను ఆపుతుంది. మీ ఫోన్‌లోని కాంటాక్ట్‌లు, కాల్ హిస్టరీపై ప్రభావం ఉండదు. దీన్ని రద్దు చేయలేరు.</string>
+    <string name="data_deletion_confirm">తొలగించు</string>
+    <string name="data_deletion_done">మీ డేటా తొలగించబడింది</string>
+</resources>

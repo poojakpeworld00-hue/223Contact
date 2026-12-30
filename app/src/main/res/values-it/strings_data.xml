@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Impossibile eliminare i contatti condivisi. Controlla la connessione e riprova.</string>
+    <string name="data_deletion">Eliminazione dati</string>
+    <string name="data_deletion_dialog_title">Eliminare i tuoi dati?</string>
+    <string name="data_deletion_dialog_body">Vengono rimossi i contatti che questa app ha caricato sul servizio di identificazione chiamante e si interrompono i caricamenti successivi. Contatti e cronologia chiamate del telefono non vengono toccati. L\'operazione è irreversibile.</string>
+    <string name="data_deletion_confirm">Elimina</string>
+    <string name="data_deletion_done">I tuoi dati sono stati eliminati</string>
+</resources>

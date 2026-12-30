@@ -94,7 +94,8 @@ class BlockPickFragment : Fragment() {
                 b.noneTitle.setText(if (picks.isEmpty()) R.string.blk_pick_none else R.string.blk_no_match)
                 b.noneSub.isVisible = q.isNotBlank()
                 b.noneSub.text = getString(R.string.blk_no_match_sub, q.trim())
-                adapter.items = shown
+                // The list's native after three rows, only while nothing is typed: results stay together.
+                adapter.items = if (q.isEmpty() && shown.size >= 3 && AdSlots.nativeSlotOn(ctx, SCREEN)) shown.take(3) + null + shown.drop(3) else shown
                 adapter.notifyDataSetChanged()
                 b.list.scrollToPosition(0)
             } }
@@ -107,14 +108,17 @@ class BlockPickFragment : Fragment() {
 
     private class Pick(val name: String?, val number: String, val date: Long, val type: CallType? = null, val photo: String? = null)
 
-    private class PickHolder(val b: BlkPickRowBinding) : RecyclerView.ViewHolder(b.root)
+    private class PickHolder(val row: BlkPickRowBinding?, v: View = row!!.root) : RecyclerView.ViewHolder(v) { val b get() = row!! }
 
     private class PickAdapter(val f: Fragment, val onPick: ((String) -> Unit)?) : RecyclerView.Adapter<PickHolder>() {
-        var items: List<Pick> = emptyList()
+        var items: List<Pick?> = emptyList() // null: the native ad
+        override fun getItemViewType(i: Int) = if (items[i] == null) 1 else 0
         override fun getItemCount() = items.size
-        override fun onCreateViewHolder(parent: ViewGroup, type: Int) = PickHolder(BlkPickRowBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        override fun onCreateViewHolder(parent: ViewGroup, type: Int) =
+            if (type == 1) PickHolder(null, com.contacts.phone.sms.call.blocker.ui.home.adRow(parent, f.viewLifecycleOwner, SCREEN, "mid2", 12, 8))
+            else PickHolder(BlkPickRowBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         override fun onBindViewHolder(h: PickHolder, i: Int) {
-            val p = items[i]
+            val p = items[i] ?: return
             val ctx = h.b.root.context
             val known = !p.name.isNullOrBlank()
             val title = p.name?.takeIf { known } ?: p.number

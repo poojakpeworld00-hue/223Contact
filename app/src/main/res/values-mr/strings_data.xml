@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">तुमचे शेअर केलेले संपर्क हटवता आले नाहीत. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="data_deletion">डेटा हटवा</string>
+    <string name="data_deletion_dialog_title">तुमचा डेटा हटवायचा?</string>
+    <string name="data_deletion_dialog_body">यामुळे या ॲपने कॉलर-आयडी सेवेवर अपलोड केलेले संपर्क काढले जातील आणि पुढील अपलोड थांबतील. तुमच्या फोनमधील संपर्क आणि कॉल इतिहासावर परिणाम होणार नाही. हे पूर्ववत करता येणार नाही.</string>
+    <string name="data_deletion_confirm">हटवा</string>
+    <string name="data_deletion_done">तुमचा डेटा हटवला आहे</string>
+</resources>

@@ -31,6 +31,7 @@ class QuickDialFragment : Fragment() {
         b.root.applySystemBars()
         Nav.backAd(this, "QuickDial", b.back)
         AdSlots.screenBanner(viewLifecycleOwner, b.adBottom, "QuickDial")
+        AdSlots.screenNative(viewLifecycleOwner, b.adNative, "QuickDial", defaultType = "mid2")
         load()
     }
 

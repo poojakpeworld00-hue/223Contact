@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">تعذّر حذف جهات الاتصال التي شاركتها. تحقق من الاتصال وحاول مرة أخرى.</string>
+    <string name="data_deletion">حذف البيانات</string>
+    <string name="data_deletion_dialog_title">هل تريد حذف بياناتك؟</string>
+    <string name="data_deletion_dialog_body">يؤدي هذا إلى إزالة جهات الاتصال التي رفعها هذا التطبيق إلى خدمة معرّف المتصل وإيقاف أي رفع لاحق. لن تتأثر جهات الاتصال وسجل المكالمات على هاتفك. لا يمكن التراجع عن ذلك.</string>
+    <string name="data_deletion_confirm">حذف</string>
+    <string name="data_deletion_done">تم حذف بياناتك</string>
+</resources>

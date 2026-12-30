@@ -79,11 +79,13 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private val taps = com.contacts.phone.sms.call.blocker.ui.common.TapLog { window.decorView }
     private var downY = 0f
     private var dragHides = false
 
     /** On every page: scrolling puts the keyboard away. A drag inside the text field itself moves its cursor, so it doesn't. */
     override fun dispatchTouchEvent(e: MotionEvent): Boolean {
+        taps.on(e)
         val field = currentFocus as? EditText
         if (e.actionMasked == MotionEvent.ACTION_DOWN) {
             downY = e.rawY
@@ -102,6 +104,16 @@ class MainActivity : AppCompatActivity() {
         com.contacts.phone.sms.call.blocker.ui.common.Intents.onPermissionResult(this, requestCode)
     }
 
+    /** The first-run splash is up: it shows its own ad. */
+    val onSplash get() = (supportFragmentManager.primaryNavigationFragment as? NavHostFragment)?.navController?.currentDestination?.id == R.id.splash
+
+    /** Every launch passes here, pickers and system pages too: leaving for another app is our own trip, no App Open on the way back. */
+    @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        if (intent.component?.packageName != packageName) com.contacts.phone.sms.call.blocker.notify.OwnTrip.mark()
+        super.startActivityForResult(intent, requestCode, options)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         action = intent.action
@@ -117,6 +129,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (com.contacts.phone.sms.call.blocker.ui.block.CallBlocking.active(this)) Analytics.once(this, "default_app_set")
         Nav.runAction(this)
     }
 

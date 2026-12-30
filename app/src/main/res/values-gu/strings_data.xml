@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">તમારા શેર કરેલા સંપર્કો ડિલીટ થઈ શક્યા નહીં. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="data_deletion">ડેટા કાઢી નાખો</string>
+    <string name="data_deletion_dialog_title">તમારો ડેટા કાઢી નાખવો છે?</string>
+    <string name="data_deletion_dialog_body">આ એપે કૉલર-આઈડી સેવામાં અપલોડ કરેલા સંપર્કો આનાથી દૂર થશે અને આગળના અપલોડ બંધ થશે. તમારા ફોનના સંપર્કો અને કૉલ ઇતિહાસ પર અસર નહીં થાય. આ પાછું ફેરવી શકાતું નથી.</string>
+    <string name="data_deletion_confirm">કાઢી નાખો</string>
+    <string name="data_deletion_done">તમારો ડેટા કાઢી નાખવામાં આવ્યો છે</string>
+</resources>

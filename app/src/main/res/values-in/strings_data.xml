@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Tidak dapat menghapus kontak yang Anda bagikan. Periksa koneksi lalu coba lagi.</string>
+    <string name="data_deletion">Penghapusan Data</string>
+    <string name="data_deletion_dialog_title">Hapus data Anda?</string>
+    <string name="data_deletion_dialog_body">Ini menghapus kontak yang diunggah aplikasi ini ke layanan ID penelepon dan menghentikan unggahan berikutnya. Kontak dan riwayat panggilan di ponsel Anda tidak terpengaruh. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="data_deletion_confirm">Hapus</string>
+    <string name="data_deletion_done">Data Anda telah dihapus</string>
+</resources>

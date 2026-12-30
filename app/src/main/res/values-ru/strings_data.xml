@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Не удалось удалить ваши переданные контакты. Проверьте подключение и повторите попытку.</string>
+    <string name="data_deletion">Удаление данных</string>
+    <string name="data_deletion_dialog_title">Удалить ваши данные?</string>
+    <string name="data_deletion_dialog_body">Будут удалены контакты, которые это приложение загрузило в сервис определения номера, и дальнейшие загрузки прекратятся. Контакты и журнал звонков на телефоне не изменятся. Это действие нельзя отменить.</string>
+    <string name="data_deletion_confirm">Удалить</string>
+    <string name="data_deletion_done">Ваши данные удалены</string>
+</resources>

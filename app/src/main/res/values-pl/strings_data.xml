@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Nie udało się usunąć udostępnionych kontaktów. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="data_deletion">Usuwanie danych</string>
+    <string name="data_deletion_dialog_title">Usunąć Twoje dane?</string>
+    <string name="data_deletion_dialog_body">Spowoduje to usunięcie kontaktów przesłanych przez tę aplikację do usługi identyfikacji rozmówcy i zatrzyma dalsze przesyłanie. Kontakty i historia połączeń w telefonie pozostaną bez zmian. Tej operacji nie można cofnąć.</string>
+    <string name="data_deletion_confirm">Usuń</string>
+    <string name="data_deletion_done">Twoje dane zostały usunięte</string>
+</resources>

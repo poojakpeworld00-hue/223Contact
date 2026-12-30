@@ -57,6 +57,14 @@
                 android:id="@+id/card"
                 style="@style/Det.Card"
                 app:clip="true" />
+
+            <!-- Native ad of the page (inapp_flow.QuickDial.native); gone while there is none. -->
+            <FrameLayout
+                android:id="@+id/adNative"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:visibility="gone" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

@@ -25,7 +25,7 @@ class PermissionFragment : Fragment(R.layout.onb_fragment_permission) {
         val b = OnbFragmentPermissionBinding.bind(view)
         // Counts toward the first-run page's ask limits (Perms.pageDue), like the reference's AccessPage.
         if (s == null) { Perms.asked(requireContext(), Perms.FIRST_RUN, listOf(Perms.P.OVERLAY)); Analytics.perm(requireContext(), "shown", "overlay", Perms.FIRST_RUN) }
-        onbScreen(b.hero, b.content, b.root)
+        onbScreen(b.hero, b.root, b.scroll) // the root takes the nav bar inset: the ad is pinned under the scroll
         view.findViewById<View>(R.id.permHeader)?.onbRoundBottom(24f, top = true)
         b.dots.onbDots(0, 2)
         b.dots.contentDescription = getString(R.string.onb_step_of, 1, 2)

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">நீங்கள் பகிர்ந்த தொடர்புகளை நீக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="data_deletion">தரவு நீக்கம்</string>
+    <string name="data_deletion_dialog_title">உங்கள் தரவை நீக்கவா?</string>
+    <string name="data_deletion_dialog_body">இந்த ஆப்ஸ் அழைப்பாளர்-ஐடி சேவையில் பதிவேற்றிய தொடர்புகளை இது நீக்கி, மேலும் பதிவேற்றங்களை நிறுத்தும். உங்கள் ஃபோனில் உள்ள தொடர்புகள் மற்றும் அழைப்பு வரலாறு பாதிக்கப்படாது. இதைச் செயல்தவிர்க்க முடியாது.</string>
+    <string name="data_deletion_confirm">நீக்கு</string>
+    <string name="data_deletion_done">உங்கள் தரவு நீக்கப்பட்டது</string>
+</resources>

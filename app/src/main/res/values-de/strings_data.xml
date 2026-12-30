@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Deine geteilten Kontakte konnten nicht gelöscht werden. Prüfe deine Verbindung und versuch es noch mal.</string>
+    <string name="data_deletion">Datenlöschung</string>
+    <string name="data_deletion_dialog_title">Deine Daten löschen?</string>
+    <string name="data_deletion_dialog_body">Dadurch werden die Kontakte entfernt, die diese App an den Anrufer-ID-Dienst hochgeladen hat, und weitere Uploads gestoppt. Kontakte und Anrufliste auf deinem Telefon bleiben unverändert. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="data_deletion_confirm">Löschen</string>
+    <string name="data_deletion_done">Deine Daten wurden gelöscht</string>
+</resources>

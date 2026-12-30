@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">No se han podido borrar tus contactos compartidos. Revisa la conexión y vuelve a intentarlo.</string>
+    <string name="data_deletion">Eliminación de datos</string>
+    <string name="data_deletion_dialog_title">¿Eliminar tus datos?</string>
+    <string name="data_deletion_dialog_body">Esto elimina los contactos que esta app subió al servicio de identificación de llamadas y detiene nuevas subidas. Los contactos y el historial de llamadas de tu teléfono no se ven afectados. No se puede deshacer.</string>
+    <string name="data_deletion_confirm">Eliminar</string>
+    <string name="data_deletion_done">Tus datos se han eliminado</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">शेयर किए गए संपर्क मिटाए नहीं जा सके। अपना कनेक्शन जांचें और फिर कोशिश करें।</string>
+    <string name="data_deletion">डेटा हटाएं</string>
+    <string name="data_deletion_dialog_title">अपना डेटा हटाएं?</string>
+    <string name="data_deletion_dialog_body">इससे वे संपर्क हट जाएंगे जो इस ऐप ने कॉलर-आईडी सेवा पर अपलोड किए थे, और आगे अपलोड बंद हो जाएंगे। आपके फ़ोन के संपर्क और कॉल इतिहास पर कोई असर नहीं पड़ेगा। इसे पहले जैसा नहीं किया जा सकता।</string>
+    <string name="data_deletion_confirm">हटाएं</string>
+    <string name="data_deletion_done">आपका डेटा हटा दिया गया है</string>
+</resources>

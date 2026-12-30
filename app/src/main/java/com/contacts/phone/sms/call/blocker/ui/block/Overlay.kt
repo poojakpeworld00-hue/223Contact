@@ -25,7 +25,10 @@ import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 internal class Overlay(ctx: Context, private val owner: LifecycleOwner, root: View, private val scrim: View, private val panel: View, private val sheet: Boolean) {
     constructor(f: Fragment, root: View, scrim: View, panel: View, sheet: Boolean) : this(f.requireContext(), f.viewLifecycleOwnerLiveData.value ?: f, root, scrim, panel, sheet)
 
-    private val dialog = ComponentDialog(ctx, R.style.BlkOverlay)
+    private val dialog = object : ComponentDialog(ctx, R.style.BlkOverlay) {
+        private val taps = com.contacts.phone.sms.call.blocker.ui.common.TapLog { window!!.decorView }
+        override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean { taps.on(e); return super.dispatchTouchEvent(e) }
+    }
     private var closing = false
     private val watch = object : DefaultLifecycleObserver { override fun onDestroy(owner: LifecycleOwner) = dialog.dismiss() }
 

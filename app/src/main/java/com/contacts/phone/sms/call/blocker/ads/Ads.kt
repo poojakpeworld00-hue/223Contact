@@ -48,6 +48,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.contacts.phone.sms.call.blocker.BuildConfig
 import com.contacts.phone.sms.call.blocker.call.AfterCallActivity
+import com.contacts.phone.sms.call.blocker.notify.OwnTrip
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdLoader
@@ -118,6 +119,8 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
     @Volatile var showing = false
         internal set
     internal var lastFullClosedAt = 0L
+    /** Full-screen ads being loaded for a tap or a return right now: nothing else full-screen may start meanwhile. */
+    internal var waiting = 0
     /** Set when an ad was clicked or a link opened: the return from there is not a return to the app. */
     internal var skipNextAppOpen = false
 
@@ -384,11 +387,12 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
     private fun loadNow(c: Context, type: String, unit: String, capMs: Long, done: (Any?) -> Unit) {
         if (unit.isBlank() || capMs <= 0) return done(null)
         var answered = false
+        waiting++
         val t0 = SystemClock.elapsedRealtime()
         dbg("load $type now: start (wait up to ${capMs}ms)")
         val answer = { ad: Any? ->
             if (!answered || ad != null) dbg("load $type now: ${if (ad == null) "timeout or failed" else if (answered) "arrived late" else "loaded"} after ${SystemClock.elapsedRealtime() - t0}ms")
-            if (!answered) { answered = true; if (ad != null) loadResult(c, fmtOf(type), "on_demand", null); done(ad) }
+            if (!answered) { answered = true; waiting--; if (ad != null) loadResult(c, fmtOf(type), "on_demand", null); done(ad) }
             // Too late for the tap: a native is dropped; in preload mode a full-screen ad is kept for the next time.
             else when {
                 ad is NativeAd -> ad.destroy()
@@ -445,6 +449,13 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
 
     // ---------------- Showing ----------------
 
+    /**
+     * Whether a full-screen ad may open over [activity] now: never over another one, nor while the user is away (the SDK would
+     * open it on the return, together with the App Open).
+     */
+    internal fun mayShow(activity: Activity, state: Lifecycle.State = Lifecycle.State.STARTED) = !showing && !activity.isFinishing && !activity.isDestroyed &&
+        (activity as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(state) != false
+
     /** Shows a Google full-screen [ad]; [done] gets true once it was shown and closed. */
     private fun showFull(activity: Activity, ad: Any, unit: String, placement: String, done: (Boolean) -> Unit) {
         var answered = false
@@ -457,7 +468,8 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
             override fun onAdDismissedFullScreenContent() { showing = false; lastFullClosedAt = SystemClock.elapsedRealtime(); answer(true) }
             override fun onAdFailedToShowFullScreenContent(e: AdError) { showing = false; ev(activity, "ad_show_failed", fmt, placement, "error_code" to e.code); answer(false) }
         }
-        if (activity.isFinishing || activity.isDestroyed) return answer(false)
+        if (!mayShow(activity)) return answer(false)
+        if (ad is InterstitialAd || ad is AppOpenAd) showing = true // from here, not from the SDK's callback a moment later
         when (ad) {
             is InterstitialAd -> {
                 ad.fullScreenContentCallback = callback
@@ -477,7 +489,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
     private fun interStep(activity: Activity, step: Step, back: Boolean, scope: String, done: (Boolean) -> Unit) {
         if (!AdConfig.allows(activity, "interstitial")) return done(false)
         val reload = { if (back) loadBackInter(activity) else loadInter(activity) }
-        val house = { if (HouseAds.on(activity)) AdScreenActivity.house(activity, done) else done(false) }
+        val house = { if (HouseAds.on(activity) && mayShow(activity)) AdScreenActivity.house(activity, done) else done(false) }
         val preloaded = if (back) backInter else inter
         dbg("inter ${if (back) "back " else ""}tap: ${if (preloaded != null) "preloaded ad ready" else "none ready, loading on demand"}")
         if (preloaded != null) {
@@ -494,7 +506,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
     }
 
     private fun appOpenStep(activity: Activity, step: Step, scope: String, done: (Boolean) -> Unit) {
-        if (!AdConfig.allows(activity, "app_open") || !AdConfig.bool(activity, "AppopenAds")) return done(false)
+        if (excluded(activity) || !AdConfig.allows(activity, "app_open") || !AdConfig.bool(activity, "AppopenAds")) return done(false)
         val ad = appOpen?.takeIf { SystemClock.elapsedRealtime() - appOpenAt < appOpenMaxMs(activity) }
         if (ad != null) {
             appOpen = null
@@ -516,7 +528,8 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         val wait = spinner(activity)
         loadNow(activity, "native", unit, waitMs(activity)) { ad ->
             runCatching { wait?.dismiss() }
-            if (ad is NativeAd && !activity.isFinishing) AdScreenActivity.native(activity, ad, unit, scope, done) else done(false)
+            if (ad is NativeAd && mayShow(activity)) AdScreenActivity.native(activity, ad, unit, scope, done)
+            else { (ad as? NativeAd)?.destroy(); done(false) }
         }
     }
 
@@ -592,7 +605,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
 
     /** Runs [flow] when due (counter in [scope]); [then] runs exactly once afterwards. */
     private fun run(activity: Activity, flow: AdFlow, scope: String, placement: String, back: Boolean, then: () -> Unit) {
-        if (showing || !AdConfig.placementOn(activity, placement)) return then()
+        if (showing || waiting > 0 || !AdConfig.placementOn(activity, placement)) return then()
         val p = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val (due, stored) = AdFlow.next(p.getInt(scope, 0), flow.every)
         p.edit { putInt(scope, stored) }
@@ -723,29 +736,34 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
 
     // ---------------- App Open on return ----------------
 
-    /** Screens that never get an App Open over them: the call-back screen, ad screens, the push SDK's screens. */
-    private fun excluded(a: Activity) = a is AfterCallActivity || a is AdScreenActivity || a is com.contacts.phone.sms.call.blocker.call.LockedCallerActivity ||
+    /** Screens that never get an App Open over them: the call-back screen, the hint over Settings, call and SMS cards, ad screens. */
+    private fun excluded(a: Activity) = a is AfterCallActivity || a is AdScreenActivity || a is com.contacts.phone.sms.call.blocker.ui.access.AccessGuideActivity || a is com.contacts.phone.sms.call.blocker.call.LockedCallerActivity ||
         a is com.contacts.phone.sms.call.blocker.sms.SmsAlertActivity ||
         a.javaClass.name.startsWith("com.google.android.gms.ads")
 
     override fun onStart(owner: LifecycleOwner) {
         // The first start is the cold start: the splash has its own ad.
         if (processStarts++ == 0) return
-        val activity = resumed?.get() ?: return dbg("app_open return: skip (no resumed activity)")
+        val activity = coming?.get() ?: return dbg("app_open return: skip (no activity)")
+        // Before the trip is used up: the hint over Settings or a call card in between is not the return.
+        if (excluded(activity)) return dbg("app_open return: skip (excluded screen ${activity.javaClass.simpleName})")
+        // A trip we started (system settings, app info, dialer, share, gallery, an ad or link) is not a return to the app.
+        val trip = OwnTrip.consume() || skipNextAppOpen
+        skipNextAppOpen = false
         val why = when {
+            trip -> "own trip or ad click"
             !_ready.value -> "ads not ready"
-            showing -> "an ad is showing"
+            showing || waiting > 0 -> "an ad is showing or loading"
             activity.isFinishing -> "activity finishing"
-            excluded(activity) -> "excluded screen ${activity.javaClass.simpleName}"
-            AfterCallActivity.isActive -> "after-call showing"
+            AfterCallActivity.coming -> "after-call showing or coming"
+            (activity as? com.contacts.phone.sms.call.blocker.MainActivity)?.onSplash == true -> "the splash has its own ad"
             io.lighthouse.push.extended.LightHouseRichPush.shouldDeferOverlay(activity) -> "push SDK overlay"
             !AdConfig.placementOn(activity, "appOpen") || !AdConfig.bool(activity, "AppopenAds") || !AdConfig.allows(activity, "app_open") -> "app open off in config"
             else -> null
         }
         if (why != null) return dbg("app_open return: skip ($why)")
-        // shortcut: no OwnTrip tracker here (the reference skipped returns from call/SMS/share too); add one if those trips get App Opens.
-        if (skipNextAppOpen) { skipNextAppOpen = false; return dbg("app_open return: skip (ad click or link)") }
-        val cooldownMs = AdConfig.int(activity, "AppopenCooldownSec", 30) * 1000L
+        // At least 3 s: coming back by the app icon closes an ad that was still open, and that must not bring the next one.
+        val cooldownMs = (AdConfig.int(activity, "AppopenCooldownSec", 30) * 1000L).coerceAtLeast(3_000L)
         if (lastFullClosedAt > 0 && SystemClock.elapsedRealtime() - lastFullClosedAt < cooldownMs) return dbg("app_open return: skip (cooldown ${cooldownMs / 1000}s)")
         val ad = appOpen?.takeIf { SystemClock.elapsedRealtime() - appOpenAt < appOpenMaxMs(activity) }
         if (ad == null) {
@@ -757,7 +775,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         // Resumed comes right after start: show once the screen is in front. The app stays blurred behind the ad.
         val undo = cover(activity)
         main.postDelayed({
-            if (activity.isFinishing || activity.isDestroyed || showing || resumed?.get() !== activity) return@postDelayed undo()
+            if (waiting > 0 || resumed?.get() !== activity || !mayShow(activity, Lifecycle.State.RESUMED)) return@postDelayed undo()
             appOpen = null
             showFull(activity, ad, "", "app_open_return") { undo(); loadAppOpen(activity) }
         }, 300)
@@ -775,7 +793,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         loadNow(activity, "app_open", unit, waitMs(activity)) { loaded ->
             runCatching { wait?.dismiss() }
             onDemandOpen = false
-            if (loaded == null || activity.isFinishing || activity.isDestroyed || showing || resumed?.get() !== activity) {
+            if (loaded == null || resumed?.get() !== activity || !mayShow(activity, Lifecycle.State.RESUMED)) {
                 undo(); ev(activity, "ad_missed", "app_open", "app_open_return", "reason" to if (loaded == null) "not_ready" else "left")
             } else showFull(activity, loaded, unit, "app_open_return") { undo() }
         }
@@ -799,7 +817,14 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         }
     }
 
-    override fun onActivityResumed(activity: Activity) { resumed = WeakReference(activity); hideSnapshot(activity) }
+    /** The screen coming to the front; until it resumes, [resumed] still names the one that was left. */
+    private var coming: WeakReference<Activity>? = null
+
+    override fun onActivityResumed(activity: Activity) {
+        resumed = WeakReference(activity); hideSnapshot(activity)
+        // Back from a trip that never hid the app (a dialog, a quick look): the next real return is not that trip.
+        if (!excluded(activity)) OwnTrip.consume()
+    }
 
     /**
      * Android 13+: while an App Open is ready, the screen leaves no recents snapshot, so coming back shows the plain
@@ -811,7 +836,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
     }
     override fun onActivityDestroyed(activity: Activity) { if (resumed?.get() === activity) resumed = null }
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
-    override fun onActivityStarted(activity: Activity) = Unit
+    override fun onActivityStarted(activity: Activity) { coming = WeakReference(activity) }
     override fun onActivityPaused(activity: Activity) = Unit
     override fun onActivityStopped(activity: Activity) = Unit
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit

@@ -70,7 +70,8 @@ class CallSearchFragment : Fragment() {
             val found = withContext(Dispatchers.Default) { requireContext().container.filterCalls(searchCalls(all, q), CallFilter.All) }
             val newQuery = adapter.query != q
             adapter.query = q
-            adapter.items = found
+            // The list's native after three rows, only while nothing is typed: results stay together.
+            adapter.items = if (q.isEmpty() && found.size >= 3 && AdSlots.nativeSlotOn(requireContext(), "CallSearch")) found.take(3) + null + found.drop(3) else found
             adapter.notifyDataSetChanged()
             if (newQuery) b.list.scrollToPosition(0)
             b.list.isVisible = found.isNotEmpty()
@@ -93,21 +94,25 @@ class CallSearchFragment : Fragment() {
 
     override fun onDestroyView() { super.onDestroyView(); _b = null }
 
-    private class VH(val r: HomeCallRowBinding) : RecyclerView.ViewHolder(r.root)
+    private class VH(val r: HomeCallRowBinding?, v: View = r!!.root) : RecyclerView.ViewHolder(v)
 
     private inner class Adapter : RecyclerView.Adapter<VH>() {
-        var items: List<CallEntry> = emptyList()
+        var items: List<CallEntry?> = emptyList() // null: the native ad
         var query = ""
-        fun place(i: Int) = CardPlace(first = i == 0, last = i == items.lastIndex, top = if (i == 0) 12 else 0)
+        fun place(i: Int) = if (items[i] == null) null else CardPlace(first = i == 0 || items[i - 1] == null, last = i == items.lastIndex || items[i + 1] == null, top = if (i == 0) 12 else 0)
+        override fun getItemViewType(i: Int) = if (items[i] == null) 1 else 0
         override fun getItemCount() = items.size
-        override fun onCreateViewHolder(p: ViewGroup, type: Int) = VH(HomeCallRowBinding.inflate(LayoutInflater.from(p.context), p, false))
+        override fun onCreateViewHolder(p: ViewGroup, type: Int) =
+            if (type == 1) VH(null, adRow(p, viewLifecycleOwner, "CallSearch", "mid2", 16, 10)) else VH(HomeCallRowBinding.inflate(LayoutInflater.from(p.context), p, false))
         override fun onBindViewHolder(h: VH, i: Int) {
-            val c = items[i]
-            h.itemView.clipToCard(place(i))
-            h.r.bindCall(c, rule = i > 0)
-            h.r.rowCall.setOnClickListener { Intents.call(requireContext(), c.number) }
-            h.r.row.setOnClickListener { open(c) }
-            h.r.row.setOnLongClickListener { confirmBlock(c.name, c.number); true }
+            val c = items[i] ?: return
+            val place = place(i) ?: return
+            val r = h.r ?: return
+            h.itemView.clipToCard(place)
+            r.bindCall(c, rule = !place.first)
+            r.rowCall.setOnClickListener { Intents.call(requireContext(), c.number) }
+            r.row.setOnClickListener { open(c) }
+            r.row.setOnLongClickListener { confirmBlock(c.name, c.number); true }
         }
     }
 }

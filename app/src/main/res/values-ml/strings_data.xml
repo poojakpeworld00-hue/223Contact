@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">നിങ്ങൾ പങ്കിട്ട കോൺടാക്റ്റുകൾ ഇല്ലാതാക്കാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="data_deletion">ഡാറ്റ ഇല്ലാതാക്കൽ</string>
+    <string name="data_deletion_dialog_title">നിങ്ങളുടെ ഡാറ്റ ഇല്ലാതാക്കണോ?</string>
+    <string name="data_deletion_dialog_body">ഈ ആപ്പ് കോളർ-ഐഡി സേവനത്തിലേക്ക് അപ്‌ലോഡ് ചെയ്ത കോൺടാക്റ്റുകൾ ഇത് നീക്കം ചെയ്യുകയും തുടർന്നുള്ള അപ്‌ലോഡുകൾ നിർത്തുകയും ചെയ്യും. ഫോണിലെ കോൺടാക്റ്റുകളെയും കോൾ ചരിത്രത്തെയും ബാധിക്കില്ല. ഇത് പഴയപടിയാക്കാനാകില്ല.</string>
+    <string name="data_deletion_confirm">ഇല്ലാതാക്കുക</string>
+    <string name="data_deletion_done">നിങ്ങളുടെ ഡാറ്റ ഇല്ലാതാക്കി</string>
+</resources>

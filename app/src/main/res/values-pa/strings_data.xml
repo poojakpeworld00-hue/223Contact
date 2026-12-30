@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">ਤੁਹਾਡੇ ਸਾਂਝੇ ਕੀਤੇ ਸੰਪਰਕ ਮਿਟਾਏ ਨਹੀਂ ਜਾ ਸਕੇ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="data_deletion">ਡਾਟਾ ਮਿਟਾਓ</string>
+    <string name="data_deletion_dialog_title">ਕੀ ਆਪਣਾ ਡਾਟਾ ਮਿਟਾਉਣਾ ਹੈ?</string>
+    <string name="data_deletion_dialog_body">ਇਹ ਉਹ ਸੰਪਰਕ ਹਟਾ ਦਿੰਦਾ ਹੈ ਜੋ ਇਸ ਐਪ ਨੇ ਕਾਲਰ-ਆਈਡੀ ਸੇਵਾ \'ਤੇ ਅੱਪਲੋਡ ਕੀਤੇ ਸਨ ਅਤੇ ਅੱਗੇ ਅੱਪਲੋਡ ਬੰਦ ਕਰ ਦਿੰਦਾ ਹੈ। ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੇ ਸੰਪਰਕਾਂ ਅਤੇ ਕਾਲ ਇਤਿਹਾਸ \'ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪੈਂਦਾ। ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</string>
+    <string name="data_deletion_confirm">ਮਿਟਾਓ</string>
+    <string name="data_deletion_done">ਤੁਹਾਡਾ ਡਾਟਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ</string>
+</resources>

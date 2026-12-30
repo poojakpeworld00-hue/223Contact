@@ -20,6 +20,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.contacts.phone.sms.call.blocker.BuildConfig
 import com.contacts.phone.sms.call.blocker.R
+import com.contacts.phone.sms.call.blocker.ui.block.Overlay
+import com.contacts.phone.sms.call.blocker.databinding.BlkDialogBinding
 import com.contacts.phone.sms.call.blocker.ads.AdFree
 import com.contacts.phone.sms.call.blocker.ads.AdSlots
 import com.contacts.phone.sms.call.blocker.ads.Ads
@@ -98,10 +100,8 @@ class SettingsFragment : Fragment() {
         b.tileAdFree.setOnClickListener { Nav.open(this, R.id.adFree) }
 
         b.rowCallerId.bind(R.drawable.ic_id_card, R.color.soft, R.color.on_soft, R.string.set_caller_id, R.string.set_caller_id_sub, switch = true)
-        b.rowCard.bind(R.drawable.ic_layers, R.color.soft, R.color.on_soft, R.string.set_caller_card, R.string.set_caller_card_sub, switch = true)
         // The switch flips itself on tap; snap it back to the saved value while a permission request is pending.
         b.rowCallerId.sw.onChange = { on -> gate.setEnabled(on); b.rowCallerId.sw.setChecked(cid.state.value.settings.enabled) }
-        b.rowCard.sw.onChange = { on -> cid.setPopup(on); if (on) gate.overlay() }
         // The row itself opens the full Caller ID page; its switch keeps the quick toggle.
         b.rowCallerId.root.setOnClickListener { Nav.open(this, "Settings", R.id.callerId) }
 
@@ -132,6 +132,8 @@ class SettingsFragment : Fragment() {
             if (url.isBlank()) Toast.makeText(requireContext(), R.string.set_not_available, Toast.LENGTH_SHORT).show()
             else Intents.open(requireContext(), Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         }
+        b.rowDelete.bind(R.drawable.ic_trash_alt, R.color.danger_soft, R.color.on_danger_soft, R.string.data_deletion, trail = R.drawable.ic_chevron_right)
+        b.rowDelete.root.setOnClickListener { confirmDeletion() }
         val privacyOptions = Ads.privacyOptionsRequired(requireContext())
         b.adPrivacyRule.isVisible = privacyOptions
         b.rowAdPrivacy.root.isVisible = privacyOptions
@@ -159,10 +161,29 @@ class SettingsFragment : Fragment() {
                     cid.state.collect { s ->
                         val c = s.settings
                         b.rowCallerId.sw.setChecked(c.enabled)
-                        b.rowCard.sw.setChecked(c.popup)
                     }
                 }
                 launch { vm.theme.collect(::renderTheme) }
+            }
+        }
+    }
+
+    /** Data Deletion: removes the contacts this app uploaded and stops further uploads, after a confirm. */
+    private fun confirmDeletion() {
+        val app = requireContext().applicationContext
+        Analytics.action(app, "data_delete_show")
+        val d = BlkDialogBinding.inflate(layoutInflater)
+        d.icon.setImageResource(R.drawable.ic_trash_alt)
+        d.title.setText(R.string.data_deletion_dialog_title)
+        d.body.setText(R.string.data_deletion_dialog_body)
+        d.ok.setText(R.string.data_deletion_confirm)
+        val o = Overlay(this, d.root, d.scrim, d.card, sheet = false)
+        d.cancel.setOnClickListener { o.close() }
+        d.ok.setOnClickListener {
+            o.close()
+            vm.deleteData { ok ->
+                Analytics.action(app, "data_delete_result", "ok" to ok)
+                Toast.makeText(app, if (ok) R.string.data_deletion_done else R.string.settings_err_delete, Toast.LENGTH_LONG).show()
             }
         }
     }

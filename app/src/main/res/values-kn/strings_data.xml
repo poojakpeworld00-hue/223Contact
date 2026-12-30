@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">ನೀವು ಹಂಚಿಕೊಂಡ ಸಂಪರ್ಕಗಳನ್ನು ಅಳಿಸಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="data_deletion">ಡೇಟಾ ಅಳಿಸುವಿಕೆ</string>
+    <string name="data_deletion_dialog_title">ನಿಮ್ಮ ಡೇಟಾ ಅಳಿಸಬೇಕೇ?</string>
+    <string name="data_deletion_dialog_body">ಈ ಆ್ಯಪ್ ಕಾಲರ್-ಐಡಿ ಸೇವೆಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಸಂಪರ್ಕಗಳನ್ನು ಇದು ತೆಗೆದುಹಾಕುತ್ತದೆ ಮತ್ತು ಮುಂದಿನ ಅಪ್‌ಲೋಡ್‌ಗಳನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ. ನಿಮ್ಮ ಫೋನ್‌ನ ಸಂಪರ್ಕಗಳು ಮತ್ತು ಕರೆ ಇತಿಹಾಸಕ್ಕೆ ಧಕ್ಕೆಯಿಲ್ಲ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="data_deletion_confirm">ಅಳಿಸಿ</string>
+    <string name="data_deletion_done">ನಿಮ್ಮ ಡೇಟಾ ಅಳಿಸಲಾಗಿದೆ</string>
+</resources>

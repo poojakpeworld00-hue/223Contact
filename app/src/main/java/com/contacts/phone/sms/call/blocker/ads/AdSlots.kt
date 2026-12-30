@@ -117,6 +117,19 @@ object AdSlots {
     }
 
     /**
+     * The new-message card's one ad: with `inapp_flow.SmsAlert.bottom_ad` "banner" its `banner` (inline, no taller than `max_height`
+     * dp, 250 by default), else the screen's native.
+     */
+    fun smsAlertAd(owner: LifecycleOwner, container: ViewGroup) = slot(owner, container, refresh = true) { c ->
+        val screen = com.contacts.phone.sms.call.blocker.sms.SmsAlertConfig.SCREEN
+        if (AdConfig.bottomAd(c, screen) != "banner") return@slot fillScreenNative(owner, container, c, screen, defaultType = "nb")
+        if (!AdConfig.allows(c, "banner") || !AdConfig.bool(c, "BannerAds")) return@slot
+        val b = AdConfig.screenPiece(c, screen, "banner")
+        bannerAd(owner, container, b?.optString("id").orEmpty().trim().ifBlank { AdConfig.str(c, "googleBanner") }, b?.optString("type").orEmpty().ifBlank { "inline" },
+            screen, (b?.optInt("max_height", 250) ?: 250).coerceIn(50, 300))
+    }
+
+    /**
      * An onboarding slot (`top_slot` / `bottom_slot` of `onboarding_ads.onboarding.<page>`): a banner or a native type
      * (`big_native`, `mid_native`, `mid2_native`, `native_banner`). Placement `onboarding`.
      */

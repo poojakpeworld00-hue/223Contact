@@ -78,7 +78,9 @@ object Nav {
         // A step no longer in the RC order (changed mid-run) counts as the last one.
         val i = if (from == null) 0 else steps.indexOf(from).let { if (it < 0) steps.size else it + 1 }
         val next = steps.drop(i).firstOrNull { FirstRunSteps.due(c, it) }
+        if (next != null) com.contacts.phone.sms.call.blocker.Analytics.log(c, "onboarding_step", "step" to c.resources.getResourceEntryName(next))
         if (next == null) {
+            com.contacts.phone.sms.call.blocker.Analytics.once(c, "onboarding_complete")
             c.container.settings.onboarded = true
             reset(f, R.id.home, home())
         } else reset(f, next, when (next) {

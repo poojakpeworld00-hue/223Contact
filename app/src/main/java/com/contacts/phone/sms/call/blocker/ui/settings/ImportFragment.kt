@@ -40,7 +40,7 @@ class ImportFragment : Fragment() {
         if (uri != null) Intents.open(requireContext(), Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/x-vcard").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
     }
     private val saveVcf = registerForActivityResult(ActivityResultContracts.CreateDocument("text/x-vcard")) { uri ->
-        if (uri != null) vm.export(uri) { ok -> toast(if (ok) R.string.set_exp_saved else R.string.set_exp_failed) }
+        if (uri != null) vm.export(uri) { ok -> context?.let { com.contacts.phone.sms.call.blocker.Analytics.action(it, "export_result", "ok" to ok) }; toast(if (ok) R.string.set_exp_saved else R.string.set_exp_failed) }
     }
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) =
@@ -72,7 +72,7 @@ class ImportFragment : Fragment() {
         when {
             needsContacts && !Perms.granted(c, Perms.CONTACTS) -> if (!Perms.blocked(c, "import", Perms.P.CONTACTS)) askContacts.launch(Perms.CONTACTS)
             !s.export && s.pick == 0 -> if (s.sim.isEmpty()) toast(R.string.set_imp_sim_none)
-                else vm.importSim { added, skipped -> if (isAdded) Toast.makeText(c, getString(R.string.set_imp_done, added, skipped), Toast.LENGTH_LONG).show() }
+                else vm.importSim { added, skipped -> com.contacts.phone.sms.call.blocker.Analytics.action(c, "import_result", "added" to added, "skipped" to skipped); if (isAdded) Toast.makeText(c, getString(R.string.set_imp_done, added, skipped), Toast.LENGTH_LONG).show() }
             !s.export -> pickVcf.orNoApp(arrayOf("text/x-vcard", "text/vcard", "text/directory"))
             s.keys.isEmpty() -> Unit
             s.pick == 0 -> saveVcf.orNoApp("contacts.vcf")

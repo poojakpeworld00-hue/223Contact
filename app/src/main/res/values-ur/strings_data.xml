@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">آپ کے شیئر کردہ رابطے حذف نہیں ہو سکے۔ اپنا کنکشن چیک کر کے دوبارہ کوشش کریں۔</string>
+    <string name="data_deletion">ڈیٹا حذف کریں</string>
+    <string name="data_deletion_dialog_title">اپنا ڈیٹا حذف کریں؟</string>
+    <string name="data_deletion_dialog_body">اس سے وہ رابطے ہٹ جائیں گے جو اس ایپ نے کالر آئی ڈی سروس پر اپ لوڈ کیے تھے، اور آگے اپ لوڈ بند ہو جائیں گے۔ آپ کے فون کے رابطوں اور کال ہسٹری پر کوئی اثر نہیں پڑے گا۔ اسے واپس نہیں کیا جا سکتا۔</string>
+    <string name="data_deletion_confirm">حذف کریں</string>
+    <string name="data_deletion_done">آپ کا ڈیٹا حذف کر دیا گیا ہے</string>
+</resources>

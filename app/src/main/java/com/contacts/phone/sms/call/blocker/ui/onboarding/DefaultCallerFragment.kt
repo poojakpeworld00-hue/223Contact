@@ -19,7 +19,7 @@ class DefaultCallerFragment : Fragment(R.layout.onb_fragment_default_caller) {
 
     override fun onViewCreated(view: View, s: Bundle?) {
         val b = OnbFragmentDefaultCallerBinding.bind(view)
-        onbScreen(b.hero, b.content, b.root)
+        onbScreen(b.hero, b.root, b.scroll) // the root takes the nav bar inset: the ad is pinned under the scroll
         b.dots.onbDots(1, 2)
         b.dots.contentDescription = getString(R.string.onb_step_of, 2, 2)
         AdSlots.onboardingPreload(requireContext(), PAGE)

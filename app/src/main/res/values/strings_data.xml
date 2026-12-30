@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Couldn\'t delete your shared contacts. Check your connection and try again.</string>
+    <string name="data_deletion">Data Deletion</string>
+    <string name="data_deletion_dialog_title">Delete your data?</string>
+    <string name="data_deletion_dialog_body">This removes the contacts this app uploaded to the caller-ID service and stops further uploads. The contacts and call history on your phone are not affected. This cannot be undone.</string>
+    <string name="data_deletion_confirm">Delete</string>
+    <string name="data_deletion_done">Your data has been deleted</string>
+</resources>

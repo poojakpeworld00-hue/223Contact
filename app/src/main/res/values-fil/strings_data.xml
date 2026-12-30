@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Data Deletion. -->
+<resources>
+    <string name="settings_err_delete">Hindi mabura ang mga ibinahagi mong contact. Tingnan ang iyong koneksyon at subukan ulit.</string>
+    <string name="data_deletion">Pagbura ng Data</string>
+    <string name="data_deletion_dialog_title">Burahin ang iyong data?</string>
+    <string name="data_deletion_dialog_body">Aalisin nito ang mga contact na in-upload ng app na ito sa caller-ID service at ihihinto ang mga susunod na upload. Hindi maaapektuhan ang mga contact at call history sa iyong phone. Hindi na ito maibabalik.</string>
+    <string name="data_deletion_confirm">Burahin</string>
+    <string name="data_deletion_done">Nabura na ang iyong data</string>
+</resources>

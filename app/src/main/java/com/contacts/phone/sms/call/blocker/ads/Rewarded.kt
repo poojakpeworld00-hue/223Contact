@@ -95,11 +95,13 @@ object Rewarded {
         if (ready != null) return play(activity, s, ready, placement, adOnly, done)
         if (s.inCooldown()) return done(missed("cooldown"))
         val wait = Ads.spinner(activity)
+        Ads.waiting++
         var answered = false
         val retries = (cfg(activity)?.optInt("max_retries", 2) ?: 2).coerceIn(0, 5)
         val answer = { r: Result? ->
             if (!answered) {
                 answered = true
+                Ads.waiting--
                 runCatching { wait?.dismiss() }
                 val loaded = s.ad
                 if (r == null && loaded != null && !activity.isFinishing) play(activity, s, loaded, placement, adOnly, done) else done(r ?: missed("not_ready"))
@@ -115,7 +117,9 @@ object Rewarded {
     }
 
     private fun play(activity: Activity, s: Slot, loaded: RewardedAd, placement: String, adOnly: Boolean, done: (Result) -> Unit) {
+        if (!Ads.mayShow(activity)) return done(Result.UNAVAILABLE) // the ad stays ready for the next tap
         s.ad = null
+        Ads.showing = true
         loaded.setOnPaidEventListener { Revenue.paid(activity, it, "rewarded", loaded.adUnitId, loaded.responseInfo, placement) }
         var earned = false
         var answered = false
