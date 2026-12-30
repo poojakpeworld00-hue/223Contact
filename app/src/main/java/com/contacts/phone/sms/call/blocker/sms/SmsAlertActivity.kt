@@ -13,7 +13,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import com.contacts.phone.sms.call.blocker.MainActivity
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.ads.AdSlots
 import com.contacts.phone.sms.call.blocker.ads.Ads
@@ -33,7 +32,7 @@ import kotlinx.coroutines.launch
 
 /**
  * SmsAlert / SmsAlertAd / SmsAlertSpam: the card for a new text from anyone, over the lock screen or the app in use
- * (started by [SmsReceiver]), as a bottom sheet. Read only. Tapping the sheet opens the conversation, so on a locked phone it asks for the unlock first.
+ * (started by [SmsReceiver]), as a bottom sheet. Read only: it shows the whole message and never opens the app.
  * The card's ad, a native or an inline banner (placement "SmsAlert") follows RC `sms_alert.ad` / `ad_locked`; with no fill the slot stays gone (= SmsAlert).
  */
 class SmsAlertActivity : AppCompatActivity() {
@@ -49,6 +48,7 @@ class SmsAlertActivity : AppCompatActivity() {
         setContentView(b.root)
         b.root.setOnClickListener { finish() }
         b.close.setOnClickListener { finish() }
+        b.body.movementMethod = android.text.method.ScrollingMovementMethod()
         b.sheet.applySystemBars(top = false)
         val locked = getSystemService(KeyguardManager::class.java).isKeyguardLocked
         if (SmsAlertConfig.ad(this, locked)) {
@@ -84,7 +84,12 @@ class SmsAlertActivity : AppCompatActivity() {
         val saved = intent.getStringExtra(EXTRA_NAME)
         bind(address, spam, null, saved)
 
-        b.card.setOnClickListener { unlocked { open(address) } }
+        // Taps stay on the card; while the text is hidden one asks for the unlock and then shows it here.
+        b.card.setOnClickListener {
+            if (!showBody) km.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
+                override fun onDismissSucceeded() = render()
+            })
+        }
 
         job?.cancel()
         // The caller-ID server is asked only about unsaved phone numbers.
@@ -137,25 +142,7 @@ class SmsAlertActivity : AppCompatActivity() {
         ch.label.text = text
     }
 
-    /** The app on this sender's conversation (MainActivity routes [ACTION_OPEN_THREAD] to the SmsThread screen). */
-    private fun open(address: String) = startActivity(
-        Intent(this, MainActivity::class.java).setAction(ACTION_OPEN_THREAD).putExtra(EXTRA_THREAD_ADDRESS, address)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
-    )
-
-    /** Runs [then] once the phone is unlocked (at once when it is not), then closes the card. */
-    private fun unlocked(then: () -> Unit) {
-        val km = getSystemService(KeyguardManager::class.java)
-        if (!km.isKeyguardLocked) { then(); finish(); return }
-        km.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
-            override fun onDismissSucceeded() { then(); finish() }
-        })
-    }
-
     companion object {
-        /** MainActivity action: open the SmsThread screen for [EXTRA_THREAD_ADDRESS] (thread resolved from the address). */
-        const val ACTION_OPEN_THREAD = "com.contacts.phone.sms.call.blocker.SMS_THREAD"
-        const val EXTRA_THREAD_ADDRESS = "sms_address"
         private const val EXTRA_ADDRESS = "address"
         private const val EXTRA_BODY = "body"
         private const val EXTRA_SPAM = "spam"

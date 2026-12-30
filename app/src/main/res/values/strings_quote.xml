@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Call-back screen thoughts 6 to 25 (1 to 5 are in strings.xml); AfterCallActivity.QUOTES has their authors. -->
+<!-- Call-back screen thoughts 6 to 50 (1 to 5 are in strings.xml); AfterCallActivity.QUOTES has their authors. -->
 <resources>
     <string name="call_quote_6">The journey of a thousand miles begins with a single step.</string>
     <string name="call_quote_7">Fortune favors the bold.</string>
@@ -21,5 +21,30 @@
     <string name="call_quote_23">Better late than never.</string>
     <string name="call_quote_24">Practice makes perfect.</string>
     <string name="call_quote_25">Little by little, the bird builds its nest.</string>
+    <string name="call_quote_26">Honesty is the best policy.</string>
+    <string name="call_quote_27">Haste makes waste.</string>
+    <string name="call_quote_28">Health is wealth.</string>
+    <string name="call_quote_29">Time heals all wounds.</string>
+    <string name="call_quote_30">Unity is strength.</string>
+    <string name="call_quote_31">Patience is a virtue.</string>
+    <string name="call_quote_32">Look before you leap.</string>
+    <string name="call_quote_33">No pain, no gain.</string>
+    <string name="call_quote_34">A smile opens every door.</string>
+    <string name="call_quote_35">Every day is a new beginning.</string>
+    <string name="call_quote_36">Good things take time.</string>
+    <string name="call_quote_37">Silence is golden.</string>
+    <string name="call_quote_38">Truth will prevail.</string>
+    <string name="call_quote_39">Think before you speak.</string>
+    <string name="call_quote_40">Kindness costs nothing.</string>
+    <string name="call_quote_41">Hard work always pays off.</string>
+    <string name="call_quote_42">Two heads are better than one.</string>
+    <string name="call_quote_43">You reap what you sow.</string>
+    <string name="call_quote_44">Home is where the heart is.</string>
+    <string name="call_quote_45">Mistakes are great teachers.</string>
+    <string name="call_quote_46">Time waits for no one.</string>
+    <string name="call_quote_47">Small steps, big changes.</string>
+    <string name="call_quote_48">Courage conquers fear.</string>
+    <string name="call_quote_49">Laughter is the best medicine.</string>
+    <string name="call_quote_50">Well begun is half done.</string>
     <string name="call_quote_proverb">Proverb</string>
 </resources>

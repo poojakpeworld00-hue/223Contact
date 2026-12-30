@@ -75,13 +75,42 @@ private val QUOTES = listOf(
     R.string.call_quote_23 to null,
     R.string.call_quote_24 to null,
     R.string.call_quote_25 to null,
+    R.string.call_quote_26 to null,
+    R.string.call_quote_27 to null,
+    R.string.call_quote_28 to null,
+    R.string.call_quote_29 to null,
+    R.string.call_quote_30 to null,
+    R.string.call_quote_31 to null,
+    R.string.call_quote_32 to null,
+    R.string.call_quote_33 to null,
+    R.string.call_quote_34 to null,
+    R.string.call_quote_35 to null,
+    R.string.call_quote_36 to null,
+    R.string.call_quote_37 to null,
+    R.string.call_quote_38 to null,
+    R.string.call_quote_39 to null,
+    R.string.call_quote_40 to null,
+    R.string.call_quote_41 to null,
+    R.string.call_quote_42 to null,
+    R.string.call_quote_43 to null,
+    R.string.call_quote_44 to null,
+    R.string.call_quote_45 to null,
+    R.string.call_quote_46 to null,
+    R.string.call_quote_47 to null,
+    R.string.call_quote_48 to null,
+    R.string.call_quote_49 to null,
+    R.string.call_quote_50 to null,
 )
+
+private const val HAIR = 0x1F0B1B2E
 
 /** AppCallSameUpar artboard: the call-back screen shown when a call ends (opened by [CallReceiver]). */
 class AfterCallActivity : AppCompatActivity() {
     private lateinit var b: CallActivityAfterBinding
     private lateinit var number: String
     private var result: LookupResult? = null
+    private var heroGrad = ""
+    private var heroLight = false
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
@@ -170,8 +199,23 @@ class AfterCallActivity : AppCompatActivity() {
         b.unsaved.isVisible = r != null && r.contact == null
         b.actSave.root.isVisible = r?.contact == null
         b.avatar.setTextColor(ContextCompat.getColor(this, if (spam) R.color.call_av_spam else R.color.call_av_fg))
-        b.hero.painter()?.gradient = getString(if (spam) R.string.call_grad_spam else R.string.call_grad_bar)
+        paintHero()
         b.facts.isVisible = spam
+    }
+
+    /** The caller box in the theme picked in the Thought card; a spam caller stays red. */
+    private fun paintHero() {
+        val spam = result?.spam == true
+        val light = heroLight && !spam
+        val ink = if (light) 0xFF0B1B2E.toInt() else android.graphics.Color.WHITE
+        b.hero.painter()?.apply {
+            gradient = if (spam) getString(R.string.call_grad_spam) else heroGrad
+            stroke = if (light) HAIR else 0
+            strokeW = if (light) resources.displayMetrics.density else 0f
+        }
+        b.avatar.painter()?.apply { stroke = if (light) HAIR else 0; strokeW = if (light) resources.displayMetrics.density else 0f }
+        listOf(b.name, b.sub, b.unsavedText).forEach { it.setTextColor(ink) }
+        b.unsavedIcon.imageTintList = android.content.res.ColorStateList.valueOf(ink)
     }
 
     private fun action(a: CallActionBinding, icon: Int, label: Int, onClick: () -> Unit) {
@@ -212,7 +256,7 @@ class AfterCallActivity : AppCompatActivity() {
     }
 
     /**
-     * One quote beside a bar in the picked theme (8 dots; saved, Blue by default). Every call shows the next one ([fresh]) and
+     * One quote beside a bar in the picked theme (8 dots; saved, Blue by default), which also colours the caller box. Every call shows the next one ([fresh]) and
      * "Another" steps on, so none comes back before all have been seen.
      */
     private fun thought(fresh: Boolean) {
@@ -226,14 +270,13 @@ class AfterCallActivity : AppCompatActivity() {
             Triple(R.string.call_theme_light, "linear:135:#FFFFFF@0,#EEF4FB@1", true),
             Triple(R.string.call_theme_midnight, "linear:135:#1E293B@0,#0B1220@0.7,#0B1220@1", false),
             Triple(R.string.call_theme_mint, "linear:135:#D1FAE5@0,#A7F3D0@1", true),
-            Triple(R.string.call_theme_sunset, "linear:135:#FDBA74@0,#F97316@0.5,#BE185D@1", false),
+            Triple(R.string.call_theme_sunset, "linear:135:#FDBA74@0,#EA580C@0.5,#BE185D@1", false),
             Triple(R.string.call_theme_teal, "linear:135:#2DD4BF@0,#0D9488@0.6,#115E59@1", false),
         )
         var pick = prefs.getInt("quote_theme", 0).coerceIn(themes.indices)
-        val hair = 0x1F0B1B2E
         lateinit var paint: () -> Unit
         val rings = themes.mapIndexed { i, (name, grad, _) ->
-            val dot = BoxView(this).apply { painter()?.apply { oval = true; gradient = grad; stroke = hair; strokeW = d } }
+            val dot = BoxView(this).apply { painter()?.apply { oval = true; gradient = grad; stroke = HAIR; strokeW = d } }
             val ring = BoxFrame(this).apply {
                 painter()?.oval = true
                 addView(dot, FrameLayout.LayoutParams((20 * d).toInt(), (20 * d).toInt(), Gravity.CENTER))
@@ -248,6 +291,10 @@ class AfterCallActivity : AppCompatActivity() {
         }
         paint = {
             val (_, grad, light) = themes[pick]
+            // From the middle colour on: white text is hard to read on a gradient's pale start.
+            heroGrad = if (light) grad else "linear:120:" + grad.substringAfter(',').substringBefore('@') + "@0," + grad.substringAfterLast(',')
+            heroLight = light
+            paintHero()
             b.quoteBar.painter()?.apply { gradient = grad; stroke = if (light) ContextCompat.getColor(this@AfterCallActivity, R.color.text2) else 0; strokeW = if (light) d else 0f }
             rings.forEachIndexed { i, r ->
                 val on = i == pick

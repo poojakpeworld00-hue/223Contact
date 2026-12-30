@@ -61,7 +61,10 @@ open class BoxText @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? 
     val box = BoxPainter(this)
     init { box.read(ctx, attrs) }
     override fun onAttachedToWindow() { super.onAttachedToWindow(); box.onAttached() }
-    override fun onDraw(c: Canvas) { box.draw(c); super.onDraw(c) }
+    override fun onDraw(c: Canvas) {
+        c.save(); c.translate(scrollX.toFloat(), scrollY.toFloat()); box.draw(c); c.restore() // the box stays while its text scrolls
+        super.onDraw(c)
+    }
 }
 
 /** Plain decorative shape (dots, rings, blobs, skeleton bars). */

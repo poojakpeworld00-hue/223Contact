@@ -30,8 +30,8 @@
                     <TextView android:id="@+id/name" style="@style/T.M800" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/white" android:textSize="18sp" />
                     <TextView android:id="@+id/sub" style="@style/T.I600" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:ellipsize="end" android:maxLines="1" android:textColor="@color/white" android:textSize="13sp" />
                     <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/unsaved" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" app:gap="5dp">
-                        <ImageView android:layout_width="13dp" android:layout_height="13dp" android:importantForAccessibility="no" android:src="@drawable/ic_info" app:tint="@color/white" />
-                        <TextView style="@style/T.I600" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="@string/call_not_in_contacts" android:textColor="@color/white" android:textSize="12sp" />
+                        <ImageView android:id="@+id/unsavedIcon" android:layout_width="13dp" android:layout_height="13dp" android:importantForAccessibility="no" android:src="@drawable/ic_info" app:tint="@color/white" />
+                        <TextView android:id="@+id/unsavedText" style="@style/T.I600" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="@string/call_not_in_contacts" android:textColor="@color/white" android:textSize="12sp" />
                     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
                 </LinearLayout>
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>

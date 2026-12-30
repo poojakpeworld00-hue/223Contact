@@ -106,7 +106,6 @@ object Nav {
             MainActivity.MISSED -> nav.navigate(R.id.home, home(missed = true), opts(nav.graph.id))
             MainActivity.UNINSTALL -> host.childFragmentManager.primaryNavigationFragment?.let { com.contacts.phone.sms.call.blocker.ui.uninstall.UninstallFlow.start(it) }
             MainActivity.CALLER_ID -> open(nav, R.id.callerId)
-            com.contacts.phone.sms.call.blocker.sms.SmsAlertActivity.ACTION_OPEN_THREAD -> open(nav, R.id.smsThread, smsThread(0L, a.smsAddress.orEmpty()))
         }
     }
 }

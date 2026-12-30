@@ -9,6 +9,7 @@ import android.provider.Settings
 import android.provider.Telephony
 import android.util.Log
 import com.contacts.phone.sms.call.blocker.Analytics
+import com.contacts.phone.sms.call.blocker.ads.Ads
 import com.contacts.phone.sms.call.blocker.call.OverlayStart
 import com.contacts.phone.sms.call.blocker.data.source.SmsCat
 import com.contacts.phone.sms.call.blocker.data.source.SmsSource
@@ -28,6 +29,7 @@ import kotlinx.coroutines.withContext
 class SmsReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         if (intent.action != Telephony.Sms.Intents.SMS_RECEIVED_ACTION) return
+        Ads.dbg("sms: received")
         val app = ctx.applicationContext
         val pending: PendingResult? = goAsync()
         // The contact, block-list and spam checks read storage; the screen may be in use meanwhile.
@@ -49,6 +51,7 @@ class SmsReceiver : BroadcastReceiver() {
         val spam = classify(address, body, c.blocks.isBlocked(address), saved = saved != null) == SmsCat.Spam && !SmsNotSpam.has(app, address)
         if (!SmsAlertConfig.due(app)) return
         val locked = app.getSystemService(KeyguardManager::class.java).isKeyguardLocked || !app.getSystemService(PowerManager::class.java).isInteractive
+        Ads.dbg("sms: locked=$locked overlay=${Settings.canDrawOverlays(app)} unlockedOn=${SmsAlertConfig.unlocked(app)}")
         withContext(Dispatchers.Main) {
         if (!locked) {
             if (!SmsAlertConfig.unlocked(app) || !Settings.canDrawOverlays(app)) return@withContext

@@ -28,8 +28,6 @@ import kotlin.math.abs
 class MainActivity : AppCompatActivity() {
     /** Launcher shortcut / after-call link waiting for Home ([Nav.runAction]). */
     var action: String? = null
-    /** Sender whose conversation [action] SmsAlertActivity.ACTION_OPEN_THREAD opens. */
-    var smsAddress: String? = null
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
@@ -53,7 +51,7 @@ class MainActivity : AppCompatActivity() {
         val b = ActivityMainBinding.inflate(layoutInflater)
         setContentView(b.root)
         // Screens draw edge to edge; each pads its own content by the system bars (Insets.applySystemBars).
-        if (savedInstanceState == null) { action = intent.action; smsAddress = intent.getStringExtra(com.contacts.phone.sms.call.blocker.sms.SmsAlertActivity.EXTRA_THREAD_ADDRESS) }
+        if (savedInstanceState == null) action = intent.action
         if (savedInstanceState == null) { com.contacts.phone.sms.call.blocker.ui.common.Perms.newOpen(); Ads.onColdStart(this); logNotifOpen(intent) }
         val host = supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment
         // Set on every create: after a recreate (language change, theme, process death) setGraph restores the saved back stack;
@@ -117,7 +115,6 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         action = intent.action
-        smsAddress = intent.getStringExtra(com.contacts.phone.sms.call.blocker.sms.SmsAlertActivity.EXTRA_THREAD_ADDRESS)
         logNotifOpen(intent)
         Nav.runAction(this)
     }
