@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">Podczas ładowania…</string>
     <string name="notif_charger_1_text">Uporządkuj kontakty albo sprawdź numer.</string>
     <string name="notif_charger_2_title">Masz chwilę?</string>
-    <string name="notif_charger_2_text">Oznacz ulubionych gwiazdką, żeby byli zawsze na górze.</string>
+    <string name="notif_charger_2_text">Dodaj ulubionych, żeby byli zawsze na górze.</string>
     <string name="notif_boot_1_title">Identyfikacja rozmówcy gotowa</string>
     <string name="notif_boot_1_text">Contacts znów podpisze nieznane numery.</string>
     <string name="set_reminder">Przypomnienia</string>

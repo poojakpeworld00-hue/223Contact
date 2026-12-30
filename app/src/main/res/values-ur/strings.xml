@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">جب تک فون چارج ہو…</string>
     <string name="notif_charger_1_text">اپنے رابطے ترتیب دیں یا کوئی نمبر تلاش کریں۔</string>
     <string name="notif_charger_2_title">ایک منٹ فارغ ہے؟</string>
-    <string name="notif_charger_2_text">پسندیدہ لوگوں کو ستارہ لگائیں تاکہ وہ ہمیشہ اوپر رہیں۔</string>
+    <string name="notif_charger_2_text">خاص لوگوں کو پسندیدہ میں شامل کریں تاکہ وہ ہمیشہ اوپر رہیں۔</string>
     <string name="notif_boot_1_title">کالر ID تیار ہے</string>
     <string name="notif_boot_1_text">\u200FContacts دوبارہ نامعلوم کالرز کے نام بتائے گا۔</string>
     <string name="set_reminder">یاد دہانیاں</string>

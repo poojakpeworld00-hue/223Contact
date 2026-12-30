@@ -213,19 +213,19 @@
                     <com.contacts.phone.sms.call.blocker.ui.widget.Box
                         android:id="@+id/favChip"
                         style="@style/Det.Chip"
-                        app:bg="@color/amber_soft">
+                        app:bg="@color/danger_soft">
 
                         <ImageView
                             android:layout_width="13dp"
                             android:layout_height="13dp"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_star_w22"
-                            app:tint="@color/on_amber" />
+                            android:src="@drawable/det_ic_heart_fill"
+                            app:tint="@color/on_danger_soft" />
 
                         <TextView
                             style="@style/Det.ChipText"
                             android:text="@string/det_favourite"
-                            android:textColor="@color/on_amber" />
+                            android:textColor="@color/on_danger_soft" />
                     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
                     <com.contacts.phone.sms.call.blocker.ui.widget.Box

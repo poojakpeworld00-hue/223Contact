@@ -327,7 +327,7 @@ class HomeKeypadFragment : Fragment() {
         }
         val actions = if (exact != null) listOf(
             message, whatsapp,
-            Action(R.drawable.ic_star, if (exact.starred) R.string.home_kp_favorited else R.string.home_kp_favorite, R.color.amber_soft, R.color.amber) { vm.toggleFavorite(exact) },
+            Action(if (exact.starred) R.drawable.det_ic_heart_fill else R.drawable.ic_heart, if (exact.starred) R.string.home_kp_favorited else R.string.home_kp_favorite, R.color.danger_soft, R.color.danger) { vm.toggleFavorite(exact) },
             identify, block,
         ) else listOf(
             Action(R.drawable.ic_user_plus, R.string.home_add_contact, R.color.soft, R.color.on_soft) { v -> addToContact(v, num) },

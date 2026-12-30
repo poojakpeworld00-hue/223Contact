@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">Sambil mengisi daya…</string>
     <string name="notif_charger_1_text">Rapikan kontak atau cari sebuah nomor.</string>
     <string name="notif_charger_2_title">Ada waktu sebentar?</string>
-    <string name="notif_charger_2_text">Beri bintang pada favorit agar selalu di atas.</string>
+    <string name="notif_charger_2_text">Tambahkan favorit agar selalu di atas.</string>
     <string name="notif_boot_1_title">ID Penelepon siap</string>
     <string name="notif_boot_1_text">Contacts akan kembali menamai penelepon tak dikenal.</string>
     <string name="set_reminder">Pengingat</string>

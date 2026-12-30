@@ -4,7 +4,6 @@
     <!-- Splash ground: white in light, app ground in dark. -->
     <color name="onb_splash_bg">#FFFFFF</color>
     <!-- Same in both modes. -->
-    <color name="onb_star">#E8A100</color>
     <color name="onb_white10">#1AFFFFFF</color>
     <color name="onb_white18">#2EFFFFFF</color>
     <color name="onb_white40">#66FFFFFF</color>

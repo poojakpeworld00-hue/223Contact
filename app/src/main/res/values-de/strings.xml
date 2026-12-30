@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">Während du lädst …</string>
     <string name="notif_charger_1_text">Räum deine Kontakte auf oder schlag eine Nummer nach.</string>
     <string name="notif_charger_2_title">Kurz Zeit?</string>
-    <string name="notif_charger_2_text">Markiere Favoriten mit einem Stern, dann stehen sie immer oben.</string>
+    <string name="notif_charger_2_text">Füge Favoriten hinzu, dann stehen sie immer oben.</string>
     <string name="notif_boot_1_title">Anrufer-ID ist bereit</string>
     <string name="notif_boot_1_text">Contacts nennt wieder unbekannte Anrufer.</string>
     <string name="set_reminder">Erinnerungen</string>

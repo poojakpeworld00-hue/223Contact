@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">ఛార్జ్ అవుతుండగా…</string>
     <string name="notif_charger_1_text">కాంటాక్ట్‌లను సర్దండి లేదా నంబర్ వెతకండి.</string>
     <string name="notif_charger_2_title">ఒక నిమిషం ఉందా?</string>
-    <string name="notif_charger_2_text">ఇష్టమైనవారికి స్టార్ ఇవ్వండి, వారు ఎప్పుడూ పైనే ఉంటారు.</string>
+    <string name="notif_charger_2_text">ఇష్టమైనవారిని జోడించండి, వారు ఎప్పుడూ పైనే ఉంటారు.</string>
     <string name="notif_boot_1_title">కాలర్ ID సిద్ధం</string>
     <string name="notif_boot_1_text">తెలియని కాలర్‌ల పేర్లను Contacts మళ్లీ చూపిస్తుంది.</string>
     <string name="set_reminder">రిమైండర్‌లు</string>

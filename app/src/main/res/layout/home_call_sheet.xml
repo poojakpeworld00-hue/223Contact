@@ -96,7 +96,7 @@
                 android:layout_width="21dp"
                 android:layout_height="21dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_star"
+                android:src="@drawable/ic_heart"
                 app:tint="@color/text2" />
 
             <TextView

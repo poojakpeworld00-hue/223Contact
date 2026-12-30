@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">تا گوشی شارژ می‌شود…</string>
     <string name="notif_charger_1_text">مخاطبین را مرتب کنید یا شماره‌ای را جستجو کنید.</string>
     <string name="notif_charger_2_title">یک دقیقه وقت دارید؟</string>
-    <string name="notif_charger_2_text">به موارد دلخواه ستاره بدهید تا همیشه بالا باشند.</string>
+    <string name="notif_charger_2_text">مخاطبان محبوب را به موارد دلخواه اضافه کنید تا همیشه بالا باشند.</string>
     <string name="notif_boot_1_title">شناسه تماس‌گیرنده آماده است</string>
     <string name="notif_boot_1_text">\u200FContacts دوباره نام تماس‌گیرنده‌های ناشناس را می‌گوید.</string>
     <string name="set_reminder">یادآوری‌ها</string>

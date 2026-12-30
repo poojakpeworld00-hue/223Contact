@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">Trong lúc chờ sạc…</string>
     <string name="notif_charger_1_text">Sắp xếp danh bạ hoặc tra cứu một số.</string>
     <string name="notif_charger_2_title">Rảnh một phút?</string>
-    <string name="notif_charger_2_text">Gắn sao người bạn yêu thích để họ luôn ở trên cùng.</string>
+    <string name="notif_charger_2_text">Thêm người bạn yêu thích để họ luôn ở trên cùng.</string>
     <string name="notif_boot_1_title">ID người gọi đã sẵn sàng</string>
     <string name="notif_boot_1_text">Contacts sẽ lại hiện tên người gọi lạ.</string>
     <string name="set_reminder">Lời nhắc</string>

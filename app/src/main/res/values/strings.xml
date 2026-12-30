@@ -44,7 +44,7 @@
     <string name="notif_charger_1_title">While you charge…</string>
     <string name="notif_charger_1_text">Tidy up your contacts or look up a number.</string>
     <string name="notif_charger_2_title">A minute to spare?</string>
-    <string name="notif_charger_2_text">Star your favourites so they\'re always on top.</string>
+    <string name="notif_charger_2_text">Add your favourites so they\'re always on top.</string>
     <string name="notif_boot_1_title">Caller ID is ready</string>
     <string name="notif_boot_1_text">Contacts will name unknown callers again.</string>
     <string name="set_reminder">Reminders</string>

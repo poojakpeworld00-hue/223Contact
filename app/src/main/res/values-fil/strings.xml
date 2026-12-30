@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">Habang nagcha-charge…</string>
     <string name="notif_charger_1_text">Ayusin ang mga contact mo o maghanap ng numero.</string>
     <string name="notif_charger_2_title">May isang minuto ka ba?</string>
-    <string name="notif_charger_2_text">Lagyan ng star ang mga paborito mo para lagi silang nasa itaas.</string>
+    <string name="notif_charger_2_text">Idagdag ang mga paborito mo para lagi silang nasa itaas.</string>
     <string name="notif_boot_1_title">Handa na ang Caller ID</string>
     <string name="notif_boot_1_text">Papangalanan ulit ng Contacts ang mga hindi kilalang tumatawag.</string>
     <string name="set_reminder">Mga Paalala</string>

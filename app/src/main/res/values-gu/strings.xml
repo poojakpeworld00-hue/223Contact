@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">ફોન ચાર્જ થાય ત્યાં સુધી…</string>
     <string name="notif_charger_1_text">તમારા સંપર્કો વ્યવસ્થિત કરો અથવા કોઈ નંબર શોધો.</string>
     <string name="notif_charger_2_title">એક મિનિટનો સમય છે?</string>
-    <string name="notif_charger_2_text">મનપસંદ લોકોને સ્ટાર કરો, જેથી તેઓ હંમેશાં ઉપર રહે.</string>
+    <string name="notif_charger_2_text">ખાસ લોકોને મનપસંદમાં ઉમેરો, જેથી તેઓ હંમેશાં ઉપર રહે.</string>
     <string name="notif_boot_1_title">કૉલર ID તૈયાર છે</string>
     <string name="notif_boot_1_text">Contacts ફરીથી અજાણ્યા કૉલરના નામ બતાવશે.</string>
     <string name="set_reminder">રિમાઇન્ડર</string>

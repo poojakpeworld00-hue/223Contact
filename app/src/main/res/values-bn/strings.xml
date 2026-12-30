@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">চার্জ হওয়ার ফাঁকে…</string>
     <string name="notif_charger_1_text">পরিচিতি গুছিয়ে নিন বা কোনও নম্বর খুঁজুন।</string>
     <string name="notif_charger_2_title">এক মিনিট সময় আছে?</string>
-    <string name="notif_charger_2_text">পছন্দের মানুষদের তারা দিন, যাতে তারা সবসময় উপরে থাকে।</string>
+    <string name="notif_charger_2_text">প্রিয়জনদের পছন্দের তালিকায় যোগ করুন, যাতে তারা সবসময় উপরে থাকে।</string>
     <string name="notif_boot_1_title">কলার আইডি তৈরি</string>
     <string name="notif_boot_1_text">Contacts আবার অজানা কলারের নাম জানাবে।</string>
     <string name="set_reminder">রিমাইন্ডার</string>

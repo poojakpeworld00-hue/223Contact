@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">Terwijl je oplaadt…</string>
     <string name="notif_charger_1_text">Ruim je contacten op of zoek een nummer op.</string>
     <string name="notif_charger_2_title">Heb je even?</string>
-    <string name="notif_charger_2_text">Geef favorieten een ster, dan staan ze altijd bovenaan.</string>
+    <string name="notif_charger_2_text">Voeg favorieten toe, dan staan ze altijd bovenaan.</string>
     <string name="notif_boot_1_title">Beller-ID staat klaar</string>
     <string name="notif_boot_1_text">Contacts noemt onbekende bellers weer.</string>
     <string name="set_reminder">Herinneringen</string>

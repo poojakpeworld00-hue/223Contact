@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">Telefon şarj olurken…</string>
     <string name="notif_charger_1_text">Kişilerinizi düzenleyin veya bir numara sorgulayın.</string>
     <string name="notif_charger_2_title">Bir dakikanız var mı?</string>
-    <string name="notif_charger_2_text">Favorilerinizi yıldızlayın, hep en üstte olsunlar.</string>
+    <string name="notif_charger_2_text">Favorilerinizi ekleyin, hep en üstte olsunlar.</string>
     <string name="notif_boot_1_title">Arayan kimliği hazır</string>
     <string name="notif_boot_1_text">Contacts bilinmeyen arayanları yine adlandıracak.</string>
     <string name="set_reminder">Hatırlatıcılar</string>

@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">ระหว่างรอชาร์จ…</string>
     <string name="notif_charger_1_text">จัดระเบียบรายชื่อติดต่อหรือค้นหาเบอร์สักเบอร์</string>
     <string name="notif_charger_2_title">ว่างสักนาทีไหม</string>
-    <string name="notif_charger_2_text">ติดดาวรายการโปรดเพื่อให้อยู่บนสุดเสมอ</string>
+    <string name="notif_charger_2_text">เพิ่มรายการโปรดเพื่อให้อยู่บนสุดเสมอ</string>
     <string name="notif_boot_1_title">หมายเลขผู้โทรพร้อมแล้ว</string>
     <string name="notif_boot_1_text">Contacts จะกลับมาบอกชื่อผู้โทรที่ไม่รู้จักอีกครั้ง</string>
     <string name="set_reminder">การช่วยเตือน</string>

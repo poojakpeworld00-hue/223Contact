@@ -429,7 +429,7 @@ class ContactDetailFragment : Fragment() {
         }
         item(R.drawable.ic_edit, R.string.det_menu_edit) { Intents.edit(requireContext(), c.id) }
         item(R.drawable.ic_share, R.string.det_menu_share) { Intents.share(requireContext(), c.lookupKey) }
-        item(R.drawable.ic_star, if (c.starred) R.string.det_menu_fav_remove else R.string.det_menu_fav_add) { vm.toggleStar() }
+        item(if (c.starred) R.drawable.det_ic_heart_fill else R.drawable.ic_heart, if (c.starred) R.string.det_menu_fav_remove else R.string.det_menu_fav_add) { vm.toggleStar() }
         if (number() != null) {
             item(R.drawable.ic_clipboard, R.string.det_menu_copy) { number()?.let(::copy) }
             menu.addView(divider(0).apply { (layoutParams as LinearLayout.LayoutParams).apply { topMargin = dp(4); bottomMargin = dp(4) } })

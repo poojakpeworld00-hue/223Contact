@@ -41,7 +41,7 @@
     <string name="notif_charger_1_title">أثناء الشحن…</string>
     <string name="notif_charger_1_text">رتّب جهات اتصالك أو ابحث عن رقم.</string>
     <string name="notif_charger_2_title">لديك دقيقة؟</string>
-    <string name="notif_charger_2_text">ميّز مفضّلاتك بنجمة لتبقى في الأعلى دائمًا.</string>
+    <string name="notif_charger_2_text">أضِف جهات اتصالك إلى المفضّلة لتبقى في الأعلى دائمًا.</string>
     <string name="notif_boot_1_title">هوية المتصل جاهزة</string>
     <string name="notif_boot_1_text">سيعرض Contacts أسماء المتصلين المجهولين من جديد.</string>
     <string name="set_reminder">التذكيرات</string>

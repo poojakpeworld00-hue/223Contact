@@ -57,7 +57,7 @@
             android:layout_height="38dp"
             android:layout_marginStart="14dp"
             android:padding="10.5dp"
-            android:src="@drawable/ic_star"
+            android:src="@drawable/ic_heart"
             app:bg="@color/surface"
             app:oval="true"
             app:press="true"
@@ -65,7 +65,7 @@
             app:strokeW="1dp"
             app:tint="@color/text" />
 
-        <!-- Dialer lists: the call button of the Contacts and Recents rows, in place of the star. -->
+        <!-- Dialer lists: the call button of the Contacts and Recents rows, in place of the heart. -->
         <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
             android:id="@+id/frCall"
             android:layout_width="36dp"
