@@ -102,14 +102,13 @@
     <string name="acc_turn_on">Aktivieren</string>
     <string name="acc_not_now">Nicht jetzt</string>
     <string name="acc_guide_title">So aktivierst du es</string>
-    <string name="acc_guide_hint_fsi">Such Contacts in der Liste und aktiviere „Vollbildbenachrichtigungen zulassen“</string>
-    <string name="acc_guide_hint_overlay">Such Contacts in der Liste und aktiviere „Einblendung über anderen Apps zulassen“</string>
+    <string name="acc_guide_hint_fsi">Such #Contact in der Liste und aktiviere „Vollbildbenachrichtigungen zulassen“</string>
+    <string name="acc_guide_hint_overlay">Such #Contact in der Liste und aktiviere „Einblendung über anderen Apps zulassen“</string>
     <string name="acc_guide_android">Android-Einstellungen</string>
     <string name="acc_guide_switch_fsi">Vollbildbenachrichtigungen zulassen</string>
     <string name="acc_guide_switch_overlay">Über anderen Apps einblenden</string>
     <string name="acc_guide_app_calculator">Rechner</string>
     <string name="acc_guide_app_calendar">Kalender</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">Galerie</string>
     <string name="acc_guide_app_maps">Maps</string>
     <string name="acc_guide_app_music">Musik</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">Namen</string>
     <string name="onb_d_chip_fast">Schnell</string>
     <string name="onb_d_cta">Spamschutz aktivieren</string>
-    <string name="onb_m_role_q">Contacts als Standard-App für Anrufer-ID &amp; Spam festlegen?</string>
+    <string name="onb_m_role_q">#Contact als Standard-App für Anrufer-ID &amp; Spam festlegen?</string>
     <string name="onb_m_none">Keine</string>
     <string name="onb_m_cancel">Abbrechen</string>
     <string name="onb_m_set_default">Als Standard</string>
@@ -953,7 +952,7 @@
         <item quantity="other">Suchverlauf · %1$d Nummern</item>
     </plurals>
     <string name="blk_gate_title">Anrufblockierung aktivieren</string>
-    <string name="blk_gate_body">Wähle Contacts als App für Anrufer-ID &amp; Spam. Das dauert nur ein paar Sekunden.</string>
+    <string name="blk_gate_body">Wähle #Contact als App für Anrufer-ID &amp; Spam. Das dauert nur ein paar Sekunden.</string>
     <string name="blk_gate_tap">Zum Auswählen tippen</string>
     <string name="blk_gate_silent">Blockierte Nummern bleiben stumm</string>
     <string name="blk_gate_silent_sub">Anrufe von blockierten Nummern werden abgewiesen, bevor dein Handy klingelt</string>

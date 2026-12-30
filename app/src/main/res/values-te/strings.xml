@@ -102,14 +102,13 @@
     <string name="acc_turn_on">ఆన్ చేయి</string>
     <string name="acc_not_now">ఇప్పుడు కాదు</string>
     <string name="acc_guide_title">ఎలా ఆన్ చేయాలి</string>
-    <string name="acc_guide_hint_fsi">జాబితాలో Contacts కనుగొని “ఫుల్ స్క్రీన్ నోటిఫికేషన్‌లను అనుమతించు” ఆన్ చేయండి</string>
-    <string name="acc_guide_hint_overlay">జాబితాలో Contacts కనుగొని “ఇతర యాప్‌ల ఎగువున కనిపించడానికి అనుమతించండి” ఆన్ చేయండి</string>
+    <string name="acc_guide_hint_fsi">జాబితాలో #Contact కనుగొని “ఫుల్ స్క్రీన్ నోటిఫికేషన్‌లను అనుమతించు” ఆన్ చేయండి</string>
+    <string name="acc_guide_hint_overlay">జాబితాలో #Contact కనుగొని “ఇతర యాప్‌ల ఎగువున కనిపించడానికి అనుమతించండి” ఆన్ చేయండి</string>
     <string name="acc_guide_android">Android సెట్టింగ్‌లు</string>
     <string name="acc_guide_switch_fsi">ఫుల్ స్క్రీన్ నోటిఫికేషన్‌లను అనుమతించు</string>
     <string name="acc_guide_switch_overlay">ఇతర యాప్‌ల ఎగువున కనిపించు</string>
     <string name="acc_guide_app_calculator">కాలిక్యులేటర్</string>
     <string name="acc_guide_app_calendar">క్యాలెండర్</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">గ్యాలరీ</string>
     <string name="acc_guide_app_maps">మ్యాప్స్</string>
     <string name="acc_guide_app_music">సంగీతం</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">పేర్లు</string>
     <string name="onb_d_chip_fast">వేగం</string>
     <string name="onb_d_cta">స్పామ్ బ్లాకింగ్ ఆన్ చేయి</string>
-    <string name="onb_m_role_q">Contactsను మీ ఆటోమేటిక్ కాలర్ ID &amp; స్పామ్ యాప్‌గా సెట్ చేయాలా?</string>
+    <string name="onb_m_role_q">#Contactను మీ ఆటోమేటిక్ కాలర్ ID &amp; స్పామ్ యాప్‌గా సెట్ చేయాలా?</string>
     <string name="onb_m_none">ఏదీ కాదు</string>
     <string name="onb_m_cancel">రద్దు</string>
     <string name="onb_m_set_default">ఆటోమేటిక్‌గా సెట్</string>
@@ -953,7 +952,7 @@
         <item quantity="other">శోధన చరిత్ర · %1$d నంబర్‌లు</item>
     </plurals>
     <string name="blk_gate_title">కాల్ బ్లాకింగ్‌ను ఆన్ చేయండి</string>
-    <string name="blk_gate_body">Contactsను మీ కాలర్ ID &amp; స్పామ్ యాప్‌గా ఎంచుకోండి. కొన్ని సెకన్లు చాలు.</string>
+    <string name="blk_gate_body">#Contactను మీ కాలర్ ID &amp; స్పామ్ యాప్‌గా ఎంచుకోండి. కొన్ని సెకన్లు చాలు.</string>
     <string name="blk_gate_tap">ఎంచుకోవడానికి ట్యాప్ చేయండి</string>
     <string name="blk_gate_silent">బ్లాక్ చేసిన నంబర్‌లు రింగ్ కావు</string>
     <string name="blk_gate_silent_sub">బ్లాక్ చేసిన నంబర్‌ల కాల్స్ ఫోన్ రింగ్ కాకముందే తిరస్కరించబడతాయి</string>

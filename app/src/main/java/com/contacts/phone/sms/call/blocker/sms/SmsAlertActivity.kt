@@ -49,7 +49,7 @@ class SmsAlertActivity : AppCompatActivity() {
         setContentView(b.root)
         b.root.setOnClickListener { finish() }
         b.close.setOnClickListener { finish() }
-        b.content.applySystemBars(top = false)
+        b.sheet.applySystemBars(top = false)
         val locked = getSystemService(KeyguardManager::class.java).isKeyguardLocked
         if (SmsAlertConfig.ad(this, locked)) {
             io.lighthouse.push.LightHouse.resolveAttribution { com.contacts.phone.sms.call.blocker.data.local.syncUserSource(this, it); if (!isFinishing && !isDestroyed) Ads.start(this) }

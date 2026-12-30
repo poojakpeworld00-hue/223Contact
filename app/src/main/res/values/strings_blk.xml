@@ -93,7 +93,7 @@
 
     <!-- Bottom sheet · turn on blocking, before the system's caller ID popup -->
     <string name="blk_gate_title">Turn on call blocking</string>
-    <string name="blk_gate_body">Choose Contacts as your caller ID &amp; spam app. It takes a few seconds.</string>
+    <string name="blk_gate_body">Choose #Contact as your caller ID &amp; spam app. It takes a few seconds.</string>
     <string name="blk_gate_tap">Tap to choose</string>
     <string name="blk_gate_silent">Blocked numbers stay silent</string>
     <string name="blk_gate_silent_sub">Calls are stopped before your phone rings</string>

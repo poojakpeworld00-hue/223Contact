@@ -102,14 +102,13 @@
     <string name="acc_turn_on">Aktifkan</string>
     <string name="acc_not_now">Lain kali</string>
     <string name="acc_guide_title">Cara mengaktifkannya</string>
-    <string name="acc_guide_hint_fsi">Temukan Contacts di daftar, lalu aktifkan “Izinkan notifikasi layar penuh”</string>
-    <string name="acc_guide_hint_overlay">Temukan Contacts di daftar, lalu aktifkan “Izinkan tampilan di atas aplikasi lain”</string>
+    <string name="acc_guide_hint_fsi">Temukan #Contact di daftar, lalu aktifkan “Izinkan notifikasi layar penuh”</string>
+    <string name="acc_guide_hint_overlay">Temukan #Contact di daftar, lalu aktifkan “Izinkan tampilan di atas aplikasi lain”</string>
     <string name="acc_guide_android">Setelan Android</string>
     <string name="acc_guide_switch_fsi">Izinkan notifikasi layar penuh</string>
     <string name="acc_guide_switch_overlay">Tampilkan di atas aplikasi lain</string>
     <string name="acc_guide_app_calculator">Kalkulator</string>
     <string name="acc_guide_app_calendar">Kalender</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">Galeri</string>
     <string name="acc_guide_app_maps">Maps</string>
     <string name="acc_guide_app_music">Musik</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">Nama</string>
     <string name="onb_d_chip_fast">Cepat</string>
     <string name="onb_d_cta">Aktifkan pemblokiran spam</string>
-    <string name="onb_m_role_q">Jadikan Contacts aplikasi ID penelepon &amp; spam default?</string>
+    <string name="onb_m_role_q">Jadikan #Contact aplikasi ID penelepon &amp; spam default?</string>
     <string name="onb_m_none">Tidak ada</string>
     <string name="onb_m_cancel">Batal</string>
     <string name="onb_m_set_default">Jadikan default</string>
@@ -928,7 +927,7 @@
         <item quantity="other">Histori pencarian · %1$d nomor</item>
     </plurals>
     <string name="blk_gate_title">Aktifkan pemblokiran panggilan</string>
-    <string name="blk_gate_body">Pilih Contacts sebagai aplikasi ID penelepon &amp; spam. Hanya perlu beberapa detik.</string>
+    <string name="blk_gate_body">Pilih #Contact sebagai aplikasi ID penelepon &amp; spam. Hanya perlu beberapa detik.</string>
     <string name="blk_gate_tap">Ketuk untuk memilih</string>
     <string name="blk_gate_silent">Nomor yang diblokir tidak berdering</string>
     <string name="blk_gate_silent_sub">Panggilan dari nomor yang diblokir ditolak sebelum ponsel berdering</string>

@@ -102,14 +102,13 @@
     <string name="acc_turn_on">Увімкнути</string>
     <string name="acc_not_now">Не зараз</string>
     <string name="acc_guide_title">Як це ввімкнути</string>
-    <string name="acc_guide_hint_fsi">Знайдіть Contacts у списку й увімкніть «Дозволити повноекранні сповіщення»</string>
-    <string name="acc_guide_hint_overlay">Знайдіть Contacts у списку й увімкніть «Дозволити показ поверх інших додатків»</string>
+    <string name="acc_guide_hint_fsi">Знайдіть #Contact у списку й увімкніть «Дозволити повноекранні сповіщення»</string>
+    <string name="acc_guide_hint_overlay">Знайдіть #Contact у списку й увімкніть «Дозволити показ поверх інших додатків»</string>
     <string name="acc_guide_android">Налаштування Android</string>
     <string name="acc_guide_switch_fsi">Дозволити повноекранні сповіщення</string>
     <string name="acc_guide_switch_overlay">Поверх інших додатків</string>
     <string name="acc_guide_app_calculator">Калькулятор</string>
     <string name="acc_guide_app_calendar">Календар</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">Галерея</string>
     <string name="acc_guide_app_maps">Карти</string>
     <string name="acc_guide_app_music">Музика</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">Імена</string>
     <string name="onb_d_chip_fast">Швидко</string>
     <string name="onb_d_cta">Увімкнути захист від спаму</string>
-    <string name="onb_m_role_q">Зробити Contacts додатком за умовчанням для визначення номерів і захисту від спаму?</string>
+    <string name="onb_m_role_q">Зробити #Contact додатком за умовчанням для визначення номерів і захисту від спаму?</string>
     <string name="onb_m_none">Немає</string>
     <string name="onb_m_cancel">Скасувати</string>
     <string name="onb_m_set_default">За умовчанням</string>
@@ -1003,7 +1002,7 @@
         <item quantity="other">Історія перевірок · %1$d номера</item>
     </plurals>
     <string name="blk_gate_title">Увімкніть блокування дзвінків</string>
-    <string name="blk_gate_body">Виберіть Contacts додатком для визначення номерів і захисту від спаму. Це займе кілька секунд.</string>
+    <string name="blk_gate_body">Виберіть #Contact додатком для визначення номерів і захисту від спаму. Це займе кілька секунд.</string>
     <string name="blk_gate_tap">Торкніться, щоб вибрати</string>
     <string name="blk_gate_silent">Заблоковані номери не дзвонять</string>
     <string name="blk_gate_silent_sub">Дзвінки із заблокованих номерів відхиляються, не доходячи до вас</string>

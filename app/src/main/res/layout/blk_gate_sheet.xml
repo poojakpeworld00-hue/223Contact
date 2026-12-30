@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- "Turn on call blocking" sheet, before the system's caller ID popup: the app's own row being picked (animated in BlockUi), why, what to do, Continue, Not now.
-     The row uses app_name, the label the system lists: another app may be called just "Contacts". -->
+     The row uses system_label, the name the system lists: another app may be called just "Contacts". -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent">
     <View android:id="@+id/scrim" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/blk_scrim" />
@@ -20,14 +20,14 @@
                             android:src="@drawable/ic_shield_check" app:bg="@color/white" app:radius="28dp" app:shadow="@string/onb_sh_shield2" app:tint="@color/blk_gate_shield" />
                     </FrameLayout>
                     <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/pick" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="14dp" android:layout_marginTop="156dp" android:layout_marginBottom="20dp"
-                        android:gravity="center_vertical" android:minHeight="76dp" android:orientation="horizontal" android:paddingHorizontal="14dp" android:paddingVertical="10dp" android:contentDescription="@string/app_name"
+                        android:gravity="center_vertical" android:minHeight="76dp" android:orientation="horizontal" android:paddingHorizontal="14dp" android:paddingVertical="10dp" android:contentDescription="@string/system_label"
                         app:bg="@color/surface" app:gap="12dp" app:radius="24dp" app:shadow="@string/sh_dialog">
                         <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame android:layout_width="46dp" android:layout_height="46dp" android:importantForAccessibility="noHideDescendants" app:clip="true" app:radius="14dp">
                             <!-- A launcher shows the middle 72 of an adaptive icon's 108. -->
                             <ImageView android:layout_width="69dp" android:layout_height="69dp" android:layout_gravity="center" android:background="@mipmap/ic_launcher_bg" android:src="@mipmap/ic_launcher_fg" android:importantForAccessibility="no" />
                         </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:importantForAccessibility="noHideDescendants">
-                            <TextView style="@style/T.I700" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:textAlignment="viewStart" android:maxLines="2" android:text="@string/app_name" android:textSize="14sp" android:textColor="@color/text" />
+                            <TextView style="@style/T.I700" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:textAlignment="viewStart" android:maxLines="2" android:text="@string/system_label" android:textSize="14sp" android:textColor="@color/text" />
                             <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp">
                                 <TextView android:id="@+id/tapHint" style="@style/T.I400" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/blk_gate_tap" android:textSize="13sp" android:textColor="@color/text2" />
                                 <TextView android:id="@+id/picked" style="@style/T.I600" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lkx_selected_cd" android:textSize="13sp" android:textColor="@color/on_soft" />

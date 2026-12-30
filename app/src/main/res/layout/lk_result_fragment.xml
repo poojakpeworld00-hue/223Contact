@@ -451,6 +451,13 @@
                     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
+                <!-- Native ad (inapp_flow.LookupResult.native) above Full details. -->
+                <FrameLayout
+                    android:id="@+id/adNative"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
                 <!-- "Full details": blurred until its own rewarded ad. -->
                 <com.contacts.phone.sms.call.blocker.ui.widget.Box
                     android:id="@+id/fullCard"
@@ -563,13 +570,6 @@
                             android:textSize="11sp" />
                     </LinearLayout>
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-
-                <!-- Reference ScreenNative("Lookup", mid2) under the result. -->
-                <FrameLayout
-                    android:id="@+id/adNative"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:visibility="gone" />
 
                 <com.contacts.phone.sms.call.blocker.ui.widget.Box
                     android:id="@+id/akaCard"

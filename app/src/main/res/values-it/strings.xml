@@ -102,14 +102,13 @@
     <string name="acc_turn_on">Attiva</string>
     <string name="acc_not_now">Non ora</string>
     <string name="acc_guide_title">Come attivarlo</string>
-    <string name="acc_guide_hint_fsi">Trova Contacts nell\'elenco e attiva “Consenti notifiche a schermo intero”</string>
-    <string name="acc_guide_hint_overlay">Trova Contacts nell\'elenco e attiva “Consenti la visualizzazione sopra altre app”</string>
+    <string name="acc_guide_hint_fsi">Trova #Contact nell\'elenco e attiva “Consenti notifiche a schermo intero”</string>
+    <string name="acc_guide_hint_overlay">Trova #Contact nell\'elenco e attiva “Consenti la visualizzazione sopra altre app”</string>
     <string name="acc_guide_android">Impostazioni Android</string>
     <string name="acc_guide_switch_fsi">Consenti notifiche a schermo intero</string>
     <string name="acc_guide_switch_overlay">Mostra sopra altre app</string>
     <string name="acc_guide_app_calculator">Calcolatrice</string>
     <string name="acc_guide_app_calendar">Calendario</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">Galleria</string>
     <string name="acc_guide_app_maps">Maps</string>
     <string name="acc_guide_app_music">Musica</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">Nomi</string>
     <string name="onb_d_chip_fast">Veloce</string>
     <string name="onb_d_cta">Attiva blocco spam</string>
-    <string name="onb_m_role_q">Impostare Contacts come app predefinita per ID chiamante e spam?</string>
+    <string name="onb_m_role_q">Impostare #Contact come app predefinita per ID chiamante e spam?</string>
     <string name="onb_m_none">Nessuna</string>
     <string name="onb_m_cancel">Annulla</string>
     <string name="onb_m_set_default">Predefinita</string>
@@ -978,7 +977,7 @@
         <item quantity="other">Cronologia ricerche · %1$d numeri</item>
     </plurals>
     <string name="blk_gate_title">Attiva il blocco chiamate</string>
-    <string name="blk_gate_body">Scegli Contacts come app per ID chiamante e spam. Bastano pochi secondi.</string>
+    <string name="blk_gate_body">Scegli #Contact come app per ID chiamante e spam. Bastano pochi secondi.</string>
     <string name="blk_gate_tap">Tocca per scegliere</string>
     <string name="blk_gate_silent">I numeri bloccati restano muti</string>
     <string name="blk_gate_silent_sub">Le chiamate dai numeri bloccati vengono respinte prima che il telefono squilli</string>

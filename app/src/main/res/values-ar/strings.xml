@@ -102,14 +102,13 @@
     <string name="acc_turn_on">تفعيل</string>
     <string name="acc_not_now">ليس الآن</string>
     <string name="acc_guide_title">طريقة التفعيل</string>
-    <string name="acc_guide_hint_fsi">ابحث عن Contacts في القائمة وفعِّل “السماح بإشعارات ملء الشاشة”</string>
-    <string name="acc_guide_hint_overlay">ابحث عن Contacts في القائمة وفعِّل “السماح بالظهور فوق التطبيقات الأخرى”</string>
+    <string name="acc_guide_hint_fsi">ابحث عن \u2066#Contact\u2069 في القائمة وفعِّل “السماح بإشعارات ملء الشاشة”</string>
+    <string name="acc_guide_hint_overlay">ابحث عن \u2066#Contact\u2069 في القائمة وفعِّل “السماح بالظهور فوق التطبيقات الأخرى”</string>
     <string name="acc_guide_android">إعدادات Android</string>
     <string name="acc_guide_switch_fsi">السماح بإشعارات ملء الشاشة</string>
     <string name="acc_guide_switch_overlay">الظهور فوق التطبيقات الأخرى</string>
     <string name="acc_guide_app_calculator">الحاسبة</string>
     <string name="acc_guide_app_calendar">التقويم</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">المعرض</string>
     <string name="acc_guide_app_maps">الخرائط</string>
     <string name="acc_guide_app_music">الموسيقى</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">أسماء</string>
     <string name="onb_d_chip_fast">سريع</string>
     <string name="onb_d_cta">تفعيل حظر المزعج</string>
-    <string name="onb_m_role_q">هل تريد تعيين Contacts تطبيقك التلقائي لهوية المتصل والمكالمات المزعجة؟</string>
+    <string name="onb_m_role_q">هل تريد تعيين \u2066#Contact\u2069 تطبيقك التلقائي لهوية المتصل والمكالمات المزعجة؟</string>
     <string name="onb_m_none">بلا</string>
     <string name="onb_m_cancel">إلغاء</string>
     <string name="onb_m_set_default">ضبط كتلقائي</string>
@@ -1053,7 +1052,7 @@
         <item quantity="other">سجلّ البحث · %1$d رقم</item>
     </plurals>
     <string name="blk_gate_title">فعِّل حظر المكالمات</string>
-    <string name="blk_gate_body">اختر Contacts تطبيقًا لهوية المتصل والمكالمات المزعجة. لن يستغرق ذلك سوى ثوانٍ.</string>
+    <string name="blk_gate_body">اختر \u2066#Contact\u2069 تطبيقًا لهوية المتصل والمكالمات المزعجة. لن يستغرق ذلك سوى ثوانٍ.</string>
     <string name="blk_gate_tap">اضغط للاختيار</string>
     <string name="blk_gate_silent">الأرقام المحظورة تبقى صامتة</string>
     <string name="blk_gate_silent_sub">تُرفض مكالمات الأرقام المحظورة قبل أن يرنّ هاتفك</string>

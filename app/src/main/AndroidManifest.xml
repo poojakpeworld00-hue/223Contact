@@ -34,7 +34,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:label="@string/app_name"
+        android:label="@string/system_label"
         android:supportsRtl="true"
         android:largeHeap="true"
         android:theme="@style/Theme.Contacts">
@@ -58,6 +58,7 @@
         </provider>
         <activity
             android:name=".MainActivity"
+            android:label="@string/app_name"
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"

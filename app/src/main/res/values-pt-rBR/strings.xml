@@ -102,14 +102,13 @@
     <string name="acc_turn_on">Ativar</string>
     <string name="acc_not_now">Agora não</string>
     <string name="acc_guide_title">Como ativar</string>
-    <string name="acc_guide_hint_fsi">Encontre Contacts na lista e ative “Permitir notificações em tela cheia”</string>
-    <string name="acc_guide_hint_overlay">Encontre Contacts na lista e ative “Sobrepor a outros apps”</string>
+    <string name="acc_guide_hint_fsi">Encontre #Contact na lista e ative “Permitir notificações em tela cheia”</string>
+    <string name="acc_guide_hint_overlay">Encontre #Contact na lista e ative “Sobrepor a outros apps”</string>
     <string name="acc_guide_android">Configurações do Android</string>
     <string name="acc_guide_switch_fsi">Permitir notificações em tela cheia</string>
     <string name="acc_guide_switch_overlay">Sobrepor a outros apps</string>
     <string name="acc_guide_app_calculator">Calculadora</string>
     <string name="acc_guide_app_calendar">Agenda</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">Galeria</string>
     <string name="acc_guide_app_maps">Maps</string>
     <string name="acc_guide_app_music">Música</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">Nomes</string>
     <string name="onb_d_chip_fast">Rápido</string>
     <string name="onb_d_cta">Ativar bloqueio de spam</string>
-    <string name="onb_m_role_q">Definir Contacts como app padrão de identificação e spam?</string>
+    <string name="onb_m_role_q">Definir #Contact como app padrão de identificação e spam?</string>
     <string name="onb_m_none">Nenhum</string>
     <string name="onb_m_cancel">Cancelar</string>
     <string name="onb_m_set_default">Definir padrão</string>
@@ -978,7 +977,7 @@
         <item quantity="other">Histórico de buscas · %1$d números</item>
     </plurals>
     <string name="blk_gate_title">Ative o bloqueio de ligações</string>
-    <string name="blk_gate_body">Escolha Contacts como app de identificação e spam. Leva só alguns segundos.</string>
+    <string name="blk_gate_body">Escolha #Contact como app de identificação e spam. Leva só alguns segundos.</string>
     <string name="blk_gate_tap">Toque para escolher</string>
     <string name="blk_gate_silent">Números bloqueados não tocam</string>
     <string name="blk_gate_silent_sub">Ligações de números bloqueados são recusadas antes de o telefone tocar</string>

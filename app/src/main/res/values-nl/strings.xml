@@ -102,14 +102,13 @@
     <string name="acc_turn_on">Aanzetten</string>
     <string name="acc_not_now">Niet nu</string>
     <string name="acc_guide_title">Zo zet je het aan</string>
-    <string name="acc_guide_hint_fsi">Zoek Contacts in de lijst en zet “Meldingen op volledig scherm toestaan” aan</string>
-    <string name="acc_guide_hint_overlay">Zoek Contacts in de lijst en zet “Weergeven vóór andere apps toestaan” aan</string>
+    <string name="acc_guide_hint_fsi">Zoek #Contact in de lijst en zet “Meldingen op volledig scherm toestaan” aan</string>
+    <string name="acc_guide_hint_overlay">Zoek #Contact in de lijst en zet “Weergeven vóór andere apps toestaan” aan</string>
     <string name="acc_guide_android">Android-instellingen</string>
     <string name="acc_guide_switch_fsi">Meldingen op volledig scherm toestaan</string>
     <string name="acc_guide_switch_overlay">Weergeven vóór andere apps</string>
     <string name="acc_guide_app_calculator">Rekenmachine</string>
     <string name="acc_guide_app_calendar">Agenda</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">Galerij</string>
     <string name="acc_guide_app_maps">Maps</string>
     <string name="acc_guide_app_music">Muziek</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">Namen</string>
     <string name="onb_d_chip_fast">Snel</string>
     <string name="onb_d_cta">Spamblokkering aanzetten</string>
-    <string name="onb_m_role_q">Contacts instellen als je standaardapp voor beller-ID en spam?</string>
+    <string name="onb_m_role_q">#Contact instellen als je standaardapp voor beller-ID en spam?</string>
     <string name="onb_m_none">Geen</string>
     <string name="onb_m_cancel">Annuleren</string>
     <string name="onb_m_set_default">Als standaard</string>
@@ -953,7 +952,7 @@
         <item quantity="other">Zoekgeschiedenis · %1$d nummers</item>
     </plurals>
     <string name="blk_gate_title">Zet oproepblokkering aan</string>
-    <string name="blk_gate_body">Kies Contacts als je app voor beller-ID en spam. Het duurt maar een paar seconden.</string>
+    <string name="blk_gate_body">Kies #Contact als je app voor beller-ID en spam. Het duurt maar een paar seconden.</string>
     <string name="blk_gate_tap">Tik om te kiezen</string>
     <string name="blk_gate_silent">Geblokkeerde nummers blijven stil</string>
     <string name="blk_gate_silent_sub">Oproepen van geblokkeerde nummers worden geweigerd voordat je telefoon overgaat</string>

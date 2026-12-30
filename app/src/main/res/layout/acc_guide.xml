@@ -66,7 +66,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:maxLines="1"
-                    android:text="@string/acc_guide_app_contacts"
+                    android:text="@string/system_label"
                     android:textColor="@color/on_soft"
                     android:textSize="15sp" />
 

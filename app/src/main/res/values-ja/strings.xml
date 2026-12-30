@@ -102,14 +102,13 @@
     <string name="acc_turn_on">オンにする</string>
     <string name="acc_not_now">後で</string>
     <string name="acc_guide_title">オンにする方法</string>
-    <string name="acc_guide_hint_fsi">一覧から Contacts を選び、「全画面通知を許可」をオンにします</string>
-    <string name="acc_guide_hint_overlay">一覧から Contacts を選び、「他のアプリの上に重ねて表示できるようにする」をオンにします</string>
+    <string name="acc_guide_hint_fsi">一覧から #Contact を選び、「全画面通知を許可」をオンにします</string>
+    <string name="acc_guide_hint_overlay">一覧から #Contact を選び、「他のアプリの上に重ねて表示できるようにする」をオンにします</string>
     <string name="acc_guide_android">Android の設定</string>
     <string name="acc_guide_switch_fsi">全画面通知を許可</string>
     <string name="acc_guide_switch_overlay">他のアプリの上に重ねて表示</string>
     <string name="acc_guide_app_calculator">電卓</string>
     <string name="acc_guide_app_calendar">カレンダー</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">ギャラリー</string>
     <string name="acc_guide_app_maps">マップ</string>
     <string name="acc_guide_app_music">音楽</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">名前表示</string>
     <string name="onb_d_chip_fast">高速</string>
     <string name="onb_d_cta">スパムブロックをオンにする</string>
-    <string name="onb_m_role_q">Contactsをデフォルトの発信者ID・スパム対策アプリに設定しますか？</string>
+    <string name="onb_m_role_q">#Contactをデフォルトの発信者ID・スパム対策アプリに設定しますか？</string>
     <string name="onb_m_none">なし</string>
     <string name="onb_m_cancel">キャンセル</string>
     <string name="onb_m_set_default">デフォルトに設定</string>
@@ -928,7 +927,7 @@
         <item quantity="other">検索履歴 · 番号%1$d件</item>
     </plurals>
     <string name="blk_gate_title">着信ブロックをオンにする</string>
-    <string name="blk_gate_body">Contactsを発信者ID・スパム対策アプリに選んでください。数秒で完了します。</string>
+    <string name="blk_gate_body">#Contactを発信者ID・スパム対策アプリに選んでください。数秒で完了します。</string>
     <string name="blk_gate_tap">タップして選択</string>
     <string name="blk_gate_silent">ブロックした番号は鳴りません</string>
     <string name="blk_gate_silent_sub">ブロックした番号からの電話は、着信音が鳴る前に拒否されます</string>

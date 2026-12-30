@@ -27,14 +27,13 @@
 
     <!-- How to turn it on (AccessGuide) -->
     <string name="acc_guide_title">How to turn it on</string>
-    <string name="acc_guide_hint_fsi">Find Contacts in the list and turn on “Allow full screen notifications”</string>
-    <string name="acc_guide_hint_overlay">Find Contacts in the list and turn on “Allow display over other apps”</string>
+    <string name="acc_guide_hint_fsi">Find #Contact in the list and turn on “Allow full screen notifications”</string>
+    <string name="acc_guide_hint_overlay">Find #Contact in the list and turn on “Allow display over other apps”</string>
     <string name="acc_guide_android">Android settings</string>
     <string name="acc_guide_switch_fsi">Allow full screen notifications</string>
     <string name="acc_guide_switch_overlay">Display over other apps</string>
     <string name="acc_guide_app_calculator">Calculator</string>
     <string name="acc_guide_app_calendar">Calendar</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">Gallery</string>
     <string name="acc_guide_app_maps">Maps</string>
     <string name="acc_guide_app_music">Music</string>

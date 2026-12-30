@@ -102,14 +102,13 @@
     <string name="acc_turn_on">I-on</string>
     <string name="acc_not_now">Huwag muna</string>
     <string name="acc_guide_title">Paano ito i-on</string>
-    <string name="acc_guide_hint_fsi">Hanapin ang Contacts sa listahan at i-on ang “Payagan ang mga full screen na notification”</string>
-    <string name="acc_guide_hint_overlay">Hanapin ang Contacts sa listahan at i-on ang “Payagan ang pagpapakita sa ibabaw ng ibang app”</string>
+    <string name="acc_guide_hint_fsi">Hanapin ang #Contact sa listahan at i-on ang “Payagan ang mga full screen na notification”</string>
+    <string name="acc_guide_hint_overlay">Hanapin ang #Contact sa listahan at i-on ang “Payagan ang pagpapakita sa ibabaw ng ibang app”</string>
     <string name="acc_guide_android">Mga setting ng Android</string>
     <string name="acc_guide_switch_fsi">Payagan ang mga full screen na notification</string>
     <string name="acc_guide_switch_overlay">Ipakita sa ibabaw ng ibang app</string>
     <string name="acc_guide_app_calculator">Calculator</string>
     <string name="acc_guide_app_calendar">Kalendaryo</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">Gallery</string>
     <string name="acc_guide_app_maps">Maps</string>
     <string name="acc_guide_app_music">Musika</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">Pangalan</string>
     <string name="onb_d_chip_fast">Mabilis</string>
     <string name="onb_d_cta">I-on ang pag-block ng spam</string>
-    <string name="onb_m_role_q">Itakda ang Contacts bilang default na caller ID at spam app mo?</string>
+    <string name="onb_m_role_q">Itakda ang #Contact bilang default na caller ID at spam app mo?</string>
     <string name="onb_m_none">Wala</string>
     <string name="onb_m_cancel">Kanselahin</string>
     <string name="onb_m_set_default">Gawing default</string>
@@ -953,7 +952,7 @@
         <item quantity="other">History ng paghahanap · %1$d na numero</item>
     </plurals>
     <string name="blk_gate_title">I-on ang pag-block ng tawag</string>
-    <string name="blk_gate_body">Piliin ang Contacts bilang caller ID at spam app mo. Ilang segundo lang ito.</string>
+    <string name="blk_gate_body">Piliin ang #Contact bilang caller ID at spam app mo. Ilang segundo lang ito.</string>
     <string name="blk_gate_tap">I-tap para piliin</string>
     <string name="blk_gate_silent">Tahimik ang mga naka-block na numero</string>
     <string name="blk_gate_silent_sub">Tinatanggihan ang mga tawag mula sa mga naka-block na numero bago pa mag-ring ang telepono mo</string>

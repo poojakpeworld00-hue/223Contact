@@ -148,7 +148,7 @@ class LookupResultFragment : Fragment() {
 
     /** Design "Lookup animation 2": the verdict, its shield and bar, then card after card. */
     private fun enterResult() {
-        (listOf(b.hero) + listOf(b.mainCard, b.fullCard, b.adNative, b.akaCard).filter { it.isVisible }).forEachIndexed { i, v -> v.up(i * 90L, 28f) }
+        (listOf(b.hero) + listOf(b.mainCard, b.adNative, b.fullCard, b.akaCard).filter { it.isVisible }).forEachIndexed { i, v -> v.up(i * 90L, 28f) }
         b.verdictIcon.kf(620) { repeat = false; ease = Ease.pop; scale(0f to 0f, .35f to 0f, 1f to 1f); rot(0f to -30f, .35f to -30f, 1f to 0f) }
         b.risk.pivotX = 0f
         b.risk.kf(900) { repeat = false; ease = Ease.out; sx(0f to 0f, .35f to 0f, 1f to 1f) }

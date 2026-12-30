@@ -16,8 +16,9 @@ import kotlinx.coroutines.launch
 /**
  * Ringing → caller card over the call screen (Caller ID on); call ended → call-back screen (its own switch, even with Caller ID off).
  * RINGING → IDLE = missed, RINGING → OFFHOOK → IDLE = incoming, OFFHOOK → IDLE = outgoing.
- * At the end (after the gates in [AfterCallConfig]): unlocked with overlay → the screen itself; locked → the screen
- * shown over the lock screen; no overlay permission → nothing. No call-ended notification is posted.
+ * Both need "Display over other apps" or the system's caller ID role (granting the role also allows the overlay; the user
+ * can take that back). With the overlay the card / screen opens by itself, also over the lock screen; with the role alone
+ * it comes through [CallAlert]; with neither → nothing.
  * Android sends each state twice (with and without the number); the call session's inCall keeps it to one action.
  */
 class CallReceiver : BroadcastReceiver() {
@@ -32,6 +33,7 @@ class CallReceiver : BroadcastReceiver() {
         @Suppress("DEPRECATION") // still the only way to get the ringing number without being the default dialer
         val number = intent.getStringExtra(TelephonyManager.EXTRA_INCOMING_NUMBER)
         val overlay = Settings.canDrawOverlays(app)
+        val allowed = overlay || com.contacts.phone.sms.call.blocker.ui.block.CallBlocking.active(app)
         when (state) {
             TelephonyManager.EXTRA_STATE_RINGING -> {
                 session.rang = true
@@ -40,7 +42,7 @@ class CallReceiver : BroadcastReceiver() {
                 session.inCall = true
                 session.lastNumber = number
                 // The repeated RINGING broadcasts of one call pass the gap check once: the card is marked shown at the first.
-                if (!(cfg.enabled && cfg.popup && overlay) || !AfterCallConfig.popupDue(app)) return
+                if (!(cfg.enabled && cfg.popup && allowed) || !AfterCallConfig.popupDue(app)) return
                 if (!CallerOverlay.locked(app)) return CallerOverlay.show(app, number)
                 // Locked: the phone's own call screen opens a moment after this broadcast; once it covers the lock screen the
                 // card's window shows above it, so the card waits for it (goAsync keeps the app awake; shown once per call).
@@ -84,8 +86,7 @@ class CallReceiver : BroadcastReceiver() {
                 }
                 dbg("call end type=$type locked=$locked overlay=$overlay gate=${gate ?: "open"}")
                 if (gate != null) return
-                // Locked: the screen opens over the lock screen. Needs the overlay (the screen opens over apps).
-                if (!overlay) return dbg("skip: no overlay permission")
+                if (!allowed) return dbg("skip: no overlay permission and no caller ID role")
                 AfterCallActivity.expect()
                 val pending: PendingResult? = goAsync() // null when a debug trigger calls us directly
                 scope.launch {
@@ -96,6 +97,11 @@ class CallReceiver : BroadcastReceiver() {
                         val n = c.callLogRepo.latestNumber() ?: session.lastNumber
                         if (n.isNullOrBlank()) return@launch dbg("skip: no number")
                         val target = AfterCallActivity.intent(app, n, type, seconds)
+                        if (!overlay) {
+                            dbg("-> full-screen notification")
+                            CallAlert.show(app, CallAlert.ENDED, target, AfterCallActivity.label(app, type, seconds), n)
+                            return@launch
+                        }
                         dbg(if (locked) "-> over the lock screen" else "-> opening the screen")
                         handedOff = pending != null
                         OverlayStart.start(app, target) { pending?.finish() }

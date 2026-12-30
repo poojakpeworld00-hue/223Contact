@@ -102,14 +102,13 @@
     <string name="acc_turn_on">सुरू करा</string>
     <string name="acc_not_now">आता नाही</string>
     <string name="acc_guide_title">हे कसे सुरू करावे</string>
-    <string name="acc_guide_hint_fsi">सूचीमध्ये Contacts शोधा आणि “फुल स्क्रीन सूचनांना अनुमती द्या” सुरू करा</string>
-    <string name="acc_guide_hint_overlay">सूचीमध्ये Contacts शोधा आणि “इतर अ‍ॅप्सच्या वर प्रदर्शित करू द्या” सुरू करा</string>
+    <string name="acc_guide_hint_fsi">सूचीमध्ये #Contact शोधा आणि “फुल स्क्रीन सूचनांना अनुमती द्या” सुरू करा</string>
+    <string name="acc_guide_hint_overlay">सूचीमध्ये #Contact शोधा आणि “इतर अ‍ॅप्सच्या वर प्रदर्शित करू द्या” सुरू करा</string>
     <string name="acc_guide_android">Android सेटिंग्ज</string>
     <string name="acc_guide_switch_fsi">फुल स्क्रीन सूचनांना अनुमती द्या</string>
     <string name="acc_guide_switch_overlay">इतर अ‍ॅप्सच्या वर प्रदर्शित करा</string>
     <string name="acc_guide_app_calculator">कॅल्क्युलेटर</string>
     <string name="acc_guide_app_calendar">कॅलेंडर</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">गॅलरी</string>
     <string name="acc_guide_app_maps">नकाशे</string>
     <string name="acc_guide_app_music">संगीत</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">नावे</string>
     <string name="onb_d_chip_fast">जलद</string>
     <string name="onb_d_cta">स्पॅम ब्लॉकिंग सुरू करा</string>
-    <string name="onb_m_role_q">Contacts ला तुमचे डीफॉल्ट कॉलर आयडी आणि स्पॅम अ‍ॅप म्हणून सेट करायचे?</string>
+    <string name="onb_m_role_q">#Contact ला तुमचे डीफॉल्ट कॉलर आयडी आणि स्पॅम अ‍ॅप म्हणून सेट करायचे?</string>
     <string name="onb_m_none">काहीही नाही</string>
     <string name="onb_m_cancel">रद्द करा</string>
     <string name="onb_m_set_default">डीफॉल्ट सेट करा</string>
@@ -953,7 +952,7 @@
         <item quantity="other">शोध इतिहास · %1$d नंबर</item>
     </plurals>
     <string name="blk_gate_title">कॉल ब्लॉकिंग सुरू करा</string>
-    <string name="blk_gate_body">Contacts ला तुमचे कॉलर आयडी आणि स्पॅम अ‍ॅप म्हणून निवडा. फक्त काही सेकंद लागतील.</string>
+    <string name="blk_gate_body">#Contact ला तुमचे कॉलर आयडी आणि स्पॅम अ‍ॅप म्हणून निवडा. फक्त काही सेकंद लागतील.</string>
     <string name="blk_gate_tap">निवडण्यासाठी टॅप करा</string>
     <string name="blk_gate_silent">ब्लॉक केलेले नंबर शांत राहतात</string>
     <string name="blk_gate_silent_sub">ब्लॉक केलेल्या नंबरचे कॉल रिंग वाजण्याआधीच नाकारले जातात</string>

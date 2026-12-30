@@ -102,14 +102,13 @@
     <string name="acc_turn_on">ਚਾਲੂ ਕਰੋ</string>
     <string name="acc_not_now">ਹੁਣੇ ਨਹੀਂ</string>
     <string name="acc_guide_title">ਇਸਨੂੰ ਚਾਲੂ ਕਿਵੇਂ ਕਰੀਏ</string>
-    <string name="acc_guide_hint_fsi">ਸੂਚੀ ਵਿੱਚ Contacts ਲੱਭੋ ਅਤੇ “ਪੂਰੀ ਸਕ੍ਰੀਨ ਸੂਚਨਾਵਾਂ ਦੀ ਆਗਿਆ ਦਿਓ” ਚਾਲੂ ਕਰੋ</string>
-    <string name="acc_guide_hint_overlay">ਸੂਚੀ ਵਿੱਚ Contacts ਲੱਭੋ ਅਤੇ “ਦੂਜੀਆਂ ਐਪਾਂ ਦੇ ਉੱਤੇ ਦਿਖਾਉਣ ਨੂੰ ਆਗਿਆ ਦਿਓ” ਚਾਲੂ ਕਰੋ</string>
+    <string name="acc_guide_hint_fsi">ਸੂਚੀ ਵਿੱਚ #Contact ਲੱਭੋ ਅਤੇ “ਪੂਰੀ ਸਕ੍ਰੀਨ ਸੂਚਨਾਵਾਂ ਦੀ ਆਗਿਆ ਦਿਓ” ਚਾਲੂ ਕਰੋ</string>
+    <string name="acc_guide_hint_overlay">ਸੂਚੀ ਵਿੱਚ #Contact ਲੱਭੋ ਅਤੇ “ਦੂਜੀਆਂ ਐਪਾਂ ਦੇ ਉੱਤੇ ਦਿਖਾਉਣ ਨੂੰ ਆਗਿਆ ਦਿਓ” ਚਾਲੂ ਕਰੋ</string>
     <string name="acc_guide_android">Android ਸੈਟਿੰਗਾਂ</string>
     <string name="acc_guide_switch_fsi">ਪੂਰੀ ਸਕ੍ਰੀਨ ਸੂਚਨਾਵਾਂ ਦੀ ਆਗਿਆ ਦਿਓ</string>
     <string name="acc_guide_switch_overlay">ਦੂਜੀਆਂ ਐਪਾਂ ਦੇ ਉੱਤੇ ਦਿਖਾਉਣਾ</string>
     <string name="acc_guide_app_calculator">ਕੈਲਕੂਲੇਟਰ</string>
     <string name="acc_guide_app_calendar">ਕੈਲੰਡਰ</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">ਗੈਲਰੀ</string>
     <string name="acc_guide_app_maps">ਨਕਸ਼ੇ</string>
     <string name="acc_guide_app_music">ਸੰਗੀਤ</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">ਨਾਮ</string>
     <string name="onb_d_chip_fast">ਤੇਜ਼</string>
     <string name="onb_d_cta">ਸਪੈਮ ਬਲਾਕਿੰਗ ਚਾਲੂ ਕਰੋ</string>
-    <string name="onb_m_role_q">ਕੀ Contacts ਨੂੰ ਆਪਣੀ ਪੂਰਵ-ਨਿਰਧਾਰਤ ਕਾਲਰ ਆਈਡੀ ਅਤੇ ਸਪੈਮ ਐਪ ਬਣਾਉਣਾ ਹੈ?</string>
+    <string name="onb_m_role_q">ਕੀ #Contact ਨੂੰ ਆਪਣੀ ਪੂਰਵ-ਨਿਰਧਾਰਤ ਕਾਲਰ ਆਈਡੀ ਅਤੇ ਸਪੈਮ ਐਪ ਬਣਾਉਣਾ ਹੈ?</string>
     <string name="onb_m_none">ਕੋਈ ਨਹੀਂ</string>
     <string name="onb_m_cancel">ਰੱਦ ਕਰੋ</string>
     <string name="onb_m_set_default">ਪੂਰਵ-ਨਿਰਧਾਰਤ ਬਣਾਓ</string>
@@ -953,7 +952,7 @@
         <item quantity="other">ਖੋਜ ਇਤਿਹਾਸ · %1$d ਨੰਬਰ</item>
     </plurals>
     <string name="blk_gate_title">ਕਾਲ ਬਲਾਕਿੰਗ ਚਾਲੂ ਕਰੋ</string>
-    <string name="blk_gate_body">Contacts ਨੂੰ ਆਪਣੀ ਕਾਲਰ ਆਈਡੀ ਅਤੇ ਸਪੈਮ ਐਪ ਵਜੋਂ ਚੁਣੋ। ਬੱਸ ਕੁਝ ਸਕਿੰਟ ਲੱਗਣਗੇ।</string>
+    <string name="blk_gate_body">#Contact ਨੂੰ ਆਪਣੀ ਕਾਲਰ ਆਈਡੀ ਅਤੇ ਸਪੈਮ ਐਪ ਵਜੋਂ ਚੁਣੋ। ਬੱਸ ਕੁਝ ਸਕਿੰਟ ਲੱਗਣਗੇ।</string>
     <string name="blk_gate_tap">ਚੁਣਨ ਲਈ ਟੈਪ ਕਰੋ</string>
     <string name="blk_gate_silent">ਬਲਾਕ ਕੀਤੇ ਨੰਬਰਾਂ ਦੀ ਘੰਟੀ ਨਹੀਂ ਵੱਜਦੀ</string>
     <string name="blk_gate_silent_sub">ਬਲਾਕ ਕੀਤੇ ਨੰਬਰਾਂ ਦੀਆਂ ਕਾਲਾਂ ਘੰਟੀ ਵੱਜਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਕੱਟ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ</string>

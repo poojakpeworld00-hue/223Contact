@@ -214,6 +214,13 @@
             android:paddingTop="16dp"
             app:gap="12dp">
 
+            <!-- Native ad (inapp_flow.Settings.native) above the shortcut tiles. -->
+            <FrameLayout
+                android:id="@+id/adNative"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
             <!-- 2x2 tiles -->
             <com.contacts.phone.sms.call.blocker.ui.widget.Box
                 android:layout_width="match_parent"
@@ -422,13 +429,6 @@
                     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-
-            <!-- Reference ScreenNative("Settings", big) under the shortcut tiles. -->
-            <FrameLayout
-                android:id="@+id/adNative"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone" />
 
             <TextView
                 style="@style/T.Section"

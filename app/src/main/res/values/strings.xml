@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared strings. Each screen group keeps its own copy in strings_<group>.xml. -->
 <resources>
-    <string name="app_name" translatable="false">Contacts: Phone Call &amp; Blocker</string>
+    <string name="app_name" translatable="false">Contacts</string>
+    <!-- The name in system lists (Display over other apps, full-screen alerts, caller ID popup): "#" sorts it to the top. -->
+    <string name="system_label" translatable="false">#Contact</string>
     <string name="info_line_mobile">Mobile</string>
     <string name="info_line_landline">Landline</string>
     <string name="info_line_mobile_or_landline">Mobile or landline</string>

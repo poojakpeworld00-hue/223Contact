@@ -102,14 +102,13 @@
     <string name="acc_turn_on">เปิด</string>
     <string name="acc_not_now">ไว้ทีหลัง</string>
     <string name="acc_guide_title">วิธีเปิดใช้</string>
-    <string name="acc_guide_hint_fsi">หา Contacts ในรายการ แล้วเปิด “อนุญาตการแจ้งเตือนแบบเต็มหน้าจอ”</string>
-    <string name="acc_guide_hint_overlay">หา Contacts ในรายการ แล้วเปิด “อนุญาตให้แสดงทับแอปอื่นๆ”</string>
+    <string name="acc_guide_hint_fsi">หา #Contact ในรายการ แล้วเปิด “อนุญาตการแจ้งเตือนแบบเต็มหน้าจอ”</string>
+    <string name="acc_guide_hint_overlay">หา #Contact ในรายการ แล้วเปิด “อนุญาตให้แสดงทับแอปอื่นๆ”</string>
     <string name="acc_guide_android">การตั้งค่า Android</string>
     <string name="acc_guide_switch_fsi">อนุญาตการแจ้งเตือนแบบเต็มหน้าจอ</string>
     <string name="acc_guide_switch_overlay">แสดงทับแอปอื่นๆ</string>
     <string name="acc_guide_app_calculator">เครื่องคิดเลข</string>
     <string name="acc_guide_app_calendar">ปฏิทิน</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">แกลเลอรี</string>
     <string name="acc_guide_app_maps">แผนที่</string>
     <string name="acc_guide_app_music">เพลง</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">ชื่อ</string>
     <string name="onb_d_chip_fast">รวดเร็ว</string>
     <string name="onb_d_cta">เปิดการบล็อกสแปม</string>
-    <string name="onb_m_role_q">ตั้ง Contacts เป็นแอปหมายเลขผู้โทรและสแปมเริ่มต้นไหม</string>
+    <string name="onb_m_role_q">ตั้ง #Contact เป็นแอปหมายเลขผู้โทรและสแปมเริ่มต้นไหม</string>
     <string name="onb_m_none">ไม่มี</string>
     <string name="onb_m_cancel">ยกเลิก</string>
     <string name="onb_m_set_default">ตั้งเป็นค่าเริ่มต้น</string>
@@ -928,7 +927,7 @@
         <item quantity="other">ประวัติการค้นหา · %1$d เบอร์</item>
     </plurals>
     <string name="blk_gate_title">เปิดการบล็อกสาย</string>
-    <string name="blk_gate_body">เลือก Contacts เป็นแอปหมายเลขผู้โทรและสแปม ใช้เวลาไม่กี่วินาที</string>
+    <string name="blk_gate_body">เลือก #Contact เป็นแอปหมายเลขผู้โทรและสแปม ใช้เวลาไม่กี่วินาที</string>
     <string name="blk_gate_tap">แตะเพื่อเลือก</string>
     <string name="blk_gate_silent">เบอร์ที่บล็อกจะไม่ดัง</string>
     <string name="blk_gate_silent_sub">สายจากเบอร์ที่บล็อกจะถูกปฏิเสธก่อนโทรศัพท์จะดัง</string>

@@ -7,7 +7,7 @@
         android:clickable="true" android:focusable="true" android:paddingStart="1dp" android:paddingTop="1dp" android:paddingEnd="1dp"
         app:bg="@color/surface" app:radii="26 26 0 0" app:shadow="@string/sms_sh_alert" app:stroke="@color/card_stroke" app:strokeW="1dp">
 
-        <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" app:clip="true" app:radii="25 25 0 0">
+        <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/sheet" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" app:clip="true" app:radii="25 25 0 0">
 
             <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/header" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
                 android:orientation="horizontal" android:paddingStart="15dp" android:paddingEnd="2dp"
@@ -24,7 +24,7 @@
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
 
             <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="15dp"
-                android:paddingTop="16dp" android:paddingEnd="15dp" android:paddingBottom="28dp">
+                android:paddingTop="16dp" android:paddingEnd="15dp" android:paddingBottom="16dp">
 
                 <com.contacts.phone.sms.call.blocker.ui.widget.Box android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" app:gap="12dp">
                     <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame android:id="@+id/avatar" android:layout_width="48dp" android:layout_height="48dp" app:bg="@color/av_blue_bg" app:oval="true">
@@ -64,12 +64,10 @@
                     <TextView style="@style/T.I700" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sms_alert_spam_tip"
                         android:textColor="@color/on_danger_soft" android:textSize="12sp" />
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-
-                <!-- SmsAlertAd: real native ad (placement SmsAlert); gone when nothing fills -->
-                <FrameLayout android:id="@+id/ad" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-                    android:visibility="gone" />
-
             </LinearLayout>
+
+            <!-- SmsAlertAd (placement SmsAlert): a banner reaches the card's edges, a native keeps margins (AdSlots.smsAlertAd); gone when nothing fills -->
+            <FrameLayout android:id="@+id/ad" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
     </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
 </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>

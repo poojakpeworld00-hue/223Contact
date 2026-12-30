@@ -102,14 +102,13 @@
     <string name="acc_turn_on">Activer</string>
     <string name="acc_not_now">Plus tard</string>
     <string name="acc_guide_title">Comment l\'activer</string>
-    <string name="acc_guide_hint_fsi">Trouvez Contacts dans la liste et activez « Autoriser les notifications en plein écran »</string>
-    <string name="acc_guide_hint_overlay">Trouvez Contacts dans la liste et activez « Superposer aux autres applis »</string>
+    <string name="acc_guide_hint_fsi">Trouvez #Contact dans la liste et activez « Autoriser les notifications en plein écran »</string>
+    <string name="acc_guide_hint_overlay">Trouvez #Contact dans la liste et activez « Superposer aux autres applis »</string>
     <string name="acc_guide_android">Paramètres Android</string>
     <string name="acc_guide_switch_fsi">Autoriser les notifications en plein écran</string>
     <string name="acc_guide_switch_overlay">Superposer aux autres applis</string>
     <string name="acc_guide_app_calculator">Calculatrice</string>
     <string name="acc_guide_app_calendar">Agenda</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">Galerie</string>
     <string name="acc_guide_app_maps">Maps</string>
     <string name="acc_guide_app_music">Musique</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">Noms</string>
     <string name="onb_d_chip_fast">Rapide</string>
     <string name="onb_d_cta">Activer l\'antispam</string>
-    <string name="onb_m_role_q">Définir Contacts comme appli d\'identification et antispam par défaut ?</string>
+    <string name="onb_m_role_q">Définir #Contact comme appli d\'identification et antispam par défaut ?</string>
     <string name="onb_m_none">Aucune</string>
     <string name="onb_m_cancel">Annuler</string>
     <string name="onb_m_set_default">Par défaut</string>
@@ -978,7 +977,7 @@
         <item quantity="other">Historique des recherches · %1$d numéros</item>
     </plurals>
     <string name="blk_gate_title">Activez le blocage d’appels</string>
-    <string name="blk_gate_body">Choisissez Contacts comme appli d’identification et antispam. Cela prend quelques secondes.</string>
+    <string name="blk_gate_body">Choisissez #Contact comme appli d’identification et antispam. Cela prend quelques secondes.</string>
     <string name="blk_gate_tap">Touchez pour choisir</string>
     <string name="blk_gate_silent">Les numéros bloqués restent muets</string>
     <string name="blk_gate_silent_sub">Les appels des numéros bloqués sont rejetés avant que votre téléphone sonne</string>

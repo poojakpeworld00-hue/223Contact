@@ -116,7 +116,7 @@
     <string name="onb_d_chip_names">Names</string>
     <string name="onb_d_chip_fast">Fast</string>
     <string name="onb_d_cta">Turn on spam blocking</string>
-    <string name="onb_m_role_q">Set Contacts as your default caller ID &amp; spam app?</string>
+    <string name="onb_m_role_q">Set #Contact as your default caller ID &amp; spam app?</string>
     <string name="onb_m_none">None</string>
     <string name="onb_m_cancel">Cancel</string>
     <string name="onb_m_set_default">Set as default</string>

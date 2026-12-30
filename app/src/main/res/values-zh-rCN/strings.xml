@@ -102,14 +102,13 @@
     <string name="acc_turn_on">开启</string>
     <string name="acc_not_now">以后再说</string>
     <string name="acc_guide_title">如何开启</string>
-    <string name="acc_guide_hint_fsi">在列表中找到 Contacts，开启“允许全屏通知”</string>
-    <string name="acc_guide_hint_overlay">在列表中找到 Contacts，开启“允许显示在其他应用的上层”</string>
+    <string name="acc_guide_hint_fsi">在列表中找到 #Contact，开启“允许全屏通知”</string>
+    <string name="acc_guide_hint_overlay">在列表中找到 #Contact，开启“允许显示在其他应用的上层”</string>
     <string name="acc_guide_android">Android 设置</string>
     <string name="acc_guide_switch_fsi">允许全屏通知</string>
     <string name="acc_guide_switch_overlay">显示在其他应用的上层</string>
     <string name="acc_guide_app_calculator">计算器</string>
     <string name="acc_guide_app_calendar">日历</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">图库</string>
     <string name="acc_guide_app_maps">地图</string>
     <string name="acc_guide_app_music">音乐</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">显示姓名</string>
     <string name="onb_d_chip_fast">快速</string>
     <string name="onb_d_cta">开启垃圾拦截</string>
-    <string name="onb_m_role_q">要将 Contacts 设为默认的来电显示和垃圾来电应用吗？</string>
+    <string name="onb_m_role_q">要将 #Contact 设为默认的来电显示和垃圾来电应用吗？</string>
     <string name="onb_m_none">无</string>
     <string name="onb_m_cancel">取消</string>
     <string name="onb_m_set_default">设为默认应用</string>
@@ -928,7 +927,7 @@
         <item quantity="other">查询记录 · %1$d 个号码</item>
     </plurals>
     <string name="blk_gate_title">开启来电屏蔽</string>
-    <string name="blk_gate_body">选择 Contacts 作为来电显示和垃圾来电应用，只需几秒。</string>
+    <string name="blk_gate_body">选择 #Contact 作为来电显示和垃圾来电应用，只需几秒。</string>
     <string name="blk_gate_tap">点按选择</string>
     <string name="blk_gate_silent">已屏蔽的号码不会响铃</string>
     <string name="blk_gate_silent_sub">已屏蔽号码的来电会在手机响铃前被拒接</string>

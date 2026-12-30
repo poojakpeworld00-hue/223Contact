@@ -102,14 +102,13 @@
     <string name="acc_turn_on">இயக்கு</string>
     <string name="acc_not_now">பிறகு</string>
     <string name="acc_guide_title">இயக்குவது எப்படி</string>
-    <string name="acc_guide_hint_fsi">பட்டியலில் Contacts-ஐக் கண்டறிந்து “முழுத்திரை அறிவிப்புகளை அனுமதி” என்பதை இயக்கவும்</string>
-    <string name="acc_guide_hint_overlay">பட்டியலில் Contacts-ஐக் கண்டறிந்து “பிற ஆப்ஸின் மேலே காட்டுவதை அனுமதி” என்பதை இயக்கவும்</string>
+    <string name="acc_guide_hint_fsi">பட்டியலில் #Contact-ஐக் கண்டறிந்து “முழுத்திரை அறிவிப்புகளை அனுமதி” என்பதை இயக்கவும்</string>
+    <string name="acc_guide_hint_overlay">பட்டியலில் #Contact-ஐக் கண்டறிந்து “பிற ஆப்ஸின் மேலே காட்டுவதை அனுமதி” என்பதை இயக்கவும்</string>
     <string name="acc_guide_android">Android அமைப்புகள்</string>
     <string name="acc_guide_switch_fsi">முழுத்திரை அறிவிப்புகளை அனுமதி</string>
     <string name="acc_guide_switch_overlay">பிற ஆப்ஸின் மேலே காட்டுதல்</string>
     <string name="acc_guide_app_calculator">கால்குலேட்டர்</string>
     <string name="acc_guide_app_calendar">கேலெண்டர்</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">கேலரி</string>
     <string name="acc_guide_app_maps">வரைபடம்</string>
     <string name="acc_guide_app_music">இசை</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">பெயர்கள்</string>
     <string name="onb_d_chip_fast">வேகம்</string>
     <string name="onb_d_cta">ஸ்பேம் தடுப்பை இயக்கு</string>
-    <string name="onb_m_role_q">Contacts-ஐ இயல்பு அழைப்பாளர் ஐடி &amp; ஸ்பேம் ஆப்ஸாக அமைக்கவா?</string>
+    <string name="onb_m_role_q">#Contact-ஐ இயல்பு அழைப்பாளர் ஐடி &amp; ஸ்பேம் ஆப்ஸாக அமைக்கவா?</string>
     <string name="onb_m_none">ஏதுமில்லை</string>
     <string name="onb_m_cancel">ரத்துசெய்</string>
     <string name="onb_m_set_default">இயல்பாக்கு</string>
@@ -953,7 +952,7 @@
         <item quantity="other">தேடல் வரலாறு · %1$d எண்கள்</item>
     </plurals>
     <string name="blk_gate_title">அழைப்புத் தடுப்பை இயக்குங்கள்</string>
-    <string name="blk_gate_body">Contacts-ஐ உங்கள் அழைப்பாளர் ஐடி &amp; ஸ்பேம் ஆப்ஸாகத் தேர்ந்தெடுக்கவும். சில விநாடிகளே ஆகும்.</string>
+    <string name="blk_gate_body">#Contact-ஐ உங்கள் அழைப்பாளர் ஐடி &amp; ஸ்பேம் ஆப்ஸாகத் தேர்ந்தெடுக்கவும். சில விநாடிகளே ஆகும்.</string>
     <string name="blk_gate_tap">தேர்ந்தெடுக்க தட்டவும்</string>
     <string name="blk_gate_silent">தடுத்த எண்கள் ஒலிக்காது</string>
     <string name="blk_gate_silent_sub">தடுத்த எண்களின் அழைப்புகள் மொபைல் ஒலிக்கும் முன்பே நிராகரிக்கப்படும்</string>

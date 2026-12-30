@@ -36,10 +36,13 @@ class SettingsStore(ctx: Context) : SettingsRepository, CallSessionRepository {
         get() = sp.getString("language", "en") ?: "en"
         set(v) = sp.edit { putString("language", v) }
 
-    /** Caller ID is off until the user turns it on. */
+    /** Until the user sets the switch, Caller ID (and its popup) follows the system's "Caller ID & spam app" choice. */
     override var callerId: CallerIdSettings
-        get() = CallerIdSettings(sp.getBoolean("callerId", false), sp.getBoolean("popup", false), sp.getBoolean("warnSpam", true), sp.getBoolean("blockSpam", false))
+        get() = CallerIdSettings(sp.getBoolean("callerId", callerIdApp()), sp.getBoolean("popup", callerIdApp()), sp.getBoolean("warnSpam", true), sp.getBoolean("blockSpam", false))
         set(v) = sp.edit { putBoolean("callerId", v.enabled); putBoolean("popup", v.popup); putBoolean("warnSpam", v.warnSpam); putBoolean("blockSpam", v.blockSpam) }
+
+    private fun callerIdApp() = com.contacts.phone.sms.call.blocker.ui.block.CallBlocking.active(app) &&
+        com.contacts.phone.sms.call.blocker.ui.common.Perms.granted(app, com.contacts.phone.sms.call.blocker.ui.common.Perms.PHONE)
 
     override var recentsSeen: Long
         get() = sp.getLong("recentsSeen", 0L)

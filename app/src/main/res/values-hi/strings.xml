@@ -102,14 +102,13 @@
     <string name="acc_turn_on">चालू करें</string>
     <string name="acc_not_now">अभी नहीं</string>
     <string name="acc_guide_title">इसे चालू कैसे करें</string>
-    <string name="acc_guide_hint_fsi">सूची में Contacts ढूंढें और “पूरी स्क्रीन पर सूचनाएं दिखाने की अनुमति दें” चालू करें</string>
-    <string name="acc_guide_hint_overlay">सूची में Contacts ढूंढें और “दूसरे ऐप्लिकेशन के ऊपर दिखाने की अनुमति दें” चालू करें</string>
+    <string name="acc_guide_hint_fsi">सूची में #Contact ढूंढें और “पूरी स्क्रीन पर सूचनाएं दिखाने की अनुमति दें” चालू करें</string>
+    <string name="acc_guide_hint_overlay">सूची में #Contact ढूंढें और “दूसरे ऐप्लिकेशन के ऊपर दिखाने की अनुमति दें” चालू करें</string>
     <string name="acc_guide_android">Android सेटिंग</string>
     <string name="acc_guide_switch_fsi">पूरी स्क्रीन पर सूचनाएं दिखाने की अनुमति दें</string>
     <string name="acc_guide_switch_overlay">दूसरे ऐप्लिकेशन के ऊपर दिखाएं</string>
     <string name="acc_guide_app_calculator">कैलकुलेटर</string>
     <string name="acc_guide_app_calendar">कैलेंडर</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">गैलरी</string>
     <string name="acc_guide_app_maps">मैप</string>
     <string name="acc_guide_app_music">संगीत</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">नाम</string>
     <string name="onb_d_chip_fast">तेज़</string>
     <string name="onb_d_cta">स्पैम ब्लॉकिंग चालू करें</string>
-    <string name="onb_m_role_q">Contacts को अपना डिफ़ॉल्ट कॉलर आईडी और स्पैम ऐप्लिकेशन बनाएं?</string>
+    <string name="onb_m_role_q">#Contact को अपना डिफ़ॉल्ट कॉलर आईडी और स्पैम ऐप्लिकेशन बनाएं?</string>
     <string name="onb_m_none">कोई नहीं</string>
     <string name="onb_m_cancel">रद्द करें</string>
     <string name="onb_m_set_default">डिफ़ॉल्ट बनाएं</string>
@@ -953,7 +952,7 @@
         <item quantity="other">खोज इतिहास · %1$d नंबर</item>
     </plurals>
     <string name="blk_gate_title">कॉल ब्लॉकिंग चालू करें</string>
-    <string name="blk_gate_body">Contacts को अपना कॉलर आईडी और स्पैम ऐप्लिकेशन चुनें। बस कुछ सेकंड लगेंगे।</string>
+    <string name="blk_gate_body">#Contact को अपना कॉलर आईडी और स्पैम ऐप्लिकेशन चुनें। बस कुछ सेकंड लगेंगे।</string>
     <string name="blk_gate_tap">चुनने के लिए टैप करें</string>
     <string name="blk_gate_silent">ब्लॉक किए गए नंबर की घंटी नहीं बजती</string>
     <string name="blk_gate_silent_sub">ब्लॉक किए गए नंबर के कॉल घंटी बजने से पहले ही काट दिए जाते हैं</string>

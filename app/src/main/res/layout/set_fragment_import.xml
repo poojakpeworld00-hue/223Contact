@@ -246,6 +246,13 @@
                 android:paddingTop="14dp"
                 app:gap="10dp">
 
+                <!-- Native ad (inapp_flow.Import.native) above "Import from"; a new one on every tab change. -->
+                <FrameLayout
+                    android:id="@+id/adNative"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
                 <TextView
                     android:id="@+id/section"
                     style="@style/T.Section"
@@ -287,13 +294,6 @@
                         android:textColor="@color/on_soft"
                         android:textSize="13sp" />
                 </com.contacts.phone.sms.call.blocker.ui.widget.Box>
-
-                <!-- Reference ScreenNative("Import") under the privacy note. -->
-                <FrameLayout
-                    android:id="@+id/adNative"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:visibility="gone" />
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
         </LinearLayout>
     </ScrollView>

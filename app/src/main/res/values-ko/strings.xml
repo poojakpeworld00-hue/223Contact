@@ -102,14 +102,13 @@
     <string name="acc_turn_on">켜기</string>
     <string name="acc_not_now">나중에</string>
     <string name="acc_guide_title">켜는 방법</string>
-    <string name="acc_guide_hint_fsi">목록에서 Contacts를 찾아 ‘전체 화면 알림 허용’을 켜세요</string>
-    <string name="acc_guide_hint_overlay">목록에서 Contacts를 찾아 ‘다른 앱 위에 표시 허용’을 켜세요</string>
+    <string name="acc_guide_hint_fsi">목록에서 #Contact를 찾아 ‘전체 화면 알림 허용’을 켜세요</string>
+    <string name="acc_guide_hint_overlay">목록에서 #Contact를 찾아 ‘다른 앱 위에 표시 허용’을 켜세요</string>
     <string name="acc_guide_android">Android 설정</string>
     <string name="acc_guide_switch_fsi">전체 화면 알림 허용</string>
     <string name="acc_guide_switch_overlay">다른 앱 위에 표시</string>
     <string name="acc_guide_app_calculator">계산기</string>
     <string name="acc_guide_app_calendar">캘린더</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">갤러리</string>
     <string name="acc_guide_app_maps">지도</string>
     <string name="acc_guide_app_music">음악</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">이름 표시</string>
     <string name="onb_d_chip_fast">빠름</string>
     <string name="onb_d_cta">스팸 차단 켜기</string>
-    <string name="onb_m_role_q">Contacts를 기본 발신자 정보 및 스팸 앱으로 설정할까요?</string>
+    <string name="onb_m_role_q">#Contact를 기본 발신자 정보 및 스팸 앱으로 설정할까요?</string>
     <string name="onb_m_none">없음</string>
     <string name="onb_m_cancel">취소</string>
     <string name="onb_m_set_default">기본으로 설정</string>
@@ -928,7 +927,7 @@
         <item quantity="other">조회 기록 · 번호 %1$d개</item>
     </plurals>
     <string name="blk_gate_title">통화 차단 켜기</string>
-    <string name="blk_gate_body">Contacts를 발신자 정보 및 스팸 앱으로 선택하세요. 몇 초면 됩니다.</string>
+    <string name="blk_gate_body">#Contact를 발신자 정보 및 스팸 앱으로 선택하세요. 몇 초면 됩니다.</string>
     <string name="blk_gate_tap">탭하여 선택</string>
     <string name="blk_gate_silent">차단한 번호는 울리지 않습니다</string>
     <string name="blk_gate_silent_sub">차단한 번호의 전화는 벨이 울리기 전에 거절돼요</string>

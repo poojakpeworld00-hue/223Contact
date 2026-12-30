@@ -50,7 +50,7 @@ object CallerOverlay {
     fun show(ctx: Context, number: String, overKeyguard: Boolean = false) {
         hide(ctx)
         AfterCallConfig.markPopupShown(ctx)
-        if (!overKeyguard && locked(ctx)) return lockedCard(ctx, number)
+        if (!android.provider.Settings.canDrawOverlays(ctx) || !overKeyguard && locked(ctx)) return lockedCard(ctx, number)
         val wm = ctx.getSystemService(WindowManager::class.java) ?: return
         val c = themed(ctx)
         val b = CallOverlayCardBinding.inflate(LayoutInflater.from(c))
@@ -90,14 +90,15 @@ object CallerOverlay {
 
     /** Full-screen notification first (a screen-off phone refuses a background start), else the overlay start. */
     private fun lockedCard(ctx: Context, number: String) {
-        if (!LockedCallerActivity.alert(ctx, number)) OverlayStart.start(ctx, LockedCallerActivity.intent(ctx, number))
+        val card = LockedCallerActivity.intent(ctx, number)
+        if (!CallAlert.show(ctx, CallAlert.RINGING, card, ctx.getString(R.string.caller_locked_title), number)) OverlayStart.start(ctx, card)
     }
 
     fun locked(ctx: Context) = ctx.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
 
     fun hide(ctx: Context) {
         LockedCallerActivity.close()
-        LockedCallerActivity.cancelAlert(ctx)
+        CallAlert.cancel(ctx, CallAlert.RINGING)
         job?.cancel()
         job = null
         val v = view ?: return

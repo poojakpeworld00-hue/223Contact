@@ -102,14 +102,13 @@
     <string name="acc_turn_on">Hidupkan</string>
     <string name="acc_not_now">Bukan sekarang</string>
     <string name="acc_guide_title">Cara menghidupkannya</string>
-    <string name="acc_guide_hint_fsi">Cari Contacts dalam senarai dan hidupkan “Benarkan pemberitahuan skrin penuh”</string>
-    <string name="acc_guide_hint_overlay">Cari Contacts dalam senarai dan hidupkan “Benarkan pemaparan di atas apl lain”</string>
+    <string name="acc_guide_hint_fsi">Cari #Contact dalam senarai dan hidupkan “Benarkan pemberitahuan skrin penuh”</string>
+    <string name="acc_guide_hint_overlay">Cari #Contact dalam senarai dan hidupkan “Benarkan pemaparan di atas apl lain”</string>
     <string name="acc_guide_android">Tetapan Android</string>
     <string name="acc_guide_switch_fsi">Benarkan pemberitahuan skrin penuh</string>
     <string name="acc_guide_switch_overlay">Paparkan di atas apl lain</string>
     <string name="acc_guide_app_calculator">Kalkulator</string>
     <string name="acc_guide_app_calendar">Kalendar</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">Galeri</string>
     <string name="acc_guide_app_maps">Maps</string>
     <string name="acc_guide_app_music">Muzik</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">Nama</string>
     <string name="onb_d_chip_fast">Pantas</string>
     <string name="onb_d_cta">Hidupkan sekatan spam</string>
-    <string name="onb_m_role_q">Tetapkan Contacts sebagai apl ID pemanggil &amp; spam lalai anda?</string>
+    <string name="onb_m_role_q">Tetapkan #Contact sebagai apl ID pemanggil &amp; spam lalai anda?</string>
     <string name="onb_m_none">Tiada</string>
     <string name="onb_m_cancel">Batal</string>
     <string name="onb_m_set_default">Jadikan lalai</string>
@@ -928,7 +927,7 @@
         <item quantity="other">Sejarah carian · %1$d nombor</item>
     </plurals>
     <string name="blk_gate_title">Hidupkan sekatan panggilan</string>
-    <string name="blk_gate_body">Pilih Contacts sebagai apl ID pemanggil &amp; spam anda. Hanya beberapa saat.</string>
+    <string name="blk_gate_body">Pilih #Contact sebagai apl ID pemanggil &amp; spam anda. Hanya beberapa saat.</string>
     <string name="blk_gate_tap">Ketik untuk memilih</string>
     <string name="blk_gate_silent">Nombor yang disekat tidak berdering</string>
     <string name="blk_gate_silent_sub">Panggilan daripada nombor yang disekat ditolak sebelum telefon berdering</string>

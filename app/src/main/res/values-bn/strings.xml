@@ -102,14 +102,13 @@
     <string name="acc_turn_on">চালু করুন</string>
     <string name="acc_not_now">এখন নয়</string>
     <string name="acc_guide_title">কীভাবে চালু করবেন</string>
-    <string name="acc_guide_hint_fsi">তালিকায় Contacts খুঁজে “ফুল স্ক্রিন বিজ্ঞপ্তির অনুমতি দিন” চালু করুন</string>
-    <string name="acc_guide_hint_overlay">তালিকায় Contacts খুঁজে “অন্য অ্যাপের উপর দেখানোর অনুমতি দিন” চালু করুন</string>
+    <string name="acc_guide_hint_fsi">তালিকায় #Contact খুঁজে “ফুল স্ক্রিন বিজ্ঞপ্তির অনুমতি দিন” চালু করুন</string>
+    <string name="acc_guide_hint_overlay">তালিকায় #Contact খুঁজে “অন্য অ্যাপের উপর দেখানোর অনুমতি দিন” চালু করুন</string>
     <string name="acc_guide_android">Android সেটিংস</string>
     <string name="acc_guide_switch_fsi">ফুল স্ক্রিন বিজ্ঞপ্তির অনুমতি দিন</string>
     <string name="acc_guide_switch_overlay">অন্য অ্যাপের উপরে দেখানো</string>
     <string name="acc_guide_app_calculator">ক্যালকুলেটর</string>
     <string name="acc_guide_app_calendar">ক্যালেন্ডার</string>
-    <string name="acc_guide_app_contacts">Contacts</string>
     <string name="acc_guide_app_gallery">গ্যালারি</string>
     <string name="acc_guide_app_maps">ম্যাপ</string>
     <string name="acc_guide_app_music">মিউজিক</string>
@@ -678,7 +677,7 @@
     <string name="onb_d_chip_names">নাম</string>
     <string name="onb_d_chip_fast">দ্রুত</string>
     <string name="onb_d_cta">স্প্যাম ব্লকিং চালু করুন</string>
-    <string name="onb_m_role_q">Contacts-কে আপনার ডিফল্ট কলার আইডি ও স্প্যাম অ্যাপ করবেন?</string>
+    <string name="onb_m_role_q">#Contact-কে আপনার ডিফল্ট কলার আইডি ও স্প্যাম অ্যাপ করবেন?</string>
     <string name="onb_m_none">কোনওটি নয়</string>
     <string name="onb_m_cancel">বাতিল</string>
     <string name="onb_m_set_default">ডিফল্ট করুন</string>
@@ -953,7 +952,7 @@
         <item quantity="other">লুকআপ ইতিহাস · %1$dটি নম্বর</item>
     </plurals>
     <string name="blk_gate_title">কল ব্লকিং চালু করুন</string>
-    <string name="blk_gate_body">Contacts-কে আপনার কলার আইডি ও স্প্যাম অ্যাপ হিসেবে বেছে নিন। মাত্র কয়েক সেকেন্ড লাগবে।</string>
+    <string name="blk_gate_body">#Contact-কে আপনার কলার আইডি ও স্প্যাম অ্যাপ হিসেবে বেছে নিন। মাত্র কয়েক সেকেন্ড লাগবে।</string>
     <string name="blk_gate_tap">বেছে নিতে ট্যাপ করুন</string>
     <string name="blk_gate_silent">ব্লক করা নম্বর নীরব থাকে</string>
     <string name="blk_gate_silent_sub">ফোন রিং হওয়ার আগেই ব্লক করা নম্বরের কল আটকে দেওয়া হবে</string>

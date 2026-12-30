@@ -91,6 +91,7 @@ class AfterCallActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val dark = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         val bars = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+        CallAlert.cancel(this, CallAlert.ENDED)
         enableEdgeToEdge(bars, bars)
         window.hideNavigationBar()
         super.onCreate(savedInstanceState)

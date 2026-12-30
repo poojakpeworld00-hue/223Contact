@@ -124,8 +124,8 @@ object BlockUi {
             s.sub.text = sub
         }
         row(b.why, R.drawable.ic_bell_off, a.getString(R.string.blk_gate_silent), a.getString(R.string.blk_gate_silent_sub))
-        // The full name: the popup often lists the phone's own "Contacts" too.
-        row(b.how, R.drawable.ic_radio_on, a.getString(R.string.blk_gate_next, bidi(a.getString(R.string.app_name))), a.getString(R.string.blk_gate_then, a.getString(R.string.onb_m_set_default)))
+        // The name as the popup lists it, which often has the phone's own "Contacts" too.
+        row(b.how, R.drawable.ic_radio_on, a.getString(R.string.blk_gate_next, bidi(a.getString(R.string.system_label))), a.getString(R.string.blk_gate_then, a.getString(R.string.onb_m_set_default)))
         b.why.root.tag = "rise d3"
         b.how.root.tag = "rise d5"
         val o = Overlay(a, owner, b.root, b.scrim, b.sheet, sheet = true)

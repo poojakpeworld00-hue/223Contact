@@ -63,31 +63,5 @@ class LockedCallerActivity : AppCompatActivity() {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
 
         fun close() { current?.get()?.finish(); current = null }
-
-        private const val CHANNEL = "caller_locked"
-        private const val ID = 7403
-
-        /** Opens the card through a silent full-screen notification; false when notifications are off. */
-        fun alert(c: Context, number: String): Boolean {
-            val nm = androidx.core.app.NotificationManagerCompat.from(c)
-            if (!nm.areNotificationsEnabled()) return false
-            c.getSystemService(android.app.NotificationManager::class.java).createNotificationChannel(
-                android.app.NotificationChannel(CHANNEL, c.getString(com.contacts.phone.sms.call.blocker.R.string.caller_locked_channel), android.app.NotificationManager.IMPORTANCE_HIGH)
-                    .apply { setShowBadge(false); setSound(null, null); enableVibration(false) },
-            )
-            val open = android.app.PendingIntent.getActivity(c, ID, intent(c, number), android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)
-            val title = c.getString(com.contacts.phone.sms.call.blocker.R.string.caller_locked_title)
-            val public = androidx.core.app.NotificationCompat.Builder(c, CHANNEL).setSmallIcon(com.contacts.phone.sms.call.blocker.R.drawable.ic_notif).setContentTitle(title).build()
-            val n = androidx.core.app.NotificationCompat.Builder(c, CHANNEL).setSmallIcon(com.contacts.phone.sms.call.blocker.R.drawable.ic_notif)
-                .setContentTitle(title).setContentText(number)
-                .setCategory(androidx.core.app.NotificationCompat.CATEGORY_CALL).setPriority(androidx.core.app.NotificationCompat.PRIORITY_HIGH)
-                .setVisibility(androidx.core.app.NotificationCompat.VISIBILITY_PRIVATE).setPublicVersion(public)
-                .setContentIntent(open).setFullScreenIntent(open, true).setSilent(true)
-                .setAutoCancel(true).setTimeoutAfter(2 * 60_000L)
-                .build()
-            return runCatching { nm.notify(ID, n) }.isSuccess
-        }
-
-        fun cancelAlert(c: Context) = androidx.core.app.NotificationManagerCompat.from(c).cancel(ID)
     }
 }

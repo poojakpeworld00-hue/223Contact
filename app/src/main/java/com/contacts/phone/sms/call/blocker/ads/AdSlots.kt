@@ -110,8 +110,6 @@ object AdSlots {
             if (!AdConfig.allows(c, "banner") || !AdConfig.bool(c, "BannerAds")) return@slot
             val b = AdConfig.screenPiece(c, screen, "banner")
             if (b?.optBoolean("show", true) == false) return@slot
-            // A fixed [maxH] dp slot: the inline banner's own height varies per ad, the screen around it must not move.
-            container.layoutParams = container.layoutParams?.apply { height = c.dp(maxH) }
             bannerAd(owner, container, bannerId.ifBlank { b?.optString("id").orEmpty().ifBlank { AdConfig.str(c, "googleBanner") } }, "inline", screen, maxH)
         }
     }
@@ -122,11 +120,19 @@ object AdSlots {
      */
     fun smsAlertAd(owner: LifecycleOwner, container: ViewGroup) = slot(owner, container, refresh = true) { c ->
         val screen = com.contacts.phone.sms.call.blocker.sms.SmsAlertConfig.SCREEN
-        if (AdConfig.bottomAd(c, screen) != "banner") return@slot fillScreenNative(owner, container, c, screen, defaultType = "nb")
+        val banner = AdConfig.bottomAd(c, screen) == "banner"
+        smsEdge(container, banner)
+        if (!banner) return@slot fillScreenNative(owner, container, c, screen, defaultType = "nb")
         if (!AdConfig.allows(c, "banner") || !AdConfig.bool(c, "BannerAds")) return@slot
         val b = AdConfig.screenPiece(c, screen, "banner")
         bannerAd(owner, container, b?.optString("id").orEmpty().trim().ifBlank { AdConfig.str(c, "googleBanner") }, b?.optString("type").orEmpty().ifBlank { "inline" },
             screen, (b?.optInt("max_height", 250) ?: 250).coerceIn(50, 300))
+    }
+
+    /** On the message card a banner has no margin at all; a native keeps the card's own. */
+    private fun smsEdge(container: ViewGroup, banner: Boolean) {
+        val side = if (banner) 0 else container.context.dp(15)
+        container.layoutParams = (container.layoutParams as ViewGroup.MarginLayoutParams).apply { setMargins(side, 0, side, if (banner) 0 else container.context.dp(16)) }
     }
 
     /**
@@ -365,7 +371,7 @@ object AdSlots {
         if (unit.isBlank()) return bannerFailed(owner, container, placement, fallback)
         val t = type.trim().lowercase()
         val frame = FrameLayout(ctx)
-        val skeleton = if (Ads.online(ctx)) SkeletonBlock(ctx, if (fallback.startsWith("caller_")) 0f else ctx.dp(8).toFloat()).also {
+        val skeleton = if (Ads.online(ctx)) SkeletonBlock(ctx, if (fallback.startsWith("caller_") || placement == com.contacts.phone.sms.call.blocker.sms.SmsAlertConfig.SCREEN) 0f else ctx.dp(8).toFloat()).also {
             frame.addView(it, FrameLayout.LayoutParams(MATCH_PARENT, ctx.dp(if (t == "inline") maxHeightDp ?: 250 else BANNER_DP), Gravity.CENTER))
         } else null
         show(container, frame)
@@ -406,6 +412,7 @@ object AdSlots {
     private fun bannerFailed(owner: LifecycleOwner, container: ViewGroup, placement: String, type: String) {
         val c = container.context
         if (type.startsWith("caller_")) callerEdge(container, false)
+        if (placement == com.contacts.phone.sms.call.blocker.sms.SmsAlertConfig.SCREEN) smsEdge(container, false)
         if (AdConfig.root(c).optBoolean("banner_fallback_native", true) && AdConfig.allows(c, "native") && AdConfig.bool(c, "NativeAd"))
             nativeAd(owner, container, AdConfig.str(c, "googleNative"), type, placement)
         else houseOrHide(container, big = false, placement)

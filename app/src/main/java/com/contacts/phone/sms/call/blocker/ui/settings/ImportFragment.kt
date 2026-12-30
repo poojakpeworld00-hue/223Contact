@@ -52,8 +52,8 @@ class ImportFragment : Fragment() {
         AdSlots.screenNative(viewLifecycleOwner, b.adNative, "Import")
         AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "Import")
         b.top.titles(R.string.set_imp_eyebrow, R.string.set_imp_title)
-        b.tabImport.setOnClickListener { vm.setTab(false) }
-        b.tabExport.setOnClickListener { vm.setTab(true) }
+        b.tabImport.setOnClickListener { openTab(false) }
+        b.tabExport.setOnClickListener { openTab(true) }
         b.opt0.root.setOnClickListener { vm.pick(0) }
         b.opt1.root.setOnClickListener { vm.pick(1) }
         b.cta.setOnClickListener { start() }
@@ -62,6 +62,13 @@ class ImportFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { vm.state.collect(::render) }
         }
+    }
+
+    /** Another tab brings a new native. */
+    private fun openTab(export: Boolean) {
+        if (vm.state.value.export == export) return
+        vm.setTab(export)
+        AdSlots.screenNative(viewLifecycleOwner, b.adNative, "Import")
     }
 
     private fun start() {
