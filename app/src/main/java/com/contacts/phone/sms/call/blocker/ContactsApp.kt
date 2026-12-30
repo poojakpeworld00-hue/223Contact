@@ -35,6 +35,8 @@ class ContactsApp : Application() {
             splashActivity = MainActivity::class.java,
             richPushActivity = com.contacts.phone.sms.call.blocker.call.AfterCallActivity::class.java,
         )
+        // Debug installs count as paid, so the paid half of the ad config is what gets tested ("organic" for the other half).
+        if (BuildConfig.DEBUG) LightHouse.debugForceInstallSource("paid")
         LightHouse.initialize(
             this,
             LightHouseConfig(
