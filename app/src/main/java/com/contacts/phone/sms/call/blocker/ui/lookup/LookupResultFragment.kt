@@ -296,11 +296,13 @@ class LookupResultFragment : Fragment() {
         val ctx = requireContext()
         if (revealing) return
         if (!LookupReveal.canReveal(ctx)) return limitDialog(this)
+        val unit = LookupReveal.unit(ctx, name, other)
+        Rewarded.preload(ctx, unit)
         revealDialog(this, full = name == LookupReveal.FULL, other = other) {
             val a = activity ?: return@revealDialog
             revealing = true
             // Rewarded shows its own wait spinner.
-            Rewarded.show(a, placement = "reveal", adOnly = true) { res ->
+            Rewarded.show(a, unit, "reveal", adOnly = true) { res ->
                 revealing = false
                 if (res == Rewarded.Result.UNAVAILABLE) Toast.makeText(a, R.string.lk_reveal_no_ad, Toast.LENGTH_SHORT).show()
                 if (res == Rewarded.Result.EARNED && _b != null) earned(r, name)

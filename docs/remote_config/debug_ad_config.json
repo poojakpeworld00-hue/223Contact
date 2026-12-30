@@ -949,7 +949,12 @@
     },
     "lookup_reveal": {
       "enabled": true,
-      "daily_limit": 3
+      "daily_limit": 3,
+      "ids": {
+        "name": "ca-app-pub-3940256099942544/5224354917",
+        "full_details": "ca-app-pub-3940256099942544/5224354917",
+        "also_known_as": "ca-app-pub-3940256099942544/5224354917"
+      }
     },
     "perm_placement": {
       "notification": "splash,home",
@@ -2057,7 +2062,12 @@
     },
     "lookup_reveal": {
       "enabled": true,
-      "daily_limit": 3
+      "daily_limit": 3,
+      "ids": {
+        "name": "ca-app-pub-3940256099942544/5224354917",
+        "full_details": "ca-app-pub-3940256099942544/5224354917",
+        "also_known_as": "ca-app-pub-3940256099942544/5224354917"
+      }
     },
     "perm_placement": {
       "notification": "splash,home",

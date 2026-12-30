@@ -20,13 +20,18 @@ import java.util.TimeZone
  * Name reveal (reference LookupReveal): each caller-ID name (not a saved contact) stays hidden until the user
  * watches a rewarded ad for it: the main name, each "Also known as" name and the number's "Full details". A reveal lasts
  * for that look only: a new lookup of the number blurs them again. At most `lookup_reveal.daily_limit` reveals a day
- * (default 5, 0 = no cap). `lookup_reveal.enabled: false` shows every name openly.
+ * (default 5, 0 = no cap). `lookup_reveal.enabled: false` shows every name openly. Each kind has its own rewarded unit in
+ * `lookup_reveal.ids {name, full_details, also_known_as}`; a blank one uses `googleRewarded`.
  */
 object LookupReveal {
     private const val QUOTA = "reveal_quota"
     private fun cfg(c: Context): JSONObject? = AdConfig.obj(c, "lookup_reveal")
     private fun enabled(c: Context) = cfg(c)?.optBoolean("enabled", true) ?: true
     fun limit(c: Context) = (cfg(c)?.optInt("daily_limit", 5) ?: 5).coerceAtLeast(0)
+
+    /** The rewarded unit for the main name, the full details ([name] = [FULL]) or an [other] name; "" = `googleRewarded`. */
+    fun unit(c: Context, name: String, other: Boolean) =
+        cfg(c)?.optJSONObject("ids")?.optString(if (name == FULL) "full_details" else if (other) "also_known_as" else "name").orEmpty().trim()
 
     /** One reveal unlocks one name of one number. */
     private fun id(number: String, name: String) = LookupStore.key(number) + "|" + name.trim().lowercase()

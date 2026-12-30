@@ -949,7 +949,12 @@
     },
     "lookup_reveal": {
       "enabled": true,
-      "daily_limit": 5
+      "daily_limit": 5,
+      "ids": {
+        "name": "",
+        "full_details": "",
+        "also_known_as": ""
+      }
     },
     "perm_placement": {
       "notification": "splash,home",
@@ -2057,7 +2062,12 @@
     },
     "lookup_reveal": {
       "enabled": true,
-      "daily_limit": 5
+      "daily_limit": 5,
+      "ids": {
+        "name": "",
+        "full_details": "",
+        "also_known_as": ""
+      }
     },
     "perm_placement": {
       "notification": "splash,home",
