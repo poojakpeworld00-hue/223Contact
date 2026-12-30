@@ -1101,12 +1101,20 @@
     },
     "native_style": {
       "light": {
-        "cta": "#16A34A",
-        "cta_text": "#FFFFFF"
+        "card": "#F0FDF4",
+        "title": "#14532D",
+        "body": "#3F6B50",
+        "cta": "#15803D",
+        "cta_text": "#FFFFFF",
+        "border": "#BBF7D0"
       },
       "dark": {
-        "cta": "#16A34A",
-        "cta_text": "#FFFFFF"
+        "card": "#12261B",
+        "title": "#ECFDF3",
+        "body": "#A7C9B4",
+        "cta": "#15803D",
+        "cta_text": "#FFFFFF",
+        "border": "#245239"
       }
     },
     "banner_fallback_native": true
@@ -2213,12 +2221,20 @@
     },
     "native_style": {
       "light": {
+        "card": "#FFFFFF",
+        "title": "#0B1B2E",
+        "body": "#5B6B7F",
         "cta": "#0A6CDB",
-        "cta_text": "#FFFFFF"
+        "cta_text": "#FFFFFF",
+        "border": "#E2E8F1"
       },
       "dark": {
-        "cta": "#0A6CDB",
-        "cta_text": "#FFFFFF"
+        "card": "#212429",
+        "title": "#F3F6FA",
+        "body": "#ACB2BC",
+        "cta": "#0071E3",
+        "cta_text": "#FFFFFF",
+        "border": "#3A3F48"
       }
     },
     "banner_fallback_native": true
