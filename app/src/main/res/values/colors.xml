@@ -52,7 +52,6 @@
     <color name="white">#FFFFFF</color>
     <color name="white16">#29FFFFFF</color>
     <color name="scrim">#730B1B2E</color>
-    <color name="launcher_bg">#0198FE</color>
     <!-- Launcher shortcut tiles (fixed in dark mode too, like system shortcuts). -->
     <color name="shortcut_lookup_bg">#FFFFFF</color>
     <color name="shortcut_uninstall_bg">#E5352B</color>

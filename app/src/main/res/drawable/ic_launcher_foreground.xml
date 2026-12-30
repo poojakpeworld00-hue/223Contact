@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Design app icon glyph: the phone stroke icon, white, half the icon size (100 of 200). -->
+<!-- Themed (one-colour) launcher icon: the handset of ic_launcher_fg, in the middle 72 of 108. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="30" android:translateY="30" android:scaleX="2" android:scaleY="2">
-        <path android:pathData="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"
-            android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <group android:translateX="18" android:translateY="18" android:scaleX="0.0703125" android:scaleY="0.0703125">
+        <path android:pathData="M348 196C376 195 393 208 406 230C424 261 438 290 452 318C464 343 462 366 444 385C424 405 398 421 380 441C366 456 364 470 375 489C391 516 414 546 441 574C473 608 510 637 544 659C566 673 587 673 606 659C627 643 642 618 664 598C686 578 715 572 746 583C778 595 814 616 842 634C867 650 877 675 873 703C867 744 843 784 804 814C768 842 726 854 680 853C612 851 545 822 484 785C408 739 345 681 291 604C249 544 212 483 197 427C182 366 192 308 226 264C255 229 304 198 348 196Z"
+            android:fillColor="#FFFFFFFF" />
     </group>
 </vector>
