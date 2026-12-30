@@ -4,9 +4,10 @@ h1{font-size:22px;margin:0 0 4px}p{color:#6B7280;margin:0 0 18px}section{backgro
 .h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #E5E7EB}.h b{font-family:ui-monospace,monospace;font-size:15px}.h span{color:#6B7280;margin-left:8px;font-size:12px}
 button{background:#087F5B;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}button.ok{background:#111827}
 pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;background:#FAFAFA}</style></head><body><main>
-<h1>Remote Config · Contacts: Lookup</h1><p>Firebase console → Remote Config → add each key as type JSON and paste its value. Package com.contacts.callerid.number.lookup.</p><section><div class="h"><div><b>ad_config</b><span>2 · JSON · 47,050 bytes</span></div><button onclick="cp('ad_config',this)">Copy value</button></div><pre id="ad_config">{
+<h1>Remote Config · Contacts: Lookup</h1><p>Firebase console → Remote Config → add each key as type JSON and paste its value. Package com.contacts.phone.sms.call.blocker.</p><section><div class="h"><div><b>ad_config</b><span>2 · JSON · 51,635 bytes</span></div><button onclick="cp('ad_config',this)">Copy value</button></div><pre id="ad_config">{
   &quot;atlas_onic&quot;: {
     &quot;IsAdsON&quot;: true,
+    &quot;sms_refresh_min&quot;: 30,
     &quot;IsAdType&quot;: &quot;Google&quot;,
     &quot;InterAds&quot;: true,
     &quot;BannerAds&quot;: true,
@@ -20,15 +21,15 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     &quot;googleAppopen&quot;: &quot;&quot;,
     &quot;googleNative&quot;: &quot;&quot;,
     &quot;googleBanner&quot;: &quot;&quot;,
-    &quot;InterCounter&quot;: 15,
-    &quot;InterBackCounter&quot;: 50,
-    &quot;AppopenCooldownSec&quot;: 30,
+    &quot;InterCounter&quot;: 4,
+    &quot;InterBackCounter&quot;: 6,
+    &quot;AppopenCooldownSec&quot;: 0,
     &quot;placements&quot;: {
       &quot;onboarding&quot;: {
         &quot;ads_on&quot;: true
       },
       &quot;splash&quot;: {
-        &quot;ads_on&quot;: true
+        &quot;ads_on&quot;: false
       },
       &quot;back&quot;: {
         &quot;ads_on&quot;: true
@@ -37,11 +38,11 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;ads_on&quot;: true
       },
       &quot;uninstall&quot;: {
-        &quot;ads_on&quot;: true
+        &quot;ads_on&quot;: false
       }
     },
     &quot;splash&quot;: {
-      &quot;enabled&quot;: true,
+      &quot;enabled&quot;: false,
       &quot;wait_ms&quot;: 6000,
       &quot;rule&quot;: {
         &quot;skip_launches&quot;: 0,
@@ -69,28 +70,28 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;type&quot;: &quot;simple&quot;,
       &quot;thanks_delay&quot;: 3,
       &quot;splash_ad&quot;: {
-        &quot;show&quot;: true,
+        &quot;show&quot;: false,
         &quot;type&quot;: &quot;app_open&quot;
       },
       &quot;pages&quot;: {
         &quot;language&quot;: {
-          &quot;native&quot;: true,
-          &quot;inter&quot;: true
+          &quot;native&quot;: false,
+          &quot;inter&quot;: false
         },
         &quot;sorry&quot;: {
-          &quot;native&quot;: true,
-          &quot;inter&quot;: true
+          &quot;native&quot;: false,
+          &quot;inter&quot;: false
         },
         &quot;reason&quot;: {
-          &quot;native&quot;: true,
-          &quot;inter&quot;: true
+          &quot;native&quot;: false,
+          &quot;inter&quot;: false
         },
         &quot;progress&quot;: {
-          &quot;native&quot;: true,
-          &quot;inter&quot;: true
+          &quot;native&quot;: false,
+          &quot;inter&quot;: false
         },
         &quot;thanks&quot;: {
-          &quot;native&quot;: true,
+          &quot;native&quot;: false,
           &quot;inter&quot;: false
         }
       }
@@ -105,7 +106,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: false,
+            &quot;enabled&quot;: true,
             &quot;type&quot;: &quot;big_native&quot;,
             &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
@@ -471,7 +472,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_click&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 3,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -507,7 +508,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_back&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 50,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -543,56 +544,70 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       },
       &quot;HomeRecents&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Settings&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;BlockPick&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;SmsThread&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;adaptive&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Blocked&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Detail&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;CallerId&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;big&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Import&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Language&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;big&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Lookup&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
@@ -600,7 +615,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;AfterCallActivity&quot;: {
         &quot;bottom_ad&quot;: &quot;banner&quot;,
         &quot;banner&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;inline&quot;,
           &quot;id&quot;: &quot;&quot;,
           &quot;max_height&quot;: 300
@@ -613,7 +628,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_click&quot;: {
           &quot;enabled&quot;: false,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 15,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -647,9 +662,9 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
           ]
         },
         &quot;on_back&quot;: {
-          &quot;enabled&quot;: true,
+          &quot;enabled&quot;: false,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 50,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -685,14 +700,14 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       },
       &quot;UninstallActivity&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;big&quot;,
           &quot;id&quot;: &quot;&quot;
         },
         &quot;on_click&quot;: {
-          &quot;enabled&quot;: true,
+          &quot;enabled&quot;: false,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 15,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -726,9 +741,9 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
           ]
         },
         &quot;on_back&quot;: {
-          &quot;enabled&quot;: true,
+          &quot;enabled&quot;: false,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 50,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -764,7 +779,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       },
       &quot;CountryActivity&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid&quot;,
           &quot;id&quot;: &quot;&quot;
         }
@@ -773,6 +788,72 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;banner&quot;: {
           &quot;show&quot;: true,
           &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeSettings&quot;: {
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 10,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;HomeKeypad&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeContacts&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeFavorites&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeMessages&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       }
@@ -877,16 +958,17 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;daily_limit&quot;: 5
     },
     &quot;perm_placement&quot;: {
-      &quot;notification&quot;: &quot;splash,language,onboarding,home&quot;,
-      &quot;phone_state&quot;: &quot;splash,language,onboarding,home&quot;,
+      &quot;notification&quot;: &quot;splash,home&quot;,
+      &quot;phone_state&quot;: &quot;home&quot;,
       &quot;contacts&quot;: &quot;home&quot;,
       &quot;call_log&quot;: &quot;home&quot;,
-      &quot;call_phone&quot;: &quot;home&quot;,
+      &quot;call_phone&quot;: &quot;off&quot;,
+      &quot;sms&quot;: &quot;home&quot;,
       &quot;overlay&quot;: &quot;callerid,home&quot;,
-      &quot;fsi&quot;: &quot;callerid,home&quot;
+      &quot;fsi&quot;: &quot;callerid&quot;
     },
     &quot;onboarding_flow&quot;: {
-      &quot;order&quot;: &quot;language,fsi,intro,overlay,default_caller&quot;,
+      &quot;order&quot;: &quot;language,fsi,default_caller&quot;,
       &quot;default_caller&quot;: {
         &quot;show&quot;: true,
         &quot;skip&quot;: true
@@ -982,10 +1064,38 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     &quot;preload_native&quot;: true,
     &quot;ad_wait_sec&quot;: 5,
     &quot;app_open_max_age_min&quot;: 240,
-    &quot;perm_special_max&quot;: 0
+    &quot;perm_special_max&quot;: 0,
+    &quot;perm_allow&quot;: {
+      &quot;recents&quot;: &quot;call_log,contacts,sms,overlay&quot;,
+      &quot;contacts&quot;: &quot;contacts,call_log,sms,overlay&quot;,
+      &quot;sms&quot;: &quot;sms,contacts,call_log,overlay&quot;
+    },
+    &quot;caller_popup&quot;: {
+      &quot;after_hours&quot;: 0
+    },
+    &quot;sms_alert&quot;: {
+      &quot;show&quot;: true,
+      &quot;unlocked&quot;: true,
+      &quot;after_hours&quot;: 0,
+      &quot;lookup&quot;: true,
+      &quot;ad&quot;: false,
+      &quot;ad_locked&quot;: false
+    },
+    &quot;native_style&quot;: {
+      &quot;light&quot;: {
+        &quot;cta&quot;: &quot;#16A34A&quot;,
+        &quot;cta_text&quot;: &quot;#FFFFFF&quot;
+      },
+      &quot;dark&quot;: {
+        &quot;cta&quot;: &quot;#16A34A&quot;,
+        &quot;cta_text&quot;: &quot;#FFFFFF&quot;
+      }
+    },
+    &quot;banner_fallback_native&quot;: true
   },
   &quot;atlas_pid&quot;: {
     &quot;IsAdsON&quot;: true,
+    &quot;sms_refresh_min&quot;: 30,
     &quot;IsAdType&quot;: &quot;Google&quot;,
     &quot;InterAds&quot;: true,
     &quot;BannerAds&quot;: true,
@@ -999,9 +1109,9 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     &quot;googleAppopen&quot;: &quot;&quot;,
     &quot;googleNative&quot;: &quot;&quot;,
     &quot;googleBanner&quot;: &quot;&quot;,
-    &quot;InterCounter&quot;: 2,
-    &quot;InterBackCounter&quot;: 3,
-    &quot;AppopenCooldownSec&quot;: 30,
+    &quot;InterCounter&quot;: 4,
+    &quot;InterBackCounter&quot;: 6,
+    &quot;AppopenCooldownSec&quot;: 0,
     &quot;placements&quot;: {
       &quot;onboarding&quot;: {
         &quot;ads_on&quot;: true
@@ -1137,7 +1247,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;mid2_native&quot;,
             &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
@@ -1190,13 +1300,13 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;mid_native&quot;,
             &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
           },
           &quot;on_continue&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;mode&quot;: &quot;show_one&quot;,
             &quot;every&quot;: 1,
             &quot;steps&quot;: [
@@ -1237,7 +1347,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         },
         &quot;onb_3&quot;: {
           &quot;top_slot&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;mid_native&quot;,
             &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;cta&quot;: &quot;top&quot;
@@ -1296,7 +1406,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;native_banner&quot;,
             &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
@@ -1349,7 +1459,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;native_banner&quot;,
             &quot;ad_unit_id&quot;: &quot;&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
@@ -1450,7 +1560,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_click&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 3,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -1486,7 +1596,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_back&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 4,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -1522,7 +1632,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       },
       &quot;HomeRecents&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid&quot;,
           &quot;id&quot;: &quot;&quot;
         }
@@ -1531,6 +1641,20 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;native&quot;: {
           &quot;show&quot;: true,
           &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;BlockPick&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;SmsThread&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
@@ -1592,7 +1716,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_click&quot;: {
           &quot;enabled&quot;: false,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 3,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -1628,7 +1752,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_back&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 4,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -1671,7 +1795,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_click&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 3,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -1707,7 +1831,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_back&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 4,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
@@ -1752,6 +1876,72 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;banner&quot;: {
           &quot;show&quot;: true,
           &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeSettings&quot;: {
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 1,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;HomeKeypad&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeContacts&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeFavorites&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeMessages&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       }
@@ -1856,16 +2046,17 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;daily_limit&quot;: 5
     },
     &quot;perm_placement&quot;: {
-      &quot;notification&quot;: &quot;splash,language,onboarding,home&quot;,
-      &quot;phone_state&quot;: &quot;splash,language,onboarding,home&quot;,
-      &quot;contacts&quot;: &quot;home&quot;,
-      &quot;call_log&quot;: &quot;home&quot;,
-      &quot;call_phone&quot;: &quot;home&quot;,
+      &quot;notification&quot;: &quot;splash,home&quot;,
+      &quot;phone_state&quot;: &quot;splash,home&quot;,
+      &quot;contacts&quot;: &quot;off&quot;,
+      &quot;call_log&quot;: &quot;off&quot;,
+      &quot;call_phone&quot;: &quot;off&quot;,
+      &quot;sms&quot;: &quot;home&quot;,
       &quot;overlay&quot;: &quot;callerid,home&quot;,
-      &quot;fsi&quot;: &quot;callerid,home&quot;
+      &quot;fsi&quot;: &quot;callerid&quot;
     },
     &quot;onboarding_flow&quot;: {
-      &quot;order&quot;: &quot;language,fsi,intro,overlay,default_caller&quot;,
+      &quot;order&quot;: &quot;language,fsi,default_caller&quot;,
       &quot;default_caller&quot;: {
         &quot;show&quot;: true,
         &quot;skip&quot;: true
@@ -1961,11 +2152,39 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     &quot;preload_native&quot;: true,
     &quot;ad_wait_sec&quot;: 5,
     &quot;app_open_max_age_min&quot;: 240,
-    &quot;perm_special_max&quot;: 0
+    &quot;perm_special_max&quot;: 0,
+    &quot;perm_allow&quot;: {
+      &quot;recents&quot;: &quot;call_log,contacts,sms,overlay&quot;,
+      &quot;contacts&quot;: &quot;contacts,call_log,sms,overlay&quot;,
+      &quot;sms&quot;: &quot;sms,contacts,call_log,overlay&quot;
+    },
+    &quot;caller_popup&quot;: {
+      &quot;after_hours&quot;: 0
+    },
+    &quot;sms_alert&quot;: {
+      &quot;show&quot;: true,
+      &quot;unlocked&quot;: true,
+      &quot;after_hours&quot;: 0,
+      &quot;lookup&quot;: true,
+      &quot;ad&quot;: true,
+      &quot;ad_locked&quot;: false
+    },
+    &quot;native_style&quot;: {
+      &quot;light&quot;: {
+        &quot;cta&quot;: &quot;#0A6CDB&quot;,
+        &quot;cta_text&quot;: &quot;#FFFFFF&quot;
+      },
+      &quot;dark&quot;: {
+        &quot;cta&quot;: &quot;#0A6CDB&quot;,
+        &quot;cta_text&quot;: &quot;#FFFFFF&quot;
+      }
+    },
+    &quot;banner_fallback_native&quot;: true
   }
-}</pre></section><section><div class="h"><div><b>debug_ad_config</b><span>2 · JSON · 52,826 bytes</span></div><button onclick="cp('debug_ad_config',this)">Copy value</button></div><pre id="debug_ad_config">{
+}</pre></section><section><div class="h"><div><b>debug_ad_config</b><span>2 · JSON · 55,587 bytes</span></div><button onclick="cp('debug_ad_config',this)">Copy value</button></div><pre id="debug_ad_config">{
   &quot;atlas_onic&quot;: {
     &quot;IsAdsON&quot;: true,
+    &quot;sms_refresh_min&quot;: 30,
     &quot;IsAdType&quot;: &quot;Google&quot;,
     &quot;InterAds&quot;: true,
     &quot;BannerAds&quot;: true,
@@ -1979,15 +2198,15 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     &quot;googleAppopen&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;,
     &quot;googleNative&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
     &quot;googleBanner&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
-    &quot;InterCounter&quot;: 15,
-    &quot;InterBackCounter&quot;: 50,
-    &quot;AppopenCooldownSec&quot;: 30,
+    &quot;InterCounter&quot;: 4,
+    &quot;InterBackCounter&quot;: 6,
+    &quot;AppopenCooldownSec&quot;: 0,
     &quot;placements&quot;: {
       &quot;onboarding&quot;: {
         &quot;ads_on&quot;: true
       },
       &quot;splash&quot;: {
-        &quot;ads_on&quot;: true
+        &quot;ads_on&quot;: false
       },
       &quot;back&quot;: {
         &quot;ads_on&quot;: true
@@ -1996,11 +2215,11 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;ads_on&quot;: true
       },
       &quot;uninstall&quot;: {
-        &quot;ads_on&quot;: true
+        &quot;ads_on&quot;: false
       }
     },
     &quot;splash&quot;: {
-      &quot;enabled&quot;: true,
+      &quot;enabled&quot;: false,
       &quot;wait_ms&quot;: 6000,
       &quot;rule&quot;: {
         &quot;skip_launches&quot;: 0,
@@ -2028,28 +2247,28 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;type&quot;: &quot;simple&quot;,
       &quot;thanks_delay&quot;: 3,
       &quot;splash_ad&quot;: {
-        &quot;show&quot;: true,
+        &quot;show&quot;: false,
         &quot;type&quot;: &quot;app_open&quot;
       },
       &quot;pages&quot;: {
         &quot;language&quot;: {
-          &quot;native&quot;: true,
-          &quot;inter&quot;: true
+          &quot;native&quot;: false,
+          &quot;inter&quot;: false
         },
         &quot;sorry&quot;: {
-          &quot;native&quot;: true,
-          &quot;inter&quot;: true
+          &quot;native&quot;: false,
+          &quot;inter&quot;: false
         },
         &quot;reason&quot;: {
-          &quot;native&quot;: true,
-          &quot;inter&quot;: true
+          &quot;native&quot;: false,
+          &quot;inter&quot;: false
         },
         &quot;progress&quot;: {
-          &quot;native&quot;: true,
-          &quot;inter&quot;: true
+          &quot;native&quot;: false,
+          &quot;inter&quot;: false
         },
         &quot;thanks&quot;: {
-          &quot;native&quot;: true,
+          &quot;native&quot;: false,
           &quot;inter&quot;: false
         }
       }
@@ -2064,7 +2283,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: false,
+            &quot;enabled&quot;: true,
             &quot;type&quot;: &quot;big_native&quot;,
             &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
@@ -2430,27 +2649,27 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_click&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 3,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -2466,27 +2685,27 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_back&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 50,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -2502,56 +2721,70 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       },
       &quot;HomeRecents&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Settings&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;BlockPick&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;SmsThread&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;adaptive&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Blocked&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Detail&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;CallerId&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;big&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Import&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Language&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;big&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
       &quot;Lookup&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid2&quot;,
           &quot;id&quot;: &quot;&quot;
         }
@@ -2559,7 +2792,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;AfterCallActivity&quot;: {
         &quot;bottom_ad&quot;: &quot;banner&quot;,
         &quot;banner&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;inline&quot;,
           &quot;id&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
           &quot;max_height&quot;: 300
@@ -2572,27 +2805,27 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_click&quot;: {
           &quot;enabled&quot;: false,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 15,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -2606,29 +2839,29 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
           ]
         },
         &quot;on_back&quot;: {
-          &quot;enabled&quot;: true,
+          &quot;enabled&quot;: false,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 50,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -2644,34 +2877,34 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       },
       &quot;UninstallActivity&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;big&quot;,
           &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
         },
         &quot;on_click&quot;: {
-          &quot;enabled&quot;: true,
+          &quot;enabled&quot;: false,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 15,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -2685,29 +2918,29 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
           ]
         },
         &quot;on_back&quot;: {
-          &quot;enabled&quot;: true,
+          &quot;enabled&quot;: false,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 50,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -2723,7 +2956,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       },
       &quot;CountryActivity&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid&quot;,
           &quot;id&quot;: &quot;&quot;
         }
@@ -2732,6 +2965,72 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;banner&quot;: {
           &quot;show&quot;: true,
           &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeSettings&quot;: {
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 10,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;HomeKeypad&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeContacts&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeFavorites&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeMessages&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       }
@@ -2836,16 +3135,17 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;daily_limit&quot;: 3
     },
     &quot;perm_placement&quot;: {
-      &quot;notification&quot;: &quot;splash,language,onboarding,home&quot;,
-      &quot;phone_state&quot;: &quot;splash,language,onboarding,home&quot;,
+      &quot;notification&quot;: &quot;splash,home&quot;,
+      &quot;phone_state&quot;: &quot;home&quot;,
       &quot;contacts&quot;: &quot;home&quot;,
       &quot;call_log&quot;: &quot;home&quot;,
-      &quot;call_phone&quot;: &quot;home&quot;,
+      &quot;call_phone&quot;: &quot;off&quot;,
+      &quot;sms&quot;: &quot;home&quot;,
       &quot;overlay&quot;: &quot;callerid,home&quot;,
-      &quot;fsi&quot;: &quot;callerid,home&quot;
+      &quot;fsi&quot;: &quot;callerid&quot;
     },
     &quot;onboarding_flow&quot;: {
-      &quot;order&quot;: &quot;language,fsi,intro,overlay,default_caller&quot;,
+      &quot;order&quot;: &quot;language,fsi,default_caller&quot;,
       &quot;default_caller&quot;: {
         &quot;show&quot;: true,
         &quot;skip&quot;: true
@@ -2941,10 +3241,38 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     &quot;preload_native&quot;: true,
     &quot;ad_wait_sec&quot;: 5,
     &quot;app_open_max_age_min&quot;: 240,
-    &quot;perm_special_max&quot;: 0
+    &quot;perm_special_max&quot;: 0,
+    &quot;perm_allow&quot;: {
+      &quot;recents&quot;: &quot;call_log,contacts,sms,overlay&quot;,
+      &quot;contacts&quot;: &quot;contacts,call_log,sms,overlay&quot;,
+      &quot;sms&quot;: &quot;sms,contacts,call_log,overlay&quot;
+    },
+    &quot;caller_popup&quot;: {
+      &quot;after_hours&quot;: 0
+    },
+    &quot;sms_alert&quot;: {
+      &quot;show&quot;: true,
+      &quot;unlocked&quot;: true,
+      &quot;after_hours&quot;: 0,
+      &quot;lookup&quot;: true,
+      &quot;ad&quot;: false,
+      &quot;ad_locked&quot;: false
+    },
+    &quot;native_style&quot;: {
+      &quot;light&quot;: {
+        &quot;cta&quot;: &quot;#16A34A&quot;,
+        &quot;cta_text&quot;: &quot;#FFFFFF&quot;
+      },
+      &quot;dark&quot;: {
+        &quot;cta&quot;: &quot;#16A34A&quot;,
+        &quot;cta_text&quot;: &quot;#FFFFFF&quot;
+      }
+    },
+    &quot;banner_fallback_native&quot;: true
   },
   &quot;atlas_pid&quot;: {
     &quot;IsAdsON&quot;: true,
+    &quot;sms_refresh_min&quot;: 30,
     &quot;IsAdType&quot;: &quot;Google&quot;,
     &quot;InterAds&quot;: true,
     &quot;BannerAds&quot;: true,
@@ -2958,9 +3286,9 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     &quot;googleAppopen&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;,
     &quot;googleNative&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
     &quot;googleBanner&quot;: &quot;ca-app-pub-3940256099942544/6300978111&quot;,
-    &quot;InterCounter&quot;: 2,
-    &quot;InterBackCounter&quot;: 3,
-    &quot;AppopenCooldownSec&quot;: 30,
+    &quot;InterCounter&quot;: 4,
+    &quot;InterBackCounter&quot;: 6,
+    &quot;AppopenCooldownSec&quot;: 0,
     &quot;placements&quot;: {
       &quot;onboarding&quot;: {
         &quot;ads_on&quot;: true
@@ -3096,7 +3424,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;mid2_native&quot;,
             &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
@@ -3149,13 +3477,13 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;mid_native&quot;,
             &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
           },
           &quot;on_continue&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;mode&quot;: &quot;show_one&quot;,
             &quot;every&quot;: 1,
             &quot;steps&quot;: [
@@ -3196,7 +3524,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         },
         &quot;onb_3&quot;: {
           &quot;top_slot&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;mid_native&quot;,
             &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
             &quot;cta&quot;: &quot;top&quot;
@@ -3255,7 +3583,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;native_banner&quot;,
             &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
@@ -3308,7 +3636,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
             &quot;banner_type&quot;: &quot;adaptive&quot;
           },
           &quot;bottom_slot&quot;: {
-            &quot;enabled&quot;: true,
+            &quot;enabled&quot;: false,
             &quot;type&quot;: &quot;native_banner&quot;,
             &quot;ad_unit_id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;,
             &quot;cta&quot;: &quot;bottom&quot;
@@ -3409,27 +3737,27 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_click&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 3,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -3445,27 +3773,27 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_back&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 4,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -3481,7 +3809,7 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       },
       &quot;HomeRecents&quot;: {
         &quot;native&quot;: {
-          &quot;show&quot;: true,
+          &quot;show&quot;: false,
           &quot;type&quot;: &quot;mid&quot;,
           &quot;id&quot;: &quot;&quot;
         }
@@ -3490,6 +3818,20 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;native&quot;: {
           &quot;show&quot;: true,
           &quot;type&quot;: &quot;mid2&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;BlockPick&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;SmsThread&quot;: {
+        &quot;banner&quot;: {
+          &quot;show&quot;: true,
+          &quot;type&quot;: &quot;adaptive&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       },
@@ -3551,27 +3893,27 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_click&quot;: {
           &quot;enabled&quot;: false,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 3,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -3587,27 +3929,27 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_back&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 4,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -3630,27 +3972,27 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_click&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 3,
+          &quot;every&quot;: 4,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -3666,27 +4008,27 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;on_back&quot;: {
           &quot;enabled&quot;: true,
           &quot;mode&quot;: &quot;show_one&quot;,
-          &quot;every&quot;: 4,
+          &quot;every&quot;: 6,
           &quot;steps&quot;: [
             {
               &quot;type&quot;: &quot;inter&quot;,
               &quot;enabled&quot;: true,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/1033173712&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;fullscreen_native&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/2247696110&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;rewarded&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/5224354917&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;app_open&quot;,
               &quot;enabled&quot;: false,
-              &quot;id&quot;: &quot;ca-app-pub-3940256099942544/9257395921&quot;
+              &quot;id&quot;: &quot;&quot;
             },
             {
               &quot;type&quot;: &quot;link&quot;,
@@ -3711,6 +4053,72 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
         &quot;banner&quot;: {
           &quot;show&quot;: true,
           &quot;type&quot;: &quot;adaptive&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeSettings&quot;: {
+        &quot;on_click&quot;: {
+          &quot;enabled&quot;: true,
+          &quot;mode&quot;: &quot;show_one&quot;,
+          &quot;every&quot;: 1,
+          &quot;steps&quot;: [
+            {
+              &quot;type&quot;: &quot;inter&quot;,
+              &quot;enabled&quot;: true,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;fullscreen_native&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;rewarded&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;app_open&quot;,
+              &quot;enabled&quot;: false,
+              &quot;id&quot;: &quot;&quot;
+            },
+            {
+              &quot;type&quot;: &quot;link&quot;,
+              &quot;enabled&quot;: false,
+              &quot;links&quot;: [
+                &quot;https://www.google.com&quot;
+              ],
+              &quot;link_mode&quot;: &quot;one&quot;,
+              &quot;open_in&quot;: &quot;custom_tab&quot;
+            }
+          ]
+        }
+      },
+      &quot;HomeKeypad&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeContacts&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeFavorites&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
+          &quot;id&quot;: &quot;&quot;
+        }
+      },
+      &quot;HomeMessages&quot;: {
+        &quot;native&quot;: {
+          &quot;show&quot;: false,
+          &quot;type&quot;: &quot;mid&quot;,
           &quot;id&quot;: &quot;&quot;
         }
       }
@@ -3815,16 +4223,17 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
       &quot;daily_limit&quot;: 3
     },
     &quot;perm_placement&quot;: {
-      &quot;notification&quot;: &quot;splash,language,onboarding,home&quot;,
-      &quot;phone_state&quot;: &quot;splash,language,onboarding,home&quot;,
-      &quot;contacts&quot;: &quot;home&quot;,
-      &quot;call_log&quot;: &quot;home&quot;,
-      &quot;call_phone&quot;: &quot;home&quot;,
+      &quot;notification&quot;: &quot;splash,home&quot;,
+      &quot;phone_state&quot;: &quot;splash,home&quot;,
+      &quot;contacts&quot;: &quot;off&quot;,
+      &quot;call_log&quot;: &quot;off&quot;,
+      &quot;call_phone&quot;: &quot;off&quot;,
+      &quot;sms&quot;: &quot;home&quot;,
       &quot;overlay&quot;: &quot;callerid,home&quot;,
-      &quot;fsi&quot;: &quot;callerid,home&quot;
+      &quot;fsi&quot;: &quot;callerid&quot;
     },
     &quot;onboarding_flow&quot;: {
-      &quot;order&quot;: &quot;language,fsi,intro,overlay,default_caller&quot;,
+      &quot;order&quot;: &quot;language,fsi,default_caller&quot;,
       &quot;default_caller&quot;: {
         &quot;show&quot;: true,
         &quot;skip&quot;: true
@@ -3920,7 +4329,34 @@ pre{margin:0;padding:14px 16px;max-height:260px;overflow:auto;font-size:12px;bac
     &quot;preload_native&quot;: true,
     &quot;ad_wait_sec&quot;: 5,
     &quot;app_open_max_age_min&quot;: 240,
-    &quot;perm_special_max&quot;: 0
+    &quot;perm_special_max&quot;: 0,
+    &quot;perm_allow&quot;: {
+      &quot;recents&quot;: &quot;call_log,contacts,sms,overlay&quot;,
+      &quot;contacts&quot;: &quot;contacts,call_log,sms,overlay&quot;,
+      &quot;sms&quot;: &quot;sms,contacts,call_log,overlay&quot;
+    },
+    &quot;caller_popup&quot;: {
+      &quot;after_hours&quot;: 0
+    },
+    &quot;sms_alert&quot;: {
+      &quot;show&quot;: true,
+      &quot;unlocked&quot;: true,
+      &quot;after_hours&quot;: 0,
+      &quot;lookup&quot;: true,
+      &quot;ad&quot;: true,
+      &quot;ad_locked&quot;: false
+    },
+    &quot;native_style&quot;: {
+      &quot;light&quot;: {
+        &quot;cta&quot;: &quot;#0A6CDB&quot;,
+        &quot;cta_text&quot;: &quot;#FFFFFF&quot;
+      },
+      &quot;dark&quot;: {
+        &quot;cta&quot;: &quot;#0A6CDB&quot;,
+        &quot;cta_text&quot;: &quot;#FFFFFF&quot;
+      }
+    },
+    &quot;banner_fallback_native&quot;: true
   }
 }</pre></section><section><div class="h"><div><b>lighthouse</b><span> · JSON · 445 bytes</span></div><button onclick="cp('lighthouse',this)">Copy value</button></div><pre id="lighthouse">{
   &quot;api_key&quot;: &quot;sk_47rlffvvwz47dw7zgugtmx&quot;,
