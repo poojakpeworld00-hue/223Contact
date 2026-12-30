@@ -63,6 +63,7 @@ class HomeFragment : Fragment() {
         if (s == null && shownTab == -1) vm.selectTab(arguments?.getInt("tab", Nav.TAB_RECENTS) ?: Nav.TAB_RECENTS)
         shownTab = -1
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, exitBack)
+        Ads.ahead(requireActivity(), "Home", "HomeSettings", "HomeMessages")
         // Pads by the bars here and hands the tabs no insets, so a hosted tab never pads twice; the dock steps aside for the keyboard.
         ViewCompat.setOnApplyWindowInsetsListener(b.root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())

@@ -1825,6 +1825,9 @@
           "show": true,
           "type": "mid2",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "BlockPick": {
@@ -1837,6 +1840,9 @@
           "show": true,
           "type": "mid2",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "SmsThread": {
@@ -1844,6 +1850,9 @@
           "show": true,
           "type": "adaptive",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "Blocked": {
@@ -1867,6 +1876,9 @@
           "show": true,
           "type": "mid2",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "CallerId": {
@@ -1883,6 +1895,9 @@
           "show": true,
           "type": "big",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "Import": {
@@ -1899,6 +1914,9 @@
           "show": true,
           "type": "mid2",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "Language": {
@@ -1906,6 +1924,9 @@
           "show": true,
           "type": "big",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "Lookup": {
@@ -1922,6 +1943,9 @@
           "show": true,
           "type": "mid2",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "AfterCallActivity": {
@@ -2103,6 +2127,9 @@
           "show": true,
           "type": "mid",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "Home": {
@@ -2178,6 +2205,9 @@
           "show": true,
           "type": "mid",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "HomeMessages": {
@@ -2201,6 +2231,9 @@
           "show": true,
           "type": "mid2",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "LookupResult": {
@@ -2217,6 +2250,9 @@
           "show": true,
           "type": "mid2",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "QuickDial": {
@@ -2229,6 +2265,9 @@
           "show": true,
           "type": "mid2",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "CallSearch": {
@@ -2241,6 +2280,9 @@
           "show": true,
           "type": "mid2",
           "id": ""
+        },
+        "on_back": {
+          "enabled": true
         }
       },
       "SmsAlert": {
@@ -2254,6 +2296,11 @@
           "show": true,
           "type": "nb",
           "id": ""
+        }
+      },
+      "AdFree": {
+        "on_back": {
+          "enabled": true
         }
       }
     },

@@ -109,6 +109,9 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
     private var interLoading = false
     private var backInter: InterstitialAd? = null
     private var backLoading = false
+    // A tap waiting for the load already running.
+    private var interWaiter: (() -> Unit)? = null
+    private var backWaiter: (() -> Unit)? = null
     private var appOpen: AppOpenAd? = null
     private var appOpenAt = 0L
     private var appOpenLoading = false
@@ -184,12 +187,11 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         finishStart(activity)
     }
 
-    /** Once all four are in: the half from the fetched config, the ad preload, then ready. */
+    /** Once all four are in: the half from the fetched config, then ready. Nothing is loaded here: the splash loads its own ad only. */
     private fun finishStart(activity: Activity) {
         if (startDone || !attributed || !fetchSettled || !adsUp) return
         startDone = true
         AdConfig.ingest(activity)
-        if (canRequestAds) preload(activity.applicationContext)
         markReady()
     }
 
@@ -271,14 +273,23 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         main.postDelayed(once, timeoutMs)
     }
 
-    private fun preload(c: Context) {
-        dbg("startup: is_preload_ads=${preloadOn(c)} adsOn=${AdConfig.adsOn(c)}")
-        if (AdConfig.adsOn(c) && preloadOn(c)) {
-            loadInter(c)
-            if (AdConfig.bool(c, "IsBack") && AdConfig.placementOn(c, "back")) loadBackInter(c)
-            Rewarded.preload(c)
-            loadAppOpen(c)
-        }
+    /**
+     * Only what will be shown next is loaded ahead (RC `is_preload_ads`): the interstitial when the next tap on one of [screens],
+     * or the next Back, is due by its counter; and the App Open for the return to the app. Call when a screen opens.
+     */
+    fun ahead(activity: Activity, vararg screens: String) = whenReadyOnce {
+        if (activity.isFinishing || activity.isDestroyed || !preloadOn(activity) || !AdConfig.adsOn(activity)) return@whenReadyOnce
+        if (!excluded(activity)) loadAppOpen(activity)
+        screens.firstNotNullOfOrNull { nextInter(activity, it, back = false) }?.let { loadInter(activity, unit = it) }
+        screens.firstNotNullOfOrNull { nextInter(activity, it, back = true) }?.let { loadBackInter(activity, it) }
+    }
+
+    /** The step id ("" = the app's unit) of the interstitial the next click on / Back from [screen] shows; null when it shows none. */
+    private fun nextInter(c: Context, screen: String, back: Boolean): String? {
+        val plan = plan(c, screen, back) ?: return null
+        if (!AdConfig.placementOn(c, if (back) "back" else "inapp")) return null
+        val step = plan.flow.steps.let { s -> if (plan.flow.showAll) s.firstOrNull { it.type == "inter" } else s.first().takeIf { it.type == "inter" } } ?: return null
+        return step.id.takeIf { AdFlow.next(c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(plan.counter, 0), plan.flow.every).first }
     }
 
     /** `is_preload_ads`: full-screen ads are loaded ahead and every reload keeps going; off = each ad loads when it is needed. */
@@ -325,8 +336,10 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
      * `ad_missed` (reason) when a placement wanted an ad and showed none; `ad_paid` (value) from [Revenue].
      * Show rate = ad_show / (ad_show + ad_missed).
      */
-    internal fun ev(c: Context, event: String, format: String, placement: String, vararg extra: Pair<String, Any?>) =
+    internal fun ev(c: Context, event: String, format: String, placement: String, vararg extra: Pair<String, Any?>) {
+        dbg("$event $format $placement")
         Analytics.log(c, event, "format" to format, "placement" to placement, *extra)
+    }
 
     internal fun loadResult(c: Context, format: String, placement: String, e: LoadAdError?) =
         if (e == null) ev(c, "ad_load_success", format, placement) else ev(c, "ad_load_failed", format, placement, "error_code" to e.code)
@@ -355,25 +368,25 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         interLoading = true
         ev(c, "ad_request", "interstitial", "preload")
         InterstitialAd.load(c.applicationContext, unit, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
-            override fun onAdLoaded(ad: InterstitialAd) { interLoading = false; inter = ad; loadResult(c, "interstitial", "preload", null) }
-            override fun onAdFailedToLoad(e: LoadAdError) { interLoading = false; loadResult(c, "interstitial", "preload", e) }
+            override fun onAdLoaded(ad: InterstitialAd) { interLoading = false; inter = ad; loadResult(c, "interstitial", "preload", null); interWaiter?.invoke() }
+            override fun onAdFailedToLoad(e: LoadAdError) { interLoading = false; loadResult(c, "interstitial", "preload", e); interWaiter?.invoke() }
         })
     }
 
-    private fun loadBackInter(c: Context) {
-        val unit = AdConfig.str(c, "googleBackInter").ifBlank { AdConfig.str(c, "googleInter") }
+    private fun loadBackInter(c: Context, stepUnit: String) {
+        val unit = stepUnit.ifBlank { AdConfig.str(c, "googleBackInter") }.ifBlank { AdConfig.str(c, "googleInter") }
         if (!preloadOn(c) || backInter != null || backLoading || unit.isBlank() || !AdConfig.allows(c, "interstitial")) return
         backLoading = true
         ev(c, "ad_request", "interstitial", "preload_back")
         InterstitialAd.load(c.applicationContext, unit, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
-            override fun onAdLoaded(ad: InterstitialAd) { backLoading = false; backInter = ad; loadResult(c, "interstitial", "preload_back", null) }
-            override fun onAdFailedToLoad(e: LoadAdError) { backLoading = false; loadResult(c, "interstitial", "preload_back", e) }
+            override fun onAdLoaded(ad: InterstitialAd) { backLoading = false; backInter = ad; loadResult(c, "interstitial", "preload_back", null); backWaiter?.invoke() }
+            override fun onAdFailedToLoad(e: LoadAdError) { backLoading = false; loadResult(c, "interstitial", "preload_back", e); backWaiter?.invoke() }
         })
     }
 
     private fun loadAppOpen(c: Context) {
         val unit = AdConfig.str(c, "googleAppopen")
-        if (!preloadOn(c) || appOpenLoading || unit.isBlank() || !AdConfig.allows(c, "app_open") || !AdConfig.bool(c, "AppopenAds")) return
+        if (!preloadOn(c) || appOpenLoading || unit.isBlank() || !AdConfig.allows(c, "app_open") || !AdConfig.bool(c, "AppopenAds") || !AdConfig.placementOn(c, "appOpen")) return
         if (appOpen != null && SystemClock.elapsedRealtime() - appOpenAt < appOpenMaxMs(c)) return
         appOpenLoading = true
         ev(c, "ad_request", "app_open", "preload")
@@ -488,20 +501,40 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
     /** A Google interstitial: the preloaded one, else loaded now ([step] id or the global unit); a house ad when there is none. */
     private fun interStep(activity: Activity, step: Step, back: Boolean, scope: String, done: (Boolean) -> Unit) {
         if (!AdConfig.allows(activity, "interstitial")) return done(false)
-        val reload = { if (back) loadBackInter(activity) else loadInter(activity) }
         val house = { if (HouseAds.on(activity) && mayShow(activity)) AdScreenActivity.house(activity, done) else done(false) }
         val preloaded = if (back) backInter else inter
         dbg("inter ${if (back) "back " else ""}tap: ${if (preloaded != null) "preloaded ad ready" else "none ready, loading on demand"}")
         if (preloaded != null) {
             if (back) backInter = null else inter = null
-            return showFull(activity, preloaded, "", scope) { shown -> reload(); done(shown) }
+            return showFull(activity, preloaded, "", scope, done)
+        }
+        // Already on its way: wait for that one instead of asking for a second.
+        if (if (back) backLoading else interLoading) {
+            val wait = spinner(activity)
+            waiting++
+            var answered = false
+            val answer = {
+                if (!answered) {
+                    answered = true; waiting--
+                    if (back) backWaiter = null else interWaiter = null
+                    runCatching { wait?.dismiss() }
+                    val ad = if (back) backInter else inter
+                    if (ad == null) house() else {
+                        if (back) backInter = null else inter = null
+                        showFull(activity, ad, "", scope, done)
+                    }
+                }
+            }
+            if (back) backWaiter = answer else interWaiter = answer
+            main.postDelayed(answer, waitMs(activity))
+            return
         }
         val unit = step.id.ifBlank { AdConfig.str(activity, if (back) "googleBackInter" else "googleInter").ifBlank { AdConfig.str(activity, "googleInter") } }
         if (!online(activity) || unit.isBlank()) return house()
         val wait = spinner(activity)
         loadNow(activity, "inter", unit, waitMs(activity)) { ad ->
             runCatching { wait?.dismiss() }
-            if (ad == null) house() else showFull(activity, ad, unit, scope) { shown -> reload(); done(shown) }
+            if (ad == null) house() else showFull(activity, ad, unit, scope, done)
         }
     }
 
@@ -603,12 +636,12 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         if (!opened) { settled = true; lifecycle.removeObserver(observer); skipNextAppOpen = false; back(false) }
     }
 
-    /** Runs [flow] when due (counter in [scope]); [then] runs exactly once afterwards. */
-    private fun run(activity: Activity, flow: AdFlow, scope: String, placement: String, back: Boolean, then: () -> Unit) {
+    /** Runs [flow] when due (counted under [counter]); [then] runs exactly once afterwards. */
+    private fun run(activity: Activity, flow: AdFlow, scope: String, placement: String, back: Boolean, counter: String = scope, then: () -> Unit) {
         if (showing || waiting > 0 || !AdConfig.placementOn(activity, placement)) return then()
         val p = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val (due, stored) = AdFlow.next(p.getInt(scope, 0), flow.every)
-        p.edit { putInt(scope, stored) }
+        val (due, stored) = AdFlow.next(p.getInt(counter, 0), flow.every)
+        p.edit { putInt(counter, stored) }
         if (!due) return then()
         var finished = false
         val finish = { if (!finished) { finished = true; then() } }
@@ -621,32 +654,35 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
         from(0)
     }
 
-    /** Old-style pacing when no flow is set: show on every ([counter] + 1)th call. */
-    private fun paced(activity: Activity, key: String, counter: Int, placement: String, back: Boolean, then: () -> Unit) =
-        run(activity, AdFlow(listOf(Step("inter")), false, counter.coerceAtLeast(0) + 1), key, placement, back, then)
+    private class Plan(val flow: AdFlow, val counter: String)
 
-    /** An in-app action from [screen] (opening another screen): `inapp_flow.<screen>.on_click`, else `InterCounter`. */
-    fun click(activity: Activity, screen: String, then: () -> Unit) {
-        if (!AdConfig.adsOn(activity)) return then()
-        val flow = AdFlow.parse(AdConfig.screenPiece(activity, screen, "on_click"))
-        if (flow != null) return run(activity, flow, "click_$screen", "inapp", back = false, then)
-        if (!AdConfig.bool(activity, "InterAds")) return then()
-        paced(activity, "click_counter", AdConfig.int(activity, "InterCounter", 0), "inapp", back = false, then)
+    /** What a click on / Back from [screen] does: RC `inapp_flow` on_click / on_back, else the old InterCounter / IsBack + InterBackCounter. null = no ad. */
+    private fun plan(c: Context, screen: String, back: Boolean): Plan? {
+        val all = if (back) "back_counter" else "click_counter"
+        AdConfig.screenFlow(c, screen, if (back) "on_back" else "on_click")?.let { (o, own) ->
+            return AdFlow.parse(o)?.let { Plan(it, if (own == null) all else "${if (back) "back" else "click"}_$own") }
+        }
+        if (!AdConfig.bool(c, if (back) "IsBack" else "InterAds")) return null
+        val every = AdConfig.int(c, if (back) "InterBackCounter" else "InterCounter", 0).coerceAtLeast(0) + 1
+        return Plan(AdFlow(listOf(Step("inter")), false, every), all)
     }
 
-    /** Leaving [screen] with Back: `inapp_flow.<screen>.on_back`, else `IsBack` + `InterBackCounter`. */
-    fun back(activity: Activity, screen: String, then: () -> Unit) {
-        if (!AdConfig.adsOn(activity)) return then()
-        val flow = AdFlow.parse(AdConfig.screenPiece(activity, screen, "on_back"))
-        if (flow != null) return run(activity, flow, "back_$screen", "back", back = true, then)
-        if (!AdConfig.bool(activity, "IsBack")) return then()
-        paced(activity, "back_counter", AdConfig.int(activity, "InterBackCounter", 0), "back", back = true, then)
+    /** An in-app action from [screen] (opening another screen). */
+    fun click(activity: Activity, screen: String, then: () -> Unit) = act(activity, screen, false, then)
+
+    /** Leaving [screen] with Back. */
+    fun back(activity: Activity, screen: String, then: () -> Unit) = act(activity, screen, true, then)
+
+    private fun act(activity: Activity, screen: String, back: Boolean, then: () -> Unit) {
+        val plan = if (AdConfig.adsOn(activity)) plan(activity, screen, back) else null
+        if (plan == null) return then()
+        run(activity, plan.flow, "${if (back) "back" else "click"}_$screen", if (back) "back" else "inapp", back, plan.counter, then)
     }
 
     /** A step flow of its own (onboarding `on_continue`, uninstall pages) under [placement]. */
     fun flow(activity: Activity, flow: AdFlow?, scope: String, placement: String, then: () -> Unit) {
         if (flow == null || !AdConfig.adsOn(activity)) return then()
-        run(activity, flow, scope, placement, back = false, then)
+        run(activity, flow, scope, placement, back = false, then = then)
     }
 
     // ---------------- Splash ----------------
@@ -669,7 +705,8 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
     private var splashLoad = SplashLoad()
 
     /**
-     * Starts loading the splash ad (RC `splash`: enabled, wait_ms, rule, flow steps; first step that loads wins).
+     * Starts loading the splash ad (RC `splash`: enabled, wait_ms, rule, flow): the first enabled step and no other, so an
+     * App Open splash never asks for an interstitial.
      * Call inside `resolveAttribution` after [start]. Always completes within `wait_ms` (no ad when off or not loaded).
      */
     fun loadSplash(activity: Activity) {
@@ -690,34 +727,30 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
                 // Capped by the splash rule is by design, not a miss.
                 if (reason == "ads_off") ev(activity, "ad_missed", fmt, "splash", "reason" to reason)
             }
-            fun from(i: Int) {
-                if (i >= flow.steps.size || activity.isFinishing) return job.complete(null).also {
-                    val reason = if (SystemClock.elapsedRealtime() >= deadline) "timeout" else "failed"
-                    Analytics.log(activity, "splash_ad_${job.format}_no_show", "reason" to reason)
-                    ev(activity, "ad_missed", job.format, "splash", "reason" to reason)
-                }
-                val step = flow.steps[i]
-                val format = if (step.type == "app_open") "app_open" else "interstitial"
-                val unit = step.id.ifBlank {
-                    if (step.type == "app_open") AdConfig.str(activity, "googleAppopen")
-                    else AdConfig.str(activity, "googleS_Inter").ifBlank { AdConfig.str(activity, "googleInter") }
-                }
-                if (!AdConfig.allows(activity, format)) return from(i + 1)
-                job.format = format
-                Analytics.log(activity, "splash_ad_${format}_req")
-                loadNow(activity, step.type, unit, deadline - SystemClock.elapsedRealtime()) { ad ->
-                    if (ad == null) from(i + 1) else job.complete(ad, unit)
-                }
+            val none = {
+                val reason = if (SystemClock.elapsedRealtime() >= deadline) "timeout" else "failed"
+                Analytics.log(activity, "splash_ad_${job.format}_no_show", "reason" to reason)
+                ev(activity, "ad_missed", job.format, "splash", "reason" to reason)
+                job.complete(null)
             }
-            from(0)
+            val step = flow.steps.first()
+            job.format = if (step.type == "app_open") "app_open" else "interstitial"
+            val unit = step.id.ifBlank {
+                if (step.type == "app_open") AdConfig.str(activity, "googleAppopen")
+                else AdConfig.str(activity, "googleS_Inter").ifBlank { AdConfig.str(activity, "googleInter") }
+            }
+            if (activity.isFinishing || !AdConfig.allows(activity, job.format)) return@whenReady none()
+            Analytics.log(activity, "splash_ad_${job.format}_req")
+            loadNow(activity, step.type, unit, deadline - SystemClock.elapsedRealtime()) { ad -> if (ad == null) none() else job.complete(ad, unit) }
         }
     }
 
     /** Runs [block] once this launch's splash ad load is over (loaded or not). */
     fun splashLoaded(block: () -> Unit) = splashLoad.await(block)
 
-    /** Shows the loaded splash ad, if any, then [then]. */
-    fun splash(activity: Activity, then: () -> Unit) = splashLoad.await {
+    /** Shows the loaded splash ad, if any, then [next]. */
+    fun splash(activity: Activity, next: () -> Unit) = splashLoad.await {
+        val then = { loadAppOpen(activity); next() } // the App Open of the next return: only after the splash's own ad
         val job = splashLoad
         val ad = job.ad ?: return@await then()
         job.ad = null

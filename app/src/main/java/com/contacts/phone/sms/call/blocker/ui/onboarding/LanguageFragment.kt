@@ -66,7 +66,10 @@ class LanguageFragment : Fragment(R.layout.onb_fragment_language) {
             AdSlots.onboardingPreload(requireContext(), "language")
             AdSlots.onboardingSlot(viewLifecycleOwner, b.adTop, "language", "top_slot")
             AdSlots.onboardingSlot(viewLifecycleOwner, b.adBottom, "language", "bottom_slot")
-        } else AdSlots.screenNative(viewLifecycleOwner, b.adBottom, "Language")
+        } else {
+            AdSlots.screenNative(viewLifecycleOwner, b.adBottom, "Language")
+            Nav.backAd(this, "Language")
+        }
         b.cont.setOnClickListener {
             val go = {
                 val tag = vm.confirm()

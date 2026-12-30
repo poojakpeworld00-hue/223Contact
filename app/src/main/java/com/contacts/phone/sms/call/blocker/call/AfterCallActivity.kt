@@ -137,6 +137,7 @@ class AfterCallActivity : AppCompatActivity() {
         }
         LightHouse.resolveAttribution { syncUserSource(this, it); if (!isFinishing && !isDestroyed) Ads.start(this) }
         AdSlots.afterCallAd(this, b.ad, adKind, "", "", AfterCallConfig.bannerMaxH(this))
+        Ads.ahead(this, "AfterCallActivity")
         // Back runs RC inapp_flow.AfterCallActivity.on_back (falls back to default.on_back), then closes.
         onBackPressedDispatcher.addCallback(this) { Ads.back(this@AfterCallActivity, "AfterCallActivity") { finish() } }
         thought(fresh = savedInstanceState == null)

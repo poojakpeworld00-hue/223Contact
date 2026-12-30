@@ -48,7 +48,7 @@ class ImportFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         b.root.applySystemBars()
-        b.top.back.setOnClickListener { Nav.back(this) }
+        Nav.backAd(this, "Import", b.top.back)
         AdSlots.screenNative(viewLifecycleOwner, b.adNative, "Import")
         AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "Import")
         b.top.titles(R.string.set_imp_eyebrow, R.string.set_imp_title)

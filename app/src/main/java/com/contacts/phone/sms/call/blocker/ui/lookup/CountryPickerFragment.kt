@@ -84,7 +84,7 @@ class CountryPickerFragment : Fragment() {
         AdSlots.hideWithKeyboard(b.adBottom)
         val ctx = requireContext()
         selected = arguments?.getString(REGION).orEmpty().ifBlank { regionFor(arguments?.getString(CODE).orEmpty(), simRegion(ctx)) }
-        b.back.setOnClickListener { Nav.back(this) }
+        Nav.backAd(this, "CountryActivity", b.back)
         val adapter = Adapter(::pick) { adRow(it, viewLifecycleOwner, "CountryActivity", "mid", 16, 6) }
         b.list.layoutManager = LinearLayoutManager(ctx)
         b.list.adapter = adapter

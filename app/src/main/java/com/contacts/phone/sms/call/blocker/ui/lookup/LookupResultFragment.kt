@@ -76,12 +76,8 @@ class LookupResultFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         b.root.applySystemBars()
-        b.back.setOnClickListener { Nav.back(this) }
-        b.errorBack.setOnClickListener { Nav.back(this) }
-        b.goBack.setOnClickListener { Nav.back(this) }
+        Nav.backAd(this, "LookupResult", b.back, b.errorBack, b.goBack, b.loading.loadingBack, b.offline.offlineBack)
         b.retry.setOnClickListener { vm.search() }
-        b.loading.loadingBack.setOnClickListener { Nav.back(this) }
-        b.offline.offlineBack.setOnClickListener { Nav.back(this) }
         offline(b.offline, this) { vm.search() }
         // A new look at the number blurs its names again (not a return from Detail).
         if (!started) { started = true; LookupReveal.forget() }

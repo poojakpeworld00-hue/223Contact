@@ -133,11 +133,11 @@ object Rewarded {
                 Ads.lastFullClosedAt = SystemClock.elapsedRealtime()
                 Ads.ev(activity, if (earned) "ad_reward_earned" else "ad_reward_cancelled", "rewarded", placement)
                 answer(if (earned) Result.EARNED else Result.CANCELLED)
-                preload(activity)
+                if (placement == "freemium") preload(activity) // ad-free time takes several in a row
             }
             override fun onAdFailedToShowFullScreenContent(e: AdError) {
                 Ads.showing = false; Ads.ev(activity, "ad_show_failed", "rewarded", placement, "error_code" to e.code)
-                answer(noAd(activity, s, adOnly)); preload(activity)
+                answer(noAd(activity, s, adOnly))
             }
         }
         loaded.show(activity) { earned = true }

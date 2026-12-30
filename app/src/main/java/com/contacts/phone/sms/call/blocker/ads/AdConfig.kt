@@ -84,6 +84,22 @@ object AdConfig {
         return listOfNotNull(screen, parent(screen), legacy, "default").firstNotNullOfOrNull { flow.optJSONObject(it)?.optJSONObject(piece) }
     }
 
+    /**
+     * `on_click` / `on_back` ([piece]) of [screen]: `default`'s block with the screen's own keys over it, so `{"enabled": false}` or
+     * `{"every": 1}` is enough. With it the screen that set its own `every` and so counts by itself (null = the whole app's counter).
+     */
+    fun screenFlow(c: Context, screen: String, piece: String): Pair<JSONObject, String?>? {
+        val flow = obj(c, "inapp_flow")?.takeIf { it.optBoolean("enabled", true) } ?: return null
+        val merged = JSONObject()
+        var own: String? = null
+        for (name in listOfNotNull("default", parent(screen), screen)) {
+            val o = flow.optJSONObject(name)?.optJSONObject(piece) ?: continue
+            o.keys().forEach { merged.put(it, o.get(it)) }
+            if (name != "default" && o.has("every")) own = name
+        }
+        return if (merged.length() == 0) null else merged to own
+    }
+
     /** What [screen] pins at its bottom: `inapp_flow.<screen>.bottom_ad` "banner" or "native"; null = nothing. */
     fun bottomAd(c: Context, screen: String): String? {
         val flow = obj(c, "inapp_flow")?.takeIf { it.optBoolean("enabled", true) } ?: return null

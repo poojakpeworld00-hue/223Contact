@@ -21,6 +21,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.ads.AdFree
+import com.contacts.phone.sms.call.blocker.ads.Rewarded
+import com.contacts.phone.sms.call.blocker.ads.Ads
 import com.contacts.phone.sms.call.blocker.databinding.SetFragmentAdFreeBinding
 import com.contacts.phone.sms.call.blocker.databinding.SetOptionBinding
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
@@ -42,7 +44,8 @@ class AdFreeFragment : Fragment() {
 
     override fun onViewCreated(view: View, s: Bundle?) {
         b.scroll.applySystemBars()
-        b.top.back.setOnClickListener { Nav.back(this) }
+        Nav.backAd(this, "AdFree", b.top.back)
+        Ads.whenReadyOnce { context?.let { if (Ads.preloadOn(it)) Rewarded.preload(it) } }
         b.top.titles(R.string.set_ad_eyebrow, R.string.set_ad_title)
         b.ring.background = ring
         b.watch.setOnClickListener {

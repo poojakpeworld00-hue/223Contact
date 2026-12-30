@@ -40,7 +40,7 @@ class LookupHistoryFragment : Fragment() {
         AdSlots.screenNative(viewLifecycleOwner, b.adNative, "LookupHistory")
         AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "LookupHistory")
         AdSlots.hideWithKeyboard(b.adBottom)
-        b.back.setOnClickListener { Nav.back(this) }
+        Nav.backAd(this, "LookupHistory", b.back)
         b.clearAll.setOnClickListener { vm.clearRecent() }
         b.query.doAfterTextChanged { query = it?.toString().orEmpty().trim(); render(vm.state.value) }
         viewLifecycleOwner.lifecycleScope.launch {

@@ -93,7 +93,7 @@ class FavoritesFragment : Fragment() {
         AdSlots.screenBottom(viewLifecycleOwner, b.adBottom, "HomeFavorites")
         b.favBack.root.setImageResource(R.drawable.ic_arrow_left)
         b.favBack.root.contentDescription = getString(R.string.common_back)
-        b.favBack.root.setOnClickListener { Nav.back(this) }
+        Nav.backAd(this, "HomeFavorites", b.favBack.root)
         b.favReorder.setOnClickListener {
             reordering = !reordering
             b.favReorderText.setText(if (reordering) R.string.home_done else R.string.home_reorder)

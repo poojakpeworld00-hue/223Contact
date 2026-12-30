@@ -44,6 +44,7 @@ object Nav {
 
     /** Back arrow(s) and system Back of [f] leave it through [screen]'s `on_back` flow. Register before other back callbacks. */
     fun backAd(f: Fragment, screen: String, vararg arrows: View) {
+        Ads.ahead(f.requireActivity(), screen)
         val go = { f.activity?.let { a -> Ads.back(a, screen) { if (f.view != null) back(f) } }; Unit }
         f.requireActivity().onBackPressedDispatcher.addCallback(f.viewLifecycleOwner) { go() }
         arrows.forEach { it.setOnClickListener { go() } }

@@ -432,7 +432,7 @@ object AdSlots {
             loaded.setOnPaidEventListener { v -> Revenue.paid(ctx, v, "native", unit, loaded.responseInfo, placement) }
             ad = loaded
             show(container, nativeView(ctx, loaded, t))
-            Ads.preloadNative(ctx, unit)
+            if (unit == AdConfig.str(ctx, "googleNative")) Ads.preloadNative(ctx, unit) // a unit of one screen only would wait there unseen
         }
         val ready = Ads.takeNative(unit, placement)
         if (ready != null) return put(ready)
