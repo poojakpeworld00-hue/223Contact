@@ -1,15 +1,12 @@
 package com.contacts.phone.sms.call.blocker.ui.block
 
 import android.animation.ValueAnimator
-import android.app.role.RoleManager
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.LinearLayout
 import android.widget.Switch
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
@@ -46,7 +43,6 @@ import java.util.Locale
 class BlockedTabFragment : Fragment(R.layout.blk_tab) {
     private var b: BlkTabBinding? = null
     private val vm by appViewModel { BlockedViewModel(this, requireContext().applicationContext) }
-    private val askRole = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { render(vm.state.value) }
     private var heroOn: Boolean? = null
     private var drawn: Pair<List<BlockedRow>, Boolean>? = null
     private val dp get() = resources.displayMetrics.density
@@ -64,7 +60,7 @@ class BlockedTabFragment : Fragment(R.layout.blk_tab) {
         tile(b.tileNumber, R.drawable.ic_keypad_w3, R.string.blk_tile_number, R.string.blk_tile_number_sub) { BlockUi.enterNumber(this, series = false) }
         // shortcut: the design gives "Edit" no screen of its own; it opens the add sheet (rows already carry Unblock).
         b.edit.setOnClickListener { BlockUi.addToBlocked(this) }
-        b.offCta.setOnClickListener { askForRole() }
+        b.offCta.setOnClickListener { BlockUi.gate(this) { render(vm.state.value) } }
         b.heroAuto.setOnClickListener { vm.setAutoSpam(!vm.state.value.autoSpam) }
         b.heroAuto.accessibilityDelegate = object : View.AccessibilityDelegate() {
             override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
@@ -113,12 +109,6 @@ class BlockedTabFragment : Fragment(R.layout.blk_tab) {
         t.title.setText(title)
         t.sub.setText(sub)
         t.root.setOnClickListener { go() }
-    }
-
-    private fun askForRole() {
-        if (Build.VERSION.SDK_INT < 29) return
-        val roles = requireContext().getSystemService(RoleManager::class.java) ?: return
-        runCatching { askRole.launch(roles.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING)) }
     }
 
     private fun render(s: BlockedState) {

@@ -953,4 +953,11 @@
         <item quantity="one">खोज इतिहास · %1$d नंबर</item>
         <item quantity="other">खोज इतिहास · %1$d नंबर</item>
     </plurals>
+    <string name="blk_gate_title">कॉल ब्लॉकिंग चालू करें</string>
+    <string name="blk_gate_body">Contacts को अपना कॉलर आईडी और स्पैम ऐप्लिकेशन चुनें। बस कुछ सेकंड लगेंगे।</string>
+    <string name="blk_gate_tap">चुनने के लिए टैप करें</string>
+    <string name="blk_gate_silent">ब्लॉक किए गए नंबर की घंटी नहीं बजती</string>
+    <string name="blk_gate_silent_sub">ब्लॉक किए गए नंबर के कॉल घंटी बजने से पहले ही काट दिए जाते हैं</string>
+    <string name="blk_gate_next">अगले पॉप-अप में %s चुनें</string>
+    <string name="blk_gate_then">फिर “%s” पर टैप करें</string>
 </resources>

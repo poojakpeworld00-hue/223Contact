@@ -953,4 +953,11 @@
         <item quantity="one">Zoekgeschiedenis · %1$d nummer</item>
         <item quantity="other">Zoekgeschiedenis · %1$d nummers</item>
     </plurals>
+    <string name="blk_gate_title">Zet oproepblokkering aan</string>
+    <string name="blk_gate_body">Kies Contacts als je app voor beller-ID en spam. Het duurt maar een paar seconden.</string>
+    <string name="blk_gate_tap">Tik om te kiezen</string>
+    <string name="blk_gate_silent">Geblokkeerde nummers blijven stil</string>
+    <string name="blk_gate_silent_sub">Oproepen van geblokkeerde nummers worden geweigerd voordat je telefoon overgaat</string>
+    <string name="blk_gate_next">Kies %s in de volgende pop-up</string>
+    <string name="blk_gate_then">Tik daarna op ‘%s’</string>
 </resources>

@@ -928,4 +928,11 @@
     <plurals name="set_un_lose_lookups_n">
         <item quantity="other">ประวัติการค้นหา · %1$d เบอร์</item>
     </plurals>
+    <string name="blk_gate_title">เปิดการบล็อกสาย</string>
+    <string name="blk_gate_body">เลือก Contacts เป็นแอปหมายเลขผู้โทรและสแปม ใช้เวลาไม่กี่วินาที</string>
+    <string name="blk_gate_tap">แตะเพื่อเลือก</string>
+    <string name="blk_gate_silent">เบอร์ที่บล็อกจะไม่ดัง</string>
+    <string name="blk_gate_silent_sub">สายจากเบอร์ที่บล็อกจะถูกปฏิเสธก่อนโทรศัพท์จะดัง</string>
+    <string name="blk_gate_next">เลือก %s ในหน้าต่างถัดไป</string>
+    <string name="blk_gate_then">จากนั้นแตะ “%s”</string>
 </resources>

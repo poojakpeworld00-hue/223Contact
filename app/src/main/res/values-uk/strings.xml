@@ -1003,4 +1003,11 @@
         <item quantity="many">Історія перевірок · %1$d номерів</item>
         <item quantity="other">Історія перевірок · %1$d номера</item>
     </plurals>
+    <string name="blk_gate_title">Увімкніть блокування дзвінків</string>
+    <string name="blk_gate_body">Виберіть Contacts додатком для визначення номерів і захисту від спаму. Це займе кілька секунд.</string>
+    <string name="blk_gate_tap">Торкніться, щоб вибрати</string>
+    <string name="blk_gate_silent">Заблоковані номери не дзвонять</string>
+    <string name="blk_gate_silent_sub">Дзвінки із заблокованих номерів відхиляються, не доходячи до вас</string>
+    <string name="blk_gate_next">Виберіть %s у наступному вікні</string>
+    <string name="blk_gate_then">Потім торкніться «%s»</string>
 </resources>

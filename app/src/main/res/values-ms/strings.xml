@@ -928,4 +928,11 @@
     <plurals name="set_un_lose_lookups_n">
         <item quantity="other">Sejarah carian · %1$d nombor</item>
     </plurals>
+    <string name="blk_gate_title">Hidupkan sekatan panggilan</string>
+    <string name="blk_gate_body">Pilih Contacts sebagai apl ID pemanggil &amp; spam anda. Hanya beberapa saat.</string>
+    <string name="blk_gate_tap">Ketik untuk memilih</string>
+    <string name="blk_gate_silent">Nombor yang disekat tidak berdering</string>
+    <string name="blk_gate_silent_sub">Panggilan daripada nombor yang disekat ditolak sebelum telefon berdering</string>
+    <string name="blk_gate_next">Pilih %s dalam tetingkap seterusnya</string>
+    <string name="blk_gate_then">Kemudian ketik “%s”</string>
 </resources>

@@ -36,6 +36,7 @@ import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.domain.model.LookupResult
 import com.contacts.phone.sms.call.blocker.domain.model.NumberInfo
 import com.contacts.phone.sms.call.blocker.domain.model.spamWarning
+import com.contacts.phone.sms.call.blocker.ui.block.BlockUi
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.initials
@@ -182,8 +183,8 @@ class AfterCallActivity : AppCompatActivity() {
         val blocks = container.blocks
         when {
             blocks.isBlocked(number) -> { blocks.unblock(number); toast(R.string.call_unblocked_toast) }
-            blocks.block(number) -> toast(R.string.call_blocked_toast)
-            else -> toast(R.string.call_cant_block)
+            blocks.problem(number) != null -> toast(R.string.call_cant_block)
+            else -> return BlockUi.gate(this, this) { blocks.block(number); toast(R.string.call_blocked_toast); renderBlock() }
         }
         renderBlock()
     }
@@ -309,12 +310,17 @@ class AfterCallActivity : AppCompatActivity() {
         if (!openedOther && !isFinishing) finish()
     }
 
-    // Set while this screen opens another app (call, SMS, save), so coming back to it still works.
+    // Set while this screen opens another app (call, SMS, save, the caller ID popup), so coming back to it still works.
     private var openedOther = false
 
-    override fun startActivity(intent: Intent, options: Bundle?) {
+    /**
+     * Every launch passes here, startActivity too. Other apps open in their own task, not in this one (hidden from Recents);
+     * a launch that waits for an answer (the caller ID popup) must stay in this task, or Android cancels it.
+     */
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
         openedOther = true
-        super.startActivity(intent, options)
+        if (requestCode < 0) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        super.startActivityForResult(intent, requestCode, options)
     }
 
     /** Recents on some phones (Samsung) gives no leave hint: hidden by anything but our own launch, it closes too. */

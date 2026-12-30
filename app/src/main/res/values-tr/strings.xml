@@ -953,4 +953,11 @@
         <item quantity="one">Sorgu geçmişi · %1$d numara</item>
         <item quantity="other">Sorgu geçmişi · %1$d numara</item>
     </plurals>
+    <string name="blk_gate_title">Arama engellemeyi açın</string>
+    <string name="blk_gate_body">Contacts’ı arayan kimliği ve spam uygulamanız olarak seçin. Birkaç saniye sürer.</string>
+    <string name="blk_gate_tap">Seçmek için dokunun</string>
+    <string name="blk_gate_silent">Engellenen numaralar çalmaz</string>
+    <string name="blk_gate_silent_sub">Engellenen numaralardan gelen aramalar telefonunuz çalmadan reddedilir</string>
+    <string name="blk_gate_next">Sonraki pencerede %s’ı seçin</string>
+    <string name="blk_gate_then">Ardından “%s” seçeneğine dokunun</string>
 </resources>

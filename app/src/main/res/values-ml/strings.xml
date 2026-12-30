@@ -953,4 +953,11 @@
         <item quantity="one">തിരയൽ ചരിത്രം · %1$d നമ്പർ</item>
         <item quantity="other">തിരയൽ ചരിത്രം · %1$d നമ്പർ</item>
     </plurals>
+    <string name="blk_gate_title">കോൾ ബ്ലോക്കിംഗ് ഓണാക്കുക</string>
+    <string name="blk_gate_body">Contacts നിങ്ങളുടെ കോളർ ഐഡി &amp; സ്പാം ആപ്പായി തിരഞ്ഞെടുക്കുക. ഏതാനും സെക്കൻഡ് മതി.</string>
+    <string name="blk_gate_tap">തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="blk_gate_silent">ബ്ലോക്ക് ചെയ്ത നമ്പറുകൾ റിംഗ് ചെയ്യില്ല</string>
+    <string name="blk_gate_silent_sub">ബ്ലോക്ക് ചെയ്ത നമ്പറുകളിൽ നിന്നുള്ള കോളുകൾ ഫോൺ റിംഗ് ചെയ്യുംമുമ്പേ നിരസിക്കും</string>
+    <string name="blk_gate_next">അടുത്ത പോപ്പ്-അപ്പിൽ %s തിരഞ്ഞെടുക്കുക</string>
+    <string name="blk_gate_then">തുടർന്ന് “%s” ടാപ്പ് ചെയ്യുക</string>
 </resources>

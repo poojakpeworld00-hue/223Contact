@@ -953,4 +953,11 @@
         <item quantity="one">शोध इतिहास · %1$d नंबर</item>
         <item quantity="other">शोध इतिहास · %1$d नंबर</item>
     </plurals>
+    <string name="blk_gate_title">कॉल ब्लॉकिंग सुरू करा</string>
+    <string name="blk_gate_body">Contacts ला तुमचे कॉलर आयडी आणि स्पॅम अ‍ॅप म्हणून निवडा. फक्त काही सेकंद लागतील.</string>
+    <string name="blk_gate_tap">निवडण्यासाठी टॅप करा</string>
+    <string name="blk_gate_silent">ब्लॉक केलेले नंबर शांत राहतात</string>
+    <string name="blk_gate_silent_sub">ब्लॉक केलेल्या नंबरचे कॉल रिंग वाजण्याआधीच नाकारले जातात</string>
+    <string name="blk_gate_next">पुढच्या पॉप-अपमध्ये %s निवडा</string>
+    <string name="blk_gate_then">मग “%s” वर टॅप करा</string>
 </resources>

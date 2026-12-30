@@ -953,4 +953,11 @@
         <item quantity="one">لک اپ سرگزشت · %1$d نمبر</item>
         <item quantity="other">لک اپ سرگزشت · %1$d نمبرز</item>
     </plurals>
+    <string name="blk_gate_title">کال بلاکنگ آن کریں</string>
+    <string name="blk_gate_body">ایپ Contacts کو اپنی کالر ID اور اسپام ایپ منتخب کریں۔ بس چند سیکنڈ لگیں گے۔</string>
+    <string name="blk_gate_tap">منتخب کرنے کے لیے ٹیپ کریں</string>
+    <string name="blk_gate_silent">مسدود نمبروں کی گھنٹی نہیں بجتی</string>
+    <string name="blk_gate_silent_sub">مسدود نمبروں کی کالز فون بجنے سے پہلے ہی روک دی جاتی ہیں</string>
+    <string name="blk_gate_next">اگلے پاپ اپ میں %s منتخب کریں</string>
+    <string name="blk_gate_then">پھر “%s” پر ٹیپ کریں</string>
 </resources>

@@ -928,4 +928,11 @@
     <plurals name="set_un_lose_lookups_n">
         <item quantity="other">検索履歴 · 番号%1$d件</item>
     </plurals>
+    <string name="blk_gate_title">着信ブロックをオンにする</string>
+    <string name="blk_gate_body">Contactsを発信者ID・スパム対策アプリに選んでください。数秒で完了します。</string>
+    <string name="blk_gate_tap">タップして選択</string>
+    <string name="blk_gate_silent">ブロックした番号は鳴りません</string>
+    <string name="blk_gate_silent_sub">ブロックした番号からの電話は、着信音が鳴る前に拒否されます</string>
+    <string name="blk_gate_next">次の画面で%sを選ぶ</string>
+    <string name="blk_gate_then">続けて「%s」をタップ</string>
 </resources>

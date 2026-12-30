@@ -113,6 +113,8 @@ object CallerOverlay {
         bind(c, b, number, null, sample?.let { preview(NumberInfo(number, number, "", "", "")) })
         b.close.setOnClickListener { close() }
         b.dismiss.setOnClickListener { close() }
+        // Only where blocking really works: a ringing phone is no place to ask for the caller ID role.
+        b.block.isVisible = com.contacts.phone.sms.call.blocker.ui.block.CallBlocking.active(ctx)
         b.block.setOnClickListener {
             val done = ctx.container.blocks.block(number)
             Toast.makeText(ctx, if (done) R.string.call_blocked_toast else R.string.call_cant_block, Toast.LENGTH_SHORT).show()

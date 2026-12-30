@@ -928,4 +928,11 @@
     <plurals name="set_un_lose_lookups_n">
         <item quantity="other">조회 기록 · 번호 %1$d개</item>
     </plurals>
+    <string name="blk_gate_title">통화 차단 켜기</string>
+    <string name="blk_gate_body">Contacts를 발신자 정보 및 스팸 앱으로 선택하세요. 몇 초면 됩니다.</string>
+    <string name="blk_gate_tap">탭하여 선택</string>
+    <string name="blk_gate_silent">차단한 번호는 울리지 않습니다</string>
+    <string name="blk_gate_silent_sub">차단한 번호의 전화는 벨이 울리기 전에 거절돼요</string>
+    <string name="blk_gate_next">다음 팝업에서 %s 선택</string>
+    <string name="blk_gate_then">그런 다음 “%s” 탭하기</string>
 </resources>

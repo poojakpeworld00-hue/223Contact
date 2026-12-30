@@ -928,4 +928,11 @@
     <plurals name="set_un_lose_lookups_n">
         <item quantity="other">查询记录 · %1$d 个号码</item>
     </plurals>
+    <string name="blk_gate_title">开启来电屏蔽</string>
+    <string name="blk_gate_body">选择 Contacts 作为来电显示和垃圾来电应用，只需几秒。</string>
+    <string name="blk_gate_tap">点按选择</string>
+    <string name="blk_gate_silent">已屏蔽的号码不会响铃</string>
+    <string name="blk_gate_silent_sub">已屏蔽号码的来电会在手机响铃前被拒接</string>
+    <string name="blk_gate_next">在下一个弹窗中选择 %s</string>
+    <string name="blk_gate_then">然后点按“%s”</string>
 </resources>

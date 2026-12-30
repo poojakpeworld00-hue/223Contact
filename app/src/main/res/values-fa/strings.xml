@@ -953,4 +953,11 @@
         <item quantity="one">سابقه جستجو · %1$d شماره</item>
         <item quantity="other">سابقه جستجو · %1$d شماره</item>
     </plurals>
+    <string name="blk_gate_title">مسدودسازی تماس را روشن کنید</string>
+    <string name="blk_gate_body">برنامهٔ Contacts را برای شناسه تماس‌گیرنده و هرزنامه انتخاب کنید. فقط چند ثانیه طول می‌کشد.</string>
+    <string name="blk_gate_tap">برای انتخاب ضربه بزنید</string>
+    <string name="blk_gate_silent">شماره‌های مسدود بی‌صدا می‌مانند</string>
+    <string name="blk_gate_silent_sub">تماس‌های شماره‌های مسدود پیش از زنگ خوردن تلفن رد می‌شوند</string>
+    <string name="blk_gate_next">در پنجرهٔ بعدی %s را انتخاب کنید</string>
+    <string name="blk_gate_then">سپس روی «%s» ضربه بزنید</string>
 </resources>

@@ -978,4 +978,11 @@
         <item quantity="many">Historial de búsquedas · %1$d números</item>
         <item quantity="other">Historial de búsquedas · %1$d números</item>
     </plurals>
+    <string name="blk_gate_title">Activa el bloqueo de llamadas</string>
+    <string name="blk_gate_body">Elige Contacts como app de identificación y spam. Solo tarda unos segundos.</string>
+    <string name="blk_gate_tap">Toca para elegir</string>
+    <string name="blk_gate_silent">Los números bloqueados no suenan</string>
+    <string name="blk_gate_silent_sub">Las llamadas de números bloqueados se rechazan antes de que suene el teléfono</string>
+    <string name="blk_gate_next">Elige %s en la siguiente ventana</string>
+    <string name="blk_gate_then">Luego toca “%s”</string>
 </resources>

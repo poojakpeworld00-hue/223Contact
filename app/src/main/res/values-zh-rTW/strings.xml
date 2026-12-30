@@ -928,4 +928,11 @@
     <plurals name="set_un_lose_lookups_n">
         <item quantity="other">查詢記錄 · %1$d 個號碼</item>
     </plurals>
+    <string name="blk_gate_title">開啟來電封鎖</string>
+    <string name="blk_gate_body">選擇 Contacts 作為來電顯示和垃圾來電應用程式，只需幾秒。</string>
+    <string name="blk_gate_tap">輕觸即可選取</string>
+    <string name="blk_gate_silent">已封鎖的號碼不會響鈴</string>
+    <string name="blk_gate_silent_sub">已封鎖號碼的來電會在手機響鈴前遭到拒接</string>
+    <string name="blk_gate_next">在下一個彈出視窗選擇 %s</string>
+    <string name="blk_gate_then">然後輕觸「%s」</string>
 </resources>

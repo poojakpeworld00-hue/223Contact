@@ -953,4 +953,11 @@
         <item quantity="one">Suchverlauf · %1$d Nummer</item>
         <item quantity="other">Suchverlauf · %1$d Nummern</item>
     </plurals>
+    <string name="blk_gate_title">Anrufblockierung aktivieren</string>
+    <string name="blk_gate_body">Wähle Contacts als App für Anrufer-ID &amp; Spam. Das dauert nur ein paar Sekunden.</string>
+    <string name="blk_gate_tap">Zum Auswählen tippen</string>
+    <string name="blk_gate_silent">Blockierte Nummern bleiben stumm</string>
+    <string name="blk_gate_silent_sub">Anrufe von blockierten Nummern werden abgewiesen, bevor dein Handy klingelt</string>
+    <string name="blk_gate_next">Wähle im nächsten Fenster %s</string>
+    <string name="blk_gate_then">Tippe dann auf „%s“</string>
 </resources>

@@ -1003,4 +1003,11 @@
         <item quantity="many">Historia sprawdzeń · %1$d numerów</item>
         <item quantity="other">Historia sprawdzeń · %1$d numeru</item>
     </plurals>
+    <string name="blk_gate_title">Włącz blokowanie połączeń</string>
+    <string name="blk_gate_body">Wybierz Contacts jako aplikację do identyfikacji rozmówców i spamu. To zajmie kilka sekund.</string>
+    <string name="blk_gate_tap">Dotknij, aby wybrać</string>
+    <string name="blk_gate_silent">Zablokowane numery nie dzwonią</string>
+    <string name="blk_gate_silent_sub">Połączenia z zablokowanych numerów są odrzucane, zanim telefon zadzwoni</string>
+    <string name="blk_gate_next">W następnym oknie wybierz %s</string>
+    <string name="blk_gate_then">Potem dotknij „%s”</string>
 </resources>

@@ -953,4 +953,11 @@
         <item quantity="one">ਖੋਜ ਇਤਿਹਾਸ · %1$d ਨੰਬਰ</item>
         <item quantity="other">ਖੋਜ ਇਤਿਹਾਸ · %1$d ਨੰਬਰ</item>
     </plurals>
+    <string name="blk_gate_title">ਕਾਲ ਬਲਾਕਿੰਗ ਚਾਲੂ ਕਰੋ</string>
+    <string name="blk_gate_body">Contacts ਨੂੰ ਆਪਣੀ ਕਾਲਰ ਆਈਡੀ ਅਤੇ ਸਪੈਮ ਐਪ ਵਜੋਂ ਚੁਣੋ। ਬੱਸ ਕੁਝ ਸਕਿੰਟ ਲੱਗਣਗੇ।</string>
+    <string name="blk_gate_tap">ਚੁਣਨ ਲਈ ਟੈਪ ਕਰੋ</string>
+    <string name="blk_gate_silent">ਬਲਾਕ ਕੀਤੇ ਨੰਬਰਾਂ ਦੀ ਘੰਟੀ ਨਹੀਂ ਵੱਜਦੀ</string>
+    <string name="blk_gate_silent_sub">ਬਲਾਕ ਕੀਤੇ ਨੰਬਰਾਂ ਦੀਆਂ ਕਾਲਾਂ ਘੰਟੀ ਵੱਜਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਕੱਟ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ</string>
+    <string name="blk_gate_next">ਅਗਲੇ ਪੌਪ-ਅੱਪ ਵਿੱਚ %s ਚੁਣੋ</string>
+    <string name="blk_gate_then">ਫਿਰ “%s” ’ਤੇ ਟੈਪ ਕਰੋ</string>
 </resources>

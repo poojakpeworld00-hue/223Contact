@@ -1,6 +1,7 @@
 package com.contacts.phone.sms.call.blocker.ui.block
 
 import com.contacts.phone.sms.call.blocker.ui.common.hideNavigationBar
+import android.content.Context
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
@@ -19,12 +20,13 @@ import com.contacts.phone.sms.call.blocker.ui.widget.Ease
 /**
  * Full-screen window for the design's dialog / bottom sheet: own scrim (fades 200 ms), dialog card scales .94→1 with a fade
  * (240 ms, cubic-bezier .2,.8,.2,1), sheet slides up from below (320 ms, same curve). Scrim tap and Back close it in reverse.
- * Dismissed with the fragment so it never leaks the window.
+ * Dismissed with its [owner] so it never leaks the window.
  */
-internal class Overlay(f: Fragment, root: View, private val scrim: View, private val panel: View, private val sheet: Boolean) {
-    private val dialog = ComponentDialog(f.requireContext(), R.style.BlkOverlay)
+internal class Overlay(ctx: Context, private val owner: LifecycleOwner, root: View, private val scrim: View, private val panel: View, private val sheet: Boolean) {
+    constructor(f: Fragment, root: View, scrim: View, panel: View, sheet: Boolean) : this(f.requireContext(), f.viewLifecycleOwnerLiveData.value ?: f, root, scrim, panel, sheet)
+
+    private val dialog = ComponentDialog(ctx, R.style.BlkOverlay)
     private var closing = false
-    private val owner = f.viewLifecycleOwnerLiveData.value ?: f
     private val watch = object : DefaultLifecycleObserver { override fun onDestroy(owner: LifecycleOwner) = dialog.dismiss() }
 
     init {

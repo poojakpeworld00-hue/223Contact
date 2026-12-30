@@ -953,4 +953,11 @@
         <item quantity="one">శోధన చరిత్ర · %1$d నంబర్</item>
         <item quantity="other">శోధన చరిత్ర · %1$d నంబర్‌లు</item>
     </plurals>
+    <string name="blk_gate_title">కాల్ బ్లాకింగ్‌ను ఆన్ చేయండి</string>
+    <string name="blk_gate_body">Contactsను మీ కాలర్ ID &amp; స్పామ్ యాప్‌గా ఎంచుకోండి. కొన్ని సెకన్లు చాలు.</string>
+    <string name="blk_gate_tap">ఎంచుకోవడానికి ట్యాప్ చేయండి</string>
+    <string name="blk_gate_silent">బ్లాక్ చేసిన నంబర్‌లు రింగ్ కావు</string>
+    <string name="blk_gate_silent_sub">బ్లాక్ చేసిన నంబర్‌ల కాల్స్ ఫోన్ రింగ్ కాకముందే తిరస్కరించబడతాయి</string>
+    <string name="blk_gate_next">తర్వాతి పాప్-అప్‌లో %s ఎంచుకోండి</string>
+    <string name="blk_gate_then">ఆపై “%s” ట్యాప్ చేయండి</string>
 </resources>

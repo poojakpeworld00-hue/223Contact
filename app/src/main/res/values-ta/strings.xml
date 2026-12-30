@@ -953,4 +953,11 @@
         <item quantity="one">தேடல் வரலாறு · %1$d எண்</item>
         <item quantity="other">தேடல் வரலாறு · %1$d எண்கள்</item>
     </plurals>
+    <string name="blk_gate_title">அழைப்புத் தடுப்பை இயக்குங்கள்</string>
+    <string name="blk_gate_body">Contacts-ஐ உங்கள் அழைப்பாளர் ஐடி &amp; ஸ்பேம் ஆப்ஸாகத் தேர்ந்தெடுக்கவும். சில விநாடிகளே ஆகும்.</string>
+    <string name="blk_gate_tap">தேர்ந்தெடுக்க தட்டவும்</string>
+    <string name="blk_gate_silent">தடுத்த எண்கள் ஒலிக்காது</string>
+    <string name="blk_gate_silent_sub">தடுத்த எண்களின் அழைப்புகள் மொபைல் ஒலிக்கும் முன்பே நிராகரிக்கப்படும்</string>
+    <string name="blk_gate_next">அடுத்த பாப்-அப்பில் %s-ஐத் தேர்ந்தெடுக்கவும்</string>
+    <string name="blk_gate_then">பிறகு “%s” என்பதைத் தட்டவும்</string>
 </resources>

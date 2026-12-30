@@ -14,6 +14,7 @@ import com.contacts.phone.sms.call.blocker.ads.AdSlots
 import com.contacts.phone.sms.call.blocker.call.CallerOverlay
 import com.contacts.phone.sms.call.blocker.databinding.SetFragmentCallerIdBinding
 import com.contacts.phone.sms.call.blocker.ui.access.SpecialAccess
+import com.contacts.phone.sms.call.blocker.ui.block.BlockUi
 import com.contacts.phone.sms.call.blocker.ui.common.Perms
 import com.contacts.phone.sms.call.blocker.ui.common.appViewModel
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
@@ -52,7 +53,14 @@ class CallerIdFragment : Fragment() {
             set(on)
         }
         b.rowWarn.sw.onChange = toggled("warn_spam", vm::setWarnSpam)
-        b.rowBlock.sw.onChange = toggled("block_spam", vm::setBlockSpam)
+        val blockSpam = toggled("block_spam", vm::setBlockSpam)
+        b.rowBlock.sw.onChange = { on ->
+            if (on) {
+                var allowed = false
+                BlockUi.gate(this) { allowed = true; blockSpam(true); b.rowBlock.sw.setChecked(true) }
+                if (!allowed) b.rowBlock.sw.setChecked(false) // stays off until the role is granted
+            } else blockSpam(false)
+        }
         b.rowCard.sw.onChange = toggled("popup") { on -> vm.setPopup(on); if (on) gate.overlay() }
 
         val preview = View.OnClickListener { CallerOverlay.preview(this, vm.sampleNumber) }

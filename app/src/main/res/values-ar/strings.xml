@@ -1053,4 +1053,11 @@
         <item quantity="many">سجلّ البحث · %1$d رقمًا</item>
         <item quantity="other">سجلّ البحث · %1$d رقم</item>
     </plurals>
+    <string name="blk_gate_title">فعِّل حظر المكالمات</string>
+    <string name="blk_gate_body">اختر Contacts تطبيقًا لهوية المتصل والمكالمات المزعجة. لن يستغرق ذلك سوى ثوانٍ.</string>
+    <string name="blk_gate_tap">اضغط للاختيار</string>
+    <string name="blk_gate_silent">الأرقام المحظورة تبقى صامتة</string>
+    <string name="blk_gate_silent_sub">تُرفض مكالمات الأرقام المحظورة قبل أن يرنّ هاتفك</string>
+    <string name="blk_gate_next">اختر %s في النافذة التالية</string>
+    <string name="blk_gate_then">ثم اضغط على \"%s\"</string>
 </resources>

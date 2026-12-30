@@ -928,4 +928,11 @@
     <plurals name="set_un_lose_lookups_n">
         <item quantity="other">Histori pencarian · %1$d nomor</item>
     </plurals>
+    <string name="blk_gate_title">Aktifkan pemblokiran panggilan</string>
+    <string name="blk_gate_body">Pilih Contacts sebagai aplikasi ID penelepon &amp; spam. Hanya perlu beberapa detik.</string>
+    <string name="blk_gate_tap">Ketuk untuk memilih</string>
+    <string name="blk_gate_silent">Nomor yang diblokir tidak berdering</string>
+    <string name="blk_gate_silent_sub">Panggilan dari nomor yang diblokir ditolak sebelum ponsel berdering</string>
+    <string name="blk_gate_next">Pilih %s di pop-up berikutnya</string>
+    <string name="blk_gate_then">Lalu ketuk “%s”</string>
 </resources>

@@ -18,4 +18,6 @@
     <color name="blk_danger_btn">#D92D3A</color>
     <!-- Overlay scrim: rgba(11,27,46,.48) light, rgba(0,0,0,.62) dark. -->
     <color name="blk_scrim">#7A0B1B2E</color>
+    <!-- The shield on the explain sheet's blue top: its tile stays white in both themes. -->
+    <color name="blk_gate_shield">#0A5BC0</color>
 </resources>

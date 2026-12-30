@@ -953,4 +953,11 @@
         <item quantity="one">ಹುಡುಕಾಟ ಇತಿಹಾಸ · %1$d ನಂಬರ್</item>
         <item quantity="other">ಹುಡುಕಾಟ ಇತಿಹಾಸ · %1$d ನಂಬರ್</item>
     </plurals>
+    <string name="blk_gate_title">ಕರೆ ನಿರ್ಬಂಧವನ್ನು ಆನ್ ಮಾಡಿ</string>
+    <string name="blk_gate_body">Contacts ಅನ್ನು ನಿಮ್ಮ ಕಾಲರ್ ಐಡಿ &amp; ಸ್ಪ್ಯಾಮ್ ಆ್ಯಪ್ ಆಗಿ ಆಯ್ಕೆಮಾಡಿ. ಕೆಲವೇ ಸೆಕೆಂಡುಗಳು ಸಾಕು.</string>
+    <string name="blk_gate_tap">ಆಯ್ಕೆಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="blk_gate_silent">ನಿರ್ಬಂಧಿತ ಸಂಖ್ಯೆಗಳು ರಿಂಗ್ ಆಗುವುದಿಲ್ಲ</string>
+    <string name="blk_gate_silent_sub">ನಿರ್ಬಂಧಿತ ನಂಬರ್‌ಗಳ ಕರೆಗಳನ್ನು ಫೋನ್ ರಿಂಗ್ ಆಗುವ ಮೊದಲೇ ತಿರಸ್ಕರಿಸಲಾಗುತ್ತದೆ</string>
+    <string name="blk_gate_next">ಮುಂದಿನ ಪಾಪ್-ಅಪ್‌ನಲ್ಲಿ %s ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="blk_gate_then">ನಂತರ “%s” ಟ್ಯಾಪ್ ಮಾಡಿ</string>
 </resources>

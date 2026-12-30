@@ -928,4 +928,11 @@
     <plurals name="set_un_lose_lookups_n">
         <item quantity="other">Lịch sử tra cứu · %1$d số</item>
     </plurals>
+    <string name="blk_gate_title">Bật chặn cuộc gọi</string>
+    <string name="blk_gate_body">Chọn Contacts làm ứng dụng ID người gọi và spam. Chỉ mất vài giây.</string>
+    <string name="blk_gate_tap">Nhấn để chọn</string>
+    <string name="blk_gate_silent">Số đã chặn sẽ không đổ chuông</string>
+    <string name="blk_gate_silent_sub">Cuộc gọi từ số đã chặn bị từ chối trước khi điện thoại đổ chuông</string>
+    <string name="blk_gate_next">Chọn %s trong cửa sổ tiếp theo</string>
+    <string name="blk_gate_then">Sau đó nhấn “%s”</string>
 </resources>

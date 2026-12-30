@@ -1,14 +1,20 @@
 package com.contacts.phone.sms.call.blocker.ui.block
 
 import android.Manifest
+import android.app.KeyguardManager
+import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.os.SystemClock
 import android.provider.ContactsContract.CommonDataKinds.Phone
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.Toast
+import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,11 +24,15 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.databinding.BlkDialogBinding
+import com.contacts.phone.sms.call.blocker.databinding.BlkGateSheetBinding
+import com.contacts.phone.sms.call.blocker.databinding.BlkGateStepBinding
 import com.contacts.phone.sms.call.blocker.databinding.BlkSheetBinding
 import com.contacts.phone.sms.call.blocker.databinding.BlkSheetOptionBinding
 import com.contacts.phone.sms.call.blocker.di.container
@@ -32,6 +42,9 @@ import com.contacts.phone.sms.call.blocker.ui.common.Perms
 import com.contacts.phone.sms.call.blocker.ui.common.bidi
 import com.contacts.phone.sms.call.blocker.ui.common.callTime
 import com.contacts.phone.sms.call.blocker.ui.common.initials
+import com.contacts.phone.sms.call.blocker.ui.onboarding.OnbAnim
+import com.contacts.phone.sms.call.blocker.ui.widget.Ease
+import com.contacts.phone.sms.call.blocker.ui.widget.kf
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -41,10 +54,9 @@ import kotlinx.coroutines.withContext
 object BlockUi {
     /**
      * "Dialog · confirm block": "Block <name or number>?", Cancel / Block.
-     * Block closes the dialog, runs [onConfirm], then adds [number] to the block list itself unless [onConfirm] already did
+     * Block closes the dialog, passes [gate], runs [onConfirm], then adds [number] to the block list itself unless [onConfirm] already did
      * (so callers may pass `{}`; `BlockListRepository.block` is idempotent either way) and toasts "<who> blocked".
      * A number that can't be blocked (empty, invalid, emergency) gets a toast instead of the dialog, and [onConfirm] never runs.
-     * Blocking is not gated on the call-screening role: the Blocked tab shows the list as paused until the role is granted.
      */
     fun confirmBlock(f: Fragment, name: String?, number: String, onConfirm: () -> Unit) {
         val ctx = f.requireContext()
@@ -57,8 +69,86 @@ object BlockUi {
         b.cancel.setOnClickListener { o.close() }
         b.ok.setOnClickListener {
             o.close()
-            onConfirm()
-            if (blocks.isBlocked(number) || blocks.block(number)) toast(f, ctx.getString(R.string.blk_toast_blocked, bidi(who)))
+            gate(f) {
+                onConfirm()
+                if (blocks.isBlocked(number) || blocks.block(number)) toast(f, ctx.getString(R.string.blk_toast_blocked, bidi(who)))
+            }
+        }
+    }
+
+    internal fun gate(f: Fragment, action: () -> Unit) = gate(f.requireActivity(), f.viewLifecycleOwnerLiveData.value ?: f, action)
+
+    /**
+     * Everything that blocks goes through here. While Contacts is not the "Caller ID & spam app", a sheet explains the system popup first;
+     * [action] runs once the role is held. "Not now" or a refused popup drops it, so nothing looks blocked that would still ring.
+     * Phones without the role (Android 8 and 9) run it at once.
+     */
+    internal fun gate(a: ComponentActivity, owner: LifecycleOwner, action: () -> Unit) {
+        if (!CallBlocking.supported(a) || CallBlocking.active(a)) return action()
+        val b = BlkGateSheetBinding.inflate(LayoutInflater.from(a))
+        fun row(s: BlkGateStepBinding, icon: Int, title: String, sub: String) {
+            s.icon.setImageResource(icon)
+            s.title.text = title
+            s.sub.text = sub
+        }
+        row(b.why, R.drawable.ic_bell_off, a.getString(R.string.blk_gate_silent), a.getString(R.string.blk_gate_silent_sub))
+        // The full name: the popup often lists the phone's own "Contacts" too.
+        row(b.how, R.drawable.ic_radio_on, a.getString(R.string.blk_gate_next, bidi(a.getString(R.string.app_name))), a.getString(R.string.blk_gate_then, a.getString(R.string.onb_m_set_default)))
+        b.why.root.tag = "rise d3"
+        b.how.root.tag = "rise d5"
+        val o = Overlay(a, owner, b.root, b.scrim, b.sheet, sheet = true)
+        OnbAnim.hide(b.root)
+        OnbAnim.entrances(b.root)
+        OnbAnim.loops(b.root)
+        pickLoop(b)
+        val go = View.OnClickListener {
+            o.close {
+                unlocked(a) { askForRole(a) { if (owner.lifecycle.currentState != Lifecycle.State.DESTROYED) action() } }
+            }
+        }
+        b.notNow.setOnClickListener { o.close() }
+        b.cta.setOnClickListener(go)
+        b.pick.setOnClickListener(go)
+    }
+
+    /** A finger comes in, presses the app's row, and the row is picked. One loop for all parts keeps them in step; its first track sets the state shown with animations off. */
+    private fun pickLoop(b: BlkGateSheetBinding) {
+        val dir = if (b.root.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1f else 1f
+        val d = b.root.resources.displayMetrics.density
+        fun scale(v: View) = { s: Float -> v.scaleX = s; v.scaleY = s }
+        b.pick.kf(5000) {
+            ease = Ease.easeInOut
+            custom(0f to 0f, .42f to 0f, .47f to 1f, 1f to 1f) { b.picked.alpha = it }
+            custom(0f to 1f, .40f to 1f, .44f to 0f, 1f to 0f) { b.tapHint.alpha = it }
+            custom(0f to 0f, .40f to 0f, .48f to 1.25f, .54f to 1f, 1f to 1f, apply = scale(b.dot))
+            custom(0f to 1f, .38f to 1f, .45f to 1.14f, .54f to 1f, 1f to 1f, apply = scale(b.shield))
+            scale(0f to 1f, .36f to 1f, .41f to .96f, .47f to 1f, 1f to 1f)
+            custom(0f to 0f, .10f to 0f, .18f to 1f, .56f to 1f, .68f to 0f, 1f to 0f) { b.hand.alpha = it }
+            custom(0f to -50f, .10f to -50f, .32f to 0f, .56f to 0f, .68f to 16f, 1f to 16f) { b.hand.translationX = it * d * dir }
+            custom(0f to 60f, .10f to 60f, .32f to 0f, .56f to 0f, .68f to 50f, 1f to 50f) { b.hand.translationY = it * d }
+            custom(0f to 1f, .32f to 1f, .40f to .82f, .47f to 1f, 1f to 1f, apply = scale(b.hand))
+        }
+    }
+
+    /** The call-back screen shows over the lock screen; the system popup does not. */
+    private fun unlocked(a: ComponentActivity, then: () -> Unit) {
+        val km = a.getSystemService(KeyguardManager::class.java)
+        if (!km.isKeyguardLocked) return then()
+        km.requestDismissKeyguard(a, object : KeyguardManager.KeyguardDismissCallback() { override fun onDismissSucceeded() = then() })
+    }
+
+    private fun askForRole(a: ComponentActivity, granted: () -> Unit) {
+        if (Build.VERSION.SDK_INT < 29) return
+        val start = SystemClock.elapsedRealtime()
+        launch(a, ActivityResultContracts.StartActivityForResult(), a.getSystemService(RoleManager::class.java).createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING)) {
+            when {
+                CallBlocking.active(a) -> granted()
+                // After "Don't ask again" Android answers at once without its popup: the Default apps page is the only way left.
+                SystemClock.elapsedRealtime() - start < 500 -> {
+                    com.contacts.phone.sms.call.blocker.notify.OwnTrip.mark()
+                    launch(a, ActivityResultContracts.StartActivityForResult(), Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) { if (CallBlocking.active(a)) granted() }
+                }
+            }
         }
     }
 
@@ -85,7 +175,7 @@ object BlockUi {
         val ctx = f.requireContext()
         if (Perms.granted(ctx, arrayOf(Manifest.permission.READ_CONTACTS))) return contactsSheet(f)
         if (Perms.deniedTwice(ctx, Perms.P.CONTACTS)) return systemPicker(f)
-        launch(f, ActivityResultContracts.RequestPermission(), Manifest.permission.READ_CONTACTS) { ok ->
+        launch(f.requireActivity(), ActivityResultContracts.RequestPermission(), Manifest.permission.READ_CONTACTS) { ok ->
             if (!f.isAdded) return@launch
             Perms.answered(ctx, "block", Perms.P.CONTACTS)
             if (ok) contactsSheet(f) else systemPicker(f)
@@ -95,7 +185,7 @@ object BlockUi {
     private fun contactsSheet(f: Fragment) = com.contacts.phone.sms.call.blocker.ui.navigation.Nav.open(f, R.id.blockPick, BlockPickFragment.args(recents = false))
 
     private fun systemPicker(f: Fragment) {
-        launch(f, ActivityResultContracts.StartActivityForResult(), Intent(Intent.ACTION_PICK, Phone.CONTENT_URI)) { r ->
+        launch(f.requireActivity(), ActivityResultContracts.StartActivityForResult(), Intent(Intent.ACTION_PICK, Phone.CONTENT_URI)) { r ->
             val uri = r.data?.data ?: return@launch
             val ctx = f.context ?: return@launch
             val picked = runCatching {
@@ -112,7 +202,7 @@ object BlockUi {
         val ctx = f.requireContext()
         if (Perms.granted(ctx, Perms.CALL_LOG)) return recentsSheet(f)
         if (Perms.blocked(ctx, "block", Perms.P.CALL_LOG)) return
-        launch(f, ActivityResultContracts.RequestPermission(), Manifest.permission.READ_CALL_LOG) { ok ->
+        launch(f.requireActivity(), ActivityResultContracts.RequestPermission(), Manifest.permission.READ_CALL_LOG) { ok ->
             if (!f.isAdded) return@launch
             Perms.answered(ctx, "block", Perms.P.CALL_LOG)
             if (ok) recentsSheet(f) else toast(f, f.getString(R.string.blk_need_call_log))
@@ -138,16 +228,14 @@ object BlockUi {
         val submit = submit@{
             val text = b.input.text.toString().trim()
             val err: String? = if (series) {
-                val prefix = BlockSeries.normalize(text)
-                if (prefix != null) BlockSeries.add(ctx, prefix)
-                if (prefix == null) ctx.getString(if (text.isEmpty()) R.string.blk_err_empty else R.string.blk_err_series) else null
-            } else {
-                val blocks = ctx.container.blocks
-                blocks.problem(text)?.let { problemText(ctx, it) } ?: run { blocks.block(text); null }
-            }
+                if (BlockSeries.normalize(text) == null) ctx.getString(if (text.isEmpty()) R.string.blk_err_empty else R.string.blk_err_series) else null
+            } else ctx.container.blocks.problem(text)?.let { problemText(ctx, it) }
             if (err != null) { b.error.text = err; b.error.isVisible = true; return@submit }
             o.close()
-            toast(f, ctx.getString(R.string.blk_toast_blocked, bidi(if (series) ctx.getString(R.string.blk_series_title, text) else text)))
+            gate(f) {
+                if (series) BlockSeries.normalize(text)?.let { BlockSeries.add(ctx, it) } else ctx.container.blocks.block(text)
+                toast(f, ctx.getString(R.string.blk_toast_blocked, bidi(if (series) ctx.getString(R.string.blk_series_title, text) else text)))
+            }
         }
         b.ok.setOnClickListener { submit() }
         b.input.setOnEditorActionListener { _, id, _ -> if (id == EditorInfo.IME_ACTION_DONE) { submit(); true } else false }
@@ -169,9 +257,9 @@ object BlockUi {
      * One-off activity result from a plain function (no registration before STARTED needed).
      * shortcut: a result that arrives after the activity was recreated is dropped; fine for pickers, revisit if that matters.
      */
-    private fun <I, O> launch(f: Fragment, contract: ActivityResultContract<I, O>, input: I, onResult: (O) -> Unit) {
+    private fun <I, O> launch(a: ComponentActivity, contract: ActivityResultContract<I, O>, input: I, onResult: (O) -> Unit) {
         lateinit var l: ActivityResultLauncher<I>
-        l = f.requireActivity().activityResultRegistry.register("blk_result_${seq++}", contract) { l.unregister(); onResult(it) }
-        try { l.launch(input) } catch (_: android.content.ActivityNotFoundException) { l.unregister(); toast(f, f.getString(R.string.common_no_app)) }
+        l = a.activityResultRegistry.register("blk_result_${seq++}", contract) { l.unregister(); onResult(it) }
+        try { l.launch(input) } catch (_: android.content.ActivityNotFoundException) { l.unregister(); Toast.makeText(a, R.string.common_no_app, Toast.LENGTH_SHORT).show() }
     }
 }

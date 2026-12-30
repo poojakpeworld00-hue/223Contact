@@ -953,4 +953,11 @@
         <item quantity="one">શોધ ઇતિહાસ · %1$d નંબર</item>
         <item quantity="other">શોધ ઇતિહાસ · %1$d નંબર</item>
     </plurals>
+    <string name="blk_gate_title">કૉલ બ્લૉકિંગ ચાલુ કરો</string>
+    <string name="blk_gate_body">Contacts ને તમારી કૉલર ID અને સ્પામ ઍપ તરીકે પસંદ કરો. થોડી જ સેકન્ડ લાગશે.</string>
+    <string name="blk_gate_tap">પસંદ કરવા ટૅપ કરો</string>
+    <string name="blk_gate_silent">બ્લૉક કરેલા નંબર શાંત રહે છે</string>
+    <string name="blk_gate_silent_sub">બ્લૉક કરેલા નંબરના કૉલ રિંગ વાગે તે પહેલાં જ કાપી દેવાય છે</string>
+    <string name="blk_gate_next">આગલા પૉપ-અપમાં %s પસંદ કરો</string>
+    <string name="blk_gate_then">પછી “%s” પર ટૅપ કરો</string>
 </resources>

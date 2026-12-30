@@ -953,4 +953,11 @@
         <item quantity="one">History ng paghahanap · %1$d numero</item>
         <item quantity="other">History ng paghahanap · %1$d na numero</item>
     </plurals>
+    <string name="blk_gate_title">I-on ang pag-block ng tawag</string>
+    <string name="blk_gate_body">Piliin ang Contacts bilang caller ID at spam app mo. Ilang segundo lang ito.</string>
+    <string name="blk_gate_tap">I-tap para piliin</string>
+    <string name="blk_gate_silent">Tahimik ang mga naka-block na numero</string>
+    <string name="blk_gate_silent_sub">Tinatanggihan ang mga tawag mula sa mga naka-block na numero bago pa mag-ring ang telepono mo</string>
+    <string name="blk_gate_next">Piliin ang %s sa susunod na popup</string>
+    <string name="blk_gate_then">Pagkatapos, i-tap ang “%s”</string>
 </resources>

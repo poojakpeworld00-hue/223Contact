@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One icon row of blk_gate_sheet. -->
+<com.contacts.phone.sms.call.blocker.ui.widget.Box xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" app:gap="14dp">
+    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage android:id="@+id/icon" android:layout_width="42dp" android:layout_height="42dp" android:padding="11dp"
+        android:importantForAccessibility="no" app:bg="@color/soft" app:radius="14dp" app:tint="@color/on_soft" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/title" style="@style/T.I700" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/text" />
+        <TextView android:id="@+id/sub" style="@style/T.I400" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="13sp" android:textColor="@color/text2" />
+    </LinearLayout>
+</com.contacts.phone.sms.call.blocker.ui.widget.Box>

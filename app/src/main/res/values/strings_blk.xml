@@ -91,4 +91,13 @@
     <string name="blk_err_series">Use 3 to 12 digits, with an optional + first</string>
     <string name="blk_toast_blocked">%s blocked</string>
     <string name="blk_toast_unblocked">%s unblocked</string>
+
+    <!-- Bottom sheet · turn on blocking, before the system's caller ID popup -->
+    <string name="blk_gate_title">Turn on call blocking</string>
+    <string name="blk_gate_body">Choose Contacts as your caller ID &amp; spam app. It takes a few seconds.</string>
+    <string name="blk_gate_tap">Tap to choose</string>
+    <string name="blk_gate_silent">Blocked numbers stay silent</string>
+    <string name="blk_gate_silent_sub">Calls are stopped before your phone rings</string>
+    <string name="blk_gate_next">Pick %s in the next popup</string>
+    <string name="blk_gate_then">Then tap “%s”</string>
 </resources>

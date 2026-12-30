@@ -953,4 +953,11 @@
         <item quantity="one">লুকআপ ইতিহাস · %1$dটি নম্বর</item>
         <item quantity="other">লুকআপ ইতিহাস · %1$dটি নম্বর</item>
     </plurals>
+    <string name="blk_gate_title">কল ব্লকিং চালু করুন</string>
+    <string name="blk_gate_body">Contacts-কে আপনার কলার আইডি ও স্প্যাম অ্যাপ হিসেবে বেছে নিন। মাত্র কয়েক সেকেন্ড লাগবে।</string>
+    <string name="blk_gate_tap">বেছে নিতে ট্যাপ করুন</string>
+    <string name="blk_gate_silent">ব্লক করা নম্বর নীরব থাকে</string>
+    <string name="blk_gate_silent_sub">ফোন রিং হওয়ার আগেই ব্লক করা নম্বরের কল আটকে দেওয়া হবে</string>
+    <string name="blk_gate_next">পরের পপ-আপে %s বেছে নিন</string>
+    <string name="blk_gate_then">তারপর “%s” ট্যাপ করুন</string>
 </resources>
