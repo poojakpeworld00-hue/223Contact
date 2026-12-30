@@ -7,6 +7,9 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
+import android.graphics.Shader
+import android.graphics.RenderEffect
+import android.graphics.Rect
 import android.os.Build
 import android.util.AttributeSet
 import android.view.View
@@ -103,20 +106,33 @@ object OnbAnim {
                 val c = ContextCompat.getColor(v.context, R.color.soft); val clear = c and 0x00FFFFFF
                 v.kf(4000) { ease = Ease.easeInOut; bg(0f to clear, .3f to clear, .45f to c, .85f to c, 1f to clear) }
             }
-            "obCard" -> { v.doOnLayout { obCard(v) }; return@walk }
+            // Intro pages: rings hop one after another, the caller pill opens from its avatar, bars grow, the hidden name clears.
+            "hop" -> v.kf(4000) { ease = Ease.easeInOut; delay = after(w); ty(0f to 0f, .1f to -10f, .2f to 0f, .26f to -3f, .32f to 0f, 1f to 0f) }
+            "fillup" -> { v.doOnLayout { v.pivotY = v.height.toFloat() }; v.kf(5000) { ease = Ease.out; delay = after(w); sy(0f to .1f, .14f to 1f, .92f to 1f, 1f to .1f) } }
+            "tap" -> v.kf(2500) { ease = Ease.easeInOut; scale(0f to 1f, .6f to 1f, .7f to .94f, .8f to 1.04f, 1f to 1f) }
+            "open" -> v.kf(5000) { ease = Ease.out; custom(0f to 0f, .06f to 0f, .2f to 1f, 1f to 1f) { open(v, it) } }
+            "reveal" -> v.kf(5000) { ease = Ease.easeInOut; custom(0f to 0f, .18f to 0f, .32f to 1f, .94f to 1f, 1f to 0f) { reveal(v, it) } }
             else -> return@walk
         }
         if (seek > 0) a.currentPlayTime = seek
     }
 
-    /** Intro 2's caller card: drops in from -150% of its height, holds, leaves (8 s loop). */
-    private fun obCard(v: View) {
-        val up = -1.5f * v.height / v.resources.displayMetrics.density
-        v.kf(8000) {
-            ease = Ease.out
-            ty(0f to up, .18f to up, .28f to 6f, .33f to 0f, .9f to 0f, 1f to up)
-            alpha(0f to 0f, .18f to 0f, .28f to 1f, .9f to 1f, 1f to 0f)
-        }
+    /** "hop 0.15": starts that many seconds later. */
+    private fun after(w: List<String>) = ((w.getOrNull(1)?.toFloatOrNull() ?: 0f) * 1000).toLong()
+
+    /** Shows [f] of the view from its start edge, never less than the avatar; fully open it is unclipped, so its shadow shows. */
+    private fun open(v: View, f: Float) {
+        if (f >= 1f || v.width == 0) { v.clipBounds = null; return }
+        val least = 76 * v.resources.displayMetrics.density
+        val w = (least + (v.width - least) * f).toInt()
+        v.clipBounds = if (v.layoutDirection == View.LAYOUT_DIRECTION_RTL) Rect(v.width - w, 0, v.width, v.height) else Rect(0, 0, w, v.height)
+    }
+
+    /** Blurred at 0, clear at 1; faded instead of blurred before Android 12. */
+    private fun reveal(v: View, f: Float) {
+        if (Build.VERSION.SDK_INT < 31) { v.alpha = .15f + .85f * f; return }
+        val r = (1 - f) * 7 * v.resources.displayMetrics.density
+        v.setRenderEffect(if (r > .1f) RenderEffect.createBlurEffect(r, r, Shader.TileMode.DECAL) else null)
     }
 }
 

@@ -49,17 +49,20 @@
                     android:orientation="horizontal"
                     app:gap="14dp">
 
-                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxImage
+                    <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
                         android:layout_width="58dp"
                         android:layout_height="58dp"
-                        android:contentDescription="@string/set_app_name"
-                        android:padding="14.5dp"
-                        android:src="@drawable/ic_phone"
-                        app:gradient="@string/set_grad_app_icon"
-                        app:radius="18dp"
-                        app:shadow="@string/set_sh_app_icon"
-                        app:stroke="@color/set_white35"
-                        app:tint="@color/white" />
+                        android:padding="2dp"
+                        app:bg="@color/white"
+                        app:radius="16dp"
+                        app:shadow="@string/set_sh_app_icon">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/set_app_name"
+                            android:src="@drawable/app_icon" />
+                    </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>
 
                     <LinearLayout
                         android:layout_width="0dp"

@@ -5,13 +5,7 @@
     <!-- glow: 270px circle rgba(90,176,255,.45) under blur(60px), drawn as a soft radial on a 510px box. -->
     <string name="onb_grad_glow" translatable="false">radial:0.5,0.5,0.5:#735AB0FF@0,#6E5AB0FF@0.18,#3A5AB0FF@0.53,#105AB0FF@0.78,#005AB0FF@1</string>
     <string name="onb_sh_chip" translatable="false">0 14 30 0 #4D031432</string>
-    <string name="onb_sh_keypad" translatable="false">0 18 36 0 #59031432</string>
-    <string name="onb_sh_saved" translatable="false">0 10 24 0 #4D031432</string>
-    <string name="onb_sh_phone" translatable="false">0 30 60 0 #80030C1E</string>
-    <string name="onb_sh_shield" translatable="false">0 20 50 0 #66030C1E</string>
     <string name="onb_sh_shield2" translatable="false">0 20 40 0 #4D031432</string>
-    <string name="onb_sh_search" translatable="false">0 18 40 0 #4D031432</string>
-    <string name="onb_sh_accept" translatable="false">0 0 24 0 #8C22C55E</string>
     <string name="onb_sh_next" translatable="false">0 10 24 0 #590A6CDB</string>
     <string name="onb_sh_cta" translatable="false">0 14 30 0 #590A6CDB</string>
     <string name="onb_sh_fav" translatable="false">0 0 0 3.5 #0A84FF;0 0 0 2 #FFFFFF</string>
@@ -21,7 +15,4 @@
     <string name="onb_sh_flag" translatable="false">0 2 6 0 #1F000000;0 0 0 1 #E2E8F1</string>
     <string name="onb_grad_fav_ring" translatable="false">linear:135:#7CC0FF@0,#0A84FF@0.6,#0A5BC0@1</string>
     <!-- Small mock cards: soft shadow in light, border only in dark. -->
-    <string name="onb_sh_mini" translatable="false">0 1 2 0 #0D0B1B2E;0 4 12 0 #120B1B2E</string>
-    <string name="onb_sh_caller" translatable="false">0 24 60 0 #73000000</string>
-    <string name="onb_sh_stats" translatable="false">0 24 50 0 #52031432;0 4 12 0 #2E031432</string>
 </resources>
