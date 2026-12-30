@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Call-back screen thoughts 6 to 25 (1 to 5 are in strings.xml); AfterCallActivity.QUOTES has their authors. -->
+<resources>
+    <string name="call_quote_6">The journey of a thousand miles begins with a single step.</string>
+    <string name="call_quote_7">Fortune favors the bold.</string>
+    <string name="call_quote_8">Where there is life, there is hope.</string>
+    <string name="call_quote_9">Lost time is never found again.</string>
+    <string name="call_quote_10">Little strokes fell great oaks.</string>
+    <string name="call_quote_11">No act of kindness, no matter how small, is ever wasted.</string>
+    <string name="call_quote_12">Slow and steady wins the race.</string>
+    <string name="call_quote_13">Knowledge is power.</string>
+    <string name="call_quote_14">Nothing great was ever achieved without enthusiasm.</string>
+    <string name="call_quote_15">A thing of beauty is a joy forever.</string>
+    <string name="call_quote_16">If winter comes, can spring be far behind?</string>
+    <string name="call_quote_17">The only thing we have to fear is fear itself.</string>
+    <string name="call_quote_18">Fall seven times, stand up eight.</string>
+    <string name="call_quote_19">Where there\'s a will, there\'s a way.</string>
+    <string name="call_quote_20">Many hands make light work.</string>
+    <string name="call_quote_21">Rome wasn\'t built in a day.</string>
+    <string name="call_quote_22">Actions speak louder than words.</string>
+    <string name="call_quote_23">Better late than never.</string>
+    <string name="call_quote_24">Practice makes perfect.</string>
+    <string name="call_quote_25">Little by little, the bird builds its nest.</string>
+    <string name="call_quote_proverb">Proverb</string>
+</resources>

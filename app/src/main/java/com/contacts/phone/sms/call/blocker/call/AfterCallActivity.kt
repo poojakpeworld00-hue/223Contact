@@ -14,7 +14,11 @@ import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import androidx.activity.addCallback
+import android.view.Gravity
+import android.view.View
 import android.view.WindowManager
+import android.widget.FrameLayout
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
@@ -37,19 +41,42 @@ import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.initials
 import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.lookup.numberFacts
+import com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
+import com.contacts.phone.sms.call.blocker.ui.widget.BoxView
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.contacts.phone.sms.call.blocker.ui.widget.up
 import kotlinx.coroutines.launch
 
-/** AfterCall artboard: the call-back screen shown when a call ends (opened by [CallReceiver]). */
+/** Thoughts with their author; null = a proverb. */
 private val QUOTES = listOf(
     R.string.call_quote_1 to "Benjamin Franklin",
     R.string.call_quote_2 to "Nelson Mandela",
     R.string.call_quote_3 to "Robert Frost",
     R.string.call_quote_4 to "Theodore Roosevelt",
     R.string.call_quote_5 to "Leonardo da Vinci",
+    R.string.call_quote_6 to "Lao Tzu",
+    R.string.call_quote_7 to "Virgil",
+    R.string.call_quote_8 to "Cicero",
+    R.string.call_quote_9 to "Benjamin Franklin",
+    R.string.call_quote_10 to "Benjamin Franklin",
+    R.string.call_quote_11 to "Aesop",
+    R.string.call_quote_12 to "Aesop",
+    R.string.call_quote_13 to "Francis Bacon",
+    R.string.call_quote_14 to "Ralph Waldo Emerson",
+    R.string.call_quote_15 to "John Keats",
+    R.string.call_quote_16 to "Percy Shelley",
+    R.string.call_quote_17 to "Franklin D. Roosevelt",
+    R.string.call_quote_18 to null,
+    R.string.call_quote_19 to null,
+    R.string.call_quote_20 to null,
+    R.string.call_quote_21 to null,
+    R.string.call_quote_22 to null,
+    R.string.call_quote_23 to null,
+    R.string.call_quote_24 to null,
+    R.string.call_quote_25 to null,
 )
 
+/** AppCallSameUpar artboard: the call-back screen shown when a call ends (opened by [CallReceiver]). */
 class AfterCallActivity : AppCompatActivity() {
     private lateinit var b: CallActivityAfterBinding
     private lateinit var number: String
@@ -84,12 +111,10 @@ class AfterCallActivity : AppCompatActivity() {
         action(b.actMessage, R.drawable.ic_message, R.string.call_message) { Intents.sms(this, number) }
         action(b.actSave, R.drawable.ic_user_plus, R.string.call_save) { Intents.save(this, number) }
         action(b.actBlock, R.drawable.ic_block, R.string.call_block) { toggleBlock() }
+        b.actCall.circle.painter()?.fill = ContextCompat.getColor(this, R.color.primary)
+        b.actCall.icon.imageTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
         b.actBlock.circle.painter()?.fill = ContextCompat.getColor(this, R.color.danger_soft)
         b.actBlock.icon.imageTintList = ContextCompat.getColorStateList(this, R.color.on_danger_soft)
-        b.report.setOnClickListener {
-            if (container.blocks.block(number)) toast(R.string.call_reported) else toast(R.string.call_cant_block)
-            renderBlock()
-        }
         // Open app: the caller card leads into the app (missed calls straight to the Missed filter).
         b.hero.setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java).setAction(if (type == CallReceiver.TYPE_MISSED) MainActivity.MISSED else Intent.ACTION_MAIN)
@@ -112,8 +137,9 @@ class AfterCallActivity : AppCompatActivity() {
         AdSlots.afterCallAd(this, b.ad, adKind, "", "", AfterCallConfig.bannerMaxH(this))
         // Back runs RC inapp_flow.AfterCallActivity.on_back (falls back to default.on_back), then closes.
         onBackPressedDispatcher.addCallback(this) { Ads.back(this@AfterCallActivity, "AfterCallActivity") { finish() } }
-        thought()
-        if (savedInstanceState == null) { b.card.up(0); b.facts.up(80); b.thought.up(120); b.ad.up(160) }
+        thought(fresh = savedInstanceState == null)
+        if (savedInstanceState == null) CallerOverlay.pill(b.hero, b.avatar, b.texts, b.ring) else b.ring.alpha = 0f
+        if (savedInstanceState == null) { b.card.up(40); b.facts.up(80); b.thought.up(120); b.ad.up(160) }
         val c = container
         lifecycleScope.launch {
             val info = runCatching { c.numberInfo(number) }.getOrNull()
@@ -129,7 +155,8 @@ class AfterCallActivity : AppCompatActivity() {
         val place = (r?.location ?: info?.location)?.takeIf { it != getString(R.string.info_unknown) }
             ?: info?.e164?.let { numberFacts(it).country }?.takeIf { it != "—" }
         b.name.text = name ?: formatted
-        b.avatar.text = initials(name ?: "")
+        val spam = r?.spam == true
+        b.avatar.text = if (spam && name == null) "!" else initials(name ?: "")
         b.avatar.photo(r?.contact?.photo)
         b.sub.text = when {
             name != null && place != null -> getString(R.string.call_number_place, bidi(formatted), place)
@@ -139,11 +166,9 @@ class AfterCallActivity : AppCompatActivity() {
         b.sub.isVisible = b.sub.text.isNotEmpty()
         b.unsaved.isVisible = r != null && r.contact == null
         b.actSave.root.isVisible = r?.contact == null
-        val spam = r?.spam == true
-        b.verdictCircle.painter()?.fill = ContextCompat.getColor(this, if (spam) R.color.danger_soft else R.color.soft)
-        b.verdictIcon.setImageResource(if (spam) R.drawable.ic_alert else R.drawable.ic_shield_check)
-        b.verdictIcon.imageTintList = ContextCompat.getColorStateList(this, if (spam) R.color.on_danger_soft else R.color.on_soft)
-        b.verdictTitle.setText(if (spam) R.string.call_spam_reports else R.string.call_no_spam)
+        b.avatar.setTextColor(ContextCompat.getColor(this, if (spam) R.color.call_av_spam else R.color.call_av_fg))
+        b.hero.painter()?.gradient = getString(if (spam) R.string.call_grad_spam else R.string.call_grad_bar)
+        b.facts.isVisible = spam
     }
 
     private fun action(a: CallActionBinding, icon: Int, label: Int, onClick: () -> Unit) {
@@ -166,12 +191,10 @@ class AfterCallActivity : AppCompatActivity() {
     private fun renderBlock() {
         val blocked = container.blocks.isBlocked(number)
         b.actBlock.label.setText(if (blocked) R.string.call_unblock else R.string.call_block)
-        b.report.isVisible = !blocked
     }
 
     private fun toast(res: Int) = Toast.makeText(this, res, Toast.LENGTH_SHORT).show()
 
-    private var quoteShift = 0
     private var sharedPending = false
 
     /** Design "ThoughtShared": the dark note fades in at the bottom for 3.5 s. */
@@ -185,13 +208,13 @@ class AfterCallActivity : AppCompatActivity() {
     }
 
     /**
-     * Designs "AfterCallThought" / "AfterCallThemes": one quote a day ("Another" steps on) on the picked theme's gradient,
-     * 8 theme dots (saved, Blue by default); hidden if it would sit under the ad.
+     * One quote beside a bar in the picked theme (8 dots; saved, Blue by default). Every call shows the next one ([fresh]) and
+     * "Another" steps on, so none comes back before all have been seen.
      */
-    private fun thought() {
+    private fun thought(fresh: Boolean) {
         val prefs = getSharedPreferences("after_call_ui", Context.MODE_PRIVATE)
         val d = resources.displayMetrics.density
-        // name, gradient, dark text (light themes).
+        // name, gradient, light (needs an outline on the card).
         val themes = listOf(
             Triple(R.string.call_theme_blue, "linear:135:#3AA0FF@0,#0A84FF@0.45,#0A5BC0@1", false),
             Triple(R.string.call_theme_emerald, "linear:135:#34D399@0,#059669@0.6,#065F46@1", false),
@@ -203,45 +226,40 @@ class AfterCallActivity : AppCompatActivity() {
             Triple(R.string.call_theme_teal, "linear:135:#2DD4BF@0,#0D9488@0.6,#115E59@1", false),
         )
         var pick = prefs.getInt("quote_theme", 0).coerceIn(themes.indices)
-        val ring = 0xFF0A84FF.toInt()
         val hair = 0x1F0B1B2E
-        val dots = themes.mapIndexed { i, (name, grad, _) ->
-            if (i > 0) b.swatches.addView(android.view.View(this), android.widget.LinearLayout.LayoutParams(0, 1, 1f))
-            com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame(this).also { f ->
-                f.painter()?.oval = true
-                f.contentDescription = getString(name)
-                val dot = com.contacts.phone.sms.call.blocker.ui.widget.BoxView(this).apply { painter()?.apply { oval = true; gradient = grad } }
-                f.addView(dot, android.widget.FrameLayout.LayoutParams((30 * d).toInt(), (30 * d).toInt(), android.view.Gravity.CENTER))
-                b.swatches.addView(f, android.widget.LinearLayout.LayoutParams((38 * d).toInt(), (38 * d).toInt()))
+        lateinit var paint: () -> Unit
+        val rings = themes.mapIndexed { i, (name, grad, _) ->
+            val dot = BoxView(this).apply { painter()?.apply { oval = true; gradient = grad; stroke = hair; strokeW = d } }
+            val ring = BoxFrame(this).apply {
+                painter()?.oval = true
+                addView(dot, FrameLayout.LayoutParams((20 * d).toInt(), (20 * d).toInt(), Gravity.CENTER))
             }
+            val touch = FrameLayout(this).apply {
+                contentDescription = getString(name)
+                setOnClickListener { pick = i; prefs.edit().putInt("quote_theme", i).apply(); paint() }
+                addView(ring, FrameLayout.LayoutParams((28 * d).toInt(), (28 * d).toInt(), Gravity.CENTER))
+            }
+            b.swatches.addView(touch, LinearLayout.LayoutParams(0, (38 * d).toInt(), 1f))
+            ring
         }
-        fun paint() {
+        paint = {
             val (_, grad, light) = themes[pick]
-            b.quotePanel.painter()?.gradient = grad
-            b.quotePanel.painter()?.stroke = if (light) ContextCompat.getColor(this, R.color.line) else 0
-            b.quotePanel.painter()?.strokeW = if (light) d else 0f
-            val fg = if (light) ContextCompat.getColor(this, R.color.text) else android.graphics.Color.WHITE
-            b.thoughtIcon.imageTintList = android.content.res.ColorStateList.valueOf(fg)
-            listOf(b.thoughtTitle, b.quote, b.author).forEach { it.setTextColor(fg) }
-            dots.forEachIndexed { i, f ->
+            b.quoteBar.painter()?.apply { gradient = grad; stroke = if (light) ContextCompat.getColor(this@AfterCallActivity, R.color.text2) else 0; strokeW = if (light) d else 0f }
+            rings.forEachIndexed { i, r ->
                 val on = i == pick
-                f.painter()?.stroke = if (on) ring else 0
-                f.painter()?.strokeW = if (on) 2 * d else 0f
-                (f.getChildAt(0) as com.contacts.phone.sms.call.blocker.ui.widget.BoxView).painter()?.apply { stroke = if (on) 0 else hair; strokeW = if (on) 0f else d }
-                f.isSelected = on
+                r.painter()?.apply { stroke = if (on) ContextCompat.getColor(this@AfterCallActivity, R.color.primary) else 0; strokeW = if (on) 2 * d else 0f }
+                (r.parent as View).isSelected = on
             }
         }
-        fun quote(): Pair<String, String> {
-            val q = QUOTES[((System.currentTimeMillis() / 86_400_000L + quoteShift) % QUOTES.size).toInt()]
-            return getString(q.first) to q.second
-        }
+        fun at() = prefs.getInt("quote_at", -1)
+        fun step() = prefs.edit().putInt("quote_at", (at() + 1) % QUOTES.size).apply()
+        fun quote() = QUOTES[at().coerceIn(QUOTES.indices)].let { (text, by) -> getString(text) to (by ?: getString(R.string.call_quote_proverb)) }
         fun showQuote() {
             val (text, by) = quote()
             b.quote.text = getString(R.string.call_quote_display, text)
             b.author.text = getString(R.string.call_quote_author, by)
         }
-        dots.forEachIndexed { i, v -> v.setOnClickListener { pick = i; prefs.edit().putInt("quote_theme", i).apply(); paint() } }
-        b.quoteNext.setOnClickListener { quoteShift++; showQuote(); b.quote.up(0, 6f, 280); b.author.up(0, 6f, 280) }
+        b.quoteNext.setOnClickListener { step(); showQuote(); b.quote.up(0, 6f, 280); b.author.up(0, 6f, 280) }
         b.quoteShare.setOnClickListener {
             val (text, by) = quote()
             // Only the quote and author are shared, no call or contact details.
@@ -250,6 +268,7 @@ class AfterCallActivity : AppCompatActivity() {
             // Shown when the share sheet closes, not under it.
             sharedPending = true
         }
+        if (fresh) step()
         paint()
         showQuote()
         // The ad sits at the bottom over the screen: the page scrolls above it instead of hiding the card.

@@ -7,10 +7,5 @@
     <color name="call_av_spam">#B4202C</color>
     <color name="call_block">#D92C3A</color>
     <color name="call_white18">#2EFFFFFF</color>
-    <color name="call_white10">#1AFFFFFF</color>
-    <color name="call_white06">#0FFFFFFF</color>
-    <!-- Avatar ring 0 0 0 3 rgba(255,255,255,.4). -->
     <string name="call_sh_toast" translatable="false">0 12 28 0 #4D031432</string>
-    <string name="call_sh_ring" translatable="false">0 0 0 3 #66FFFFFF</string>
-    <dimen name="call_card_border">0dp</dimen>
 </resources>

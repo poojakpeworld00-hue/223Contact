@@ -131,24 +131,28 @@ object CallerOverlay {
         }
     }
 
-    /** The avatar pops in, the bar opens out of it, then the text and last the ad; only the ring around the avatar keeps going. */
     private fun enter(b: CallOverlayCardBinding) {
-        val d = b.root.resources.displayMetrics.density
+        pill(b.bar, b.avatar, b.texts, b.ring)
+        b.ad.kf(1100) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .68f to 0f, 1f to 1f); ty(0f to 12f, .68f to 12f, 1f to 0f) }
+    }
+
+    /** The avatar pops in, the bar opens out of it, then the text; only the ring around the avatar keeps going. Also the call-back screen's. */
+    internal fun pill(bar: View, avatar: View, texts: View, ring: View) {
+        val d = bar.resources.displayMetrics.density
         var open = 0f
-        b.bar.outlineProvider = object : ViewOutlineProvider() {
+        bar.outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(v: View, o: Outline) {
                 val w = (v.height + (v.width - v.height) * open).toInt()
                 val left = if (v.layoutDirection == View.LAYOUT_DIRECTION_RTL) v.width - w else 0
                 o.setRoundRect(left, 0, left + w, v.height, 38 * d)
             }
         }
-        b.bar.clipToOutline = true
-        b.bar.kf(700) { ease = Ease.out; repeat = false; custom(0f to 0f, .36f to 0f, 1f to 1f) { open = it; b.bar.invalidateOutline() } }
-        b.avatar.kf(450) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .67f to 1f); scale(0f to .2f, .67f to 1.12f, 1f to 1f) }
-        b.texts.kf(800) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .56f to 0f, 1f to 1f); tx(0f to -12f, .56f to -12f, 1f to 0f) }
-        b.ad.kf(1100) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .68f to 0f, 1f to 1f); ty(0f to 12f, .68f to 12f, 1f to 0f) }
-        b.ring.alpha = 0f
-        b.ring.kf(1250) { ease = Ease.easeOut; delay = 450; alpha(0f to .6f, .8f to 0f); scale(0f to 1f, .8f to 1.38f) }
+        bar.clipToOutline = true
+        bar.kf(700) { ease = Ease.out; repeat = false; custom(0f to 0f, .36f to 0f, 1f to 1f) { open = it; bar.invalidateOutline() } }
+        avatar.kf(450) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .67f to 1f); scale(0f to .2f, .67f to 1.12f, 1f to 1f) }
+        texts.kf(800) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .56f to 0f, 1f to 1f); tx(0f to -12f, .56f to -12f, 1f to 0f) }
+        ring.alpha = 0f
+        ring.kf(1250) { ease = Ease.easeOut; delay = 450; alpha(0f to .6f, .8f to 0f); scale(0f to 1f, .8f to 1.38f) }
     }
 
     private fun bind(c: Context, b: CallOverlayCardBinding, number: String, info: NumberInfo?, r: LookupResult?) {
