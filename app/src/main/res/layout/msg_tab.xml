@@ -66,7 +66,7 @@
                 android:layout_marginStart="8dp"
                 android:contentDescription="@string/home_settings"
                 android:padding="10dp"
-                android:src="@drawable/ic_sliders"
+                android:src="@drawable/ic_gear"
                 app:bg="@color/surface"
                 app:oval="true"
                 app:press="true"

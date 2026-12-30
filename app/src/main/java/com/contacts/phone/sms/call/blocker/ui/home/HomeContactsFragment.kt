@@ -65,7 +65,7 @@ class HomeContactsFragment : Fragment() {
         val ctx = requireContext()
         b.conFavs.setOnClickListener { Nav.open(home, R.id.favorites) }
         b.conAdd.setOnClickListener { Intents.save(ctx, null) }
-        b.conSettings.root.setImageResource(R.drawable.ic_sliders)
+        b.conSettings.root.setImageResource(R.drawable.ic_gear)
         b.conSettings.root.contentDescription = getString(R.string.home_settings)
         b.conSettings.root.setOnClickListener { Nav.open(home, "HomeSettings", R.id.settings) }
         b.conSearch.setText(vm.state.value.contactQuery)

@@ -70,7 +70,7 @@ class HomeRecentsFragment : Fragment() {
         b.recSearch.root.setImageResource(R.drawable.ic_search)
         b.recSearch.root.contentDescription = getString(R.string.home_search_calls)
         b.recSearch.root.setOnClickListener { if (vm.state.value.hasCalls) Nav.open(home, "Home", R.id.callSearch) else home.allowTab("recents") }
-        b.recSettings.root.setImageResource(R.drawable.ic_sliders)
+        b.recSettings.root.setImageResource(R.drawable.ic_gear)
         b.recSettings.root.contentDescription = getString(R.string.home_settings)
         b.recSettings.root.setOnClickListener { Nav.open(home, "HomeSettings", R.id.settings) }
         b.recList.layoutManager = LinearLayoutManager(requireContext())
