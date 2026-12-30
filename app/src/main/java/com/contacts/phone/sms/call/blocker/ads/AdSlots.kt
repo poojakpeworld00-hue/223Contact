@@ -520,7 +520,7 @@ object AdSlots {
             p.removeViewAt(at)
             p.addView(SkeletonBlock(c, c.dp(radius).toFloat(), fraction), at, lp)
         }
-        swap(R.id.adIcon, 8); swap(R.id.adHeadline, 5, .6f); swap(R.id.adBody, 5, .85f); swap(R.id.adMedia, 14); swap(R.id.adCta, 22)
+        swap(R.id.adIcon, 8); swap(R.id.adHeadline, 5, .6f); swap(R.id.adBody, 5, .85f); swap(R.id.adMedia, 8); swap(R.id.adCta, 8)
         return card
     }
 

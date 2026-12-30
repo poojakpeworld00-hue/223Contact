@@ -132,19 +132,23 @@ object CallerOverlay {
     }
 
     private fun enter(b: CallOverlayCardBinding) {
-        pill(b.bar, b.avatar, b.texts, b.ring)
-        b.ad.kf(1100) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .68f to 0f, 1f to 1f); ty(0f to 12f, .68f to 12f, 1f to 0f) }
+        pill(b.bar, b.avatar, b.texts, b.ring, 16, b.head)
+        b.ad.kf(1100) { ease = Ease.easeOut; repeat = false; alpha(0f to 0f, .4f to 0f, 1f to 1f); ty(0f to 12f, .4f to 12f, 1f to 0f) }
     }
 
-    /** The avatar pops in, the bar opens out of it, then the text; only the ring around the avatar keeps going. Also the call-back screen's. */
-    internal fun pill(bar: View, avatar: View, texts: View, ring: View) {
+    /**
+     * The avatar pops in, the bar opens out of it, then the text; only the ring around the avatar keeps going. Also the call-back
+     * screen's. [head]: the caller's row, when [bar] holds more below it.
+     */
+    internal fun pill(bar: View, avatar: View, texts: View, ring: View, radius: Int = 38, head: View = bar) {
         val d = bar.resources.displayMetrics.density
         var open = 0f
         bar.outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(v: View, o: Outline) {
-                val w = (v.height + (v.width - v.height) * open).toInt()
+                val w = (head.height + (v.width - head.height) * open).toInt()
+                val h = (head.height + (v.height - head.height) * open).toInt()
                 val left = if (v.layoutDirection == View.LAYOUT_DIRECTION_RTL) v.width - w else 0
-                o.setRoundRect(left, 0, left + w, v.height, 38 * d)
+                o.setRoundRect(left, 0, left + w, h, radius * d)
             }
         }
         bar.clipToOutline = true
