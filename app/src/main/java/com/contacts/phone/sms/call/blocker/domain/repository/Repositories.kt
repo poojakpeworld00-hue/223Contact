@@ -58,6 +58,10 @@ interface SettingsRepository {
     var marketingUser: Boolean
     /** App opens that showed the Recents swipe hint; jumps to the limit once the user swipes a call. */
     var swipeHints: Int
+    /** Contact ids of the favourites, in the order the user dragged them to. */
+    var favOrder: List<Long>
+    /** The first Reorder tap on Favourites showed how to drag. */
+    var reorderHinted: Boolean
     /** Keypad key → number called by a long press (QuickDial). */
     var quickDial: Map<Int, String>
 }

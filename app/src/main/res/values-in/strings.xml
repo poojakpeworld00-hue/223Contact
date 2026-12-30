@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Kontak tidak ditemukan</string>
     <string name="home_no_contacts_text">Coba nama atau nomor lain.</string>
     <string name="home_reorder">Urutkan</string>
+    <string name="home_reorder_hint">Tekan lama kartu, lalu seret ke tempat baru</string>
     <string name="home_done">Selesai</string>
     <string name="home_message_person">Kirim pesan ke %1$s</string>
     <string name="home_frequently">Sering dihubungi</string>

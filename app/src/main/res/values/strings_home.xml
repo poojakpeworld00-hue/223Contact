@@ -108,6 +108,7 @@
         <item quantity="other">%1$d people · tap to call</item>
     </plurals>
     <string name="home_reorder">Reorder</string>
+    <string name="home_reorder_hint">Press and hold a card, then drag it to its new place</string>
     <string name="home_done">Done</string>
     <string name="home_message_person">Message %1$s</string>
     <string name="home_frequently">Frequently contacted</string>

@@ -386,6 +386,7 @@
     <string name="home_no_contacts">مخاطبی پیدا نشد</string>
     <string name="home_no_contacts_text">نام یا شماره دیگری را امتحان کنید.</string>
     <string name="home_reorder">تغییر ترتیب</string>
+    <string name="home_reorder_hint">کارت را نگه دارید و به جای جدیدش بکشید</string>
     <string name="home_done">تمام</string>
     <string name="home_message_person">پیام به %1$s</string>
     <string name="home_frequently">پرتماس‌ها</string>

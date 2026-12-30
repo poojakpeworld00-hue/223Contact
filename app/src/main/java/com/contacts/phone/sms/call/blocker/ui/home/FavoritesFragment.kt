@@ -1,10 +1,13 @@
 package com.contacts.phone.sms.call.blocker.ui.home
 
+import android.animation.ValueAnimator
 import android.os.Bundle
 import android.telephony.PhoneNumberUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.animation.doOnEnd
+import androidx.core.view.doOnNextLayout
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
@@ -20,8 +23,10 @@ import com.contacts.phone.sms.call.blocker.databinding.HomeFavCardBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeFavFrequentBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeFavoritesBinding
 import com.contacts.phone.sms.call.blocker.databinding.HomeFrequentRowBinding
+import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.domain.model.Contact
 import com.contacts.phone.sms.call.blocker.domain.model.Frequent
+import com.contacts.phone.sms.call.blocker.domain.model.inOrder
 import com.contacts.phone.sms.call.blocker.ui.common.Avatar
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
@@ -48,9 +53,10 @@ class FavoritesFragment : Fragment() {
     private var favs: List<Contact> = emptyList()
     private var frequent: List<Frequent> = emptyList()
 
-    /** Reorder: the order the user dragged to (this visit only; the system keeps no favourite order). */
+    /** Reorder: the order the user dragged to, kept by the app (the system has no favourite order). */
     private var order: List<Long> = emptyList()
     private var reordering = false
+    private var demo: ValueAnimator? = null
 
     private val drag = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.START or ItemTouchHelper.END, 0) {
         override fun isLongPressDragEnabled() = reordering
@@ -64,6 +70,14 @@ class FavoritesFragment : Fragment() {
             order = favs.map { it.id }
             adapter.notifyItemMoved(a, z)
             return true
+        }
+        override fun onSelectedChanged(vh: RecyclerView.ViewHolder?, state: Int) {
+            super.onSelectedChanged(vh, state)
+            if (state == ItemTouchHelper.ACTION_STATE_DRAG) hideHint()
+        }
+        override fun clearView(rv: RecyclerView, vh: RecyclerView.ViewHolder) {
+            super.clearView(rv, vh)
+            if (_b != null && order.isNotEmpty()) rv.post { vm.saveFavOrder(order) } // posted: the list may be mid-layout here
         }
         override fun onSwiped(vh: RecyclerView.ViewHolder, dir: Int) = Unit
     })
@@ -81,6 +95,7 @@ class FavoritesFragment : Fragment() {
         b.favReorder.setOnClickListener {
             reordering = !reordering
             b.favReorderText.setText(if (reordering) R.string.home_done else R.string.home_reorder)
+            if (reordering) hintOnce() else hideHint()
         }
         val grid = GridLayoutManager(requireContext(), 2)
         grid.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
@@ -92,7 +107,7 @@ class FavoritesFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 vm.state.collect { st ->
-                    favs = st.favorites.sortedBy { c -> order.indexOf(c.id).let { if (it < 0) Int.MAX_VALUE else it } }
+                    favs = if (order.isEmpty()) st.favorites else st.favorites.inOrder(order)
                     frequent = st.frequent.filter { f -> st.favorites.none { PhoneNumberUtils.compare(it.number, f.number) } }
                     b.favSub.text = resources.getQuantityString(R.plurals.home_fav_count, favs.size, favs.size)
                     b.favReorder.isVisible = favs.size > 1
@@ -110,7 +125,43 @@ class FavoritesFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        demo?.cancel()
         _b = null
+    }
+
+    /** The first Reorder tap ever: a line on how to drag, and the first two cards trade places and back. */
+    private fun hintOnce() {
+        val settings = requireContext().container.settings
+        if (settings.reorderHinted) return
+        settings.reorderHinted = true
+        b.favHint.isVisible = true
+        b.favList.scrollToPosition(0)
+        b.favList.doOnNextLayout { it.post { if (_b != null && b.favHint.isVisible) swapDemo() } }
+    }
+
+    private fun swapDemo() {
+        fun card(i: Int) = b.favList.findViewHolderForAdapterPosition(adHeader.itemCount + i)?.itemView
+        val one = card(0) ?: return
+        val two = card(1) ?: return
+        fun place(t: Float) { // 0 = at home, 1 = in each other's place
+            val lift = (t * 5).coerceAtMost(1f)
+            one.scaleX = 1 + .05f * lift; one.scaleY = one.scaleX
+            one.translationZ = lift
+            one.translationX = (two.left - one.left) * t
+            two.translationX = -one.translationX
+        }
+        demo = ValueAnimator.ofFloat(0f, 1f, 1f, 0f).apply {
+            startDelay = 300
+            duration = 2000
+            addUpdateListener { place(it.animatedValue as Float) }
+            doOnEnd { place(0f) } // also after cancel
+            start()
+        }
+    }
+
+    private fun hideHint() {
+        demo?.cancel()
+        b.favHint.isVisible = false
     }
 
     private fun bindCard(cb: HomeFavCardBinding, c: Contact) {

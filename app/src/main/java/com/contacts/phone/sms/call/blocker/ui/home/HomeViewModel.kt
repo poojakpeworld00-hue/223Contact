@@ -9,6 +9,7 @@ import com.contacts.phone.sms.call.blocker.domain.model.Contact
 import com.contacts.phone.sms.call.blocker.domain.model.ContactAccount
 import com.contacts.phone.sms.call.blocker.domain.model.Frequent
 import com.contacts.phone.sms.call.blocker.domain.model.NumberInfo
+import com.contacts.phone.sms.call.blocker.domain.model.inOrder
 import com.contacts.phone.sms.call.blocker.domain.model.startOfDay
 import com.contacts.phone.sms.call.blocker.domain.repository.CallLogRepository
 import com.contacts.phone.sms.call.blocker.domain.repository.ContactsRepository
@@ -47,6 +48,7 @@ private data class HomeInput(
     val callsError: Boolean = false,
     val contactsError: Boolean = false,
     val recentsSeen: Long = 0L,
+    val favOrder: List<Long> = emptyList(),
     val filter: CallFilter = CallFilter.All,
     val contactQuery: String = "",
     val account: ContactAccount? = null,
@@ -155,7 +157,7 @@ class HomeViewModel(
         accounts = accounts(i.contacts) { accountsOf(i.contacts) },
         account = i.account,
         contactQuery = i.contactQuery,
-        favorites = favorites(i.contacts) { i.contacts.filter { it.starred } },
+        favorites = favorites(i.contacts, i.favOrder) { i.contacts.filter { it.starred }.inOrder(i.favOrder) },
         frequent = frequent(i.calls, day) { frequentContacts(i.calls, now()) },
         dialed = i.dialed,
         dialMatches = keypadMatch(i.contacts, i.dialed),
@@ -197,7 +199,7 @@ class HomeViewModel(
     /** Beside the calls, not after them: a long call log must not keep Contacts waiting. */
     private suspend fun readContacts() {
         val contacts = load { getContacts() }
-        input.update { if (contacts == null) it.copy(contactsError = true, contactsLoaded = true) else it.copy(contacts = contacts, account = it.account?.takeIf { a -> contacts.any { c -> a in c.accounts } }, hasContacts = contactsRepo.hasAccess, contactsLoaded = true, contactsError = false) }
+        input.update { if (contacts == null) it.copy(contactsError = true, contactsLoaded = true) else it.copy(contacts = contacts, favOrder = settings.favOrder, account = it.account?.takeIf { a -> contacts.any { c -> a in c.accounts } }, hasContacts = contactsRepo.hasAccess, contactsLoaded = true, contactsError = false) }
     }
 
     /** The error state's Try again: back to loading, then load again. */
@@ -231,6 +233,11 @@ class HomeViewModel(
     fun toggleFavorite(c: Contact) = viewModelScope.launch {
         contactsRepo.setStarred(c.id, !c.starred)
         refresh()
+    }
+
+    fun saveFavOrder(ids: List<Long>) {
+        settings.favOrder = ids
+        input.update { it.copy(favOrder = ids) }
     }
 
     /** Stars the saved contact behind a number; numbers that aren't saved are ignored. */

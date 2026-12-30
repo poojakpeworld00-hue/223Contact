@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Geen contacten gevonden</string>
     <string name="home_no_contacts_text">Probeer een andere naam of nummer.</string>
     <string name="home_reorder">Volgorde</string>
+    <string name="home_reorder_hint">Houd een kaart ingedrukt en sleep hem naar de nieuwe plek</string>
     <string name="home_done">Klaar</string>
     <string name="home_message_person">Bericht aan %1$s</string>
     <string name="home_frequently">Vaak contact</string>

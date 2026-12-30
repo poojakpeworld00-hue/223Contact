@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Walang nakitang contact</string>
     <string name="home_no_contacts_text">Sumubok ng ibang pangalan o numero.</string>
     <string name="home_reorder">Ayusin</string>
+    <string name="home_reorder_hint">Pindutin nang matagal ang card, saka i-drag sa bagong puwesto</string>
     <string name="home_done">Tapos na</string>
     <string name="home_message_person">I-message si %1$s</string>
     <string name="home_frequently">Madalas kontakin</string>

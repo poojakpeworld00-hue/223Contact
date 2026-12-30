@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Keine Kontakte gefunden</string>
     <string name="home_no_contacts_text">Versuch einen anderen Namen oder eine andere Nummer.</string>
     <string name="home_reorder">Sortieren</string>
+    <string name="home_reorder_hint">Karte gedrückt halten und an die neue Stelle ziehen</string>
     <string name="home_done">Fertig</string>
     <string name="home_message_person">SMS an %1$s</string>
     <string name="home_frequently">Häufig kontaktiert</string>

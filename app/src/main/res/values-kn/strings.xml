@@ -386,6 +386,7 @@
     <string name="home_no_contacts">ಸಂಪರ್ಕಗಳು ಸಿಗಲಿಲ್ಲ</string>
     <string name="home_no_contacts_text">ಬೇರೆ ಹೆಸರು ಅಥವಾ ನಂಬರ್ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="home_reorder">ಕ್ರಮ ಬದಲಿಸಿ</string>
+    <string name="home_reorder_hint">ಕಾರ್ಡ್ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದು, ಹೊಸ ಜಾಗಕ್ಕೆ ಎಳೆಯಿರಿ</string>
     <string name="home_done">ಮುಗಿದಿದೆ</string>
     <string name="home_message_person">%1$s ಅವರಿಗೆ ಸಂದೇಶ</string>
     <string name="home_frequently">ಹೆಚ್ಚಾಗಿ ಸಂಪರ್ಕಿಸುವವರು</string>

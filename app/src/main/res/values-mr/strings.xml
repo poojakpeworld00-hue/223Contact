@@ -386,6 +386,7 @@
     <string name="home_no_contacts">कोणताही संपर्क आढळला नाही</string>
     <string name="home_no_contacts_text">दुसरे नाव किंवा नंबर वापरून पहा.</string>
     <string name="home_reorder">क्रम बदला</string>
+    <string name="home_reorder_hint">कार्ड दाबून धरा, मग ओढून नवीन जागी न्या</string>
     <string name="home_done">झाले</string>
     <string name="home_message_person">%1$s ला मेसेज करा</string>
     <string name="home_frequently">वारंवार संपर्क केलेले</string>

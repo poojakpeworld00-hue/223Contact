@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Nie znaleziono kontaktów</string>
     <string name="home_no_contacts_text">Spróbuj innej nazwy lub numeru.</string>
     <string name="home_reorder">Kolejność</string>
+    <string name="home_reorder_hint">Przytrzymaj kartę i przeciągnij ją w nowe miejsce</string>
     <string name="home_done">Gotowe</string>
     <string name="home_message_person">Napisz: %1$s</string>
     <string name="home_frequently">Częste kontakty</string>

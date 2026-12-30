@@ -82,6 +82,14 @@ class SettingsStore(ctx: Context) : SettingsRepository, CallSessionRepository {
         get() = sp.getInt("swipeHints", 0)
         set(v) = sp.edit { putInt("swipeHints", v) }
 
+    override var favOrder: List<Long>
+        get() = sp.getString("favOrder", "")!!.split(',').mapNotNull { it.toLongOrNull() }
+        set(v) = sp.edit { putString("favOrder", v.joinToString(",")) }
+
+    override var reorderHinted: Boolean
+        get() = sp.getBoolean("reorderHinted", false)
+        set(v) = sp.edit { putBoolean("reorderHinted", v) }
+
     override var quickDial: Map<Int, String>
         get() = QuickDial.decode(sp.getString("quickDial", "")!!)
         set(v) = sp.edit { putString("quickDial", QuickDial.encode(v)) }

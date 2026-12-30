@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Tiada kenalan ditemui</string>
     <string name="home_no_contacts_text">Cuba nama atau nombor lain.</string>
     <string name="home_reorder">Susun</string>
+    <string name="home_reorder_hint">Tekan lama kad, kemudian seret ke tempat baharu</string>
     <string name="home_done">Selesai</string>
     <string name="home_message_person">Mesej %1$s</string>
     <string name="home_frequently">Kerap dihubungi</string>

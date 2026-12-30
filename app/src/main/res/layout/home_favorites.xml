@@ -75,6 +75,40 @@
         </com.contacts.phone.sms.call.blocker.ui.widget.Box>
     </LinearLayout>
 
+    <!-- First Reorder tap only: how to drag. -->
+    <com.contacts.phone.sms.call.blocker.ui.widget.Box
+        android:id="@+id/favHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        android:visibility="gone"
+        app:bg="@color/soft"
+        app:gap="10dp"
+        app:radius="14dp">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_grip_w3"
+            app:tint="@color/on_soft" />
+
+        <TextView
+            style="@style/T.I600"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/home_reorder_hint"
+            android:textColor="@color/on_soft"
+            android:textSize="14sp" />
+    </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
     <com.contacts.phone.sms.call.blocker.ui.widget.FadeList
         android:id="@+id/favList"
         android:layout_width="match_parent"

@@ -386,6 +386,7 @@
     <string name="home_no_contacts">未找到联系人</string>
     <string name="home_no_contacts_text">换个名字或号码试试。</string>
     <string name="home_reorder">排序</string>
+    <string name="home_reorder_hint">长按卡片，然后拖到新位置</string>
     <string name="home_done">完成</string>
     <string name="home_message_person">给%1$s发消息</string>
     <string name="home_frequently">常联系的人</string>

@@ -386,6 +386,7 @@
     <string name="home_no_contacts">連絡先が見つかりません</string>
     <string name="home_no_contacts_text">別の名前か番号をお試しください。</string>
     <string name="home_reorder">並べ替え</string>
+    <string name="home_reorder_hint">カードを長押しして、新しい位置までドラッグします</string>
     <string name="home_done">完了</string>
     <string name="home_message_person">%1$sにメッセージ</string>
     <string name="home_frequently">よく連絡する相手</string>

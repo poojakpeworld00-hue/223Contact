@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Nenhum contato encontrado</string>
     <string name="home_no_contacts_text">Tente outro nome ou número.</string>
     <string name="home_reorder">Reordenar</string>
+    <string name="home_reorder_hint">Toque e segure um cartão e arraste para o novo lugar</string>
     <string name="home_done">Concluir</string>
     <string name="home_message_person">Enviar mensagem a %1$s</string>
     <string name="home_frequently">Contatos frequentes</string>

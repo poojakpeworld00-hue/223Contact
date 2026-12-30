@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Không tìm thấy liên hệ</string>
     <string name="home_no_contacts_text">Thử tên hoặc số khác.</string>
     <string name="home_reorder">Sắp xếp</string>
+    <string name="home_reorder_hint">Nhấn giữ thẻ rồi kéo đến vị trí mới</string>
     <string name="home_done">Xong</string>
     <string name="home_message_person">Nhắn tin cho %1$s</string>
     <string name="home_frequently">Liên hệ thường xuyên</string>

@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Kişi bulunamadı</string>
     <string name="home_no_contacts_text">Başka bir ad veya numara deneyin.</string>
     <string name="home_reorder">Sırala</string>
+    <string name="home_reorder_hint">Karta basılı tutun, sonra yeni yerine sürükleyin</string>
     <string name="home_done">Bitti</string>
     <string name="home_message_person">Mesaj gönder: %1$s</string>
     <string name="home_frequently">Sık iletişim kurulanlar</string>

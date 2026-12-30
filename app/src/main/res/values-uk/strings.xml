@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Контактів не знайдено</string>
     <string name="home_no_contacts_text">Спробуйте інше ім\'я або номер.</string>
     <string name="home_reorder">Порядок</string>
+    <string name="home_reorder_hint">Утримуйте картку й перетягніть її на нове місце</string>
     <string name="home_done">Готово</string>
     <string name="home_message_person">Написати: %1$s</string>
     <string name="home_frequently">Часті контакти</string>

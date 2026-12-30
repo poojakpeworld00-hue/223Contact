@@ -386,6 +386,7 @@
     <string name="home_no_contacts">ไม่พบรายชื่อติดต่อ</string>
     <string name="home_no_contacts_text">ลองชื่อหรือเบอร์อื่น</string>
     <string name="home_reorder">จัดเรียง</string>
+    <string name="home_reorder_hint">กดการ์ดค้างไว้ แล้วลากไปยังตำแหน่งใหม่</string>
     <string name="home_done">เสร็จสิ้น</string>
     <string name="home_message_person">ส่งข้อความถึง %1$s</string>
     <string name="home_frequently">ติดต่อบ่อย</string>

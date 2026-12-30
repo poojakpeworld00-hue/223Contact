@@ -386,6 +386,7 @@
     <string name="home_no_contacts">Контакты не найдены</string>
     <string name="home_no_contacts_text">Попробуйте другое имя или номер.</string>
     <string name="home_reorder">Порядок</string>
+    <string name="home_reorder_hint">Удерживайте карточку и перетащите её на новое место</string>
     <string name="home_done">Готово</string>
     <string name="home_message_person">Написать: %1$s</string>
     <string name="home_frequently">Частые контакты</string>

@@ -386,6 +386,7 @@
     <string name="home_no_contacts">연락처를 찾을 수 없어요</string>
     <string name="home_no_contacts_text">다른 이름이나 번호로 검색해 보세요.</string>
     <string name="home_reorder">순서 변경</string>
+    <string name="home_reorder_hint">카드를 길게 누른 후 새 위치로 끌어 놓으세요</string>
     <string name="home_done">완료</string>
     <string name="home_message_person">%1$s에게 메시지</string>
     <string name="home_frequently">자주 연락한 사람</string>

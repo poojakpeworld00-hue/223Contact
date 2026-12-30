@@ -8,6 +8,9 @@ data class Contact(
     val photo: String? = null, val accounts: List<ContactAccount> = emptyList(),
 )
 
+/** By the place of their id in [ids]; people not in it stay in their order after the rest. */
+fun List<Contact>.inOrder(ids: List<Long>): List<Contact> = sortedBy { c -> ids.indexOf(c.id).let { if (it < 0) Int.MAX_VALUE else it } }
+
 /** In the order they are listed. */
 enum class AccountKind { Google, Phone, Sim, WhatsApp, Other }
 
