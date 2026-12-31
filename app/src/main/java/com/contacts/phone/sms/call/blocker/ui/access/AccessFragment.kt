@@ -1,5 +1,9 @@
 package com.contacts.phone.sms.call.blocker.ui.access
 
+import com.contacts.phone.sms.call.blocker.ads.AdSlots
+import com.contacts.phone.sms.call.blocker.ads.Ads
+import com.contacts.phone.sms.call.blocker.ui.onboarding.stepControls
+import com.contacts.phone.sms.call.blocker.ui.navigation.FirstRunSteps
 import android.os.Bundle
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.LayerDrawable
@@ -86,10 +90,20 @@ class AccessFragment : Fragment() {
         b.root.applySystemBars()
         OnbAnim.loops(b.accPhoneFsi.root)
         OnbAnim.loops(b.accGlow)
-        b.accBack.setOnClickListener { if (onboarding) done() else Nav.back(this) }
-        b.accNotNow.setOnClickListener { if (onboarding) done() else Nav.back(this) }
+        if (onboarding) {
+            AdSlots.onboardingPreload(requireContext(), "fsi")
+            AdSlots.onboardingSlot(viewLifecycleOwner, b.adTop, "fsi", "top_slot")
+            AdSlots.onboardingSlot(viewLifecycleOwner, b.adBottom, "fsi", "bottom_slot")
+            b.accNotNow.isVisible = FirstRunSteps.skip(requireContext(), "fsi")
+            stepControls("fsi", R.id.access, ::skip)
+        }
+        b.accBack.setOnClickListener { if (onboarding) requireActivity().onBackPressedDispatcher.onBackPressed() else Nav.back(this) }
+        b.accNotNow.setOnClickListener { if (onboarding) skip() else Nav.back(this) }
         b.accTurnOn.setOnClickListener { request() }
     }
+
+    /** First run without the switch: RC `on_continue` first; granting moves on without it, as on the overlay page. */
+    private fun skip() = Ads.flow(requireActivity(), AdSlots.onboardingContinue(requireContext(), "fsi"), "fsi", "onboarding") { done() }
 
     override fun onCreate(s: Bundle?) { super.onCreate(s); request } // registers its launcher before STARTED
 

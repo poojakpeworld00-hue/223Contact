@@ -84,13 +84,18 @@ object Nav {
             com.contacts.phone.sms.call.blocker.Analytics.once(c, "onboarding_complete")
             c.container.settings.onboarded = true
             reset(f, R.id.home, home())
-        } else reset(f, next, when (next) {
-            R.id.language -> language(true)
-            R.id.access -> access("fsi", onboarding = true, place = Perms.FIRST_RUN)
-            R.id.smsPermission -> bundleOf("onboarding" to true)
-            else -> null
-        })
+        } else openStep(f, next)
     }
+
+    /** Back to the first-run step before [from]; with none left to show the app closes. */
+    fun firstRunPrev(f: Fragment, from: Int) = FirstRunSteps.prev(f.requireContext(), from)?.let { openStep(f, it) } ?: f.requireActivity().finish()
+
+    private fun openStep(f: Fragment, step: Int) = reset(f, step, when (step) {
+        R.id.language -> language(true)
+        R.id.access -> access("fsi", onboarding = true, place = Perms.FIRST_RUN)
+        R.id.smsPermission -> bundleOf("onboarding" to true)
+        else -> null
+    })
 
     // ---- Launcher shortcuts and after-call links, once onboarding is done ----
     fun runAction(a: MainActivity) {

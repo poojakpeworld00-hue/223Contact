@@ -581,7 +581,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
             return tryStep(activity, step, back, scope, fmt) { shown ->
                 if (shown) { Analytics.log(activity, "${scope}_ad_${fmt}_show"); Analytics.log(activity, "${scope}_ad_${fmt}_close") }
                 else {
-                    val reason = if (AdConfig.adsOn(activity)) "not_ready" else "ads_off"
+                    val reason = if (AdConfig.allows(activity, fmt)) "not_ready" else "ads_off"
                     Analytics.log(activity, "${scope}_ad_${fmt}_no_show", "reason" to reason)
                     ev(activity, "ad_missed", fmt, scope, "reason" to reason)
                 }
@@ -665,6 +665,7 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
     private fun plan(c: Context, screen: String, back: Boolean): Plan? {
         // The bottom tabs show no ad until RC turns them on by name; `default` and InterCounter don't reach them.
         if (screen == "HomeTab" && AdConfig.obj(c, "inapp_flow", screen, "on_click")?.optBoolean("enabled") != true) return null
+        if (back && !AdConfig.root(c).optBoolean("IsBack", true)) return null // the switch of every Back ad, before any screen's own flow
         val all = if (back) "back_counter" else "click_counter"
         AdConfig.screenFlow(c, screen, if (back) "on_back" else "on_click")?.let { (o, own) ->
             return AdFlow.parse(o)?.let { Plan(it, if (own == null) all else "${if (back) "back" else "click"}_$own") }

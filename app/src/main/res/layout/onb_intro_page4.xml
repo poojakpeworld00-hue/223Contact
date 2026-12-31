@@ -390,7 +390,7 @@
                 android:tag="rise d3"
                 app:gap="8dp">
 
-                <TextView style="@style/OnbKickerNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/onb_i4_num" />
+                <TextView android:id="@+id/num" style="@style/OnbKickerNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/onb_i4_num" />
                 <com.contacts.phone.sms.call.blocker.ui.widget.BoxView android:layout_width="18dp" android:layout_height="2dp" app:bg="@color/azure" app:radius="1dp" />
                 <TextView style="@style/OnbKicker" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/onb_i4_kicker" />
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>

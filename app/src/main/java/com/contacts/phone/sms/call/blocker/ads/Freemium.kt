@@ -6,11 +6,12 @@ import androidx.core.content.edit
 import org.json.JSONObject
 import java.time.LocalDate
 
-/** Counters that reset at local midnight. */
+/** Counters that reset at midnight: RC `freemium.reset` "utc_midnight", else the phone's own. */
 private class Daily(c: Context, name: String) {
     private val p = c.applicationContext.getSharedPreferences(name, Context.MODE_PRIVATE)
     init {
-        val today = LocalDate.now().toString()
+        val utc = AdConfig.obj(c, "freemium")?.optString("reset").equals("utc_midnight", true)
+        val today = (if (utc) LocalDate.now(java.time.ZoneOffset.UTC) else LocalDate.now()).toString()
         if (p.getString("day", null) != today) p.edit { clear(); putString("day", today) }
     }
     fun int(k: String) = p.getInt(k, 0)
@@ -23,7 +24,8 @@ private fun freemium(c: Context): JSONObject? = AdConfig.obj(c, "freemium")?.tak
 
 /**
  * Ad-free time (`freemium.ad_free_sessions {enabled, max_sessions_per_day, progress_keep_minutes, block, tiers
- * [{id, minutes, rewards, badge}]}`): watch a tier's rewarded ads, then the formats in `block` stay off for its minutes.
+ * [{id, minutes, rewards, badge}], end_warning_seconds}`): watch a tier's rewarded ads, then the formats in `block` stay off for
+ * its minutes. `end_warning_seconds` (0 = none): a toast that long before the end, once, while the app is open.
  */
 object AdFree {
     data class Tier(val id: String, val minutes: Int, val rewards: Int, val badge: String)
@@ -49,6 +51,25 @@ object AdFree {
                 .takeIf { it.minutes > 0 }
         }
     }
+
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /** Arms the end-of-session toast on [activity] (on resume, and when a session starts); [disarm] on pause. */
+    fun armWarning(activity: Activity) {
+        disarm()
+        val secs = cfg(activity)?.optInt("end_warning_seconds", 0) ?: 0
+        val end = until(activity)
+        val now = System.currentTimeMillis()
+        if (secs <= 0 || end <= now || p(activity).getLong("warned", 0L) == end) return
+        main.postDelayed({
+            if (activity.isFinishing || !active(activity)) return@postDelayed
+            p(activity).edit { putLong("warned", end) }
+            val mins = ((end - System.currentTimeMillis() + 59_999) / 60_000).toInt().coerceAtLeast(1)
+            android.widget.Toast.makeText(activity, activity.getString(com.contacts.phone.sms.call.blocker.R.string.set_ad_status, mins), android.widget.Toast.LENGTH_LONG).show()
+        }, (end - secs * 1000L - now).coerceAtLeast(0))
+    }
+
+    fun disarm() = main.removeCallbacksAndMessages(null)
 
     /** Settings shows "Ad-free time" when ads run and a tier is set. */
     fun offered(c: Context) = AdConfig.adsOn(c) && tiers(c).isNotEmpty()
@@ -78,6 +99,7 @@ object AdFree {
                     putLong("until", maxOf(until(activity), System.currentTimeMillis()) + tier.minutes * 60_000L)
                     remove("tier"); remove("count")
                 }
+                armWarning(activity)
                 Daily(activity, "ad_free_day").add("sessions")
                 com.contacts.phone.sms.call.blocker.Analytics.action(activity, "ad_free_unlocked", "tier" to tier.id, "minutes" to tier.minutes, "ads_watched" to n)
             } else {

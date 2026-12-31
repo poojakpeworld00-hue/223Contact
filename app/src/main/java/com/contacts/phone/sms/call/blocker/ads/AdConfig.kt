@@ -65,8 +65,14 @@ object AdConfig {
     /** Master switch: consent allows requests, `IsAdsON`, and Google as the network. */
     fun adsOn(c: Context) = Ads.canRequestAds && bool(c, "IsAdsON") && str(c, "IsAdType").ifEmpty { "Google" }.equals("Google", true)
 
-    /** [adsOn] and not paused by an ad-free session for [format] (banner, native, interstitial, app_open). */
-    fun allows(c: Context, format: String) = adsOn(c) && !AdFree.blocks(c, format)
+    /** Each format's own switch. */
+    private val SWITCH = mapOf("interstitial" to "InterAds", "app_open" to "AppopenAds", "native" to "NativeAd", "banner" to "BannerAds")
+
+    /** False only when RC [root] says `false` for [format]'s switch: a config without the key keeps its ads. */
+    internal fun switchedOn(root: JSONObject, format: String) = SWITCH[format]?.let { root.optBoolean(it, true) } ?: true
+
+    /** [adsOn], [format]'s own switch (banner, native, interstitial, app_open) and no ad-free session pausing it. */
+    fun allows(c: Context, format: String) = adsOn(c) && switchedOn(root(c), format) && !AdFree.blocks(c, format)
 
     /** `placements.<name>.ads_on` (on unless it says false). */
     fun placementOn(c: Context, name: String) = adsOn(c) && obj(c, "placements", name)?.optBoolean("ads_on", true) != false

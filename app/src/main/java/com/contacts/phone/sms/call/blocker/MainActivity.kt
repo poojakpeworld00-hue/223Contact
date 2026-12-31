@@ -128,6 +128,12 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         if (com.contacts.phone.sms.call.blocker.ui.block.CallBlocking.active(this)) Analytics.once(this, "default_app_set")
         Nav.runAction(this)
+        com.contacts.phone.sms.call.blocker.ads.AdFree.armWarning(this)
+    }
+
+    override fun onPause() {
+        com.contacts.phone.sms.call.blocker.ads.AdFree.disarm()
+        super.onPause()
     }
 
     companion object {

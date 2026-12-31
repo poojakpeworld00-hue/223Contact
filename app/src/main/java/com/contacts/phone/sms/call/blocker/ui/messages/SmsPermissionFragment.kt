@@ -1,5 +1,8 @@
 package com.contacts.phone.sms.call.blocker.ui.messages
 
+import com.contacts.phone.sms.call.blocker.ui.onboarding.stepControls
+import androidx.core.view.isVisible
+import com.contacts.phone.sms.call.blocker.ui.navigation.FirstRunSteps
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
@@ -33,6 +36,10 @@ class SmsPermissionFragment : Fragment(R.layout.msg_sms_permission) {
         onbScreen(b.hero, b.content, b.root)
         b.dots.onbDots(1, 2)
         b.dots.contentDescription = getString(R.string.onb_step_of, 2, 2)
+        if (onboarding) {
+            b.notNow.isVisible = FirstRunSteps.skip(requireContext(), "sms")
+            stepControls("sms", R.id.smsPermission, ::done)
+        }
         b.notNow.setOnClickListener { done() }
         b.cta.setOnClickListener {
             val c = requireContext()

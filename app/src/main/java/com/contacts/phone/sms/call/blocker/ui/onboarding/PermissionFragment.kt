@@ -1,5 +1,7 @@
 package com.contacts.phone.sms.call.blocker.ui.onboarding
 
+import androidx.core.view.isVisible
+import com.contacts.phone.sms.call.blocker.ui.navigation.FirstRunSteps
 import com.contacts.phone.sms.call.blocker.ui.access.SpecialAccess
 import com.contacts.phone.sms.call.blocker.ui.access.AccessRequest
 import android.os.Bundle
@@ -32,6 +34,8 @@ class PermissionFragment : Fragment(R.layout.onb_fragment_permission) {
         AdSlots.onboardingPreload(requireContext(), PAGE)
         AdSlots.onboardingSlot(viewLifecycleOwner, b.adTop, PAGE, "top_slot")
         AdSlots.onboardingSlot(viewLifecycleOwner, b.adBottom, PAGE, "bottom_slot")
+        FirstRunSteps.skip(requireContext(), PAGE).let { b.skip.isVisible = it; b.notNow.isVisible = it }
+        stepControls(PAGE, R.id.permission, ::skip)
         b.skip.setOnClickListener { skip() }
         b.notNow.setOnClickListener { skip() }
         b.cta.setOnClickListener { request.start() }

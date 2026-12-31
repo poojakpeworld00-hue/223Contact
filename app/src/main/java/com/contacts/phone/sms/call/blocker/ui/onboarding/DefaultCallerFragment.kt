@@ -1,5 +1,7 @@
 package com.contacts.phone.sms.call.blocker.ui.onboarding
 
+import androidx.core.view.isVisible
+import com.contacts.phone.sms.call.blocker.ui.navigation.FirstRunSteps
 import android.app.role.RoleManager
 import android.os.Build
 import android.os.Bundle
@@ -25,6 +27,8 @@ class DefaultCallerFragment : Fragment(R.layout.onb_fragment_default_caller) {
         AdSlots.onboardingPreload(requireContext(), PAGE)
         AdSlots.onboardingSlot(viewLifecycleOwner, b.adTop, PAGE, "top_slot")
         AdSlots.onboardingSlot(viewLifecycleOwner, b.adBottom, PAGE, "bottom_slot")
+        FirstRunSteps.skip(requireContext(), PAGE).let { b.skip.isVisible = it; b.notNow.isVisible = it }
+        stepControls(PAGE, R.id.defaultCaller, ::next)
         b.skip.setOnClickListener { next() }
         b.notNow.setOnClickListener { next() }
         b.cta.setOnClickListener {

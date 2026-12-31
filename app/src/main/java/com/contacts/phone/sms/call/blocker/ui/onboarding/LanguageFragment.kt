@@ -66,6 +66,7 @@ class LanguageFragment : Fragment(R.layout.onb_fragment_language) {
             AdSlots.onboardingPreload(requireContext(), "language")
             AdSlots.onboardingSlot(viewLifecycleOwner, b.adTop, "language", "top_slot")
             AdSlots.onboardingSlot(viewLifecycleOwner, b.adBottom, "language", "bottom_slot")
+            stepControls("language", R.id.language) { b.cont.performClick() }
         } else {
             AdSlots.screenNative(viewLifecycleOwner, b.adBottom, "Language")
             Nav.backAd(this, "Language")

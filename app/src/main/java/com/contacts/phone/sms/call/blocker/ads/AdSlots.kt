@@ -132,7 +132,7 @@ object AdSlots {
 
     /**
      * An onboarding slot (`top_slot` / `bottom_slot` of `onboarding_ads.onboarding.<page>`): a banner or a native type
-     * (`big_native`, `mid_native`, `mid2_native`, `native_banner`). Placement `onboarding`.
+     * (`big_native`, `mid_native`, `mid2_native`, `native_banner`; `cta` "top" puts the button above the rest of the first three). Placement `onboarding`.
      */
     fun onboardingSlot(owner: LifecycleOwner, container: ViewGroup, page: String, slot: String) = slot(owner, container) { c ->
         if (!AdConfig.placementOn(c, "onboarding")) return@slot
@@ -143,7 +143,8 @@ object AdSlots {
         when (val type = o.optString("type").trim().lowercase()) {
             "banner" -> bannerAd(owner, container, id.ifBlank { AdConfig.str(c, "googleBanner") }, o.optString("banner_type"), "onboarding_$page")
             "big_native", "mid_native", "mid2_native", "native_banner" ->
-                nativeAd(owner, container, id.ifBlank { AdConfig.str(c, "googleNative") }, type.removeSuffix("_native").replace("native_banner", "nb"), "onboarding_$page")
+                nativeAd(owner, container, id.ifBlank { AdConfig.str(c, "googleNative") }, type.removeSuffix("_native").replace("native_banner", "nb"), "onboarding_$page",
+                    ctaTop = o.optString("cta").trim().equals("top", true))
         }
     }
 
@@ -165,7 +166,7 @@ object AdSlots {
     /** Splash: loads the native of the first onboarding screen now, so it shows at once when that screen opens. */
     fun prefetchFirstNative(c: Context) {
         if (c.container.settings.onboarded) return
-        prefetchPageNative(c, onboardingPages(c).firstOrNull() ?: return)
+        prefetchPageNative(c, FirstRunSteps.pages(c).firstOrNull() ?: return)
     }
 
     /** The native of an uninstall page when `uninstall_flow.pages.<page>.native` is on (placement `uninstall`). */
@@ -270,18 +271,8 @@ object AdSlots {
 
     // ---------------- Onboarding pages ----------------
 
-    /** onboarding_ads page keys in this app's first-run order (language → intro 1..4 → display over apps → default caller ID). */
-    private val PAGES = listOf("language", "onb_1", "onb_2", "onb_3", "onb_4", "overlay", "default_caller")
-
-    private fun onboardingPages(c: Context) = PAGES.filter {
-        when (it) {
-            "overlay" -> FirstRunSteps.due(c, R.id.permission)
-            "default_caller" -> FirstRunSteps.due(c, R.id.defaultCaller)
-            else -> true
-        }
-    }
-
-    private fun pageAfter(c: Context, page: String): String? = onboardingPages(c).let { it.getOrNull(it.indexOf(page).takeIf { i -> i >= 0 }?.plus(1) ?: return null) }
+    /** The page after [page] on this run (RC `onboarding_flow.order` / `intro_pages`), so only a page that will show loads its ad. */
+    private fun pageAfter(c: Context, page: String): String? = FirstRunSteps.pages(c, page).let { it.getOrNull(it.indexOf(page).takeIf { i -> i >= 0 }?.plus(1) ?: return null) }
 
     /** The native of onboarding [page]'s `bottom_slot`, else its `top_slot`, into the cache (a banner slot loads in its own view). */
     private fun prefetchPageNative(c: Context, page: String) {
@@ -416,7 +407,7 @@ object AdSlots {
     // ---------------- Native ----------------
 
     /** A native ad card in the app's colours. [type]: big (large media), mid (small media), mid2 (no media), nb (one row). */
-    internal fun nativeAd(owner: LifecycleOwner, container: ViewGroup, unit: String, type: String, placement: String) {
+    internal fun nativeAd(owner: LifecycleOwner, container: ViewGroup, unit: String, type: String, placement: String, ctaTop: Boolean = false) {
         val ctx = container.context
         val t = type.trim().lowercase()
         if (unit.isBlank()) return houseOrHide(container, big = t in setOf("big", "mid"), placement)
@@ -426,7 +417,7 @@ object AdSlots {
         val put = { loaded: NativeAd ->
             loaded.setOnPaidEventListener { v -> Revenue.paid(ctx, v, "native", unit, loaded.responseInfo, placement) }
             ad = loaded
-            show(container, nativeView(ctx, loaded, t))
+            show(container, nativeView(ctx, loaded, t, ctaTop))
             if (unit == AdConfig.str(ctx, "googleNative")) Ads.preloadNative(ctx, unit) // a unit of one screen only would wait there unseen
         }
         val ready = Ads.takeNative(unit, placement)
@@ -462,7 +453,7 @@ object AdSlots {
     }
 
     /** A loaded native in the shared ad_native_* layout of [type], with RC `native_style` colours, registered on a NativeAdView. */
-    internal fun nativeView(c: Context, ad: NativeAd, type: String): NativeAdView {
+    internal fun nativeView(c: Context, ad: NativeAd, type: String, ctaTop: Boolean = false): NativeAdView {
         val view = NativeAdView(c)
         val card = LayoutInflater.from(c).inflate(layoutOf(type), view, false)
         view.addView(card, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
@@ -475,6 +466,13 @@ object AdSlots {
             val media = MediaView(c).apply { if (type == "mid" || type.startsWith("caller_")) setImageScaleType(ImageView.ScaleType.FIT_CENTER) }
             slot.addView(media, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
             view.mediaView = media
+        }
+        // The button is a child of the card itself in the stacked types only; the one-row banner keeps it at the end.
+        if (ctaTop && cta.parent === card) (card as ViewGroup).run {
+            val gap = (cta.layoutParams as ViewGroup.MarginLayoutParams).topMargin
+            removeView(cta)
+            (getChildAt(0).layoutParams as ViewGroup.MarginLayoutParams).topMargin = gap
+            addView(cta, 0, cta.layoutParams.apply { (this as ViewGroup.MarginLayoutParams).topMargin = 0 })
         }
         style(c, card, headline, body, cta)
         headline.text = ad.headline

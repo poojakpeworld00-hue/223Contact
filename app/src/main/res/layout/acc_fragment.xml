@@ -47,6 +47,13 @@
             android:textSize="22sp" />
     </LinearLayout>
 
+    <!-- First run only: RC onboarding_ads fsi top_slot / bottom_slot. GONE while there is no ad. -->
+    <FrameLayout
+        android:id="@+id/adTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -314,4 +321,10 @@
             app:pill="true"
             app:press="true" />
     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+    <FrameLayout
+        android:id="@+id/adBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
 </LinearLayout>

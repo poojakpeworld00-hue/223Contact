@@ -836,6 +836,7 @@
                 <include android:id="@+id/rowRate" layout="@layout/set_row" />
 
                 <View
+                    android:id="@+id/rateRule"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="70dp"
@@ -844,6 +845,7 @@
                 <include android:id="@+id/rowShare" layout="@layout/set_row" />
 
                 <View
+                    android:id="@+id/shareRule"
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginStart="70dp"

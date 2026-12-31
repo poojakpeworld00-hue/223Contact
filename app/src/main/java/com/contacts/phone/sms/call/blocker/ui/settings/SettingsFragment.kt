@@ -22,6 +22,7 @@ import com.contacts.phone.sms.call.blocker.BuildConfig
 import com.contacts.phone.sms.call.blocker.R
 import com.contacts.phone.sms.call.blocker.ui.block.Overlay
 import com.contacts.phone.sms.call.blocker.databinding.BlkDialogBinding
+import com.contacts.phone.sms.call.blocker.ads.AdConfig
 import com.contacts.phone.sms.call.blocker.ads.AdFree
 import com.contacts.phone.sms.call.blocker.ads.AdSlots
 import com.contacts.phone.sms.call.blocker.ads.Ads
@@ -122,6 +123,10 @@ class SettingsFragment : Fragment() {
         b.rowRate.bind(R.drawable.ic_star, R.color.amber_soft, R.color.on_amber, R.string.set_rate, trail = R.drawable.ic_chevron_right)
         b.rowShare.bind(R.drawable.ic_share, R.color.soft, R.color.on_soft, R.string.set_share, trail = R.drawable.ic_chevron_right)
         b.rowPrivacy.bind(R.drawable.ic_lock, R.color.soft, R.color.on_soft, R.string.set_privacy, trail = R.drawable.ic_chevron_right)
+        // RC `rate_app_setting` / `share_app_setting`: each row shows unless it says false.
+        val rc = AdConfig.root(requireContext())
+        rc.optBoolean("rate_app_setting", true).let { b.rowRate.root.isVisible = it; b.rateRule.isVisible = it }
+        rc.optBoolean("share_app_setting", true).let { b.rowShare.root.isVisible = it; b.shareRule.isVisible = it }
         b.rowRate.root.setOnClickListener { Intents.rate(requireContext()) }
         b.rowShare.root.setOnClickListener {
             val c = requireContext()

@@ -44,4 +44,16 @@ class PermsTest {
         assertEquals(listOf("language", "fsi", "intro", "overlay", "default_caller", "sms"), FirstRunSteps.names(null))
         assertEquals(listOf("intro", "language"), FirstRunSteps.names("Intro, bogus, language, intro"))
     }
+
+    @Test fun introPagesFromRc() {
+        assertEquals(listOf(0, 1, 2, 3), FirstRunSteps.introNumbers(null))
+        assertEquals(listOf(2, 0), FirstRunSteps.introNumbers("ONB_3, onb_9, onb_1, onb_3"))
+        assertEquals(emptyList<Int>(), FirstRunSteps.introNumbers("off"))
+    }
+
+    @Test fun autoNextNeedsBothKeys() {
+        assertEquals(5000L, FirstRunSteps.autoNextMs(true, 5))
+        assertEquals(0L, FirstRunSteps.autoNextMs(true, 0))
+        assertEquals(0L, FirstRunSteps.autoNextMs(false, 5))
+    }
 }
