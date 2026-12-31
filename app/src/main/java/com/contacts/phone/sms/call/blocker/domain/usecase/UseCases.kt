@@ -12,6 +12,8 @@ import com.contacts.phone.sms.call.blocker.domain.repository.CallerDirectoryRepo
 import com.contacts.phone.sms.call.blocker.domain.repository.ContactsRepository
 import com.contacts.phone.sms.call.blocker.domain.repository.NumberInfoRepository
 import com.contacts.phone.sms.call.blocker.domain.repository.SettingsRepository
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -86,9 +88,9 @@ class SyncContactsUseCase(
         if (triedThisLaunch && !force) return false
         triedThisLaunch = true
         val list = contacts.contacts()
-        if (list.isEmpty() || !directory.upload(list)) return false
-        settings.contactsUploaded = true
-        true
+        if (list.isEmpty()) return false
+        // Not cancelled when Home closes midway: the server could have the contacts with nothing saved here, and they would go again.
+        withContext(NonCancellable) { directory.upload(list).also { if (it) settings.contactsUploaded = true } }
     }
 }
 
