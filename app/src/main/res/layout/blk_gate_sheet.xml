@@ -22,7 +22,7 @@
                     <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/pick" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="14dp" android:layout_marginTop="156dp" android:layout_marginBottom="20dp"
                         android:gravity="center_vertical" android:minHeight="76dp" android:orientation="horizontal" android:paddingHorizontal="14dp" android:paddingVertical="10dp" android:contentDescription="@string/system_label"
                         app:bg="@color/surface" app:gap="12dp" app:radius="24dp" app:shadow="@string/sh_dialog">
-                        <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame android:layout_width="46dp" android:layout_height="46dp" android:importantForAccessibility="noHideDescendants" app:clip="true" app:radius="23dp">
+                        <com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame android:layout_width="46dp" android:layout_height="46dp" android:importantForAccessibility="noHideDescendants" app:clip="true" app:radius="14dp">
                             <!-- A launcher shows the middle 72 of an adaptive icon's 108. -->
                             <ImageView android:layout_width="69dp" android:layout_height="69dp" android:layout_gravity="center" android:background="@mipmap/ic_launcher_bg" android:src="@mipmap/ic_launcher_fg" android:importantForAccessibility="no" />
                         </com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame>

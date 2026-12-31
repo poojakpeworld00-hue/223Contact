@@ -54,7 +54,7 @@
                         android:layout_height="58dp"
                         android:padding="2dp"
                         app:bg="@color/white"
-                        app:radius="29dp"
+                        app:radius="16dp"
                         app:shadow="@string/set_sh_app_icon">
 
                         <ImageView

@@ -100,7 +100,7 @@ class SplashOrbit @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? =
     }
 
     private fun appIcon(): Bitmap = draw(100f) { c, px ->
-        dot.color = ground; c.drawCircle(px / 2, px / 2, px / 2, dot)
+        dot.color = ground; c.drawRoundRect(0f, 0f, px, px, 27 * u, 27 * u, dot)
         AppCompatResources.getDrawable(context, R.drawable.app_icon)!!.apply { setBounds((5 * u).toInt(), (5 * u).toInt(), (px - 5 * u).toInt(), (px - 5 * u).toInt()) }.draw(c)
     }
 
