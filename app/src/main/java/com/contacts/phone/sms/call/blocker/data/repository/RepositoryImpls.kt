@@ -30,7 +30,7 @@ class ContactsRepositoryImpl(private val src: PhoneDataSource, private val io: C
 
 class CallLogRepositoryImpl(private val src: PhoneDataSource, private val io: CoroutineDispatcher = Dispatchers.IO) : CallLogRepository {
     override val hasAccess get() = src.has(Manifest.permission.READ_CALL_LOG)
-    override suspend fun calls(liveNames: Boolean): List<CallEntry> = withContext(io) { src.calls(liveNames = liveNames) }
+    override suspend fun calls(liveNames: Boolean, limit: Int): List<CallEntry> = withContext(io) { src.calls(limit, liveNames) }
     override suspend fun latestNumber(): String? = withContext(io) { orNull { src.calls(1).firstOrNull()?.number?.takeIf { it.isNotBlank() } } }
 }
 

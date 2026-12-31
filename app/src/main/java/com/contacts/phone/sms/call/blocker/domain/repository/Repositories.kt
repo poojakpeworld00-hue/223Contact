@@ -24,8 +24,8 @@ interface ContactsRepository {
 
 interface CallLogRepository {
     val hasAccess: Boolean
-    /** [liveNames] false: the call log's own cached names, without a contacts lookup per number (fast, possibly stale). */
-    suspend fun calls(liveNames: Boolean = true): List<CallEntry>
+    /** [liveNames] false: the call log's own cached names, without a contacts lookup per number (fast, possibly stale). [limit]: only the newest ones. */
+    suspend fun calls(liveNames: Boolean = true, limit: Int = Int.MAX_VALUE): List<CallEntry>
     suspend fun latestNumber(): String?
 }
 

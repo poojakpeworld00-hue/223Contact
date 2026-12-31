@@ -25,6 +25,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
 import com.contacts.phone.sms.call.blocker.MainActivity
 import com.contacts.phone.sms.call.blocker.R
@@ -32,20 +33,26 @@ import com.contacts.phone.sms.call.blocker.ads.AdSlots
 import com.contacts.phone.sms.call.blocker.ads.Ads
 import com.contacts.phone.sms.call.blocker.databinding.CallActionBinding
 import com.contacts.phone.sms.call.blocker.databinding.CallActivityAfterBinding
+import com.contacts.phone.sms.call.blocker.databinding.HomeCallRowBinding
 import com.contacts.phone.sms.call.blocker.di.container
+import com.contacts.phone.sms.call.blocker.domain.model.CallFilter
 import com.contacts.phone.sms.call.blocker.domain.model.LookupResult
 import com.contacts.phone.sms.call.blocker.domain.model.NumberInfo
 import com.contacts.phone.sms.call.blocker.domain.model.spamWarning
+import com.contacts.phone.sms.call.blocker.domain.usecase.FilterCallsUseCase
 import com.contacts.phone.sms.call.blocker.ui.block.BlockUi
 import com.contacts.phone.sms.call.blocker.ui.common.Intents
 import com.contacts.phone.sms.call.blocker.ui.common.applySystemBars
 import com.contacts.phone.sms.call.blocker.ui.common.initials
 import com.contacts.phone.sms.call.blocker.ui.common.photo
 import com.contacts.phone.sms.call.blocker.ui.lookup.numberFacts
+import com.contacts.phone.sms.call.blocker.ui.home.bindCall
+import com.contacts.phone.sms.call.blocker.ui.home.rows
 import com.contacts.phone.sms.call.blocker.ui.widget.BoxFrame
 import com.contacts.phone.sms.call.blocker.ui.widget.BoxView
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.contacts.phone.sms.call.blocker.ui.widget.up
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /** Thoughts with their author; null = a proverb. */
@@ -114,7 +121,9 @@ class AfterCallActivity : AppCompatActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) window.hideNavigationBar()
+        if (!hasFocus) return
+        window.hideNavigationBar()
+        if (::b.isInitialized) recents() // also after an unlock, which may bring no onResume
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -223,6 +232,37 @@ class AfterCallActivity : AppCompatActivity() {
         a.label.setText(label)
         a.root.contentDescription = getString(label)
         a.root.setOnClickListener { onClick() }
+    }
+
+    private var recentsJob: Job? = null
+
+    /** The last calls under the Thought card, grouped as in Recents. Never over the lock screen: anyone holding the phone could read them. */
+    private fun recents() {
+        recentsJob?.cancel()
+        if (CallerOverlay.locked(this) || !container.callLogRepo.hasAccess) { b.recents.isVisible = false; return }
+        recentsJob = lifecycleScope.launch {
+            // 60 newest: enough for 10 rows after repeated calls fold into one.
+            val calls = runCatching { FilterCallsUseCase()(container.callLogRepo.calls(limit = 60), CallFilter.All) }.getOrDefault(emptyList())
+                .filter { it.number.isNotBlank() }.take(10)
+            if (CallerOverlay.locked(this@AfterCallActivity)) return@launch
+            val d = resources.displayMetrics.density
+            b.recentRows.rows(calls.size, { i, p -> HomeCallRowBinding.inflate(i, p, false).apply {
+                // The Recents row, a size smaller for this screen.
+                row.background = null
+                row.setPadding((12 * d).toInt(), (7 * d).toInt(), (12 * d).toInt(), (7 * d).toInt())
+                rowAvatar.root.updateLayoutParams { width = (36 * d).toInt(); height = width }
+                rowAvatar.avText.textSize = 13f
+                rowRule.updateLayoutParams<LinearLayout.LayoutParams> { marginStart = (62 * d).toInt() }
+                rowName.textSize = 14.5f
+                rowMeta.textSize = 12f
+            } }) { r, i ->
+                r.bindCall(calls[i], rule = i > 0)
+                r.rowCall.setOnClickListener { Intents.call(this@AfterCallActivity, calls[i].number); finish() }
+            }
+            val first = !b.recents.isVisible
+            b.recents.isVisible = calls.isNotEmpty()
+            if (first) b.recents.up()
+        }
     }
 
     private fun toggleBlock() {

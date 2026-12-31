@@ -78,6 +78,12 @@
                     </com.contacts.phone.sms.call.blocker.ui.widget.Box>
                 </LinearLayout>
             </com.contacts.phone.sms.call.blocker.ui.widget.Box>
+
+            <!-- The last 10 calls; rows (home_call_row) are filled in code. Hidden on a locked phone and without call-log access. -->
+            <com.contacts.phone.sms.call.blocker.ui.widget.Box android:id="@+id/recents" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" android:paddingTop="10dp" android:paddingBottom="4dp" android:visibility="gone" app:bg="@color/surface" app:radius="20dp" app:stroke="@color/card_stroke" app:strokeW="1dp">
+                <TextView style="@style/T.M800" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="14dp" android:layout_marginBottom="4dp" android:accessibilityHeading="true" android:text="@string/blk_label_recents" android:textSize="15sp" />
+                <LinearLayout android:id="@+id/recentRows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </com.contacts.phone.sms.call.blocker.ui.widget.Box>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
