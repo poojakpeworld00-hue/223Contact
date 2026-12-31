@@ -1206,7 +1206,7 @@
     },
     "caller_popup": {
       "after_hours": 0,
-      "ad": "native",
+      "ad": "off",
       "native": {
         "type": "nb",
         "id": ""
