@@ -53,6 +53,7 @@ import com.contacts.phone.sms.call.blocker.ui.widget.BoxView
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
 import com.contacts.phone.sms.call.blocker.ui.widget.up
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /** Thoughts with their author; null = a proverb. */
@@ -162,7 +163,7 @@ class AfterCallActivity : AppCompatActivity() {
             finish()
         }
 
-        bind(null, null)
+        bind(null, null, waiting = true)
         renderBlock()
         // The screen's one ad (reference AfterCallAd): native and banner take turns per RC after_call.type.
         AfterCallConfig.markShown(this)
@@ -184,24 +185,27 @@ class AfterCallActivity : AppCompatActivity() {
         val c = container
         lifecycleScope.launch {
             val info = runCatching { c.numberInfo(number) }.getOrNull()
-            bind(info, null)
+            bind(info, null, waiting = true)
             result = runCatching { c.lookupNumber(number)?.spamWarning(c.settings.callerId.warnSpam) }.getOrNull()
-            result?.let { bind(it.info, it) }
+            if (isActive) bind(result?.info ?: info, result)
         }
     }
 
-    private fun bind(info: NumberInfo?, r: LookupResult?) {
+    /** [waiting]: the name is still being looked up, so a shimmer stands in for it above the number. */
+    private fun bind(info: NumberInfo?, r: LookupResult?, waiting: Boolean = false) {
         val formatted = info?.formatted ?: number
         val name = r?.name
         val place = (r?.location ?: info?.location)?.takeIf { it != getString(R.string.info_unknown) }
             ?: info?.e164?.let { numberFacts(it).country }?.takeIf { it != "—" }
         b.name.text = name ?: formatted
+        b.name.isVisible = !waiting
+        b.nameWait.isVisible = waiting
         val spam = r?.spam == true
         b.avatar.text = if (spam && name == null) "!" else initials(name ?: "")
         b.avatar.photo(r?.contact?.photo)
         b.sub.text = when {
-            name != null && place != null -> getString(R.string.call_number_place, bidi(formatted), place)
-            name != null -> formatted
+            (name != null || waiting) && place != null -> getString(R.string.call_number_place, bidi(formatted), place)
+            name != null || waiting -> formatted
             else -> place.orEmpty()
         }
         b.sub.isVisible = b.sub.text.isNotEmpty()
@@ -224,6 +228,7 @@ class AfterCallActivity : AppCompatActivity() {
         }
         b.avatar.painter()?.apply { stroke = if (light) HAIR else 0; strokeW = if (light) resources.displayMetrics.density else 0f }
         listOf(b.name, b.sub, b.unsavedText).forEach { it.setTextColor(ink) }
+        b.nameWait.base = if (light) HAIR else ContextCompat.getColor(this, R.color.call_name_wait)
         b.unsavedIcon.imageTintList = android.content.res.ColorStateList.valueOf(ink)
     }
 

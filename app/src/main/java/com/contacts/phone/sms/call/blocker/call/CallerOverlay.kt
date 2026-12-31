@@ -112,7 +112,7 @@ object CallerOverlay {
      */
     internal fun present(ctx: Context, c: Context, b: CallOverlayCardBinding, number: String, close: () -> Unit, alive: () -> Boolean, sample: String? = null): Job {
         fun preview(i: NumberInfo) = LookupResult(i, null, RemoteCaller(sample, false, null, null))
-        bind(c, b, number, null, sample?.let { preview(NumberInfo(number, number, "", "", "")) })
+        bind(c, b, number, null, sample?.let { preview(NumberInfo(number, number, "", "", "")) }, waiting = sample == null)
         b.close.setOnClickListener { close() }
         b.dismiss.setOnClickListener { close() }
         // Only where blocking really works: a ringing phone is no place to ask for the caller ID role.
@@ -128,10 +128,10 @@ object CallerOverlay {
         return CoroutineScope(Dispatchers.Main).launch {
             val info = runCatching { app.numberInfo(number) }.getOrNull()
             if (!alive()) return@launch
-            bind(c, b, number, info, info?.takeIf { sample != null }?.let(::preview))
+            bind(c, b, number, info, info?.takeIf { sample != null }?.let(::preview), waiting = sample == null)
             if (sample != null) return@launch
-            val r = runCatching { app.lookupNumber(number)?.spamWarning(app.settings.callerId.warnSpam) }.getOrNull() ?: return@launch
-            if (alive()) bind(c, b, number, r.info, r)
+            val r = runCatching { app.lookupNumber(number)?.spamWarning(app.settings.callerId.warnSpam) }.getOrNull()
+            if (alive()) bind(c, b, number, r?.info ?: info, r)
         }
     }
 
@@ -164,13 +164,16 @@ object CallerOverlay {
         ring.kf(1250) { ease = Ease.easeOut; delay = 450; alpha(0f to .6f, .8f to 0f); scale(0f to 1f, .8f to 1.38f) }
     }
 
-    private fun bind(c: Context, b: CallOverlayCardBinding, number: String, info: NumberInfo?, r: LookupResult?) {
+    /** [waiting]: the name is still being looked up, so a shimmer stands in for it above the number. */
+    private fun bind(c: Context, b: CallOverlayCardBinding, number: String, info: NumberInfo?, r: LookupResult?, waiting: Boolean = false) {
         val formatted = info?.formatted ?: number
         val name = r?.name
         val spam = r?.spam == true
         b.name.text = name ?: if (spam) c.getString(R.string.call_spam_title) else formatted
+        b.name.isVisible = !waiting
+        b.nameWait.isVisible = waiting
         b.number.text = formatted
-        b.number.isVisible = name != null || spam
+        b.number.isVisible = name != null || spam || waiting
         b.avatar.text = if (spam && name == null) "!" else initials(name ?: "")
         b.avatar.photo(r?.contact?.photo)
         b.avatar.setTextColor(ContextCompat.getColor(c, if (spam) R.color.call_av_spam else R.color.call_av_fg))

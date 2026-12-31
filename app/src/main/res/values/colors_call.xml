@@ -7,5 +7,6 @@
     <color name="call_av_spam">#B4202C</color>
     <color name="call_block">#D92C3A</color>
     <color name="call_white18">#2EFFFFFF</color>
+    <color name="call_name_wait">#80FFFFFF</color>
     <string name="call_sh_toast" translatable="false">0 12 28 0 #4D031432</string>
 </resources>

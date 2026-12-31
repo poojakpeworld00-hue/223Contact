@@ -70,6 +70,16 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
 
+                    <!-- In place of the name while it is looked up. -->
+                    <com.contacts.phone.sms.call.blocker.ui.widget.SkeletonBlock
+                        android:id="@+id/name_wait"
+                        android:layout_width="140dp"
+                        android:layout_height="16dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="5dp"
+                        android:importantForAccessibility="no"
+                        android:visibility="gone" />
+
                     <TextView
                         android:id="@+id/name"
                         style="@style/T.M800"

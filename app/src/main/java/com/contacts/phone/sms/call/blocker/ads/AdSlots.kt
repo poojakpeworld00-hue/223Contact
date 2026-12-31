@@ -4,14 +4,8 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.Configuration
-import android.graphics.Canvas
-import android.graphics.LinearGradient
-import android.graphics.Paint
-import android.graphics.RectF
-import android.graphics.Shader
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
-import android.os.SystemClock
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -37,6 +31,7 @@ import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.lifecycleScope
 import coil.load
 import com.contacts.phone.sms.call.blocker.R
+import com.contacts.phone.sms.call.blocker.ui.widget.SkeletonBlock
 import com.contacts.phone.sms.call.blocker.di.container
 import com.contacts.phone.sms.call.blocker.ui.navigation.FirstRunSteps
 import com.contacts.phone.sms.call.blocker.ui.widget.painter
@@ -582,22 +577,6 @@ object AdSlots {
     private const val BANNER_DP = 56
     /** The tallest inline banner in the caller popup; a shorter ad makes the popup shorter. */
     private const val CALLER_INLINE_DP = 300
-
-    private class SkeletonBlock(c: Context, private val radius: Float = c.dp(8).toFloat(), private val fraction: Float = 1f) : View(c) {
-        private val base = ContextCompat.getColor(c, R.color.line)
-        private val light = (base and 0x00FFFFFF) or (((base ushr 24) * 3 / 10) shl 24)
-        private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val rect = RectF()
-        override fun onDraw(canvas: Canvas) {
-            val w = width * fraction
-            val x = -0.4f + 1.8f * ((SystemClock.uptimeMillis() % 1300) / 1300f)
-            val stops = floatArrayOf(0f, (x - 0.25f).coerceIn(0f, 1f), x.coerceIn(0f, 1f), (x + 0.25f).coerceIn(0f, 1f), 1f)
-            paint.shader = LinearGradient(0f, 0f, w, 0f, intArrayOf(base, base, light, base, base), stops, Shader.TileMode.CLAMP)
-            rect.set(0f, 0f, w, height.toFloat())
-            canvas.drawRoundRect(rect, radius, radius, paint)
-            postInvalidateOnAnimation()
-        }
-    }
 
     // ---------------- Helpers ----------------
 
