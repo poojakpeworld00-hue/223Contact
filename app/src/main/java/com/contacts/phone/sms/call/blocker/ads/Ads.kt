@@ -663,6 +663,8 @@ object Ads : Application.ActivityLifecycleCallbacks, DefaultLifecycleObserver {
 
     /** What a click on / Back from [screen] does: RC `inapp_flow` on_click / on_back, else the old InterCounter / IsBack + InterBackCounter. null = no ad. */
     private fun plan(c: Context, screen: String, back: Boolean): Plan? {
+        // The bottom tabs show no ad until RC turns them on by name; `default` and InterCounter don't reach them.
+        if (screen == "HomeTab" && AdConfig.obj(c, "inapp_flow", screen, "on_click")?.optBoolean("enabled") != true) return null
         val all = if (back) "back_counter" else "click_counter"
         AdConfig.screenFlow(c, screen, if (back) "on_back" else "on_click")?.let { (o, own) ->
             return AdFlow.parse(o)?.let { Plan(it, if (own == null) all else "${if (back) "back" else "click"}_$own") }

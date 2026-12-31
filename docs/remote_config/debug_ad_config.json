@@ -868,6 +868,44 @@
           ]
         }
       },
+      "HomeTab": {
+        "on_click": {
+          "enabled": false,
+          "mode": "show_one",
+          "every": 6,
+          "steps": [
+            {
+              "type": "inter",
+              "enabled": true,
+              "id": ""
+            },
+            {
+              "type": "fullscreen_native",
+              "enabled": false,
+              "id": ""
+            },
+            {
+              "type": "rewarded",
+              "enabled": false,
+              "id": ""
+            },
+            {
+              "type": "app_open",
+              "enabled": false,
+              "id": ""
+            },
+            {
+              "type": "link",
+              "enabled": false,
+              "links": [
+                "https://www.google.com"
+              ],
+              "link_mode": "one",
+              "open_in": "custom_tab"
+            }
+          ]
+        }
+      },
       "HomeKeypad": {
         "native": {
           "show": false,
@@ -2144,6 +2182,44 @@
           "enabled": true,
           "mode": "show_one",
           "every": 1,
+          "steps": [
+            {
+              "type": "inter",
+              "enabled": true,
+              "id": ""
+            },
+            {
+              "type": "fullscreen_native",
+              "enabled": false,
+              "id": ""
+            },
+            {
+              "type": "rewarded",
+              "enabled": false,
+              "id": ""
+            },
+            {
+              "type": "app_open",
+              "enabled": false,
+              "id": ""
+            },
+            {
+              "type": "link",
+              "enabled": false,
+              "links": [
+                "https://www.google.com"
+              ],
+              "link_mode": "one",
+              "open_in": "custom_tab"
+            }
+          ]
+        }
+      },
+      "HomeTab": {
+        "on_click": {
+          "enabled": false,
+          "mode": "show_one",
+          "every": 6,
           "steps": [
             {
               "type": "inter",

@@ -63,7 +63,7 @@ class HomeFragment : Fragment() {
         if (s == null && shownTab == -1) vm.selectTab(arguments?.getInt("tab", Nav.TAB_RECENTS) ?: Nav.TAB_RECENTS)
         shownTab = -1
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, exitBack)
-        Ads.ahead(requireActivity(), "Home", "HomeSettings", "HomeMessages")
+        Ads.ahead(requireActivity(), "Home", "HomeSettings", "HomeMessages", "HomeTab")
         // Pads by the bars here and hands the tabs no insets, so a hosted tab never pads twice; the dock steps aside for the keyboard.
         ViewCompat.setOnApplyWindowInsetsListener(b.root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -82,8 +82,13 @@ class HomeFragment : Fragment() {
             t.tabLabel.setText(names[k])
             t.root.contentDescription = getString(names[k])
             t.root.setOnClickListener {
-                if (vm.state.value.tab != k) it.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                vm.selectTab(k)
+                if (vm.state.value.tab == k) return@setOnClickListener vm.selectTab(k) // not a tab change: no ad, not counted
+                it.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                val a = requireActivity()
+                Ads.click(a, "HomeTab") {
+                    if (view != null) vm.selectTab(k)
+                    Ads.ahead(a, "HomeTab") // no screen opens here, so the next tap's ad is looked at now
+                }
             }
         }
         viewLifecycleOwner.lifecycleScope.launch {
