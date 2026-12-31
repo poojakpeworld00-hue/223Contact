@@ -58,11 +58,12 @@ object BlockUi {
      * "Dialog · confirm block": "Block <name or number>?", Cancel / Block.
      * Block closes the dialog, passes [gate], runs [onConfirm], then adds [number] to the block list itself unless [onConfirm] already did
      * (so callers may pass `{}`; `BlockListRepository.block` is idempotent either way) and toasts "<who> blocked".
-     * A number that can't be blocked (empty, invalid, emergency) gets a toast instead of the dialog, and [onConfirm] never runs.
+     * A number that can't be blocked (already blocked, empty, invalid, emergency) gets a toast instead of the dialog, and [onConfirm] never runs.
      */
     fun confirmBlock(f: Fragment, name: String?, number: String, onConfirm: () -> Unit) {
         val ctx = f.requireContext()
         val blocks = ctx.container.blocks
+        if (blocks.isBlocked(number)) { toast(f, ctx.getString(R.string.blk_already)); return }
         blocks.problem(number)?.let { toast(f, problemText(ctx, it)); return }
         val who = name?.takeIf { it.isNotBlank() } ?: number
         val b = BlkDialogBinding.inflate(LayoutInflater.from(ctx))
@@ -268,8 +269,11 @@ object BlockUi {
         val submit = submit@{
             val text = b.input.text.toString().trim()
             val err: String? = if (series) {
-                if (BlockSeries.normalize(text) == null) ctx.getString(if (text.isEmpty()) R.string.blk_err_empty else R.string.blk_err_series) else null
-            } else ctx.container.blocks.problem(text)?.let { problemText(ctx, it) }
+                val prefix = BlockSeries.normalize(text)
+                if (prefix == null) ctx.getString(if (text.isEmpty()) R.string.blk_err_empty else R.string.blk_err_series)
+                else if (BlockSeries.all(ctx).value.any { it.prefix == prefix }) ctx.getString(R.string.blk_already) else null
+            } else if (ctx.container.blocks.isBlocked(text)) ctx.getString(R.string.blk_already)
+            else ctx.container.blocks.problem(text)?.let { problemText(ctx, it) }
             if (err != null) { b.error.text = err; b.error.isVisible = true; return@submit }
             o.close()
             gate(f) {
