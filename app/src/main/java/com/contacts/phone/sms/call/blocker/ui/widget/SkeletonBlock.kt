@@ -13,9 +13,9 @@ import androidx.core.content.ContextCompat
 import com.contacts.phone.sms.call.blocker.R
 
 /** A shimmering placeholder for something still loading: an ad, or a caller's name. */
-class SkeletonBlock(c: Context, private val radius: Float = 8 * c.resources.displayMetrics.density, private val fraction: Float = 1f) : View(c) {
+class SkeletonBlock(c: Context, private val radius: Float = 8 * c.resources.displayMetrics.density, private val fraction: Float = 1f, attrs: AttributeSet? = null) : View(c, attrs) {
     /** From a layout: the caller's name on the coloured caller box. */
-    constructor(c: Context, attrs: AttributeSet?) : this(c) { base = ContextCompat.getColor(c, R.color.call_name_wait) }
+    constructor(c: Context, attrs: AttributeSet?) : this(c, 8 * c.resources.displayMetrics.density, 1f, attrs) { base = ContextCompat.getColor(c, R.color.call_name_wait) }
 
     var base = ContextCompat.getColor(c, R.color.line)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
